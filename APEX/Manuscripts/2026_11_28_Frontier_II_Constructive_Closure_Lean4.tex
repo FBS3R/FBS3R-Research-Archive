@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs,longtable}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\lean}[1]{\texttt{#1}}
+\sloppy\emergencystretch=3em
+\title{Constructive Bridges for Lattice Gauge Gaps, Spectral Positivity,\\ Vacuum-Energy Selection and Scale Consistency:\\ a Lean~4 Audit (FBS3R--APEX Frontier II)}
+\author{FBS3R--APEX research programme}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We report a second round of results checked by the Lean~4 kernel (Lean 4.36.0, Mathlib v4.36.0; every registered theorem depends only on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+(i) Yang--Mills: an exact block-Hamiltonian lower bound, an exactly solvable $1+1$-dimensional $\mathbb Z_N$ lattice gauge model in which every precondition of our abstract gap bridges is derived rather than assumed, the abstract core of the averaged-Poincar\'e route (Theorems~64--66 of the hexagon programme) with the physical rate $16\varpi/(625e^2\ell)$, and the Osterwalder--Schrader reconstruction step; we also report an independent CI certification of an external construction (which states no mass gap).
+(ii) Spectral positivity: a sharp threshold strengthening of our earlier $\tanh$ bound against nonlocal propagators, with attainability, an operator-valued version and a corrected caveat for $a<0$; a finite-dimensional BRST/Chevalley--Eilenberg layer with a non-closure no-go.
+(iii) The cosmological constant: a selector-logic layer (ties, $\delta/2$ stability, Gibbs selection, symmetry no-go, a breaking term selects its own input) and a provenance analysis of eleven archive mechanisms, none of which selects $\Lambda$ without observed inputs.
+(iv) Scale consistency: an exact Duhamel identity with multiscale accumulation, a concrete two-qubit GKSL coarse-graining with derived contractivity and defect $\le 2\sqrt2|g|$, and emergence counter-models.
+We also record a standard diamond-norm result, two kernel-checked disproofs of archive claims and an exact combinatorial formula for the top PXP moment coefficient, together with a clearly marked conjecture for its generating function.
+\textbf{No Millennium-level problem is solved.} The Yang--Mills mass gap, the existence of quantum gravity, the value of $\Lambda$ and a unified law all remain open. We state precisely what is proved, what is assumed, and what is missing.
+\end{abstract}
+
+\tableofcontents
+
+\section{Status and honesty statement}
+Every theorem quoted below with a \lean{Lean} name is checked by the Lean kernel with standard axioms only. Results labelled \emph{classical} are known mathematics, formalised here; we claim no priority for them. Several results are new \emph{formalisations} (bridges between known facts, specialised to the setting of the programme); the registry novelty labels are reproduced in each section. One item (PXP top coefficient, \S\ref{sec:pxp}) is labelled a \emph{new theorem candidate} with the explicit caveat that the literature search was not exhaustive; its generating function is a \emph{conjecture}.
+
+\paragraph{The Yang--Mills mass gap remains open.}
+The missing inequality is
+\[\exists\Delta>0:\quad \bigl\|T_{a,L}\big|_{\mathcal H_{\rm phys}\ominus\mathbb C\Omega}\bigr\|\le e^{-a\Delta}\quad\text{uniformly in }a\to0,\ L\to\infty\]
+for the $SU(2)$ transfer matrix of an admissible construction. Our audit (\S\ref{sec:ym}, \texttt{APEX/External/YM\_AUDIT.md} \S8) reduces it \emph{exactly} to the averaged cube condition $\mathrm{BP}_0(n_N,\varpi)$ with $n_N\approx\ell/a_N$, on every torus of the OpenAI construction at its couplings $\beta(N,p)$, with one $\varpi$ independent of $N$, \emph{plus} three named lemmas: (i) a formal transfer-operator construction; (ii) a finite-torus version of Corollary~65; (iii) Theorem~66 for non-dyadic steps. Together these would give $-\log\lambda_2\ge c\,\varpi a/\ell$. \textbf{Status: OPEN.} None of the works examined proves it, and nothing in this paper does.
+
+\section{Yang--Mills: constructive bridges}\label{sec:ym}
+
+\subsection{Block-Hamiltonian bound (APEX-YM-2)}
+\emph{Novelty: new formalisation (standard linear algebra; new as Lean bridge).} Let $\mu(\alpha,\gamma,b)=\tfrac12\bigl(\alpha+\gamma-\sqrt{(\alpha-\gamma)^2+4b^2}\bigr)$.
+\begin{theorem}[\lean{APEX.YM.BlockGap}: \lean{block\_lower\_bound}, \lean{blockOp\_lower\_bound}, \lean{scalar\_best\_constant}, \lean{mu\_pos\_iff}, \lean{schur\_iff}]
+For $H=\begin{pmatrix}A&B^*\\B&C\end{pmatrix}$ with $\mathrm{Re}\langle Au,u\rangle\ge\alpha\|u\|^2$, $\mathrm{Re}\langle Cv,v\rangle\ge\gamma\|v\|^2$, $\|B\|\le b$: $H\ge\mu I$ in the quadratic-form sense. $\mu$ is the best constant for the scalar $2\times2$ model (smallest eigenvalue of $\begin{pmatrix}\alpha&b\\b&\gamma\end{pmatrix}$, attained); operator-level attainment is not formalised. $\mu>0$ iff $\alpha+\gamma>0$ and $b^2<\alpha\gamma$; the scalar Schur criterion is an equivalence, its operator version a sufficient condition.
+\end{theorem}
+\begin{theorem}[\lean{chain\_lower\_bound}, \lean{chain\_lower\_bound\_uniform}, \lean{hierarchy\_lower\_bound\_uniform}, \lean{transfer\_of\_block\_generator}, \lean{eigenvalue\_le\_of\_block\_generator}]
+Tridiagonal multiscale chains obey weighted Gershgorin bounds, uniformly $\alpha-2b$; the infinite hierarchy is treated on finitely supported families. If the generator $(I-T)/a$ has block form with $\mu\ge\Delta$ on a set $S$, then $\mathrm{Re}\langle T\psi,\psi\rangle\le e^{-a\Delta}\|\psi\|^2$ on $S$ (one step), and real eigenvalues of $T$ with eigenvectors in $S$ are $\le e^{-a\Delta}$. Bounds on $T^n$ need $T$ symmetric (\lean{APEX.YM.transfer\_bound}).
+\end{theorem}
+\begin{remark}
+Uniformity of $\alpha,\gamma,b$ in $a$ and $L$ is a \emph{hypothesis}, not derived from Yang--Mills. The gap of an auxiliary stochastic generator is not the quantum Hamiltonian gap unless the generator is $(I-T)/a$ for the OS transfer matrix. Operator Schur necessity and $\ell^2$ closure of the infinite hierarchy are not done.
+\end{remark}
+
+\subsection{\texorpdfstring{An exactly solvable model: $\mathbb Z_N$ gauge theory in $1+1$ dimensions (APEX-YM-3)}{An exactly solvable Z\_N gauge model (APEX-YM-3)}}
+\emph{Novelty: new formalisation of an exactly solvable classical model.} In temporal gauge the plaquette at spatial link $i$ between times $t,t+1$ is $U_i(t+1)-U_i(t)$, so the transfer kernel on $\ell^2((\mathbb Z_N)^L)$ is $K(x,y)=\prod_i w(x_i-y_i)/\hat w(0)$ (\lean{kern}, \lean{T}); this identification is taken as the definition (the partition-function bookkeeping is not formalised).
+\begin{theorem}[\lean{APEX.YM.ZNGauge2D}: \lean{T\_chi}, \lean{T\_isSymmetric}, \lean{T\_Omega}, \lean{abs\_what\_lt}, \lean{rho\_lt\_one}, \lean{norm\_T\_le}, \lean{norm\_T\_sharp}]
+Characters diagonalise $T$ with eigenvalues $\prod_i\hat w(k_i)/\hat w(0)$. For a positive even weight, $|\hat w(k)|<\hat w(0)$ for $k\ne0$, so $\|T\psi\|\le\rho\|\psi\|$ on $\Omega^\perp$ \emph{of the full temporal-gauge space} (all charge sectors), with $\rho<1$ independent of $L$; sharpness is attained on a charged (non-gauge-invariant) single-link state.
+\end{theorem}
+\begin{theorem}[\lean{cos\_pow\_fourier\_nonneg}, \lean{wilson\_what\_nonneg}, \lean{eigen\_perp\_bound}, \lean{transfer\_decay}, \lean{wilson\_transfer\_decay}, \lean{generator\_gap}]
+For the Wilson weight $w_\beta(n)=\exp(\beta\cos 2\pi n/N)$, $\beta\ge0$: $\hat w_\beta\ge0$ (via the exponential series and nonnegative Fourier coefficients of $\cos^m$), hence eigenvalues of $T$ on $\Omega^\perp$ lie in $[0,\rho]$ and $\mathrm{Re}\langle\psi,T^n\psi\rangle\le\rho^n\|\psi\|^2\le e^{-n\Delta}\|\psi\|^2$, $\Delta=-\log\rho$ ($\Delta>0$ iff $\rho>0$; at $\beta=0$, $\rho=0$ and the convention $\log0=0$ gives $\Delta=0$, while the bound $\rho^n$ remains sharp). Every hypothesis of \lean{YM/SpectralGap} and \lean{YM/BlockGap} is discharged from the model.
+\end{theorem}
+\begin{remark}[Gauge-invariant sector]
+$T$ commutes with all translations, so the zero-charge (gauge-invariant) subspace is $T$-invariant (\lean{T\_preserves\_invariant}). With open boundary conditions gauge-invariant functions of the link variables are constant (\lean{openBC\_invariant\_const}): the gap statement is empty there. With periodic boundary conditions the holonomy characters are gauge invariant with eigenvalues $\lambda(q)^L$ (\lean{chi\_const\_gauge\_invariant}, \lean{lamG\_const}); we do not prove they span the sector. Charged sectors are not formalised separately. This is a 2D abelian discrete group at \emph{fixed} coupling in lattice units: not 4D $SU(2)$, not a continuum limit.
+\end{remark}
+
+\subsection{Averaged Poincar\'e core of Theorems 64--66 (APEX-YM-4)}
+\emph{Novelty: new formalisation of the abstract core of hexagon v7 Thms~64--66; the core facts (Poincar\'e $\Leftrightarrow$ gap, spectral calculus) are classical.}
+\begin{theorem}[\lean{APEX.YM.AveragedPoincare}: \lean{poincare\_iff\_gap}, \lean{var\_heat\_le}, \lean{chain\_spectrum}, \lean{chain\_pow\_contract}, \lean{cov\_decomp}, \lean{poisson\_tail\_exp}, \lean{transfer\_gap\_iff\_decay}, \lean{qn\_bounds}, \lean{physical\_rate\_le}, \lean{physical\_decay\_of\_lattice\_decay}]
+In finite dimension: $\varpi\,\mathrm{Var} f\le w\sum_x\|f-P_xf\|^2$ iff $L=\sum_x(I-P_x)$ has a gap on $\mathbf 1^\perp$, with variance decay $e^{-2\varpi t/w}$; the cube chain $K=|X|^{-1}\sum_xP_x$ has spectrum in $[0,1-\varepsilon]$ and $\|K^Th\|\le e^{-\varepsilon T}\|h\|$; the covariance decomposition of Thm~64 and Poisson-tail bounds hold; decay with linear prefactor on a spanning family gives transfer eigenvalues $|\lambda|\le e^{-m}$. The constants satisfy $16<q_n\le625/16$ and the physical rate is
+\[m_*=\frac{16\varpi}{625\,e^2\,\ell},\]
+uniform in $a$ when $na\le\ell$, \textbf{provided} the per-step decay hypothesis holds with one $\varpi$ for all $(n,a)$, i.e.\ $\mathrm{BP}(n,\varpi)$ with $\varpi$ independent of $n$ --- which is open.
+\end{theorem}
+\begin{remark}
+Finite speed (Lemma~63), reflection positivity / OS identification and the infinite-volume and continuum limits enter as hypotheses; BP along the tuning for the Wilson measure is \textbf{not} proved. The gap of the resampling dynamics is not the Hamiltonian gap; the passage uses RP and locality as explicit hypotheses. The non-vacuity example used in testing is degenerate ($K=P_\Omega$).
+\end{remark}
+
+\subsection{Osterwalder--Schrader reconstruction step (APEX-SPC-7)}
+\emph{Novelty: new formalisation of a standard step.}
+\begin{theorem}[\lean{APEX.Spectral.OSReconstruction.OSData}: \lean{cauchy\_schwarz}, \lean{coe\_N}, \lean{S\_maps\_N}, \lean{bq\_definite}, \lean{T\_symm}, \lean{T\_pos}, \lean{transfer\_form}, \lean{os\_iteration}, \lean{T\_le\_one}, \lean{T\_norm\_le}, \lean{T\_eigenvalue\_mem}, \lean{spectrum\_perp\_vacuum}]
+Let $V$ be a real vector space, $b$ a symmetric positive semidefinite bilinear form (reflection positivity) and $S$ $b$-symmetric with $b(F,SF)\ge0$. The null space $N=\{b(F,F)=0\}$ is an $S$-invariant subspace; on $H=V/N$ the induced $T$ is symmetric and positive; the OS Cauchy--Schwarz iteration holds in the integer-power form $\|\psi\|^2\langle\psi,T\psi\rangle^{2^n}\le\|\psi\|^{2\cdot2^n}\langle\psi,T^{2^n}\psi\rangle$. Under orbit boundedness, $0\le T\le1$, $\|T\|\le1$ and the eigenvalues lie in $[0,1]$. Transfer form: $b(F,S^nG)=\langle[F],T^n[G]\rangle$. Clustering $|b(F,S^nG)-b(F,\Omega)b(\Omega,G)|\le Ce^{-\Delta n}$ ($\Omega$ an arbitrary vector) implies that the eigenvalues of $T$ on $\Omega^\perp$ lie in $[0,e^{-\Delta}]$.
+\end{theorem}
+\begin{remark}
+Real bilinear case only; no Hilbert completion. Reflection positivity, the orbit bound and clustering with $\Delta$ uniform in $(a,L)$ for 4D $SU(2)$ are \textbf{not} verified.
+\end{remark}
+
+\subsection{External certification}
+\texttt{OpenAI-YM-20261028} is \textbf{certified} in our CI. Build (run 46139047673): \texttt{lake build WilsonReference WilsonConstruction}, 18126 jobs, exit 0; \texttt{VerifyJoint}: \texttt{TYPE\_MATCH YangMills.jointExistence}, 17 endpoints with standard axioms, \texttt{REPLAY\_PASS} (100168 project declarations). Full run 46163894420: build complete, \texttt{VerifyJoint} passed, and the stock Comparator (pinned at 07bc4ea, Lean kernel; configuration with \texttt{enable\_nanoda=false} added) succeeded. The SHA-256 hashes of the comparator and \texttt{lean4export} binaries match the published release hashes; \texttt{landrun} differs (Go build). This certifies the theorem \emph{as stated}: the existence of a Wightman theory as a subsequential scaling limit of the Wilson lattice. \textbf{The statement contains no mass gap.} The averaged cube condition BP$(n,\varpi)$ of hexagon v7 (Definition~62) and hypothesis (P) of \texttt{4Y-M} are different objects; BP is a gap of the auxiliary resampling generator, not of the quantum Hamiltonian.
+
+\section{Quantum gravity: spectral positivity and constraints}
+
+\subsection{Threshold strengthening (APEX-SPC-5)}
+\emph{Novelty: new formalisation (sharp threshold strengthening of SPC-4).} Let $\rho$ be a positive measure on $[s_0,\infty)$, $s_0\ge0$, with $\int(1+s)^{-1}d\rho<\infty$, $G(x)=\int(x+s)^{-1}d\rho(s)$, $f(z)=e^{-az}/z$, and
+\[D=a(y-x)+\log\frac{y(x+s_0)}{x(y+s_0)}.\]
+\begin{theorem}[\lean{APEX.Spectral.Threshold}: \lean{threshold\_ratio}, \lean{tanh\_le\_rel\_error\_threshold}, \lean{one\_atom\_attains}, \lean{sharp\_threshold}, \lean{sharp\_threshold\_fin}, \lean{recovers\_SPC4}, \lean{strengthens\_SPC4\_strict}]
+$G(y)/G(x)\ge(x+s_0)/(y+s_0)$ for $0<x\le y$. The sup relative error of $G$ against $f$ on $[x,y]$ is $\ge\tanh(D/2)$ (any real $a$). For $a\ge0$ this is attained by one atom $w\delta_{s_0}$, $w=2/(\varphi(x)+\varphi(y))$, $\varphi(z)=\frac{z}{z+s_0}e^{az}$; thus $\tanh(D/2)$ is the least uniform error (\lean{IsLeast}), also over finite-atom measures. $s_0=0$ recovers SPC-4, and $s_0>0$, $x<y$ is strictly stronger.
+\end{theorem}
+
+\subsection{\texorpdfstring{Operator-valued version and the case $a<0$ (APEX-SPC-6)}{Operator-valued version and the case a<0 (APEX-SPC-6)}}
+\begin{theorem}[\lean{APEX.Spectral.ThresholdMatrix}: \lean{loewner\_threshold}, \lean{polarisation\_threshold}, \lean{matrix\_tanh\_le\_threshold}, \lean{matrix\_sharp\_threshold}, \lean{tanh\_le\_rel\_error\_antitone}, \lean{not\_sharp\_of\_lt}]
+For finitely many PSD matrix atoms at $s_k\ge s_0$, $G(y)-\frac{x+s_0}{y+s_0}G(x)$ is PSD; polarisation reduces to SPC-5; a Loewner sandwich $(1-\varepsilon)fP\le G\le(1+\varepsilon)fP$ forces $\varepsilon\ge\tanh(D/2)$, sharp for $a\ge0$ via the atom $wP$ at $s_0$. For any $a$ there is a second bound $\tanh(D'/2)$, $D'=\log(f(y)/f(x))$.
+\end{theorem}
+\begin{remark}[Corrected caveat]
+$D+D'=\log\frac{x+s_0}{y+s_0}\le0$. Hence $\tanh(D'/2)>\tanh(D/2)$ forces $\tanh(D/2)<0$, and the non-sharpness results (including the example $a=-2$, $x=1$, $y=2$, $s_0=0$) only show that $\tanh(D'/2)$ is the better bound there. Sharpness of a \emph{positive} $\tanh(D/2)$ for $a<0$ is \textbf{open}. These results filter candidate propagators only; they say nothing about the non-perturbative existence of any QFT or theory of quantum gravity.
+\end{remark}
+
+\subsection{BRST/Koszul/Chevalley--Eilenberg layer (APEX-QG-1)}
+\emph{Novelty: new formalisation (finite-dimensional toy).}
+\begin{theorem}[\lean{APEX.QG.BRST}: \lean{Q\_sq\_zero\_iff}, \lean{H0\_koszul}, \lean{d1\_d0\_iff}, \lean{d2\_d1\_eq\_zero}, \lean{no\_CE\_of\_not\_closed}, \lean{open\_example}]
+For constraints $G_a$ on an $R$-module, the Koszul/BRST operator $Q=\sum_ac^aG_a$ on cochains indexed by finite sets has $Q^2=0$ iff all constraints commute (all ghost degrees); $H^0=\bigcap_a\ker G_a$. Chevalley--Eilenberg: $d_1\circ d_0=0$ iff the constraint algebra closes with constants $f$; $d_2\circ d_1=0$ under closure, Jacobi and antisymmetry. \emph{Non-closure no-go:} if $[G_a,G_b]\notin\mathrm{span}\{G_c\}$, no CE differential with constant $f$ is nilpotent (example $E_{12},E_{21}$ on $\mathbb R^2$, which closes after adjoining $H$).
+\end{theorem}
+\begin{remark}
+This is not an open algebra in the BV sense. Nonabelian nilpotency is proved only in degrees 0 and 1. Gravity's hypersurface-deformation algebra has field-dependent structure functions and needs BV/BFV; no physical inner product, positivity or unitarity is addressed; nothing constructs quantum gravity.
+\end{remark}
+
+\section{The cosmological constant: selection logic and provenance (APEX-COS-3)}
+\emph{Novelty: new formalisation (selection-logic layer).}
+\begin{theorem}[\lean{APEX.Cosmology.Selector}: \lean{exists\_minimizer\_of\_coercive}, \lean{strict\_minimizers\_adjacent}, \lean{tie\_example}, \lean{strict\_unique\_iff}, \lean{stable\_of\_gap}, \lean{tie\_at\_half\_gap}, \lean{softmin\_bounds}, \lean{ground\_state\_selection}, \lean{nogo\_group}, \lean{nogo\_shift}, \lean{nogo\_isospectral}, \lean{breaking\_term\_selects\_anything}]
+For the discrete selector $q^*=\arg\min\Gamma$, $\Gamma=-\log Z_q$: a minimiser exists under coercivity; minimisers of a discretely convex $\Gamma$ form an interval, at most two adjacent under strict convexity (tie example $(q-\frac12)^2$), with an exact uniqueness criterion; a unique minimiser with gap $\delta$ is stable under pointwise perturbations $<\delta/2$, sharp at $\delta/2$; Gibbs soft-min bounds and ground-state selection for $\beta>\log N/\Delta$; no selection under a symmetry without common fixed point (shift, isospectral); a breaking term $\varepsilon(q-t)^2$ selects exactly its input $t$.
+\end{theorem}
+No physical $H_q$ is constructed; $Z$ is computed from given eigenvalues, and unitary equivalence is modelled as a permuted spectrum.
+
+\paragraph{Provenance (\texttt{APEX/Cosmology\_Provenance/PROVENANCE.md}).} Leaves of each mechanism are classified as independent-micro, chosen, observed, fitted or standard.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.3\textwidth}p{0.3\textwidth}p{0.25\textwidth}@{}}\toprule
+id & mechanism & unique $q^*$ without observed/fitted leaves? & verdict\\\midrule
+M0 & trace-free integration constant & no (continuum) & standard; selects nothing\\
+M1 & horizon-capacity fixation & no (relabelling) & $\Lambda\leftrightarrow q$\\
+M2 & $\mathbb{CP}^1$ index quantisation & no (all $q$) & quantises, does not select\\
+M3 & Chern--Simons level lock $k=2q$ & no (identity) & relabelling\\
+M4 & Bogomolny--Bradlow / Planck-cell edge & no (area free) & normalisation\\
+M5 & APS-$\eta$ / determinant selector & no ($\eta\equiv0$) & inherits M7\\
+M6 & Bradlow sigma-model & no & refuted by authors\\
+M7 & Fibonacci shell $+\,1+\pi/50$ & no ($N=292$ observed-derived) & numerology\\
+M8 & edge transmutation & no (any $\Xi$ works) & matching identity\\
+M9 & CIVP index locking + UV selector & not determined ($C_{UV}$ missing) & clean provenance, incomplete\\
+M10 & phase wavefunctional & no ($H_\infty$ fitted) & phenomenological\\
+M11 & explicitly disclaimed non-mechanisms & --- & consistent with M0\\\bottomrule
+\end{tabular}\end{center}
+None of the eleven mechanisms selects $\Lambda$ without observed inputs. Trace-free (unimodular) gravity, the Weinberg no-go and vacuum-energy sequestering are \emph{classical/standard} and are cited as such.
+
+\paragraph{Minimal missing principle.} One independently justified symmetry-breaking term in $\Gamma(q)$, built only from independent microscopic leaves, coercive, with a strict gap at a unique $q^*$, and fixing the linear coefficient $a$ in $Z_q\mapsto Ce^{aq}Z_q$ that the affine scheme freedom leaves open. With the symmetry unbroken nothing is selected; with an arbitrary breaking term anything is selected; the observed value cannot enter the breaking term without circularity.
+
+\section{Scale consistency and emergence}
+
+\subsection{Duhamel identity and multiscale accumulation (APEX-UNI-2)}
+\emph{Novelty: classical Duhamel formula; multiscale accumulation lemma.}
+\begin{theorem}[\lean{APEX.Unified.Duhamel}: \lean{duhamel}, \lean{norm\_sub\_le\_of\_contraction}, \lean{norm\_sub\_le\_uniform}, \lean{norm\_chain\_defect\_le\_sum}, \lean{matrix\_superop\_norm\_sub\_le}]
+For bounded generators on real Banach spaces,
+$Re^{tA}-e^{tA'}R=\int_0^te^{(t-s)A'}(RA-A'R)e^{sA}\,ds$; for contractions the defect is $\le t\|D\|$; with decay, $\le MM'\|D\|\int_0^t e^{-\lambda'(t-s)}e^{-\lambda s}ds$, with a $t$-uniform bound $MM'\|D\|/\lambda'$; multiscale accumulation $\|\mathrm{chain}\circ e^{tA_0}-e^{tA_n}\circ\mathrm{chain}\|\le t\sum_k\|D_k\|\prod_{j\ne k}\|R_j\|$; finite-dimensional and Hilbert--Schmidt superoperator versions.
+\end{theorem}
+Real scalars only; no spectral gap theorem for $A'$; no GKSL/CP structure; contractivity is a hypothesis. A small defect is not by itself a physical law.
+
+\subsection{A concrete GKSL coarse-graining (APEX-UNI-3)}
+\begin{theorem}[\lean{APEX.Unified.GKSLCoarse}: \lean{ptr\_isKrausChannel}, \lean{ptr\_exp\_L0}, \lean{norm\_defect\_le}, \lean{Ltot\_dissipative}, \lean{norm\_ptr\_exp\_sub\_le}, \lean{defect\_lower\_bound}, \lean{no\_exact\_coarse\_generator}]
+Two qubits: $\mathrm{tr}_2$ is a Kraus channel; for product generators $L_0=L_1\otimes\mathrm{id}+\mathrm{id}\otimes L_1'$ (dephasing + Hamiltonian), $\mathrm{tr}_2\circ L_0=L_1\circ\mathrm{tr}_2$ and $\mathrm{tr}_2e^{tL_0}=e^{tL_1}\mathrm{tr}_2$ exactly. The interaction $-i[gZ\otimes X,\cdot]$ gives an explicit defect with $\|D\|_{HS}\le2\sqrt2|g|$; dissipativity yields Hilbert--Schmidt-contractive semigroups (derived, not assumed), hence $\|\mathrm{tr}_2e^{tL}-e^{tL_1}\mathrm{tr}_2\|\le2\sqrt2|g|t$. Counter-model: for $g\ne0$ every coarse $T$ has defect $\ge2|g|$ and no exact coarse generator exists.
+\end{theorem}
+The norm is Hilbert--Schmidt, not trace norm; CPTP of the semigroup is not proved. Numerically (SVD, red team) $2\sqrt2|g|$ is the exact HS norm of the defect and the infimum over all coarse $T$; Lean proves only the upper bound $2\sqrt2|g|$ and the lower bound $2|g|$.
+
+\subsection{Emergence: necessity and counter-models (APEX-UNI-4)}
+\begin{theorem}[\lean{APEX.Unified.Emergence}: \lean{exists\_conserved\_factor\_iff}, \lean{invisible\_conserved\_quantity}, \lean{abs\_exp\_apply\_le}, \lean{banded\_of\_block\_consistent}, \lean{noncontiguous\_breaks\_banded}, \lean{complete\_graph\_consistent}, \lean{exists\_intertwiner\_iff}]
+In $R\circ A=A'\circ R$ conserved quantities pull back; push-forward ($R$ surjective) holds iff $\ker R\subseteq\ker\phi$, with a counter-model of an invisible conserved quantity. Banded generators satisfy $(A^k)_{ij}=0$ for $k<|i-j|$ and the Lieb--Robinson-type bound $|(e^{tA})_{ij}|\le\frac{(Jt)^d}{d!}e^{Jt}$; contiguous block sums preserve bandedness, a non-contiguous relabelling breaks it; a complete-graph generator is exactly consistent under a lumping (consistency does not imply locality, causal order or geometry); with a right inverse $J$, an intertwiner exists iff $A(\ker R)\subseteq\ker R$, and it equals $RAJ$.
+\end{theorem}
+Structural conditions only (banded matrices on $\mathbb R^N$, not quantum spin chains); not a derivation of physical law.
+
+\section{Other results}
+
+\subsection{Diamond norm for the archive noise model (APEX-QI-5)}
+\emph{Novelty: new formalisation of the standard (Kitaev/Watrous) diamond norm.}
+\begin{theorem}[\lean{APEX.Quantum.Diamond}: \lean{jordan\_decomposition}, \lean{traceNorm\_ampliate\_sub\_le}, \lean{diamondNormDist\_le\_two}, \lean{diamondNormDist\_noisy\_ideal\_eq}, \lean{diamondNormDist\_eq\_diamondDist\_noisy}]
+The diamond distance is the supremum over all operators $X$ with $\|X\|_1\le1$ of $\|(\Phi-\Psi)\otimes\mathrm{id}(X)\|_1$; trace-norm block identities, Jordan decomposition and Hermitian dilation reduce general to PSD inputs; $\|\Phi-\Psi\|_\diamond\le2$ for channels (every ancilla). For the stochastic-unitary plus leakage model with HS-orthogonal unitaries, $\|\mathcal E-\mathcal V_0\|_\diamond=2(1-(1-l)p_{i_0})$ exactly; no ancilla of any dimension exceeds it, and it equals the earlier density-input value.
+\end{theorem}
+A general ``ancilla dimension $d$ suffices'' theorem is not proved (only for this model).
+
+\subsection{PXP top coefficient (APEX-PXP-8)}\label{sec:pxp}
+\emph{Novelty: new theorem candidate (exact combinatorial top coefficient; literature search not exhaustive).} Let $\sum_n\mathrm{Tr}A_n^{2m}z^n=P_m/(1-z-z^2)^{m+1}$ with $\deg P_m=3m-2$.
+\begin{theorem}[\lean{APEX.PXP.TopCoefficient}: \lean{pxp\_top\_coeff}, \lean{cnt\_eq\_card}, \lean{pxp\_top\_coeff\_chains}, \lean{chainCount\_one}, \lean{chainCount\_two}, \lean{chainCount\_three}]
+For all $m\ge1$, $[z^{3m-2}]P_m=(-1)^{m-1}c_m$, where $c_m=\#\mathrm{chains}(m)$ counts $m$-tuples of two-flip trajectories with disjoint flip sets covering all $2m$ times and blockade-compatible neighbours (exact induction). The values $c_1,c_2,c_3=2,4,36$ are checked by kernel evaluation.
+\end{theorem}
+\begin{conjecture}[not formalised; exact counts checked for $m\le12$ by an independent computation]
+\[\sum_{m\ge1}c_m\frac{s^{2m}}{(2m)!}=\frac{2s\,\sinh(s/2)\cos(s/2)}{\cosh(s/2)\cos(s/2)-\sinh(s/2)\sin(s/2)},\]
+equivalently an integer recursion for $c_m$; asymptotically $c_m\sim C\,(2m)!\,(4a^2)^{-m}$, where $a>0$ is the smallest root of $\tan a\tanh a=1$.
+\end{conjecture}
+The expansion of the right-hand side gives $2,4,36,568,14560,\dots$, consistent with the Lean values. The EGF, recursion, asymptotics and the closed-walk bijection on the Fibonacci cube are \textbf{not} formalised.
+
+\section{Archive closure plan and errata}
+The archive audit (\texttt{APEX/Audit/ARCHIVE\_AUDIT.json}) covers 313 claims in 101 works: KERNEL\_PROVED 96, HEURISTIC/PHYSICAL\_MODEL 80, OPEN 63, KNOWN\_RESULT 52, NUMERICAL\_EVIDENCE 14, DISPROVED 8. The closure plan (\texttt{APEX/Audit/Closure/CLOSURE\_PLAN.md}) classifies the 63 OPEN claims: class A (provable now with Mathlib-level tools) 21, B (needs a substantial library) 20, C (genuine research problems) 4, D (ill-posed, needs reformulation) 16, E (numerical certificate) 2. No OPEN claim is marked proved; the proposed Lean targets are proposals.
+\paragraph{Errata and archive modules (\texttt{APEX/Archive/}, registry ids APEX-ARC-*).} Eight archive claims were DISPROVED in earlier rounds. This round adds two kernel-checked disproofs and ten formalisations of archive claims (exact, partial or variant forms, as marked):
+\begin{center}\small
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}\toprule
+id & result\\\midrule
+W005\#2 & \textbf{DISPROVED} (classical counterexample): the harmonic fan in $\mathbb R^2$ is star-convex, contractible (hence simply connected) and path-connected but not locally connected. Does not touch MLC.\\
+W014\#4 & \textbf{DISPROVED}: for every real $s$, $p\mapsto e^{-2s|p|^2}/|p|^4$ is not integrable on the unit ball of $\mathbb R^4$ (IR divergence of the one-loop example).\\
+W038\#2 & variant: Bethe-graph Schur-complement recursion of the characteristic polynomial (resolvent equation and norm bounds not done).\\
+W047\#3 & $d=3$: the cycle phase is a diagonal-gauge invariant; equal entry moduli do not determine the kernel (no scalar visibility).\\
+W058\#2 & exact: $K_B=4(16x^2-24xz+11z^2)/x^4$; fibre forcing changes sign at $u=12/11$.\\
+W076\#2 & exact: free $\mathbb R^2$-action, quotient dimension $k-2$, two-branch logistic/$\tanh$ normal form.\\
+W081\#0,1 & eigenmode speed ratio (variant); common light cone iff $D=v^2I$ (exact, matrix form).\\
+W083\#2 & abstracted: exact local degeneracy and vanishing profiled Fisher information (radial functions as hypotheses).\\
+W084\#0 & slightly stronger: finite Galerkin reduction criterion via projection residuals.\\
+W092\#1 & forward direction: explicit regular bounce solving both Friedmann equations (converse not formalised).\\
+W093\#2 & partial: two-state classical models have singular $3\times3$ Hankel blocks; qubit certificate $-\det H_3>0$.\\
+W100\#3 & single space $M_n$: diamond-distance telescoping for Kraus channels.\\\bottomrule
+\end{tabular}\end{center}
+The claim of a UV-complete ghost-free gravity (W014\#7) is UNSUPPORTED; its checkable reformulation (positive K\"all\'en--Lehmann representation of $e^{-sx}/x$) is refuted by SPC-4.
+
+\section{Red team}
+An independent disprover/auditor reviewed the Frontier II modules (\texttt{APEX/Audit/RED\_TEAM.md}, ``Frontier II round''). \texttt{\#print axioms} on all registry-listed names gave standard axioms only; no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by} or \texttt{opaque}.
+\begin{center}\small
+\begin{tabular}{@{}lp{0.22\textwidth}p{0.62\textwidth}@{}}\toprule
+ID & verdict & caveat (wording fixed in the registry)\\\midrule
+YM-2 & accept w.\ caveat; 2nd review: accept & scalar-only sharpness; one-step transfer bound\\
+YM-3 & accept w.\ caveat & sharp $L$-uniform gap on full temporal-gauge space; gauge-invariant sector trivial/holonomy\\
+YM-4 & accept w.\ caveat & ``uniform in $a$'' needs $\varpi$ independent of $n$ (open); degenerate non-vacuity example\\
+SPC-5 & accept & strictness needs $x<y$\\
+SPC-6 & accept w.\ caveat & $D+D'\le0$: $a<0$ non-sharpness only where $\tanh(D/2)<0$\\
+SPC-7 & accept w.\ caveat & $\Omega$ arbitrary; non-vacuity instance $S=\mathrm{diag}(1,e^{-\Delta})$\\
+COS-3 & accept & \lean{nogo\_group} needs only ``no common fixed point''\\
+UNI-2 & accept & classical Duhamel, honestly labelled\\
+UNI-3 & accept w.\ caveat & $2\sqrt2|g|$ exact only numerically; Lean: $\le2\sqrt2|g|$, $\ge2|g|$\\
+QG-1 & accept w.\ caveat & non-closed generating set of $\mathfrak{sl}(2)$, not a BV open algebra\\\bottomrule
+\end{tabular}\end{center}
+No module was rejected and nothing was disproved. YM-2 and YM-3 received a second independent review.
+
+\section{Reproducibility}
+Toolchain: Lean 4.36.0, Mathlib v4.36.0. The registry lists 687 targets; \texttt{APEX/Audit/AXIOM\_REPORT.txt} records the axioms of each (non-standard: 0) and is regenerated, together with the claim registries, by \texttt{APEX/Audit/sync\_registries.py}. Build: \texttt{cd APEX/Lean \&\& lake build \&\& bash ../ci\_check.sh}. External rebuilds: \texttt{.github/workflows/ym-repro.yml}. Sources of truth: \texttt{APEX/Audit/APEX\_RESULTS.json} (entries APEX-YM-2, YM-3, YM-4, SPC-5, SPC-6, SPC-7, QG-1, COS-3, UNI-2, UNI-3, UNI-4, QI-5, PXP-8).
+
+\section*{Limitations}
+\begin{itemize}
+\item No Millennium-level problem is solved. The Yang--Mills gap reduces exactly to $\mathrm{BP}_0(n_N,\varpi)$ along the tuning plus three named lemmas, all open.
+\item The $\mathbb Z_N$ model is 2D, abelian, discrete, at fixed coupling; its $L$-uniform sharp gap lives on the full temporal-gauge space.
+\item The OS step is real bilinear, without completion; RP and clustering for 4D $SU(2)$ are not verified.
+\item The spectral-positivity results filter candidate propagators only; sharpness for $a<0$ with positive $\tanh(D/2)$ is open; operator-valued results are for finite atoms.
+\item The BRST layer is finite-dimensional with constant structure constants; gravity needs BV/BFV; no physical inner product.
+\item No mechanism for $\Lambda$ is supplied; the selector results are logical constraints on mechanisms.
+\item The coarse-graining results use the Hilbert--Schmidt norm and do not derive a physical law.
+\item The PXP generating function is a conjecture.
+\end{itemize}
+\end{document}
