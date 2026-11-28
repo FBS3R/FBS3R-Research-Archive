@@ -88,5 +88,11 @@
   "statement": "non-perturbative existence/positivity of the QG model (not mere absence of extra free poles)",
   "status": "OPEN; BRST Q^2=0 iff closure (QG-1), sharp threshold spectral bounds (SPC-5/6)",
   "next": "OS positivity for an interacting regularisation"
+ },
+ {
+  "id": "FIB-universality",
+  "statement": "Fibonacci anyon braid image is dense in SU(2) (Freedman-Larsen-Wang)",
+  "status": "PARTIAL: infinitude of linear and projective image kernel-checked (APEX-ANY-3); density OPEN in Lean",
+  "next": "closed-subgroup classification of SU(2)/SO(3)"
  }
 ]

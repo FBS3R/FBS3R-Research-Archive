@@ -1,20 +1,20 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **687** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **727** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
 
 | № | Обязательство | Направления (MISSION_STATE) | Результаты | Lean-целей |
 |---|---|---|---|---|
-| 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟨 4. PXP старший коэффициент W(m,m,1) — PARTIAL<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8 | 18 |
+| 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟨 4. PXP старший коэффициент W(m,m,1) — PARTIAL<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9 | 29 |
 | 2 | ConjGeneral для всех m, r | 🟩 6. Блокада r: размерности — KERNEL_PROVED<br>🟩 7. Блокада r: моменты, D_r^{m+1}, степень, конгруэнция — KERNEL_PROVED | BLK-1, BLK-2, BLK-2b, BLK-3, BLK-4, BLK-5, BLK-6, BLK-7, BLK-8, BLK-9, BLK-10 | 42 |
 | 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1 | 12 |
 | 4 | AKLT: полнота, ранг 6 / ядро 18, интерпретации | 🟩 10. AKLT 625: физическая карта утечки — KERNEL_PROVED | AKLT-1, AKLT-2, AKLT-3 | 11 |
-| 5 | Квантовая информация, каналы, diamond; FibonacciAnyon | 🟩 13. FibonacciAnyon: braid-классификация 2×2, норма дефекта — KERNEL_PROVED<br>🟩 14. FibonacciAnyon: пентагон, гексагон, универсальность — KERNEL_PROVED<br>🟩 15. Квантовые каналы, алмазная норма (BINDU VECTRA) — KERNEL_PROVED | ANY-1, QI-1, QI-2, QI-3, QI-4, ANY-2, QI-5 | 62 |
+| 5 | Квантовая информация, каналы, diamond; FibonacciAnyon | 🟩 13. FibonacciAnyon: braid-классификация 2×2, норма дефекта — KERNEL_PROVED<br>🟩 14. FibonacciAnyon: пентагон, гексагон, универсальность — KERNEL_PROVED<br>🟩 15. Квантовые каналы, алмазная норма (BINDU VECTRA) — KERNEL_PROVED | ANY-1, QI-1, QI-2, QI-3, QI-4, ANY-2, QI-5, ANY-3 | 71 |
 | 6 | S³: гармоники, спектр, геометрия | 🟩 18. S³: гармонические многочлены, Фишер, dim (n+1)² — KERNEL_PROVED<br>🟨 19. S³: риманова геометрия, Ходж, Дирак — PARTIAL | S3-1, S3-2, S3-3 | 36 |
 | 7 | Навье–Стокс | 🟩 16. Навье–Стокс: энергетическая оценка с силой (конечномерная) — KERNEL_PROVED<br>⬜ 17. Навье–Стокс: регулярность в ℝ³ — OPEN | NS-1, NS-2 | 11 |
-| 8 | Янг–Миллс: масштаб, массовая щель | 🟨 21. Янга–Миллса: масштабирование λ(R)=R⁻²λ(1), массовая щель — PARTIAL | YM-1, YM-2, YM-3, YM-4 | 101 |
+| 8 | Янг–Миллс: масштаб, массовая щель | 🟨 21. Янга–Миллса: масштабирование λ(R)=R⁻²λ(1), массовая щель — PARTIAL | YM-1, YM-2, YM-3, YM-4, YM-5 | 113 |
 | 9 | Квантовая гравитация, спектральное препятствие | 🟩 20. Спектральное препятствие exp(−ax)/x — KERNEL_PROVED<br>🟨 22. Квантовая гравитация (Fractal Foliation, CMC, связи, унитарность) — PARTIAL | SPC-1, SPC-4 | 19 |
 | 10 | Космология: кумулянты, ядро оболочек | 🟨 23. Топология Вселенной, идентифицируемость (S³, RP³, S³/Γ) — PARTIAL<br>🟨 24. Космологическая постоянная Λ=3π/(ℓ_P² q), выбор q — PARTIAL<br>🟨 25. Тёмный сектор, кумулянты смесей — PARTIAL | SPC-2, COS-1, SPC-3, COS-2, COS-3 | 75 |
 | 11 | Коллатц: stopping time, циклы | 🟩 11. Коллатц: no-go ограниченной поправки (log и высота Цекендорфа) — KERNEL_PROVED<br>🟨 12. Коллатц: stopping-time сертификаты, циклы, 2-адика — PARTIAL | COL-1, COL-2, COL-3, COL-4 | 19 |
@@ -95,6 +95,10 @@
 | APEX-ARC-W092 | Archive | 🟩 KERNEL_PROVED | NEW_FORMALIZATION (archive claim) | W092#1 (forward direction): for h,C>0, 4h^2D<C^2 the explicit a(t)^2 = (C + sqrt(C^2-4h^2D) cosh 2h(t-t0))/(2h^2) solves both Friedmann equations, is symmetric about t0 with a bounce minimum. |
 | APEX-ARC-W093 | Archive | 🟩 KERNEL_PROVED | NEW_FORMALIZATION (archive claim) | W093#2 (partial): Markov return amplitudes and Hankel structure; every 3x3 Hankel block of a two-state classical model is singular (J=0); qubit model J = rho^2 sin^2 theta (1+rho^2-2 rho cos theta)/4 > 0 and -det H3 > 0. |
 | APEX-ARC-W100 | Archive | 🟩 KERNEL_PROVED | NEW_FORMALIZATION (archive claim) | W100#3 (single space M_n): diamond-distance telescoping d(E_{k-1}o...oE_0, U_{k-1}o...oU_0) <= sum d(E_j,U_j) for Kraus channels, with triangle inequality and pre-composition bound. |
+| APEX-PXP-9 | PXP | 🟩 KERNEL_PROVED | new theorem candidate; literature search not exhaustive | PXP with longitudinal field: for every commutative ring R, mu in R and k>=1, (sum_n Tr (A_n + mu N_n)^k z^n)(1-z-z^2)^{k+1} is a polynomial P_k(z) with deg_z P_k <= dz(k) (dz 1 = 1, dz k = 2k + floor(k/2) - 2 for k>=2, sharper than 3k-2); over Z[mu] every z-coefficient has mu-degree <= k. |
+| APEX-YM-5 | YM | 🟩 KERNEL_PROVED | standard technique (finite speed of propagation / light-cone counting) formalized; hexagon v7 Lemma 63 analogue | Finite speed of propagation for the random cube-move chain proved (not assumed): abstract locality => K^t f depends only on the light cone; chain counting /<K^t f,(I-K)g>/ <= /f//g/N_fN_g q^k C(t,k+1)//X/^{k+2}; combined with AveragedPoincare.cov_bound gives exponential covariance decay. Concrete instance: finite-spin local Gibbs measures prod phi_F on (Z/MZ)^4 x kappa with heat-bath cube moves: given BP(n,varpi) only, /Cov(phi,psi)/ <= e^{varpi/(wM^4)} e^{-varpi(k+2)/(w e^2 q_n n^4)} sigma sigma + N N (q_n n^4)^{-2} e^{-(k+2)} /phi//psi/ for supports > (k+1)n apart, uniformly in M. |
+| APEX-ARC-W098 | Archive | 🟩 KERNEL_PROVED | NEW_FORMALIZATION (archive claim) | Variant of W098#2 (detuning/calibration budget in diamond norm): for Hermitian H0, E and T>=0, //e^{-iT(H0+E)} - e^{-iTH0}// <= T//E// and the standard diamond distance between the two unitary channels is <= 2T//E//; general lemma diamondNormDist(uch W, uch V) <= 2//W-V//. |
+| APEX-ANY-3 | Anyon | 🟩 KERNEL_PROVED | standard fact (Freedman-Larsen-Wang context); elementary new proof formalized | Fibonacci anyon braid representation of B3 (sigma1 = R = diag(-zeta, zeta^3), sigma2 = FRF): g = sigma1 sigma2^{-1} has det 1, tr g = 2 - phi, and g^n is never scalar for n != 0; hence the subgroup <sigma1, sigma2> of GL2(C) and its projective image are infinite. |
 
 ## Сводка по 27 направлениям
 

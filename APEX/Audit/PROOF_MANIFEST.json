@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 710,
- "registered_results": 71,
- "targets_in_registry": 590,
+ "axiom_targets": 727,
+ "registered_results": 73,
+ "targets_in_registry": 607,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1308,6 +1308,43 @@
    ],
    "file": "APEX/Lean/APEX/YM/FiniteSpeed.lean",
    "scope": "BP itself is a hypothesis and is NOT proved for Wilson or any non-trivial measure (YM-BP0 OPEN). Finite spin space only: SU(N) link variables need L^2(SU(N)^links) conditional expectations (not formalized). Plaquette support condition hCR is a hypothesis. Discrete-time chain only. No mass gap claimed."
+  },
+  {
+   "claim": "APEX-ARC-W098",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W098.norm_exp_sub_exp_le",
+    "APEX.Archive.W098.norm_exp_detuning_le",
+    "APEX.Archive.W098.traceNorm_ketbra_sub_le",
+    "APEX.Archive.W098.psd_eq_sum_ketbra",
+    "APEX.Archive.W098.vn_kron_mulVec_le",
+    "APEX.Archive.W098.traceNorm_uch_sub_le",
+    "APEX.Archive.W098.diamondNormDist_uch_le",
+    "APEX.Archive.W098.detuning_budget_const"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W098.lean",
+   "scope": "Constant Hamiltonians only (no time-dependent detuning e(t)); leakage bound ||QU(T)P||^2 <= eps^2 not done. W098#2 stays OPEN as stated (partial variant)."
+  },
+  {
+   "claim": "APEX-ANY-3",
+   "area": "Anyon",
+   "status": "KERNEL_PROVED",
+   "novelty": "standard fact (Freedman-Larsen-Wang context); elementary new proof formalized",
+   "lean": [
+    "APEX.Anyon.Universality.trace_g",
+    "APEX.Anyon.Universality.det_g",
+    "APEX.Anyon.Universality.g_eq",
+    "APEX.Anyon.Universality.g_pow_ne_smul_one",
+    "APEX.Anyon.Universality.g_pow_ne_one",
+    "APEX.Anyon.Universality.g_pow_not_proportional",
+    "APEX.Anyon.Universality.g_pow_injective",
+    "APEX.Anyon.Universality.braidImage_infinite",
+    "APEX.Anyon.Universality.braidImage_projective_infinite"
+   ],
+   "file": "APEX/Lean/APEX/Anyon/Universality.lean",
+   "scope": "Infinitude only. Density in SU(2) (FLW universality) is NOT proved: needs the classification of closed subgroups of SU(2)/SO(3), absent in Mathlib. Stated for the 2x2 matrices of Anyon/Fibonacci.lean, not a formal B3 object."
   }
  ]
 }

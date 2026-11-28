@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-11-28 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 710; lines: 710; non-standard: 0
+Targets: 727; lines: 727; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -712,3 +712,20 @@ Targets: 710; lines: 710; non-standard: 0
 'APEX.YM.FiniteSpeed.gibbs_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.YM.FiniteSpeed.gibbsLocality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.YM.FiniteSpeed.gibbs_cov_decay_torus4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W098.norm_exp_sub_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W098.norm_exp_detuning_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W098.traceNorm_ketbra_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W098.psd_eq_sum_ketbra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W098.vn_kron_mulVec_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W098.traceNorm_uch_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W098.diamondNormDist_uch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W098.detuning_budget_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Anyon.Universality.trace_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Anyon.Universality.det_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Anyon.Universality.g_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Anyon.Universality.g_pow_ne_smul_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Anyon.Universality.g_pow_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Anyon.Universality.g_pow_not_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Anyon.Universality.g_pow_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Anyon.Universality.braidImage_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Anyon.Universality.braidImage_projective_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
