@@ -696,3 +696,15 @@ APEX.PXP.Field.Mf_eq_sum_g
 APEX.PXP.Field.series_Mf_eq_T
 APEX.PXP.Field.pxp_field_rational
 APEX.PXP.Field.pxp_field_rational_universal
+APEX.YM.FiniteSpeed.local_part_eq_zero
+APEX.YM.FiniteSpeed.local_part_bound
+APEX.YM.FiniteSpeed.mass_le
+APEX.YM.FiniteSpeed.cov_decay
+APEX.YM.FiniteSpeed.cov_decay_poisson
+APEX.YM.FiniteSpeed.cov_decay_exp
+APEX.YM.FiniteSpeed.card_linked_le_cube
+APEX.YM.FiniteSpeed.TorusGeom.sep_of_farApart
+APEX.YM.FiniteSpeed.cov_decay_torus4
+APEX.YM.FiniteSpeed.gibbs_projections
+APEX.YM.FiniteSpeed.gibbsLocality
+APEX.YM.FiniteSpeed.gibbs_cov_decay_torus4

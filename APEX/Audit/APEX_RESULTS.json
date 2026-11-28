@@ -1256,5 +1256,28 @@
   "statement": "PXP with longitudinal field: for every commutative ring R, mu in R and k>=1, (sum_n Tr (A_n + mu N_n)^k z^n)(1-z-z^2)^{k+1} is a polynomial P_k(z) with deg_z P_k <= dz(k) (dz 1 = 1, dz k = 2k + floor(k/2) - 2 for k>=2, sharper than 3k-2); over Z[mu] every z-coefficient has mu-degree <= k.",
   "scope": "Uniform field mu on the open Fibonacci-cube PXP chain (APEX adjMat). Sharpness of dz(k) (checked k<=7), the parity rule mu^j with j=k mod 2, per-mu^j refined exponents and inhomogeneous/periodic fields are NUMERICAL or not done. Closes OPEN_PROBLEMS PXP-field.",
   "file": "APEX/Lean/APEX/PXP/Field.lean"
+ },
+ {
+  "id": "APEX-YM-5",
+  "area": "YM",
+  "status": "KERNEL_PROVED",
+  "novelty": "standard technique (finite speed of propagation / light-cone counting) formalized; hexagon v7 Lemma 63 analogue",
+  "lean": [
+   "APEX.YM.FiniteSpeed.local_part_eq_zero",
+   "APEX.YM.FiniteSpeed.local_part_bound",
+   "APEX.YM.FiniteSpeed.mass_le",
+   "APEX.YM.FiniteSpeed.cov_decay",
+   "APEX.YM.FiniteSpeed.cov_decay_poisson",
+   "APEX.YM.FiniteSpeed.cov_decay_exp",
+   "APEX.YM.FiniteSpeed.card_linked_le_cube",
+   "APEX.YM.FiniteSpeed.TorusGeom.sep_of_farApart",
+   "APEX.YM.FiniteSpeed.cov_decay_torus4",
+   "APEX.YM.FiniteSpeed.gibbs_projections",
+   "APEX.YM.FiniteSpeed.gibbsLocality",
+   "APEX.YM.FiniteSpeed.gibbs_cov_decay_torus4"
+  ],
+  "statement": "Finite speed of propagation for the random cube-move chain proved (not assumed): abstract locality => K^t f depends only on the light cone; chain counting |<K^t f,(I-K)g>| <= |f||g|N_fN_g q^k C(t,k+1)/|X|^{k+2}; combined with AveragedPoincare.cov_bound gives exponential covariance decay. Concrete instance: finite-spin local Gibbs measures prod phi_F on (Z/MZ)^4 x kappa with heat-bath cube moves: given BP(n,varpi) only, |Cov(phi,psi)| <= e^{varpi/(wM^4)} e^{-varpi(k+2)/(w e^2 q_n n^4)} sigma sigma + N N (q_n n^4)^{-2} e^{-(k+2)} |phi||psi| for supports > (k+1)n apart, uniformly in M.",
+  "scope": "BP itself is a hypothesis and is NOT proved for Wilson or any non-trivial measure (YM-BP0 OPEN). Finite spin space only: SU(N) link variables need L^2(SU(N)^links) conditional expectations (not formalized). Plaquette support condition hCR is a hypothesis. Discrete-time chain only. No mass gap claimed.",
+  "file": "APEX/Lean/APEX/YM/FiniteSpeed.lean"
  }
 ]

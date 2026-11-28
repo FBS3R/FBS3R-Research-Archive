@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 698,
- "registered_results": 70,
- "targets_in_registry": 578,
+ "axiom_targets": 710,
+ "registered_results": 71,
+ "targets_in_registry": 590,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1286,6 +1286,28 @@
    ],
    "file": "APEX/Lean/APEX/PXP/Field.lean",
    "scope": "Uniform field mu on the open Fibonacci-cube PXP chain (APEX adjMat). Sharpness of dz(k) (checked k<=7), the parity rule mu^j with j=k mod 2, per-mu^j refined exponents and inhomogeneous/periodic fields are NUMERICAL or not done. Closes OPEN_PROBLEMS PXP-field."
+  },
+  {
+   "claim": "APEX-YM-5",
+   "area": "YM",
+   "status": "KERNEL_PROVED",
+   "novelty": "standard technique (finite speed of propagation / light-cone counting) formalized; hexagon v7 Lemma 63 analogue",
+   "lean": [
+    "APEX.YM.FiniteSpeed.local_part_eq_zero",
+    "APEX.YM.FiniteSpeed.local_part_bound",
+    "APEX.YM.FiniteSpeed.mass_le",
+    "APEX.YM.FiniteSpeed.cov_decay",
+    "APEX.YM.FiniteSpeed.cov_decay_poisson",
+    "APEX.YM.FiniteSpeed.cov_decay_exp",
+    "APEX.YM.FiniteSpeed.card_linked_le_cube",
+    "APEX.YM.FiniteSpeed.TorusGeom.sep_of_farApart",
+    "APEX.YM.FiniteSpeed.cov_decay_torus4",
+    "APEX.YM.FiniteSpeed.gibbs_projections",
+    "APEX.YM.FiniteSpeed.gibbsLocality",
+    "APEX.YM.FiniteSpeed.gibbs_cov_decay_torus4"
+   ],
+   "file": "APEX/Lean/APEX/YM/FiniteSpeed.lean",
+   "scope": "BP itself is a hypothesis and is NOT proved for Wilson or any non-trivial measure (YM-BP0 OPEN). Finite spin space only: SU(N) link variables need L^2(SU(N)^links) conditional expectations (not formalized). Plaquette support condition hCR is a hypothesis. Discrete-time chain only. No mass gap claimed."
   }
  ]
 }

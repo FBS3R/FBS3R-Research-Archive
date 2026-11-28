@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-11-28 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 698; lines: 698; non-standard: 0
+Targets: 710; lines: 710; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -700,3 +700,15 @@ Targets: 698; lines: 698; non-standard: 0
 'APEX.PXP.Field.series_Mf_eq_T' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.Field.pxp_field_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.Field.pxp_field_rational_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.local_part_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.local_part_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.cov_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.cov_decay_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.cov_decay_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.card_linked_le_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.TorusGeom.sep_of_farApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.cov_decay_torus4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.gibbs_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.gibbsLocality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.YM.FiniteSpeed.gibbs_cov_decay_torus4' depends on axioms: [propext, Classical.choice, Quot.sound]

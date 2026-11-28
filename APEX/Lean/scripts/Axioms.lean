@@ -697,3 +697,15 @@ import APEX
 #print axioms APEX.PXP.Field.series_Mf_eq_T
 #print axioms APEX.PXP.Field.pxp_field_rational
 #print axioms APEX.PXP.Field.pxp_field_rational_universal
+#print axioms APEX.YM.FiniteSpeed.local_part_eq_zero
+#print axioms APEX.YM.FiniteSpeed.local_part_bound
+#print axioms APEX.YM.FiniteSpeed.mass_le
+#print axioms APEX.YM.FiniteSpeed.cov_decay
+#print axioms APEX.YM.FiniteSpeed.cov_decay_poisson
+#print axioms APEX.YM.FiniteSpeed.cov_decay_exp
+#print axioms APEX.YM.FiniteSpeed.card_linked_le_cube
+#print axioms APEX.YM.FiniteSpeed.TorusGeom.sep_of_farApart
+#print axioms APEX.YM.FiniteSpeed.cov_decay_torus4
+#print axioms APEX.YM.FiniteSpeed.gibbs_projections
+#print axioms APEX.YM.FiniteSpeed.gibbsLocality
+#print axioms APEX.YM.FiniteSpeed.gibbs_cov_decay_torus4

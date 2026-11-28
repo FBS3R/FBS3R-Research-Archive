@@ -73,3 +73,4 @@ import APEX.Archive.W092
 import APEX.Archive.W093
 import APEX.Archive.W100
 import APEX.PXP.Field
+import APEX.YM.FiniteSpeed
