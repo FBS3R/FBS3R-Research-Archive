@@ -1065,5 +1065,174 @@
   "statement": "Standard (Kitaev/Watrous) diamond distance = sup over all operators X with |X|_1<=1 of |(Phi-Psi)(x)id(X)|_1: trace-norm block identities, Jordan decomposition, Hermitian dilation; reduction from PSD to general inputs; |Phi-Psi|_diamond <= 2 for channels (every ancilla); for the stochastic-unitary + leakage noise model with HS-orthogonal unitaries |E - V0|_diamond = 2(1-(1-l)p_{i0}) exactly, no ancilla of any dimension exceeds it, equal to the earlier density-input value.",
   "scope": "General 'ancilla dimension d suffices' theorem not proved (only for this model); W100#4 and W098#2 not addressed.",
   "file": "APEX/Lean/APEX/Quantum/Diamond.lean"
+ },
+ {
+  "id": "APEX-ARC-W005",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "COUNTEREXAMPLE (classical harmonic fan)",
+  "lean": [
+   "APEX.Archive.W005.not_locallyConnected",
+   "APEX.Archive.W005.harmonic_fan_counterexample"
+  ],
+  "statement": "DISPROVES W005#2 ('pi1 = 0 implies locally connected'): the harmonic fan in R^2 is star-convex at 0, contractible (hence simply connected) and path-connected but not locally connected (fails at (1,0)).",
+  "scope": "SimplyConnectedSpace stated via ContractibleSpace (module not built); does not touch MLC itself.",
+  "file": "APEX/Lean/APEX/Archive/W005.lean"
+ },
+ {
+  "id": "APEX-ARC-W014",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "DISPROOF (archive claim)",
+  "lean": [
+   "APEX.Archive.W014.lintegral_ball_eq_top",
+   "APEX.Archive.W014.not_integrableOn_ball",
+   "APEX.Archive.W014.not_integrable"
+  ],
+  "statement": "DISPROVES W014#4: for every real s, p -> e^{-2s|p|^2}/|p|^4 is not integrable on the unit ball of R^4 (lintegral = infinity), nor on R^4 (IR divergence of the one-loop example).",
+  "scope": "Concerns the stated integrand only.",
+  "file": "APEX/Lean/APEX/Archive/W014.lean"
+ },
+ {
+  "id": "APEX-ARC-W038",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W038.recursion_generic",
+   "APEX.Archive.W038.charpoly_recursion"
+  ],
+  "statement": "W038#2 (variant): Bethe-graph Schur-complement characteristic-polynomial recursion det(l I - A_{n+1}) = l^{q-1}(l det(l I - A_n) - q qn(l I - A_n)) for all real l.",
+  "scope": "Resolvent equation and norm bounds not done.",
+  "file": "APEX/Lean/APEX/Archive/W038.lean"
+ },
+ {
+  "id": "APEX-ARC-W047",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W047.cycle_invariant",
+   "APEX.Archive.W047.no_scalar_visibility_d3",
+   "APEX.Archive.W047.exists_no_scalar_visibility"
+  ],
+  "statement": "W047#3 (d=3): cycle phase is a diagonal-gauge invariant; two Hermitian 3x3 kernels with equal entry moduli and different cycle phase are not diagonal-unitary gauge equivalent (no scalar visibility).",
+  "scope": "Only d=3.",
+  "file": "APEX/Lean/APEX/Archive/W047.lean"
+ },
+ {
+  "id": "APEX-ARC-W058",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W058.KB_eq_rm",
+   "APEX.Archive.W058.fibre_forcing_deriv",
+   "APEX.Archive.W058.fibre_forcing_sign"
+  ],
+  "statement": "W058#2 (exact): K_B = 4(16x^2-24xz+11z^2)/x^4 (eq. 35); fibre forcing dK_B/dtau has sign of (u - 12/11): negative iff u < 12/11.",
+  "scope": "Berger-sector ODE algebra only.",
+  "file": "APEX/Lean/APEX/Archive/W058.lean"
+ },
+ {
+  "id": "APEX-ARC-W076",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W076.action_free",
+   "APEX.Archive.W076.log_action",
+   "APEX.Archive.W076.finrank_quotient",
+   "APEX.Archive.W076.crossover_unique",
+   "APEX.Archive.W076.two_branch_normal_form"
+  ],
+  "statement": "W076#2 (exact): free R^2-action, quotient dimension k-2, unique crossover, two-branch normal form (logistic p+ and kappa1 = (s-+s+)/2 + (Delta/2) tanh(Delta(x-x_x)/2)).",
+  "scope": "—",
+  "file": "APEX/Lean/APEX/Archive/W076.lean"
+ },
+ {
+  "id": "APEX-ARC-W081",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W081.mode_solves_iff",
+   "APEX.Archive.W081.speed_ratio_indep",
+   "APEX.Archive.W081.common_cone_iff"
+  ],
+  "statement": "W081#0 (variant): eigenmodes cos(wt)z solve phi''+alpha L phi=0 iff w^2 = alpha nu, speed ratio w1^2/w2^2 = alpha1/alpha2; W081#1 (exact, matrix form): a single common light cone exists iff D = v^2 I.",
+  "scope": "Finite-dimensional matrix model.",
+  "file": "APEX/Lean/APEX/Archive/W081.lean"
+ },
+ {
+  "id": "APEX-ARC-W083",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W083.exact_local_degeneracy",
+   "APEX.Archive.W083.profiled_fisher_zero"
+  ],
+  "statement": "W083#2 (abstracted): exact local degeneracy for upper-triangular M with positive diagonal (positivity preserved nearby) and vanishing profiled Fisher information j0^T W j0 - b^T G^{-1} b = 0.",
+  "scope": "Paper's radial functions enter as hypotheses.",
+  "file": "APEX/Lean/APEX/Archive/W083.lean"
+ },
+ {
+  "id": "APEX-ARC-W084",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W084.finite_reduction_iff"
+  ],
+  "statement": "W084#0 (slightly stronger): A(W) in W and Q(W,W) in W iff the sum of squared projection residuals over any spanning family vanishes (finite Galerkin reduction criterion).",
+  "scope": "Finite-dimensional.",
+  "file": "APEX/Lean/APEX/Archive/W084.lean"
+ },
+ {
+  "id": "APEX-ARC-W092",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W092.hopf_triad_bounce",
+   "APEX.Archive.W092.hopf_triad_bounce_eta"
+  ],
+  "statement": "W092#1 (forward direction): for h,C>0, 4h^2D<C^2 the explicit a(t)^2 = (C + sqrt(C^2-4h^2D) cosh 2h(t-t0))/(2h^2) solves both Friedmann equations, is symmetric about t0 with a bounce minimum.",
+  "scope": "Converse of Prop. 1 not formalised.",
+  "file": "APEX/Lean/APEX/Archive/W092.lean"
+ },
+ {
+  "id": "APEX-ARC-W093",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W093.thm6_markov",
+   "APEX.Archive.W093.thm6_return_amplitude",
+   "APEX.Archive.W093.thm6_hankel",
+   "APEX.Archive.W093.thm8_qubit",
+   "APEX.Archive.W093.thm8_classical",
+   "APEX.Archive.W093.stochastic_has_eigenvalue_one",
+   "APEX.Archive.W093.thm9_qubit",
+   "APEX.Archive.W093.thm9_classical"
+  ],
+  "statement": "W093#2 (partial): Markov return amplitudes and Hankel structure; every 3x3 Hankel block of a two-state classical model is singular (J=0); qubit model J = rho^2 sin^2 theta (1+rho^2-2 rho cos theta)/4 > 0 and -det H3 > 0.",
+  "scope": "Exact infinite Hankel rank 3 and Cor. 10-11 not done.",
+  "file": "APEX/Lean/APEX/Archive/W093.lean"
+ },
+ {
+  "id": "APEX-ARC-W100",
+  "area": "Archive",
+  "status": "KERNEL_PROVED",
+  "novelty": "NEW_FORMALIZATION (archive claim)",
+  "lean": [
+   "APEX.Archive.W100.diamondDist_triangle",
+   "APEX.Archive.W100.diamondDist_precomp_le",
+   "APEX.Archive.W100.diamondDist_telescope"
+  ],
+  "statement": "W100#3 (single space M_n): diamond-distance telescoping d(E_{k-1}o...oE_0, U_{k-1}o...oU_0) <= sum d(E_j,U_j) for Kraus channels, with triangle inequality and pre-composition bound.",
+  "scope": "Channels between different dimensions not covered.",
+  "file": "APEX/Lean/APEX/Archive/W100.lean"
  }
 ]

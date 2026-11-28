@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 650,
- "registered_results": 57,
- "targets_in_registry": 530,
+ "axiom_targets": 687,
+ "registered_results": 69,
+ "targets_in_registry": 567,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1108,6 +1108,163 @@
    ],
    "file": "APEX/Lean/APEX/Quantum/Diamond.lean",
    "scope": "General 'ancilla dimension d suffices' theorem not proved (only for this model); W100#4 and W098#2 not addressed."
+  },
+  {
+   "claim": "APEX-ARC-W005",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "COUNTEREXAMPLE (classical harmonic fan)",
+   "lean": [
+    "APEX.Archive.W005.not_locallyConnected",
+    "APEX.Archive.W005.harmonic_fan_counterexample"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W005.lean",
+   "scope": "SimplyConnectedSpace stated via ContractibleSpace (module not built); does not touch MLC itself."
+  },
+  {
+   "claim": "APEX-ARC-W014",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "DISPROOF (archive claim)",
+   "lean": [
+    "APEX.Archive.W014.lintegral_ball_eq_top",
+    "APEX.Archive.W014.not_integrableOn_ball",
+    "APEX.Archive.W014.not_integrable"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W014.lean",
+   "scope": "Concerns the stated integrand only."
+  },
+  {
+   "claim": "APEX-ARC-W038",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W038.recursion_generic",
+    "APEX.Archive.W038.charpoly_recursion"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W038.lean",
+   "scope": "Resolvent equation and norm bounds not done."
+  },
+  {
+   "claim": "APEX-ARC-W047",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W047.cycle_invariant",
+    "APEX.Archive.W047.no_scalar_visibility_d3",
+    "APEX.Archive.W047.exists_no_scalar_visibility"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W047.lean",
+   "scope": "Only d=3."
+  },
+  {
+   "claim": "APEX-ARC-W058",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W058.KB_eq_rm",
+    "APEX.Archive.W058.fibre_forcing_deriv",
+    "APEX.Archive.W058.fibre_forcing_sign"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W058.lean",
+   "scope": "Berger-sector ODE algebra only."
+  },
+  {
+   "claim": "APEX-ARC-W076",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W076.action_free",
+    "APEX.Archive.W076.log_action",
+    "APEX.Archive.W076.finrank_quotient",
+    "APEX.Archive.W076.crossover_unique",
+    "APEX.Archive.W076.two_branch_normal_form"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W076.lean",
+   "scope": "—"
+  },
+  {
+   "claim": "APEX-ARC-W081",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W081.mode_solves_iff",
+    "APEX.Archive.W081.speed_ratio_indep",
+    "APEX.Archive.W081.common_cone_iff"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W081.lean",
+   "scope": "Finite-dimensional matrix model."
+  },
+  {
+   "claim": "APEX-ARC-W083",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W083.exact_local_degeneracy",
+    "APEX.Archive.W083.profiled_fisher_zero"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W083.lean",
+   "scope": "Paper's radial functions enter as hypotheses."
+  },
+  {
+   "claim": "APEX-ARC-W084",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W084.finite_reduction_iff"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W084.lean",
+   "scope": "Finite-dimensional."
+  },
+  {
+   "claim": "APEX-ARC-W092",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W092.hopf_triad_bounce",
+    "APEX.Archive.W092.hopf_triad_bounce_eta"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W092.lean",
+   "scope": "Converse of Prop. 1 not formalised."
+  },
+  {
+   "claim": "APEX-ARC-W093",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W093.thm6_markov",
+    "APEX.Archive.W093.thm6_return_amplitude",
+    "APEX.Archive.W093.thm6_hankel",
+    "APEX.Archive.W093.thm8_qubit",
+    "APEX.Archive.W093.thm8_classical",
+    "APEX.Archive.W093.stochastic_has_eigenvalue_one",
+    "APEX.Archive.W093.thm9_qubit",
+    "APEX.Archive.W093.thm9_classical"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W093.lean",
+   "scope": "Exact infinite Hankel rank 3 and Cor. 10-11 not done."
+  },
+  {
+   "claim": "APEX-ARC-W100",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W100.diamondDist_triangle",
+    "APEX.Archive.W100.diamondDist_precomp_le",
+    "APEX.Archive.W100.diamondDist_telescope"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W100.lean",
+   "scope": "Channels between different dimensions not covered."
   }
  ]
 }
