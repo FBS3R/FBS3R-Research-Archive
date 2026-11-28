@@ -109,3 +109,5 @@ Independence caveat: YM-2 and YM-3 were audited by the agent that wrote them (se
 | QG-1 | ACCEPT_WITH_CAVEAT | the E₁₂, E₂₁ example is a non-closed generating set of sl(2), not an open algebra in the BV sense |
 
 No module rejected; nothing disproved.
+
+Second independent review of YM-2/YM-3 (2026-11-28): YM-2 ACCEPT. YM-3 ACCEPT_WITH_CAVEAT: the temporal-gauge kernel is the correct one (not tautological), ŵ ≥ 0 and ρ < 1 are non-trivial; but the L-uniform sharp gap lives on the full temporal-gauge space — the sharpness witness is a charged single-link state; in the gauge-invariant sector the statement is empty (open BC) or the holonomy states have eigenvalues λ(q)^L (periodic BC). Registry wording fixed accordingly.
