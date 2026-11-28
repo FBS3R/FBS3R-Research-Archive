@@ -685,3 +685,14 @@ APEX.Archive.W093.thm9_classical
 APEX.Archive.W100.diamondDist_triangle
 APEX.Archive.W100.diamondDist_precomp_le
 APEX.Archive.W100.diamondDist_telescope
+APEX.PXP.Field.trace_pow_eq
+APEX.PXP.Field.Hf_apply
+APEX.PXP.Field.walks_eq_arrays
+APEX.PXP.Field.g_succ_eq_wcount
+APEX.PXP.Field.arrays_eq_sum_g
+APEX.PXP.Field.good_active
+APEX.PXP.Field.good_total
+APEX.PXP.Field.Mf_eq_sum_g
+APEX.PXP.Field.series_Mf_eq_T
+APEX.PXP.Field.pxp_field_rational
+APEX.PXP.Field.pxp_field_rational_universal

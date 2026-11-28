@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 687,
- "registered_results": 69,
- "targets_in_registry": 567,
+ "axiom_targets": 698,
+ "registered_results": 70,
+ "targets_in_registry": 578,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1265,6 +1265,27 @@
    ],
    "file": "APEX/Lean/APEX/Archive/W100.lean",
    "scope": "Channels between different dimensions not covered."
+  },
+  {
+   "claim": "APEX-PXP-9",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "new theorem candidate; literature search not exhaustive",
+   "lean": [
+    "APEX.PXP.Field.trace_pow_eq",
+    "APEX.PXP.Field.Hf_apply",
+    "APEX.PXP.Field.walks_eq_arrays",
+    "APEX.PXP.Field.g_succ_eq_wcount",
+    "APEX.PXP.Field.arrays_eq_sum_g",
+    "APEX.PXP.Field.good_active",
+    "APEX.PXP.Field.good_total",
+    "APEX.PXP.Field.Mf_eq_sum_g",
+    "APEX.PXP.Field.series_Mf_eq_T",
+    "APEX.PXP.Field.pxp_field_rational",
+    "APEX.PXP.Field.pxp_field_rational_universal"
+   ],
+   "file": "APEX/Lean/APEX/PXP/Field.lean",
+   "scope": "Uniform field mu on the open Fibonacci-cube PXP chain (APEX adjMat). Sharpness of dz(k) (checked k<=7), the parity rule mu^j with j=k mod 2, per-mu^j refined exponents and inhomogeneous/periodic fields are NUMERICAL or not done. Closes OPEN_PROBLEMS PXP-field."
   }
  ]
 }

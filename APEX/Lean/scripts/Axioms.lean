@@ -686,3 +686,14 @@ import APEX
 #print axioms APEX.Archive.W100.diamondDist_triangle
 #print axioms APEX.Archive.W100.diamondDist_precomp_le
 #print axioms APEX.Archive.W100.diamondDist_telescope
+#print axioms APEX.PXP.Field.trace_pow_eq
+#print axioms APEX.PXP.Field.Hf_apply
+#print axioms APEX.PXP.Field.walks_eq_arrays
+#print axioms APEX.PXP.Field.g_succ_eq_wcount
+#print axioms APEX.PXP.Field.arrays_eq_sum_g
+#print axioms APEX.PXP.Field.good_active
+#print axioms APEX.PXP.Field.good_total
+#print axioms APEX.PXP.Field.Mf_eq_sum_g
+#print axioms APEX.PXP.Field.series_Mf_eq_T
+#print axioms APEX.PXP.Field.pxp_field_rational
+#print axioms APEX.PXP.Field.pxp_field_rational_universal

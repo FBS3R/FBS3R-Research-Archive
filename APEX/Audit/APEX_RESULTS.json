@@ -1234,5 +1234,27 @@
   "statement": "W100#3 (single space M_n): diamond-distance telescoping d(E_{k-1}o...oE_0, U_{k-1}o...oU_0) <= sum d(E_j,U_j) for Kraus channels, with triangle inequality and pre-composition bound.",
   "scope": "Channels between different dimensions not covered.",
   "file": "APEX/Lean/APEX/Archive/W100.lean"
+ },
+ {
+  "id": "APEX-PXP-9",
+  "area": "PXP",
+  "status": "KERNEL_PROVED",
+  "novelty": "new theorem candidate; literature search not exhaustive",
+  "lean": [
+   "APEX.PXP.Field.trace_pow_eq",
+   "APEX.PXP.Field.Hf_apply",
+   "APEX.PXP.Field.walks_eq_arrays",
+   "APEX.PXP.Field.g_succ_eq_wcount",
+   "APEX.PXP.Field.arrays_eq_sum_g",
+   "APEX.PXP.Field.good_active",
+   "APEX.PXP.Field.good_total",
+   "APEX.PXP.Field.Mf_eq_sum_g",
+   "APEX.PXP.Field.series_Mf_eq_T",
+   "APEX.PXP.Field.pxp_field_rational",
+   "APEX.PXP.Field.pxp_field_rational_universal"
+  ],
+  "statement": "PXP with longitudinal field: for every commutative ring R, mu in R and k>=1, (sum_n Tr (A_n + mu N_n)^k z^n)(1-z-z^2)^{k+1} is a polynomial P_k(z) with deg_z P_k <= dz(k) (dz 1 = 1, dz k = 2k + floor(k/2) - 2 for k>=2, sharper than 3k-2); over Z[mu] every z-coefficient has mu-degree <= k.",
+  "scope": "Uniform field mu on the open Fibonacci-cube PXP chain (APEX adjMat). Sharpness of dz(k) (checked k<=7), the parity rule mu^j with j=k mod 2, per-mu^j refined exponents and inhomogeneous/periodic fields are NUMERICAL or not done. Closes OPEN_PROBLEMS PXP-field.",
+  "file": "APEX/Lean/APEX/PXP/Field.lean"
  }
 ]
