@@ -71,6 +71,17 @@ uniform in $a$ when $na\le\ell$, \textbf{provided} the per-step decay hypothesis
 Finite speed (Lemma~63), reflection positivity / OS identification and the infinite-volume and continuum limits enter as hypotheses; BP along the tuning for the Wilson measure is \textbf{not} proved. The gap of the resampling dynamics is not the Hamiltonian gap; the passage uses RP and locality as explicit hypotheses. The non-vacuity example used in testing is degenerate ($K=P_\Omega$).
 \end{remark}
 
+\subsection{Finite speed of propagation, proved (APEX-YM-5)}
+\emph{Novelty: standard light-cone counting; new as a Lean theorem feeding YM-4.}
+\begin{theorem}[\lean{APEX.YM.FiniteSpeed}: \lean{local\_part\_count}, \lean{cov\_decay\_exp}, \lean{gibbs\_projections}, \lean{gibbs\_cov\_decay\_torus4}]
+For a local family of moves with each move linked to at most $q$ others, $|\langle K^tf,(I-K)g\rangle|\le\|f\|\|g\|N_fN_g\,q^k\binom{t}{k+1}|X|^{-(k+2)}$ when the supports are $k$ chains apart. For a finite-spin Gibbs measure $\mu=\prod_F\varphi_F>0$ on $(\mathbb Z/M\mathbb Z)^4\times\kappa$ with heat-bath cube moves (proved to be orthogonal projections) and factors supported in the read regions, $\mathrm{BP}(n,\varpi)$ alone implies, for supports more than $(k+1)n$ apart,
+\[|\mathrm{Cov}_\mu(\phi,\psi)|\le e^{\varpi/(wM^4)}e^{-\varpi(k+2)/(we^2q_nn^4)}\sigma_\mu(\phi)\sigma_\mu(\psi)+\frac{N_\phi N_\psi}{(q_nn^4)^2}e^{-(k+2)}\|\phi\|\|\psi\|,\]
+uniformly in $M$.
+\end{theorem}
+\begin{remark}
+Lemma~63 is thereby no longer a hypothesis. BP itself is not proved; spins in $SU(N)$ need conditional expectations on $L^2(SU(N)^{\text{links}})$, which are not formalised; the plaquette support condition is a hypothesis. No mass gap is claimed.
+\end{remark}
+
 \subsection{Osterwalder--Schrader reconstruction step (APEX-SPC-7)}
 \emph{Novelty: new formalisation of a standard step.}
 \begin{theorem}[\lean{APEX.Spectral.OSReconstruction.OSData}: \lean{cauchy\_schwarz}, \lean{coe\_N}, \lean{S\_maps\_N}, \lean{bq\_definite}, \lean{T\_symm}, \lean{T\_pos}, \lean{transfer\_form}, \lean{os\_iteration}, \lean{T\_le\_one}, \lean{T\_norm\_le}, \lean{T\_eigenvalue\_mem}, \lean{spectrum\_perp\_vacuum}]
@@ -180,9 +191,24 @@ equivalently an integer recursion for $c_m$; asymptotically $c_m\sim C\,(2m)!\,(
 \end{conjecture}
 The expansion of the right-hand side gives $2,4,36,568,14560,\dots$, consistent with the Lean values. The EGF, recursion, asymptotics and the closed-walk bijection on the Fibonacci cube are \textbf{not} formalised.
 
+\subsection{PXP in a uniform field (APEX-PXP-9)}
+\emph{Novelty: new theorem candidate; literature search not exhaustive.}
+\begin{theorem}[\lean{APEX.PXP.Field}: \lean{pxp\_field\_rational}, \lean{pxp\_field\_rational\_universal}]
+For every commutative ring $R$, $\mu\in R$ and $k\ge1$, with $H_n(\mu)=A_n+\mu N_n$ on the Fibonacci cube,
+\[\Bigl(\sum_n\mathrm{Tr}\,H_n(\mu)^kz^n\Bigr)(1-z-z^2)^{k+1}=P_k(z),\qquad \deg_zP_k\le d_z(k),\]
+with $d_z(1)=1$, $d_z(k)=2k+\lfloor k/2\rfloor-2$ for $k\ge2$; over $\mathbb Z[\mu]$ every $z$-coefficient has $\mu$-degree $\le k$.
+\end{theorem}
+Sharpness of $d_z(k)$ (checked for $k\le7$), the parity rule ($\mu^j$ only with $j\equiv k\bmod 2$) and inhomogeneous fields are numerical or open.
+
+\subsection{Fibonacci anyons: infinite braid image (APEX-ANY-3)}
+\begin{theorem}[\lean{APEX.Anyon.Universality}: \lean{g\_pow\_ne\_smul\_one}, \lean{braidImage\_infinite}, \lean{braidImage\_projective\_infinite}]
+For $\sigma_1=R$, $\sigma_2=FRF$ and $g=\sigma_1\sigma_2^{-1}$: $\det g=1$, $\mathrm{tr}\,g=2-\varphi$, and $g^n$ is not scalar for $n\neq0$. Hence $\langle\sigma_1,\sigma_2\rangle\le GL_2(\mathbb C)$ and its projective image are infinite.
+\end{theorem}
+The proof is elementary (integer recursion for $\mathrm{tr}\,g^n$ in $\mathbb Z[\varphi]$, Galois conjugate, irrationality of $\varphi$). Density in $SU(2)$ (Freedman--Larsen--Wang) is \textbf{not} proved.
+
 \section{Archive closure plan and errata}
 The archive audit (\texttt{APEX/Audit/ARCHIVE\_AUDIT.json}) covers 313 claims in 101 works: KERNEL\_PROVED 96, HEURISTIC/PHYSICAL\_MODEL 80, OPEN 63, KNOWN\_RESULT 52, NUMERICAL\_EVIDENCE 14, DISPROVED 8. The closure plan (\texttt{APEX/Audit/Closure/CLOSURE\_PLAN.md}) classifies the 63 OPEN claims: class A (provable now with Mathlib-level tools) 21, B (needs a substantial library) 20, C (genuine research problems) 4, D (ill-posed, needs reformulation) 16, E (numerical certificate) 2. No OPEN claim is marked proved; the proposed Lean targets are proposals.
-\paragraph{Errata and archive modules (\texttt{APEX/Archive/}, registry ids APEX-ARC-*).} Eight archive claims were DISPROVED in earlier rounds. This round adds two kernel-checked disproofs and ten formalisations of archive claims (exact, partial or variant forms, as marked):
+\paragraph{Errata and archive modules (\texttt{APEX/Archive/}, registry ids APEX-ARC-*).} Eight archive claims were DISPROVED in earlier rounds. This round adds two kernel-checked disproofs and eleven formalisations of archive claims (exact, partial or variant forms, as marked):
 \begin{center}\small
 \begin{tabular}{@{}lp{0.72\textwidth}@{}}\toprule
 id & result\\\midrule
@@ -197,7 +223,8 @@ W083\#2 & abstracted: exact local degeneracy and vanishing profiled Fisher infor
 W084\#0 & slightly stronger: finite Galerkin reduction criterion via projection residuals.\\
 W092\#1 & forward direction: explicit regular bounce solving both Friedmann equations (converse not formalised).\\
 W093\#2 & partial: two-state classical models have singular $3\times3$ Hankel blocks; qubit certificate $-\det H_3>0$.\\
-W100\#3 & single space $M_n$: diamond-distance telescoping for Kraus channels.\\\bottomrule
+W100\#3 & single space $M_n$: diamond-distance telescoping for Kraus channels.\\
+W098\#2 & variant, constant $H$: $\|e^{-iT(H_0+E)}-e^{-iTH_0}\|\le T\|E\|$, diamond distance $\le2T\|E\|$.\\\bottomrule
 \end{tabular}\end{center}
 The claim of a UV-complete ghost-free gravity (W014\#7) is UNSUPPORTED; its checkable reformulation (positive K\"all\'en--Lehmann representation of $e^{-sx}/x$) is refuted by SPC-4.
 
@@ -220,7 +247,7 @@ QG-1 & accept w.\ caveat & non-closed generating set of $\mathfrak{sl}(2)$, not 
 No module was rejected and nothing was disproved. YM-2 and YM-3 received a second independent review.
 
 \section{Reproducibility}
-Toolchain: Lean 4.36.0, Mathlib v4.36.0. The registry lists 687 targets; \texttt{APEX/Audit/AXIOM\_REPORT.txt} records the axioms of each (non-standard: 0) and is regenerated, together with the claim registries, by \texttt{APEX/Audit/sync\_registries.py}. Build: \texttt{cd APEX/Lean \&\& lake build \&\& bash ../ci\_check.sh}. External rebuilds: \texttt{.github/workflows/ym-repro.yml}. Sources of truth: \texttt{APEX/Audit/APEX\_RESULTS.json} (entries APEX-YM-2, YM-3, YM-4, SPC-5, SPC-6, SPC-7, QG-1, COS-3, UNI-2, UNI-3, UNI-4, QI-5, PXP-8).
+Toolchain: Lean 4.36.0, Mathlib v4.36.0. The registry lists 727 targets; \texttt{APEX/Audit/AXIOM\_REPORT.txt} records the axioms of each (non-standard: 0) and is regenerated, together with the claim registries, by \texttt{APEX/Audit/sync\_registries.py}. Build: \texttt{cd APEX/Lean \&\& lake build \&\& bash ../ci\_check.sh}. External rebuilds: \texttt{.github/workflows/ym-repro.yml}. Sources of truth: \texttt{APEX/Audit/APEX\_RESULTS.json} (entries APEX-YM-2, YM-3, YM-4, SPC-5, SPC-6, SPC-7, QG-1, COS-3, UNI-2, UNI-3, UNI-4, QI-5, PXP-8, YM-5, PXP-9, ANY-3, ARC-W005--W100).
 
 \section*{Limitations}
 \begin{itemize}

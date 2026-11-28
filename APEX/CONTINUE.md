@@ -1,6 +1,6 @@
 # CONTINUE — как продолжить FBS3R–APEX
 
-Последнее состояние: раунд 5 (28.11.2026), ветка `research/fbs3r-apex`, черновой PR #3 (не сливать в main автоматически).
+Последнее состояние: Frontier II (28.11.2026, 727 целей), ветка `research/fbs3r-apex`, черновой PR #3 (не сливать в main автоматически).
 Состояние по 27 направлениям — `MISSION_STATE.json`; покрытие 14 обязательств раунда 5 и карта зависимостей — `COVERAGE.md`
 (генерируется `python3 Audit/mk_coverage.py`); результаты — `Audit/APEX_RESULTS.json` / `Audit/APEX_CLAIMS.jsonl`;
 реестр принятых теорем — `Audit/ACCEPTED_THEOREMS.txt` (434 цели на момент записи).
@@ -31,9 +31,21 @@ Collatz/Cycles, Analysis/IntegralEnergy, S3/Hopf, Spectral/Prony; аудит а�
   Единый закон: `Unified/Consistency.lean`. Статья: `Manuscripts/2026_11_28_Fundamental_Frontier_Obstructions_Lean4.pdf`.
 * Веб (arxiv, hexagonmath) из контейнера через curl закрыт; доступен через web-fetch агента. GitHub-клоны публичных репо работают.
 
+## Frontier II (28.11.2026)
+* YM: BlockGap (YM-2), ZNGauge2D (YM-3), AveragedPoincare (YM-4), FiniteSpeed (YM-5, Лемма 63 доказана), OSReconstruction (SPC-7).
+  OpenAI-YM-20261028 CERTIFIED (run 46163894420). 1104 — возобновляемая сборка, кэш `ym1104-build-*`, перезапуск workflow_dispatch.
+  Недостающее: BP₀(n_N,ϖ) вдоль тюнинга + спины SU(N) + (i)–(iii) в `External/YM_AUDIT.md` §8.
+* QG: Threshold (SPC-5), ThresholdMatrix (SPC-6), BRST (QG-1). Λ: Cosmology/Selector (COS-3), `Cosmology_Provenance/`.
+* Единый закон: Unified/Duhamel, GKSLCoarse, Emergence. QI-5 Diamond. PXP-8 TopCoefficient, PXP-9 Field. ANY-3 Universality.
+* Архив: `APEX/Archive/W*.lean` (13 модулей), `Audit/Closure/` (план закрытия, распространение опровержений, исправленные редакции;
+  `python3 Audit/Closure/gen_closure.py`). Сейчас 61 OPEN, 10 DISPROVED.
+* Реестры: `python3 Audit/sync_registries.py --axioms <вывод lake env lean scripts/Axioms.lean>`.
+* Статья: `Manuscripts/2026_11_28_Frontier_II_Constructive_Closure_Lean4.pdf`.
+
 ## Следующие шаги
 1. S³: L²-полнота гармоник, формы Ходжа, оператор Дирака, Максвелл (нужны модули Mathlib, не собранные локально — проверять в CI).
-2. Связь diamondDist со стандартной ◇-нормой (Watrous 3.46/3.51); Choi–Kraus.
+2. ◇: общие CPTP-каналы (для шумовой модели архива сделано, QI-5).
 3. PXP/блокада: замкнутая формула Lc(m); Lc(6) ядром (≈1 ч, чанки).
-4. Закон переноса: условия несокращения доминирующего полюса; конкретизация на PXP; поле μ.
+4. Закон переноса: условия несокращения доминирующего полюса; PXP с полем — сделано (PXP-9), остаются резкость dz(k) и периодические поля.
+6. YM: BP₀ для меры Вильсона; FLW-плотность для анионов; AKLT; EGF цепочек PXP.
 5. Янг–Миллс, квантовая гравитация, Λ, единый закон, каталог открытых задач — открыты, честных теорем нет.
