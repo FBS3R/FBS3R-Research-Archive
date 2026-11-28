@@ -399,7 +399,7 @@ Zenodo 10.5281/zenodo.23992883 (v4.37.0, 06.11.2026, MIT): «The ball-arithmetic
 
 | ID | Обязательство | Статус |
 |---|---|---|
-| O1 | Пересобрать OpenAI-YM-20261028 и проверить `TYPE_MATCH` и аксиомы | IN_PROGRESS: прогон 46102351531 был «зелёным», но НЕЗАВЕРШЁННЫМ (таймаут 300 мин, VerifyJoint пропущен) — это не сертификация; строгий workflow (Comparator) возобновляет сборку из кэша |
+| O1 | Пересобрать OpenAI-YM-20261028 и проверить `TYPE_MATCH` и аксиомы | DONE (сборка + VerifyJoint): CI run 46139047673, job 140960704263 — `lake build WilsonReference WilsonConstruction` 18126 заданий, exit=0; VerifyJoint: `TYPE_MATCH YangMills.jointExistence`, 17 точек `ENDPOINT_AXIOMS [propext, Classical.choice, Quot.sound]`, `REPLAY_PASS project=100168 external=14364`. SHA-256 собранных comparator (4ffd95f2…) и lean4export (e5736998…) совпадают с опубликованными в NOTES 1104; landrun отличается (сборка Go). Comparator: первый запуск упал на конфиге (нет поля `enable_nanoda`), исправлено, перезапуск 46163894420 |
 | O2 | Пересобрать OpenAI-YM-20261104 (оба селектора) | PARTIAL: утверждения проверены по исходникам (§8); сборка и Comparator Existence/Matching запущены в CI |
 | O3 | (B1) O(1)-тюнинг β(N,p) из внутренней траектории OpenAI для SU(2) | OPEN: History.lean:214-231 даёт только o(log a⁻¹) (дрейф ≥ 1), не O(1) |
 | O4 | (B2) трансфер-матрица и RP для решётки OpenAI в Lean | PARTIAL: RP при всех β ≥ 0 (YM/Slice/Reflection.lean:98) и положительность ядра (Slice/Positive.lean:81) доказаны у OpenAI; нет оператора, Перрона–Фробениуса и щели. Абстрактный OS-шаг — APEX Spectral/OSReconstruction (в работе) |
