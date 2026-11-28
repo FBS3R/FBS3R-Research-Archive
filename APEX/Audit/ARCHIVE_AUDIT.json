@@ -130,9 +130,11 @@
    },
    {
     "text": "Из односвязности (π₁ = 0) локальных областей следует локальная связность.",
-    "status": "OPEN",
-    "lean": [],
-    "ref": "ложно как импликация: гребёнка стягиваема, но не локально связна; в Lean не формализовано"
+    "status": "DISPROVED",
+    "lean": [
+     "APEX.Archive.W005"
+    ],
+    "ref": "APEX-ARC-W005: harmonic fan is contractible but not locally connected (kernel-checked)"
    }
   ],
   "status": "DISPROVED",
@@ -362,9 +364,11 @@
    },
    {
     "text": "Однопетлевой пример: ∫d⁴p e^{−2sp²}/(p²)² сходится благодаря гауссову подавлению (Prop. IV.1).",
-    "status": "OPEN",
-    "lean": [],
-    "ref": "Элементарно неверно: при p → 0 подынтегральное выражение ~ p³dp/p⁴, интеграл логарифмически расходится в ИК; Prop. IV.1 доказана только для k ≥ 0, а здесь k = −4. В Lean не проверялось.",
+    "status": "DISPROVED",
+    "lean": [
+     "APEX.Archive.W014"
+    ],
+    "ref": "APEX-ARC-W014: e^{-2s|p|^2}/|p|^4 not integrable on the unit ball of R^4 for every s (IR divergence)",
     "pass2": "added"
    },
    {
@@ -418,7 +422,7 @@
     "pass2": "added"
    }
   ],
-  "status": "HEURISTIC/PHYSICAL_MODEL",
+  "status": "DISPROVED",
   "lean": [
    "APEX.Spectral.Strong.no_representation_exp_div",
    "APEX.Spectral.Strong.no_representation_of_decrease",

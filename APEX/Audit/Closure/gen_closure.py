@@ -3,8 +3,8 @@
 Read-only on /home/claude/repo. Outputs to /tmp/claude-0/archive2/."""
 import json, os, collections
 
-REPO = "/home/claude/repo"
-OUT = "/tmp/claude-0/archive2"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)))
 AUD = json.load(open(f"{REPO}/APEX/Audit/ARCHIVE_AUDIT.json"))
 APEX = {r["id"]: r for r in json.load(open(f"{REPO}/APEX/Audit/APEX_RESULTS.json"))}
 WORK = {w["id"]: w for w in AUD}
@@ -321,28 +321,29 @@ def build():
     os.makedirs(f"{OUT}/corrections", exist_ok=True)
     entries = []
     vocab = collections.Counter()
-    opens = []; refs = []
+    opens = []; refs = []; closed = []
     for w in AUD:
         for i, c in enumerate(w["claims"]):
             vocab[c["status"]] += 1
             if c["status"] == "OPEN": opens.append((w, i, c))
+            elif (w["id"], i) in P: closed.append((w, i, c))  # was OPEN in pass 2, closed later by APEX-ARC
             if c["status"] == "DISPROVED": refs.append((w, i, c))
-    assert len(opens) == 63 and len(refs) == 8, (len(opens), len(refs))
-    for w, i, c in opens:
+    assert len(opens) + len(closed) == 63, (len(opens), len(closed))
+    for w, i, c in opens + closed:
         p = P[(w["id"], i)]
         for d in p["apex_deps"]: assert d in APEX, d
         entries.append(dict(claim_id=f"{w['id']}#{i}", work_id=w["id"], work_title=w["title"],
-            work_file=w["file"], audit_status="OPEN", text_original=c["text"], audit_ref=c.get("ref"),
+            work_file=w["file"], audit_status=c["status"], text_original=c["text"], audit_ref=c.get("ref"),
             statement=p["statement_en"], classification=p["cls"], a_subtarget=p["a_subtarget"],
             next_step=p["next_step"], lean_target=p["lean_target"],
             depends_on_apex=p["apex_deps"], depends_on_fbs3r_lean=p["fbs3r_deps"],
-            priority=p["priority"], proposed_status=p["proposed_status"] or "OPEN (unchanged)",
-            proved_now=False))
+            priority=p["priority"], proposed_status=(c["status"]+" (kernel-checked: "+", ".join(c.get("lean",[]))+")") if c["status"]!="OPEN" else (p["proposed_status"] or "OPEN (unchanged)"),
+            proved_now=c["status"]!="OPEN"))
     assert len(P) == 63
     json.dump(dict(generated="2026-11-28", source="APEX/Audit/ARCHIVE_AUDIT.json (pass 2)",
-        status_vocabulary=dict(vocab), counts=dict(open=len(opens), refuted_DISPROVED=len(refs)),
+        status_vocabulary=dict(vocab), counts=dict(open=len(opens), closed_since_pass2=len(closed), refuted_DISPROVED=len(refs)),
         class_legend={"A":"provable now in Lean with Mathlib-level tools","B":"needs substantial new library","C":"genuinely open research / Millennium-level","D":"ill-posed / not a mathematical statement: reformulate","E":"empirical/numerical: needs a certificate script"},
-        note="No entry is marked proved: no APEX Lean id proves any OPEN claim exactly. Lean targets are proposals and were not compiled.",
+        note="Entries with proved_now=true were closed after pass 2 by APEX-ARC modules (kernel-checked). For the others the Lean targets are proposals and were not compiled.",
         entries=entries), open(f"{OUT}/CLOSURE_PLAN.json","w"), ensure_ascii=False, indent=1)
 
     # propagation
@@ -364,7 +365,7 @@ def build():
     # markdown plan
     L = ["# Closure plan for open claims in the FBS3R archive (audit pass 2)", "",
          "Date: 2026-11-28. Sources: `APEX/Audit/ARCHIVE_AUDIT.json` (313 claims, 101 works), `APEX_RESULTS.json` (44 APEX results), `Lean/FBS3R-Lean/RESULTS.md` (A1–A7, B1–B70). Nothing was compiled, and no original file was changed.", "",
-         "**Status vocabulary in the audit:** " + ", ".join(f"{k} {v}" for k, v in vocab.most_common()) + ". The task's 'open' means `OPEN` (63 claims); 'refuted' means `DISPROVED` (8 claims). Both counts match the expected numbers.", "",
+         "**Status vocabulary in the audit:** " + ", ".join(f"{k} {v}" for k, v in vocab.most_common()) + ". " + f"Of the 63 claims that were `OPEN` in pass 2, {len(closed)} have since been closed by kernel-checked APEX-ARC modules (now {len(opens)} OPEN); `DISPROVED` now counts {len(refs)} claims (8 from A1–A7 plus the APEX-ARC counterexamples). REFUTED_PROPAGATION covers the original 8." + "", "",
          "**Honesty rule.** No OPEN claim is proved exactly by an APEX Lean id, so none is marked proved. The Lean targets below are proposals and have not been compiled.", "",
          "Classes: **A**: provable now in Lean with Mathlib-level tools · **B**: needs a substantial new library · **C**: genuinely open research problem · **D**: ill-posed, needs reformulation · **E**: numerical, needs a certificate script.", "",
          "Claim id format: `<work-id>#<index in the work's claims[] array>`.", ""]

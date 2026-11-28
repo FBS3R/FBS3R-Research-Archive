@@ -4,14 +4,15 @@
  "status_vocabulary": {
   "HEURISTIC/PHYSICAL_MODEL": 80,
   "KNOWN_RESULT": 52,
-  "OPEN": 63,
-  "DISPROVED": 8,
+  "OPEN": 61,
+  "DISPROVED": 10,
   "NUMERICAL_EVIDENCE": 14,
   "KERNEL_PROVED": 96
  },
  "counts": {
-  "open": 63,
-  "refuted_DISPROVED": 8
+  "open": 61,
+  "closed_since_pass2": 2,
+  "refuted_DISPROVED": 10
  },
  "class_legend": {
   "A": "provable now in Lean with Mathlib-level tools",
@@ -20,7 +21,7 @@
   "D": "ill-posed / not a mathematical statement: reformulate",
   "E": "empirical/numerical: needs a certificate script"
  },
- "note": "No entry is marked proved: no APEX Lean id proves any OPEN claim exactly. Lean targets are proposals and were not compiled.",
+ "note": "Entries with proved_now=true were closed after pass 2 by APEX-ARC modules (kernel-checked). For the others the Lean targets are proposals and were not compiled.",
  "entries": [
   {
    "claim_id": "FBS3R-W004#1",
@@ -107,27 +108,6 @@
    "proved_now": false
   },
   {
-   "claim_id": "FBS3R-W005#2",
-   "work_id": "FBS3R-W005",
-   "work_title": "Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set",
-   "work_file": "All Preprints/2025_03_05_Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set/2025_03_05_Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Из односвязности (π₁ = 0) локальных областей следует локальная связность.",
-   "audit_ref": "ложно как импликация: гребёнка стягиваема, но не локально связна; в Lean не формализовано",
-   "statement": "If local regions are simply connected (pi_1 = 0), then the space is locally connected.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Prove the counterexample: a star-convex (so contractible, so simply connected) planar set that is not locally connected, the 'harmonic fan' (union of segments from 0 to (1,1/n) and to (1,0)). Mathlib has StarConvex.contractibleSpace and SimplyConnectedSpace.ofContractible.",
-   "lean_target": "theorem APEX.Topology.simplyConnected_not_locallyConnected : ∃ S : Set (ℝ × ℝ), StarConvex ℝ 0 S ∧ SimplyConnectedSpace S ∧ ¬ LocallyConnectedSpace S",
-   "depends_on_apex": [],
-   "depends_on_fbs3r_lean": [
-    "A5"
-   ],
-   "priority": 1,
-   "proposed_status": "DISPROVED once the Lean target compiles (currently OPEN, elementary error)",
-   "proved_now": false
-  },
-  {
    "claim_id": "FBS3R-W014#3",
    "work_id": "FBS3R-W014",
    "work_title": "FB(S³)R: Fractal Foliation and UV-Finite Nonlocal Gravity — Theoretical Foundations for Galactic Dynamics and Phenomenological Tests",
@@ -146,25 +126,6 @@
    "depends_on_fbs3r_lean": [],
    "priority": 3,
    "proposed_status": "UNSUPPORTED (counterexample search recommended)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W014#4",
-   "work_id": "FBS3R-W014",
-   "work_title": "FB(S³)R: Fractal Foliation and UV-Finite Nonlocal Gravity — Theoretical Foundations for Galactic Dynamics and Phenomenological Tests",
-   "work_file": "All Preprints/2025_06_23_FBS3R_Fractal_Foliation_and_UV_Finite_Nonlocal_Gravity_Theoretical_Foundations_for_Galactic_Dynamics_and_Phenomenological_Tests/2025_06_23_FBS3R_Fractal_Foliation_and_UV_Finite_Nonlocal_Gravity_Theoretical_Foundations_for_Galactic_Dynamics_and_Phenomenological_Tests.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Однопетлевой пример: ∫d⁴p e^{−2sp²}/(p²)² сходится благодаря гауссову подавлению (Prop. IV.1).",
-   "audit_ref": "Элементарно неверно: при p → 0 подынтегральное выражение ~ p³dp/p⁴, интеграл логарифмически расходится в ИК; Prop. IV.1 доказана только для k ≥ 0, а здесь k = −4. В Lean не проверялось.",
-   "statement": "Prop. IV.1 example: int d^4p e^{-2sp^2}/(p^2)^2 converges thanks to Gaussian suppression.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "False as stated: in 4D the integrand behaves like r^3 dr / r^4 near 0, so the integral diverges logarithmically in the IR. Formalize the divergence through the radial reduction (MeasureTheory.integral_fun_norm_addHaar or polar lintegral) together with the non-integrability of 1/r on (0,1).",
-   "lean_target": "theorem APEX.Gravity.oneLoop_ir_divergent (s : ℝ) : ¬ MeasureTheory.IntegrableOn (fun p : EuclideanSpace ℝ (Fin 4) => Real.exp (-2*s*‖p‖^2) / ‖p‖^4) (Metric.ball 0 1)",
-   "depends_on_apex": [],
-   "depends_on_fbs3r_lean": [],
-   "priority": 1,
-   "proposed_status": "DISPROVED once the Lean target compiles (currently OPEN, elementary error)",
    "proved_now": false
   },
   {
@@ -1412,6 +1373,46 @@
    "priority": 1,
    "proposed_status": "OPEN (unchanged)",
    "proved_now": false
+  },
+  {
+   "claim_id": "FBS3R-W005#2",
+   "work_id": "FBS3R-W005",
+   "work_title": "Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set",
+   "work_file": "All Preprints/2025_03_05_Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set/2025_03_05_Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set.pdf",
+   "audit_status": "DISPROVED",
+   "text_original": "Из односвязности (π₁ = 0) локальных областей следует локальная связность.",
+   "audit_ref": "APEX-ARC-W005: harmonic fan is contractible but not locally connected (kernel-checked)",
+   "statement": "If local regions are simply connected (pi_1 = 0), then the space is locally connected.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Prove the counterexample: a star-convex (so contractible, so simply connected) planar set that is not locally connected, the 'harmonic fan' (union of segments from 0 to (1,1/n) and to (1,0)). Mathlib has StarConvex.contractibleSpace and SimplyConnectedSpace.ofContractible.",
+   "lean_target": "theorem APEX.Topology.simplyConnected_not_locallyConnected : ∃ S : Set (ℝ × ℝ), StarConvex ℝ 0 S ∧ SimplyConnectedSpace S ∧ ¬ LocallyConnectedSpace S",
+   "depends_on_apex": [],
+   "depends_on_fbs3r_lean": [
+    "A5"
+   ],
+   "priority": 1,
+   "proposed_status": "DISPROVED (kernel-checked: APEX.Archive.W005)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W014#4",
+   "work_id": "FBS3R-W014",
+   "work_title": "FB(S³)R: Fractal Foliation and UV-Finite Nonlocal Gravity — Theoretical Foundations for Galactic Dynamics and Phenomenological Tests",
+   "work_file": "All Preprints/2025_06_23_FBS3R_Fractal_Foliation_and_UV_Finite_Nonlocal_Gravity_Theoretical_Foundations_for_Galactic_Dynamics_and_Phenomenological_Tests/2025_06_23_FBS3R_Fractal_Foliation_and_UV_Finite_Nonlocal_Gravity_Theoretical_Foundations_for_Galactic_Dynamics_and_Phenomenological_Tests.pdf",
+   "audit_status": "DISPROVED",
+   "text_original": "Однопетлевой пример: ∫d⁴p e^{−2sp²}/(p²)² сходится благодаря гауссову подавлению (Prop. IV.1).",
+   "audit_ref": "APEX-ARC-W014: e^{-2s|p|^2}/|p|^4 not integrable on the unit ball of R^4 for every s (IR divergence)",
+   "statement": "Prop. IV.1 example: int d^4p e^{-2sp^2}/(p^2)^2 converges thanks to Gaussian suppression.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "False as stated: in 4D the integrand behaves like r^3 dr / r^4 near 0, so the integral diverges logarithmically in the IR. Formalize the divergence through the radial reduction (MeasureTheory.integral_fun_norm_addHaar or polar lintegral) together with the non-integrability of 1/r on (0,1).",
+   "lean_target": "theorem APEX.Gravity.oneLoop_ir_divergent (s : ℝ) : ¬ MeasureTheory.IntegrableOn (fun p : EuclideanSpace ℝ (Fin 4) => Real.exp (-2*s*‖p‖^2) / ‖p‖^4) (Metric.ball 0 1)",
+   "depends_on_apex": [],
+   "depends_on_fbs3r_lean": [],
+   "priority": 1,
+   "proposed_status": "DISPROVED (kernel-checked: APEX.Archive.W014)",
+   "proved_now": true
   }
  ]
 }
