@@ -59,3 +59,4 @@ import APEX.YM.ZNGauge2D
 import APEX.YM.AveragedPoincare
 import APEX.Unified.Emergence
 import APEX.PXP.TopCoefficient
+import APEX.Quantum.Diamond

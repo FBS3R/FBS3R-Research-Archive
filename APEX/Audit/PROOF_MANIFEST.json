@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 633,
- "registered_results": 56,
- "targets_in_registry": 513,
+ "axiom_targets": 650,
+ "registered_results": 57,
+ "targets_in_registry": 530,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1081,6 +1081,33 @@
    ],
    "file": "APEX/Lean/APEX/PXP/TopCoefficient.lean",
    "scope": "EGF, recursion, asymptotics and the closed-walk bijection are NOT formalized; Lean values only m<=3."
+  },
+  {
+   "claim": "APEX-QI-5",
+   "area": "Quantum",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (standard diamond norm for the archive noise model)",
+   "lean": [
+    "APEX.Quantum.Diamond.traceNorm_reindex",
+    "APEX.Quantum.Diamond.traceNorm_fromBlocks_diag",
+    "APEX.Quantum.Diamond.traceNorm_conjTranspose",
+    "APEX.Quantum.Diamond.traceNorm_fromBlocks_anti",
+    "APEX.Quantum.Diamond.jordan_decomposition",
+    "APEX.Quantum.Diamond.ampliate_anti",
+    "APEX.Quantum.Diamond.traceNorm_anti",
+    "APEX.Quantum.Diamond.traceNorm_ampliate_sub_le",
+    "APEX.Quantum.Diamond.traceNorm_ampliate_sub_le_two_trace",
+    "APEX.Quantum.Diamond.stabNorm_le_two",
+    "APEX.Quantum.Diamond.diamondNormDist_le_two",
+    "APEX.Quantum.Diamond.diamondDist_le_diamondNormDist",
+    "APEX.Quantum.Diamond.traceNorm_noisy_sub_ideal_le_psd",
+    "APEX.Quantum.Diamond.traceNorm_noisy_sub_ideal_le_general",
+    "APEX.Quantum.Diamond.stabNorm_noisy_ideal_le",
+    "APEX.Quantum.Diamond.diamondNormDist_noisy_ideal_eq",
+    "APEX.Quantum.Diamond.diamondNormDist_eq_diamondDist_noisy"
+   ],
+   "file": "APEX/Lean/APEX/Quantum/Diamond.lean",
+   "scope": "General 'ancilla dimension d suffices' theorem not proved (only for this model); W100#4 and W098#2 not addressed."
   }
  ]
 }
