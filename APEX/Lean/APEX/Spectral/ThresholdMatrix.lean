@@ -30,7 +30,9 @@ Setting (reusing `Strengthened.lean` §5): `𝕜` an `RCLike` field (`ℝ` or `�
    (from `G` non-increasing; any real `a`, any `s₀ ≥ 0`). `not_sharp_of_lt`: whenever
    `tanh(D/2) < tanh(D'/2)`, `tanh(D/2)` is **not** the infimum of the uniform relative error
    (not `IsLeast`), and `not_sharp_example`: this happens for `a = -2`, `x = 1`, `y = 2`, `s₀ = 0`.
-   So for `a < 0` the threshold value `tanh(D/2)` is in general not sharp. The exact sharp value
+   RED TEAM caveat: since D + D' = log((x+s₀)/(y+s₀)) ≤ 0, the hypothesis tanh(D/2) < tanh(D'/2)
+   forces tanh(D/2) < 0, so these non-sharpness results only show that tanh(D'/2) is the better
+   bound there; sharpness of a POSITIVE tanh(D/2) for a < 0 is open. The exact sharp value
    for `a < 0` is **not** determined here (open); we only have the lower bound
    `max(tanh(D/2), tanh(D'/2))`.
 

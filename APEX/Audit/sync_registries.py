@@ -17,7 +17,11 @@ man = {"date": datetime.date.today().isoformat(), "lean": "4.36.0 (611c117b)", "
 json.dump(man, open(A / "PROOF_MANIFEST.json", "w"), ensure_ascii=False, indent=1)
 if "--axioms" in sys.argv:
     out = open(sys.argv[sys.argv.index("--axioms") + 1]).read()
-    lines = [l for l in out.splitlines() if "axioms" in l]
+    joined = []
+    for l in out.splitlines():
+        if l.startswith("'") or not joined: joined.append(l.rstrip())
+        else: joined[-1] += " " + l.strip()
+    lines = [l for l in joined if "axioms" in l]
     bad = [l for l in lines if not re.search(r"depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$|does not depend on any axioms", l)]
     hdr = (f"AXIOM REPORT — FBS3R-APEX (generated {man['date']} by sync_registries.py)\n"
            f"Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.\n"

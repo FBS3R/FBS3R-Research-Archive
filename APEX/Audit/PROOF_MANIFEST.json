@@ -949,7 +949,7 @@
     "APEX.Unified.GKSLCoarse.no_exact_coarse_generator"
    ],
    "file": "APEX/Lean/APEX/Unified/GKSLCoarse.lean",
-   "scope": "Hilbert-Schmidt norm (not trace norm); CPTP of the semigroup not proved; constant 2 sqrt2 not shown optimal."
+   "scope": "Hilbert-Schmidt norm (not trace norm); CPTP of the semigroup not proved; 2 sqrt2 |g| equals the exact HS norm of the defect and the infimum over all coarse T (numerical SVD, RED TEAM); Lean proves the upper bound 2 sqrt2 |g| and the lower bound 2|g| only."
   },
   {
    "claim": "APEX-QG-1",
@@ -1017,7 +1017,7 @@
    "claim": "APEX-YM-4",
    "area": "YM",
    "status": "KERNEL_PROVED",
-   "novelty": "NEW_FORMALIZATION (abstract core of hexagon v7 Thms 64-66)",
+   "novelty": "NEW_FORMALIZATION (abstract core of hexagon v7 Thms 64-66); core facts (Poincare <=> gap, spectral calculus) are classical",
    "lean": [
     "APEX.YM.AveragedPoincare.poincare_iff_gap",
     "APEX.YM.AveragedPoincare.var_heat_le",

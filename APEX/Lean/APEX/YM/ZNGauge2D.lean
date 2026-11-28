@@ -40,8 +40,8 @@ BC only change the residual gauge group.
   on `Ω^⊥` (`norm_T_sharp`): the norm of `T|_{Ω^⊥}` is *exactly* the single-plaquette `ρ(w)`,
   independent of `L`. This is on the **full temporal-gauge space** (all charge sectors).
   Sectors: `T` commutes with all translations, hence with every residual gauge transformation
-  (`T_translate`, `T_preserves_invariant`), so each Gauss-law sector is `T`-invariant and
-  inherits the bound (its own gap can only be larger). Open BC: the gauge-invariant sector is
+  (`T_translate`, `T_preserves_invariant`), so the gauge-invariant (zero-charge) sector is `T`-invariant and
+  inherits the bound (charged sectors are not formalised) (its own gap can only be larger). Open BC: the gauge-invariant sector is
   trivial (constants only; `gaugeOpen_surjective`, `openBC_invariant_const`). Periodic BC: the
   holonomy `Σ U_i` is gauge invariant (`holonomy_gauge_invariant`), the holonomy characters are
   gauge invariant (`chi_const_gauge_invariant`) with eigenvalues `λ(q)^L` (`chi_const`,

@@ -733,7 +733,7 @@
    "APEX.Spectral.Threshold.strengthens_SPC4",
    "APEX.Spectral.Threshold.strengthens_SPC4_strict"
   ],
-  "statement": "Positive spectral measure supported on [s0,inf): G(y)/G(x) >= (x+s0)/(y+s0); for f(z)=e^{-az}/z the sup relative error on [x,y] is >= tanh(1/2[a(y-x)+log(y(x+s0)/(x(y+s0)))]); for a>=0 this is attained by one atom w*delta_{s0}, w=2/(phi(x)+phi(y)) (IsLeast, also over finite-atom measures); s0=0 recovers SPC-4 and s0>0 is strictly stronger.",
+  "statement": "Positive spectral measure supported on [s0,inf): G(y)/G(x) >= (x+s0)/(y+s0); for f(z)=e^{-az}/z the sup relative error on [x,y] is >= tanh(1/2[a(y-x)+log(y(x+s0)/(x(y+s0)))]); for a>=0 this is attained by one atom w*delta_{s0}, w=2/(phi(x)+phi(y)) (IsLeast, also over finite-atom measures); s0=0 recovers SPC-4 and s0>0 and x<y is strictly stronger.",
   "scope": "Filters candidate propagators only; says nothing about non-perturbative existence of any QFT/QG. Sharpness only for a>=0; operator-valued threshold version not done.",
   "file": "APEX/Lean/APEX/Spectral/Threshold.lean"
  },
@@ -804,7 +804,7 @@
    "APEX.YM.BlockGap.transfer_of_block_generator",
    "APEX.YM.BlockGap.eigenvalue_le_of_block_generator"
   ],
-  "statement": "Block Hamiltonian H=[[A,B*],[B,C]] with Re<Au,u> >= alpha|u|^2, Re<Cv,v> >= gamma|v|^2, |B|<=b: H >= mu I, mu=(alpha+gamma-sqrt((alpha-gamma)^2+4b^2))/2, sharp (smallest eigenvalue of [[alpha,b],[b,gamma]]); mu>0 iff alpha+gamma>0 and b^2<alpha*gamma; scalar Schur criterion (iff) and operator sufficiency; tridiagonal multiscale chains with weighted Gershgorin bounds, uniform (alpha-2b), infinite hierarchy on finitely supported families; transfer application: generator (I-T)/a with block bound mu>=Delta gives Re<T psi,psi> <= exp(-a Delta)|psi|^2 and eigenvalues <= exp(-a Delta).",
+  "statement": "Block Hamiltonian H=[[A,B*],[B,C]] with Re<Au,u> >= alpha|u|^2, Re<Cv,v> >= gamma|v|^2, |B|<=b: H >= mu I in quadratic-form sense, mu=(alpha+gamma-sqrt((alpha-gamma)^2+4b^2))/2; mu is the best constant for the scalar 2x2 model (smallest eigenvalue of [[alpha,b],[b,gamma]], attained); operator-level attainment not formalised; mu>0 iff alpha+gamma>0 and b^2<alpha*gamma; scalar Schur criterion (iff) and operator sufficiency; tridiagonal multiscale chains with weighted Gershgorin bounds, uniform (alpha-2b), infinite hierarchy on finitely supported families; transfer application: generator (I-T)/a with block bound mu>=Delta gives the one-step bound Re<T psi,psi> <= exp(-a Delta)|psi|^2 on S, and real eigenvalues of T with eigenvectors in S are <= exp(-a Delta); bounds on T^n need T symmetric (SpectralGap.transfer_bound).",
   "scope": "Uniformity of alpha,gamma,b in a and L is a HYPOTHESIS, not derived from Yang-Mills; the gap of an auxiliary stochastic generator is not the quantum Hamiltonian gap unless the generator is (I-T)/a for the OS transfer matrix. Operator Schur necessity and l^2 closure of infinite hierarchy not done.",
   "file": "APEX/Lean/APEX/YM/BlockGap.lean"
  },
@@ -849,7 +849,7 @@
    "APEX.Spectral.ThresholdMatrix.not_sharp_of_lt",
    "APEX.Spectral.ThresholdMatrix.not_sharp_example"
   ],
-  "statement": "Finite PSD matrix atoms at s_k>=s0: Loewner threshold G(y) >= ((x+s0)/(y+s0)) G(x); polarisation reduces to scalar SPC-5; Loewner sandwich (1-eps)f P <= G <= (1+eps) f P forces eps >= tanh(D/2), sharp (IsLeast) for a>=0 via one atom w P at s0; for a<0 a second bound tanh(D'/2), D'=log(f(y)/f(x)), and an explicit example (a=-2,x=1,y=2,s0=0) where tanh(D/2) is not sharp.",
+  "statement": "Finite PSD matrix atoms at s_k>=s0: Loewner threshold G(y) >= ((x+s0)/(y+s0)) G(x); polarisation reduces to scalar SPC-5; Loewner sandwich (1-eps)f P <= G <= (1+eps) f P forces eps >= tanh(D/2), sharp (IsLeast) for a>=0 via one atom w P at s0; for a<0 a second bound tanh(D'/2), D'=log(f(y)/f(x)), since D + D' = log((x+s0)/(y+s0)) <= 0, tanh(D'/2) > tanh(D/2) forces tanh(D/2) < 0, so the non-sharpness results (incl. the example a=-2,x=1,y=2,s0=0) only show that tanh(D'/2) is the better bound there; sharpness of a positive tanh(D/2) for a<0 is open.",
   "scope": "Finite atoms only; exact sharp value for a<0 open; filters propagators only.",
   "file": "APEX/Lean/APEX/Spectral/ThresholdMatrix.lean"
  },
@@ -872,7 +872,7 @@
    "APEX.Spectral.OSReconstruction.OSData.T_eigenvalue_mem",
    "APEX.Spectral.OSReconstruction.OSData.spectrum_perp_vacuum"
   ],
-  "statement": "Real vector space V, symmetric PSD bilinear form b (reflection positivity), b-symmetric S with b(F,SF)>=0: null space N is an S-invariant subspace; on H=V/N the induced T is symmetric and positive; OS Cauchy-Schwarz iteration; under orbit boundedness 0<=T<=1, |T|<=1, eigenvalues in [0,1]; transfer form b(F,S^n G)=<[F],T^n[G]>; clustering |b(F,S^nG)-b(F,Omega)b(Omega,G)|<=C e^{-Delta n} implies eigenvalues of T on Omega-perp lie in [0,e^{-Delta}].",
+  "statement": "Real vector space V, symmetric PSD bilinear form b (reflection positivity), b-symmetric S with b(F,SF)>=0: null space N is an S-invariant subspace; on H=V/N the induced T is symmetric and positive; OS Cauchy-Schwarz iteration; under orbit boundedness 0<=T<=1, |T|<=1, eigenvalues in [0,1]; transfer form b(F,S^n G)=<[F],T^n[G]>; clustering |b(F,S^nG)-b(F,Omega)b(Omega,G)|<=C e^{-Delta n} implies eigenvalues of T on Omega-perp lie in [0,e^{-Delta}]. (Omega an arbitrary vector)",
   "scope": "Real bilinear case only; no Hilbert completion; RP, orbit bound and clustering with Delta uniform in (a,L) for 4D SU(2) are NOT verified.",
   "file": "APEX/Lean/APEX/Spectral/OSReconstruction.lean"
  },
@@ -899,7 +899,7 @@
    "APEX.Unified.GKSLCoarse.no_exact_coarse_generator"
   ],
   "statement": "Two-qubit GKSL model: partial trace tr2 is a Kraus channel (CPTP, PSD-preserving); for product generators L0 = L1 (x) id + id (x) L1' (dephasing + Hamiltonian) tr2 o L0 = L1 o tr2 and tr2 e^{tL0} = e^{tL1} tr2 exactly; interaction -i[g Z(x)X,.] gives an explicit defect with |D| <= 2 sqrt2 |g| (HS); dissipativity => HS-contractive semigroups (derived, not assumed), hence |tr2 e^{tL} - e^{tL1} tr2| <= 2 sqrt2 |g| t; counter-model: for g != 0 every coarse T has defect >= 2|g| and no exact coarse generator exists.",
-  "scope": "Hilbert-Schmidt norm (not trace norm); CPTP of the semigroup not proved; constant 2 sqrt2 not shown optimal.",
+  "scope": "Hilbert-Schmidt norm (not trace norm); CPTP of the semigroup not proved; 2 sqrt2 |g| equals the exact HS norm of the defect and the infimum over all coarse T (numerical SVD, RED TEAM); Lean proves the upper bound 2 sqrt2 |g| and the lower bound 2|g| only.",
   "file": "APEX/Lean/APEX/Unified/GKSLCoarse.lean"
  },
  {
@@ -919,7 +919,7 @@
    "APEX.QG.BRST.open_example",
    "APEX.QG.BRST.H0_CE"
   ],
-  "statement": "Constraints G_a on an R-module V: Koszul/BRST Q = sum c^a G_a on Finset-indexed cochains has Q^2 = 0 iff all constraints commute (all ghost degrees); ghost-number-0 cohomology H^0 = intersection of ker G_a (physical states satisfy all constraints); Chevalley-Eilenberg: d1 o d0 = 0 iff the constraint algebra closes with constants f, d2 o d1 = 0 under closure + Jacobi + antisymmetry; open-algebra no-go: if [G_a,G_b] is not in span{G_c}, no CE differential with constant f is nilpotent (explicit example E12, E21 on R^2).",
+  "statement": "Constraints G_a on an R-module V: Koszul/BRST Q = sum c^a G_a on Finset-indexed cochains has Q^2 = 0 iff all constraints commute (all ghost degrees); ghost-number-0 cohomology H^0 = intersection of ker G_a (physical states satisfy all constraints); Chevalley-Eilenberg: d1 o d0 = 0 iff the constraint algebra closes with constants f, d2 o d1 = 0 under closure + Jacobi + antisymmetry; non-closure no-go: if [G_a,G_b] is not in span{G_c}, no CE differential with constant f is nilpotent (example E12, E21 on R^2, which closes after adjoining H); this is not an open algebra in the BV sense (structure functions).",
   "scope": "Nonabelian nilpotency only in degrees 0,1; gravity has field-dependent structure functions (needs BV/BFV); no physical inner product, positivity or unitarity; nothing constructs quantum gravity.",
   "file": "APEX/Lean/APEX/QG/BRST.lean"
  },
@@ -962,7 +962,7 @@
    "APEX.YM.ZNGauge2D.wilson_what_nonneg",
    "APEX.YM.ZNGauge2D.wilson_transfer_decay"
   ],
-  "statement": "Z_N lattice gauge theory in 1+1D, temporal-gauge transfer matrix T (product circulant kernel w/w^(0) on l^2((Z_N)^L)): characters diagonalise T with eigenvalues prod w^(k_i)/w^(0); for positive even weight |w^(k)|<w^(0) (k!=0), so |T psi| <= rho |psi| on Omega-perp with rho<1 independent of L, sharp; Gauss-law sectors invariant; open-BC physical sector = span(Omega); periodic holonomy characters; Wilson weight exp(beta cos 2pi n/N) has w^>=0 for beta>=0, hence eigenvalues in [0,rho] and Re<psi,T^n psi> <= e^{-n Delta}|psi|^2 with every hypothesis of YM/SpectralGap and YM/BlockGap discharged from the model.",
+  "statement": "Z_N lattice gauge theory in 1+1D, temporal-gauge transfer matrix T (product circulant kernel w/w^(0) on l^2((Z_N)^L)): characters diagonalise T with eigenvalues prod w^(k_i)/w^(0); for positive even weight |w^(k)|<w^(0) (k!=0), so |T psi| <= rho |psi| on Omega-perp with rho<1 independent of L, sharp; T commutes with all translations, so the gauge-invariant (zero-charge) subspace is T-invariant; charged sectors are not formalised; open BC: gauge-invariant functions of the link variables are constant (openBC_invariant_const, stated for functions on (Fin L -> Z_N)); periodic holonomy characters; Wilson weight exp(beta cos 2pi n/N) has w^>=0 for beta>=0, hence eigenvalues in [0,rho] and Re<psi,T^n psi> <= e^{-n Delta}|psi|^2 (Delta = -log rho; Delta > 0 iff rho > 0; at beta = 0, rho = 0 and log 0 = 0 gives Delta = 0, the rho^n bound remaining sharp) with every hypothesis of YM/SpectralGap and YM/BlockGap discharged from the model.",
   "scope": "2D abelian discrete group at FIXED coupling, lattice units; not 4D SU(2), not a continuum limit; T taken as the temporal-gauge kernel (partition-function bookkeeping not formalised).",
   "file": "APEX/Lean/APEX/YM/ZNGauge2D.lean"
  },
@@ -970,7 +970,7 @@
   "id": "APEX-YM-4",
   "area": "YM",
   "status": "KERNEL_PROVED",
-  "novelty": "NEW_FORMALIZATION (abstract core of hexagon v7 Thms 64-66)",
+  "novelty": "NEW_FORMALIZATION (abstract core of hexagon v7 Thms 64-66); core facts (Poincare <=> gap, spectral calculus) are classical",
   "lean": [
    "APEX.YM.AveragedPoincare.poincare_iff_gap",
    "APEX.YM.AveragedPoincare.var_heat_le",
@@ -990,7 +990,7 @@
    "APEX.YM.AveragedPoincare.meanProj_projections",
    "APEX.YM.AveragedPoincare.meanProj_poincare"
   ],
-  "statement": "Finite-dim: averaged Poincare inequality varpi Var f <= w sum_x |f-P_x f|^2 iff gap of L=sum(I-P_x) on 1-perp, variance decay e^{-2 varpi t/w}; cube chain K=|X|^{-1} sum P_x spectrum in [0,1-eps], |K^T h| <= e^{-eps T}|h|; covariance decomposition of Thm 64 and Poisson-tail bounds; decay with linear prefactor on a spanning family => transfer eigenvalues |lambda| <= e^{-m} (Prop gapdecay); constants 16 < q_n <= 625/16 and physical rate m_* = 16 varpi/(625 e^2 l) uniform in a when n a <= l.",
+  "statement": "Finite-dim: averaged Poincare inequality varpi Var f <= w sum_x |f-P_x f|^2 iff gap of L=sum(I-P_x) on 1-perp, variance decay e^{-2 varpi t/w}; cube chain K=|X|^{-1} sum P_x spectrum in [0,1-eps], |K^T h| <= e^{-eps T}|h|; covariance decomposition of Thm 64 and Poisson-tail bounds; decay with linear prefactor on a spanning family => transfer eigenvalues |lambda| <= e^{-m} (Prop gapdecay); constants 16 < q_n <= 625/16 and physical rate m_* = 16 varpi/(625 e^2 l), uniform in a when n a <= l, PROVIDED the per-step decay hypothesis holds with one varpi for all (n,a) (i.e. BP(n,varpi) with varpi independent of n -- open).",
   "scope": "Finite speed (Lemma 63), reflection positivity/OS identification and the infinite-volume/continuum limits enter as hypotheses; BP along the tuning for the Wilson measure is NOT proved (open). Gap of resampling dynamics is not the Hamiltonian gap; the passage uses RP + locality as explicit hypotheses.",
   "file": "APEX/Lean/APEX/YM/AveragedPoincare.lean"
  },

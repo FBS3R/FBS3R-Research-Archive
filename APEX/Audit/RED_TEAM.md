@@ -88,3 +88,24 @@ Blockade/WeakLimit, Collatz/{StoppingTime,Cycles}, Analysis/IntegralEnergy; clai
   SPC-4 infimum = combination of two theorems, a ≥ 0, finitely-atomic matrix measures; COS-2 `integration_constant` is global in t (excludes Big-Bang FLRW),
   Λ ≥ 0 realised by vacuum only; UNI-1 non-injectivity Fin 3 → Fin 2 is dimensional, the content is `consistent_map_kills_eigenvector`.
 * Applied: registry wording fixes; SPC-4 docstring sign fix (e^{a□}/(−□)); Python certificate added.
+
+## Frontier II round (2026-11-28): independent DISPROVER/AUDITOR
+
+Scope: YM-2 (BlockGap), YM-3 (ZNGauge2D), YM-4 (AveragedPoincare), SPC-5 (Threshold), SPC-6 (ThresholdMatrix), SPC-7 (OSReconstruction), COS-3 (Selector), UNI-2 (Duhamel), UNI-3 (GKSLCoarse), QG-1 (BRST).
+Integrity: `#print axioms` on all 177 registry-listed names → standard axioms only (`QG.BRST.H0_CE`: `[propext, Quot.sound]`). No sorry/admit/native_decide/axiom/unsafe/implemented_by/opaque. AXIOM_REPORT regenerated (633 lines, 0 non-standard).
+Independence caveat: YM-2 and YM-3 were audited by the agent that wrote them (self-audit); a second reviewer is recommended.
+
+| ID | Verdict | Caveat (wording fixed in APEX_RESULTS.json) |
+|---|---|---|
+| YM-2 | ACCEPT_WITH_CAVEAT | sharpness only for the scalar 2×2 model; transfer bound is one-step (Tⁿ needs symmetric T) |
+| YM-3 | ACCEPT_WITH_CAVEAT | only the zero-charge sector; Δ = −log ρ convention at ρ = 0; open-BC lemma stated on functions of link variables |
+| YM-4 | ACCEPT_WITH_CAVEAT | "uniform in a" requires ϖ independent of n (BP along the tuning — open); non-vacuity example is degenerate (K = P_Ω); classical core |
+| SPC-5 | ACCEPT | strictness needs x < y |
+| SPC-6 | ACCEPT_WITH_CAVEAT | **finding:** D + D′ = log((x+s₀)/(y+s₀)) ≤ 0, so the a < 0 non-sharpness only fires where tanh(D/2) < 0 (trivially unattainable); sharpness of a positive tanh(D/2) for a < 0 is open |
+| SPC-7 | ACCEPT_WITH_CAVEAT | Ω arbitrary (stronger than stated); non-vacuity instance V = ℝ², S = diag(1, e^{−Δ}) checked in scratch |
+| COS-3 | ACCEPT | `nogo_group` needs only "no common fixed point" |
+| UNI-2 | ACCEPT | classical Duhamel, honestly labelled |
+| UNI-3 | ACCEPT_WITH_CAVEAT | 2√2|g| is the exact HS norm of the defect and the infimum over all coarse T (numerical SVD); Lean proves ≤ 2√2|g| and ≥ 2|g| |
+| QG-1 | ACCEPT_WITH_CAVEAT | the E₁₂, E₂₁ example is a non-closed generating set of sl(2), not an open algebra in the BV sense |
+
+No module rejected; nothing disproved.
