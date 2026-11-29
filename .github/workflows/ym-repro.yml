@@ -191,6 +191,7 @@ jobs:
           git clone https://github.com/yang-mills-group/OpenAI-YM-20261104 ext && cd ext && git checkout c1bb5a5566b2bad9d593980d470439f815895317
           sha256sum -c SOURCES.sha256 --quiet && echo "SOURCES.sha256 OK"
       - name: Restore partial build
+        id: restore1104
         uses: actions/cache/restore@v4
         with:
           path: ext/lean/.lake/build
@@ -203,6 +204,7 @@ jobs:
         working-directory: ext/lean
         run: |
           sudo sysctl -w vm.max_map_count=262144
+          echo "restored cache: '${{ steps.restore1104.outputs.cache-matched-key }}'"; du -sh .lake/build 2>/dev/null || echo "no restored build"
           set +e
           timeout 16200 lake build > build.log 2>&1
           code=$?
