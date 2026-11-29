@@ -14,6 +14,11 @@ on:
     branches: [research/fbs3r-apex]
     paths: ['.github/workflows/ym-repro.yml']
   workflow_dispatch:
+    inputs:
+      targets:
+        description: 'Which externals to rebuild: all, 4ym, 1028, 1104 (comma-separated)'
+        default: 'all'
+        required: false
 permissions:
   contents: read
 defaults:
@@ -24,6 +29,7 @@ env:
 
 jobs:
   fourym:
+    if: contains(format(',{0},', github.event.inputs.targets || 'all'), ',all,') || contains(format(',{0},', github.event.inputs.targets || 'all'), ',4ym,')
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -64,11 +70,17 @@ jobs:
         with: {name: fourym-axioms, path: "ext/axioms-ci.txt\next/build.log"}
 
   openai1028:
+    if: contains(format(',{0},', github.event.inputs.targets || 'all'), ',all,') || contains(format(',{0},', github.event.inputs.targets || 'all'), ',1028,')
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
       - name: Free disk
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          # Extra swap: two runs lost the runner (shutdown signal) during VerifyJoint / late build steps.
+          sudo swapoff -a || true
+          sudo fallocate -l 12G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 >/dev/null && sudo swapon /swapfile2
+          free -g; df -h / | tail -1
       - name: Install elan and Go
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -153,11 +165,17 @@ jobs:
         with: {name: ym1028-verify, path: "ext/verify.txt\next/build-exit.txt\next/comparator.txt\next/build.log\ntool-hashes.txt", if-no-files-found: ignore}
 
   openai1104:
+    if: contains(format(',{0},', github.event.inputs.targets || 'all'), ',all,') || contains(format(',{0},', github.event.inputs.targets || 'all'), ',1104,')
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
       - name: Free disk
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          # Extra swap: two runs lost the runner (shutdown signal) during VerifyJoint / late build steps.
+          sudo swapoff -a || true
+          sudo fallocate -l 12G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 >/dev/null && sudo swapon /swapfile2
+          free -g; df -h / | tail -1
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
