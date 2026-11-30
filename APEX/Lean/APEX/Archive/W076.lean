@@ -28,8 +28,12 @@ crossover `x×` where the two branch contributions are equal, `p₊(x) = 1/(1+e^
   `log_action`).
 * `crossover_unique`, `two_branch_normal_form`: Thm VI.10 exactly, with
   `x× = ln(c₋/c₊)/Δ`, where the branch contributions are `c_± e^{s_± x}`.
-The paper's Thm VI.6 choice of explicit quotient coordinates (basis of `V^⊥`) is not formalised;
-`finrank_quotient` gives the dimension statement.
+* `orbit_iff`, `Φ_eq_iff`, `Φ_surjective`, `orbitEquiv`, `thm_VI_6`: the class `[ln c] ∈ ℝ^k ⧸ V`
+  is a complete invariant of the orbits on `C_S`, every class is attained, so the orbit space
+  `Quot (SameOrbit s)` is in bijection with `ℝ^k ⧸ V`, of dimension `k − 2` (Thm VI.6 exactly:
+  free action + quotient of dimension `k − 2`).
+Not formalised: the topology/smooth structure of the orbit space (only the bijection with the
+vector space `ℝ^k ⧸ V` is given) and the paper's explicit choice of quotient coordinates.
 -/
 
 namespace APEX.Archive.W076
@@ -153,5 +157,88 @@ theorem two_branch_normal_form (cm cp sm sp x : ℝ) (hm : 0 < cm) (hp : 0 < cp)
     field_simp
     simp only [Δ]; ring
 
+/-! ### Thm VI.6: the orbit space is `ℝ^k ⧸ span{1, s}` (complete invariants) -/
+
+/-- Componentwise logarithm. -/
+noncomputable def logv (c : Fin k → ℝ) : Fin k → ℝ := fun i => Real.log (c i)
+
+theorem mem_V_iff (s : Fin k → ℝ) (w : Fin k → ℝ) :
+    w ∈ V s ↔ ∃ α β : ℝ, w = α • (fun _ => (1 : ℝ)) + β • s := by
+  rw [V, Submodule.mem_span_range_iff_exists_fun ℝ]
+  constructor
+  · rintro ⟨f, hf⟩
+    refine ⟨f 0, f 1, ?_⟩
+    rw [← hf, Fin.sum_univ_two]; rfl
+  · rintro ⟨α, β, rfl⟩
+    exact ⟨![α, β], by rw [Fin.sum_univ_two]; rfl⟩
+
+/-- Two positive vectors lie in the same orbit iff their logarithms differ by an element of
+`V = span{1, s}`. -/
+theorem orbit_iff (s : Fin k → ℝ) (c c' : Fin k → ℝ) (hc : ∀ i, 0 < c i) (hc' : ∀ i, 0 < c' i) :
+    (∃ α β, act s α β c = c') ↔ logv c' - logv c ∈ V s := by
+  rw [mem_V_iff]
+  constructor
+  · rintro ⟨α, β, rfl⟩
+    refine ⟨α, β, ?_⟩
+    have := log_action s α β c hc
+    unfold logv
+    rw [this, add_sub_cancel_left]
+  · rintro ⟨α, β, h⟩
+    refine ⟨α, β, ?_⟩
+    funext i
+    have hi := congrFun h i
+    simp only [logv, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_one] at hi
+    simp only [act]
+    rw [← hi, Real.exp_sub, Real.exp_log (hc' i), Real.exp_log (hc i)]
+    field_simp [(hc i).ne']
+
+/-- Positive coefficient vectors `C_S = (ℝ_{>0})^k`. -/
+def Pos (k : ℕ) := {c : Fin k → ℝ // ∀ i, 0 < c i}
+
+/-- The orbit relation of the `ℝ²`-action. -/
+def SameOrbit (s : Fin k → ℝ) (c c' : Pos k) : Prop := ∃ α β, act s α β c.1 = c'.1
+
+/-- The invariant map `C_S → ℝ^k ⧸ V`, `c ↦ [log c]`. -/
+noncomputable def Φ (s : Fin k → ℝ) (c : Pos k) : (Fin k → ℝ) ⧸ V s :=
+  Submodule.Quotient.mk (logv c.1)
+
+/-- **Complete invariant**: `Φ c = Φ c'` iff `c` and `c'` are in the same orbit. -/
+theorem Φ_eq_iff (s : Fin k → ℝ) (c c' : Pos k) : Φ s c = Φ s c' ↔ SameOrbit s c c' := by
+  rw [Φ, Φ, Submodule.Quotient.eq', SameOrbit, orbit_iff s c.1 c'.1 c.2 c'.2, neg_add_eq_sub]
+
+theorem Φ_surjective (s : Fin k → ℝ) : Function.Surjective (Φ s) := by
+  intro q
+  obtain ⟨w, rfl⟩ := Submodule.Quotient.mk_surjective (V s) q
+  refine ⟨⟨fun i => Real.exp (w i), fun i => Real.exp_pos _⟩, ?_⟩
+  have : logv (fun i => Real.exp (w i)) = w := by
+    funext i; simp only [logv, Real.log_exp]
+  simp only [Φ]; rw [this]
+
+/-- **Thm VI.6 (orbit space).** The orbit space `C_S / ℝ²` is in bijection with the real vector
+space `ℝ^k ⧸ span{1, s}`. -/
+noncomputable def orbitEquiv (s : Fin k → ℝ) :
+    Quot (SameOrbit s) ≃ (Fin k → ℝ) ⧸ V s :=
+  Equiv.ofBijective (Quot.lift (Φ s) (fun a b h => (Φ_eq_iff s a b).2 h))
+    ⟨by
+      intro a b hab
+      induction a using Quot.ind
+      induction b using Quot.ind
+      exact Quot.sound ((Φ_eq_iff s _ _).1 hab),
+     by
+      intro q
+      obtain ⟨c, hc⟩ := Φ_surjective s q
+      exact ⟨Quot.mk _ c, hc⟩⟩
+
+/-- **Thm VI.6 (EXACT).** For `k ≥ 2` distinct weights the action is free and the orbit space is
+in bijection (via `[log c]`, a complete invariant) with a real vector space of dimension `k − 2`. -/
+theorem thm_VI_6 (s : Fin k → ℝ) (hs : Function.Injective s) (hk : 2 ≤ k) :
+    (∀ c : Fin k → ℝ, (∀ i, 0 < c i) → ∀ α β, act s α β c = c → α = 0 ∧ β = 0) ∧
+    (∀ c c' : Pos k, Φ s c = Φ s c' ↔ SameOrbit s c c') ∧
+    Nonempty (Quot (SameOrbit s) ≃ (Fin k → ℝ) ⧸ V s) ∧
+    finrank ℝ ((Fin k → ℝ) ⧸ V s) = k - 2 :=
+  ⟨fun c hc α β h => action_free s hs hk c hc α β h, Φ_eq_iff s, ⟨orbitEquiv s⟩,
+    finrank_quotient s hs hk⟩
+
 end APEX.Archive.W076
+
 

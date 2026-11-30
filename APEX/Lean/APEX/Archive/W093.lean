@@ -7,6 +7,9 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # FBS3R-W093 (2026-10-15, *Meta-Causal: The Geometry of Predictive Memory and the Limits of
@@ -30,8 +33,15 @@ Audit claim `FBS3R-W093#2` (status OPEN). Original audit text:
 * **Thm 9** (`thm9_qubit`, `thm9_classical`): `−det [f_{i+j}]_{i,j<3} = ρ² sin²θ (1+ρ²−2ρcosθ)²/8
   = ((1+ρ²−2ρcosθ)/2)·J(f) > 0`, and `det [g_{s+i+j}] = 0` for every `2×2` linear model
   `g_k = u ⬝ M^k v` (no stochasticity needed, Cayley–Hamilton).
-Not formalised: the claim "full Hankel rank of `f` is exactly 3" for the infinite matrix (we
-prove the `3×3` minor is nonzero, i.e. rank ≥ 3), and Cor. 10–11.
+* **Hankel rank exactly 3** (`f_rec`, `hankel_rank_le_three`, `hankel_rank_eq_three`): `f` obeys
+  the order-3 recurrence with characteristic polynomial `(X − 1)(X² − 2ρcosθ X + ρ²)`, so every
+  `n×n` Hankel section `[f_{i+j}]_{i,j<n}` has rank `≤ 3`, and rank exactly `3` for `n ≥ 3`
+  (`0 < ρ`, `0 < θ < π`): the infinite Hankel matrix of `f` has rank 3.
+* **Explicit obstructions** (`five_time_obstruction`, `four_time_obstruction`): no two-state
+  linear model `g_k = u ⬝ M^k v` (any real `2×2` `M`, any `u, v`) agrees with `f` at the five
+  times `k = 0,…,4`; no such model with `M` having eigenvalue `1` (e.g. stochastic) agrees at the
+  four times `k = 0,…,3`.
+Not formalised: Cor. 10–11.
 -/
 
 namespace APEX.Archive.W093
@@ -176,5 +186,145 @@ theorem thm9_qubit (ρ θ : ℝ) (hρ : 0 < ρ) (hθ : 0 < θ ∧ θ < π) :
   refine ⟨e, ?_, by rw [e]; positivity⟩
   rw [e, (thm8_qubit ρ θ hρ hθ).1]; ring
 
+/-! ### Exact Hankel rank 3 -/
+
+/-- Oscillating part `G_k = ρ^k cos(kθ)`, so that `f_k = (1 − G_k)/2`. -/
+noncomputable def G (ρ θ : ℝ) (k : ℕ) : ℝ := ρ ^ k * Real.cos (k * θ)
+
+theorem f_eq_G (ρ θ : ℝ) (k : ℕ) : f ρ θ k = (1 - G ρ θ k) / 2 := rfl
+
+theorem G_rec (ρ θ : ℝ) (k : ℕ) :
+    G ρ θ (k + 2) = 2 * ρ * Real.cos θ * G ρ θ (k + 1) - ρ ^ 2 * G ρ θ k := by
+  unfold G
+  have e1 : ((k + 2 : ℕ) : ℝ) * θ = ((k : ℝ) + 1) * θ + θ := by push_cast; ring
+  have e3 : ((k + 1 : ℕ) : ℝ) * θ = ((k : ℝ) + 1) * θ := by push_cast; ring
+  have e2 : (k : ℝ) * θ = ((k : ℝ) + 1) * θ - θ := by ring
+  rw [e1, e3, e2, Real.cos_add, Real.cos_sub]; ring
+
+/-- Order-3 recurrence, characteristic polynomial `(X − 1)(X² − 2ρ cosθ X + ρ²)`. -/
+theorem f_rec (ρ θ : ℝ) (k : ℕ) :
+    f ρ θ (k + 3) = (1 + 2 * ρ * Real.cos θ) * f ρ θ (k + 2)
+      - (2 * ρ * Real.cos θ + ρ ^ 2) * f ρ θ (k + 1) + ρ ^ 2 * f ρ θ k := by
+  have h0 := G_rec ρ θ k
+  have h1 : G ρ θ (k + 3) = 2 * ρ * Real.cos θ * G ρ θ (k + 2) - ρ ^ 2 * G ρ θ (k + 1) :=
+    G_rec ρ θ (k + 1)
+  rw [f_eq_G, f_eq_G, f_eq_G, f_eq_G]
+  linear_combination (-1 / 2 : ℝ) * h1 + (1 / 2 : ℝ) * h0
+
+/-- The `n×n` Hankel section of `f`. -/
+noncomputable def H (ρ θ : ℝ) (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
+  Matrix.of fun i j => f ρ θ ((i : ℕ) + (j : ℕ))
+
+/-- Shifted column vectors `(f_{i+m})_{i<n}`. -/
+noncomputable def colv (ρ θ : ℝ) (n m : ℕ) : Fin n → ℝ := fun i => f ρ θ ((i : ℕ) + m)
+
+theorem colv_rec (ρ θ : ℝ) (n m : ℕ) :
+    colv ρ θ n (m + 3) = (1 + 2 * ρ * Real.cos θ) • colv ρ θ n (m + 2)
+      - (2 * ρ * Real.cos θ + ρ ^ 2) • colv ρ θ n (m + 1) + ρ ^ 2 • colv ρ θ n m := by
+  funext i
+  simp only [colv, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  have := f_rec ρ θ ((i : ℕ) + m)
+  rw [show (i : ℕ) + (m + 3) = (i : ℕ) + m + 3 by omega,
+    show (i : ℕ) + (m + 2) = (i : ℕ) + m + 2 by omega,
+    show (i : ℕ) + (m + 1) = (i : ℕ) + m + 1 by omega]
+  exact this
+
+/-- The span of the first three columns. -/
+noncomputable def W3 (ρ θ : ℝ) (n : ℕ) : Submodule ℝ (Fin n → ℝ) :=
+  Submodule.span ℝ (Set.range ![colv ρ θ n 0, colv ρ θ n 1, colv ρ θ n 2])
+
+theorem colv_mem (ρ θ : ℝ) (n : ℕ) : ∀ m, colv ρ θ n m ∈ W3 ρ θ n := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    match m with
+    | 0 => exact Submodule.subset_span ⟨0, rfl⟩
+    | 1 => exact Submodule.subset_span ⟨1, rfl⟩
+    | 2 => exact Submodule.subset_span ⟨2, rfl⟩
+    | m + 3 =>
+      rw [colv_rec]
+      refine Submodule.add_mem _ (Submodule.sub_mem _ ?_ ?_) ?_
+      · exact Submodule.smul_mem _ _ (ih (m + 2) (by omega))
+      · exact Submodule.smul_mem _ _ (ih (m + 1) (by omega))
+      · exact Submodule.smul_mem _ _ (ih m (by omega))
+
+theorem H_transpose (ρ θ : ℝ) (n : ℕ) (j : Fin n) : (H ρ θ n)ᵀ j = colv ρ θ n j := by
+  funext i; simp [H, colv, Matrix.transpose_apply, Nat.add_comm]
+
+/-- Every Hankel section of `f` has rank at most `3`. -/
+theorem hankel_rank_le_three (ρ θ : ℝ) (n : ℕ) : (H ρ θ n).rank ≤ 3 := by
+  rw [Matrix.rank_eq_finrank_span_cols]
+  have hle : Submodule.span ℝ (Set.range (H ρ θ n)ᵀ) ≤ W3 ρ θ n := by
+    rw [Submodule.span_le]
+    rintro _ ⟨j, rfl⟩
+    rw [H_transpose]; exact colv_mem ρ θ n j
+  calc Module.finrank ℝ (Submodule.span ℝ (Set.range (H ρ θ n)ᵀ))
+      ≤ Module.finrank ℝ (W3 ρ θ n) := Submodule.finrank_mono hle
+    _ ≤ 3 := by
+      unfold W3
+      exact (finrank_range_le_card (R := ℝ) ![colv ρ θ n 0, colv ρ θ n 1, colv ρ θ n 2]).trans
+        (by simp)
+
+/-- For `n ≥ 3` (and `ρ > 0`, `0 < θ < π`) the rank is exactly `3`. -/
+theorem hankel_rank_eq_three (ρ θ : ℝ) (hρ : 0 < ρ) (hθ : 0 < θ ∧ θ < π) (n : ℕ) (hn : 3 ≤ n) :
+    (H ρ θ n).rank = 3 := by
+  apply le_antisymm (hankel_rank_le_three ρ θ n)
+  have hdet : (Matrix.of fun i j : Fin 3 => f ρ θ (i + j)).det ≠ 0 := by
+    have := (thm9_qubit ρ θ hρ hθ).2.2; intro h; rw [h] at this; simp at this
+  have hli : LinearIndependent ℝ ![colv ρ θ n 0, colv ρ θ n 1, colv ρ θ n 2] := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg
+    have key : (Matrix.of fun i j : Fin 3 => f ρ θ (i + j)) *ᵥ g = 0 := by
+      funext i
+      have := congrFun hg ⟨i, by omega⟩
+      simp only [Fin.sum_univ_three, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
+        Pi.zero_apply] at this
+      simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.of_apply, Pi.zero_apply]
+      fin_cases i <;>
+        simp [colv] at this ⊢ <;> linarith
+    have := Matrix.eq_zero_of_mulVec_eq_zero hdet key
+    intro i; exact congrFun this i
+  have h3 : Module.finrank ℝ (W3 ρ θ n) = 3 := by
+    rw [W3, finrank_span_eq_card hli, Fintype.card_fin]
+  have hle : W3 ρ θ n ≤ Submodule.span ℝ (Set.range (H ρ θ n)ᵀ) := by
+    rw [W3, Submodule.span_le]
+    rintro _ ⟨m, rfl⟩
+    apply Submodule.subset_span
+    refine ⟨⟨m, by omega⟩, ?_⟩
+    rw [H_transpose]
+    fin_cases m <;> rfl
+  rw [Matrix.rank_eq_finrank_span_cols, ← h3]
+  exact Submodule.finrank_mono hle
+
+/-! ### Explicit finite-time obstructions -/
+
+/-- **Five-time obstruction**: no two-state linear model reproduces `f` at `k = 0,…,4`. -/
+theorem five_time_obstruction (ρ θ : ℝ) (hρ : 0 < ρ) (hθ : 0 < θ ∧ θ < π)
+    (M : Matrix (Fin 2) (Fin 2) ℝ) (u v : Fin 2 → ℝ) : ∃ k < 5, g M u v k ≠ f ρ θ k := by
+  by_contra hc
+  push Not at hc
+  have hm : (Matrix.of fun i j : Fin 3 => g M u v (0 + i + j)) =
+      Matrix.of fun i j : Fin 3 => f ρ θ (i + j) := by
+    ext i j
+    simp only [Matrix.of_apply, zero_add]
+    exact hc _ (by omega)
+  have h1 := thm9_classical M u v 0
+  rw [hm] at h1
+  have := (thm9_qubit ρ θ hρ hθ).2.2
+  rw [h1] at this; simp at this
+
+/-- **Four-time obstruction**: no two-state model with eigenvalue `1` (e.g. a classical stochastic
+hidden Markov model) reproduces `f` at `k = 0,…,3`. -/
+theorem four_time_obstruction (ρ θ : ℝ) (hρ : 0 < ρ) (hθ : 0 < θ ∧ θ < π)
+    (M : Matrix (Fin 2) (Fin 2) ℝ) (u v : Fin 2 → ℝ) (h1 : (M - 1).det = 0) :
+    ∃ k < 4, g M u v k ≠ f ρ θ k := by
+  by_contra hc
+  push Not at hc
+  have e := thm8_classical M u v h1
+  rw [hc 0 (by norm_num), hc 1 (by norm_num), hc 2 (by norm_num), hc 3 (by norm_num)] at e
+  have := (thm8_qubit ρ θ hρ hθ).2
+  linarith
+
 end APEX.Archive.W093
+
 

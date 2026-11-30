@@ -813,9 +813,11 @@
    },
    {
     "text": "Глобальная сходимость Коллатца при редукциях A′, B′ (условно).",
-    "status": "OPEN",
-    "lean": [],
-    "ref": "гипотеза Коллатца открыта"
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W024"
+    ],
+    "ref": "APEX-ARC-W024: conditional exact; A' unsatisfiable, B' equivalent to Collatz"
    }
   ],
   "status": "DISPROVED",
@@ -1385,8 +1387,11 @@
    },
    {
     "text": "Рекурсия характеристического многочлена через дополнение Шура; резольвентное уравнение; оценки нормы.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W038b"
+    ],
+    "ref": "APEX-ARC-W038b: exact"
    }
   ],
   "status": "DISPROVED",
@@ -1747,8 +1752,11 @@
    },
    {
     "text": "При d ≥ 3 единой скалярной видимости нет.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W047b"
+    ],
+    "ref": "APEX-ARC-W047b: exact, all d>=3"
    }
   ],
   "status": "KNOWN_RESULT",
@@ -2175,8 +2183,11 @@
    },
    {
     "text": "Форсинг только по слою меняет знак при u = (c/a)² = 12/11.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W058"
+    ],
+    "ref": "APEX-ARC-W058: exact"
    }
   ],
   "status": "OPEN",
@@ -2215,11 +2226,14 @@
    },
    {
     "text": "No-go для ограниченного, бесследового и Λ-форсинга; инвариантная область Планк-барьера.",
-    "status": "OPEN",
-    "lean": []
+    "status": "DISPROVED",
+    "lean": [
+     "APEX.Archive.W059"
+    ],
+    "ref": "APEX-ARC-W059: fibre-forcing no-go refuted (constant mu>12 coercive at round configurations, explicit eternal solutions); Lambda/traceless no-go and Planck barrier proved exactly"
    }
   ],
-  "status": "OPEN",
+  "status": "DISPROVED",
   "lean": [
    "FBS3R.Checks.scalar_curv",
    "FBS3R.Checks.ric_sq",
@@ -3108,8 +3122,11 @@
    },
    {
     "text": "Полные инварианты на страте положительного носителя; нормальная форма двух ветвей.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W076"
+    ],
+    "ref": "APEX-ARC-W076: Thm VI.6 and VI.10 exact"
    },
    {
     "text": "«Выполненные» однородные нуль-тесты.",
@@ -3522,13 +3539,19 @@
   "claims": [
    {
     "text": "Смена общего лапласиана графа при фиксированных кинетических коэффициентах не выравнивает скорости полей.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W081b"
+    ],
+    "ref": "APEX-ARC-W081b: exact"
    },
    {
     "text": "Необходимое и достаточное условие общего характеристического конуса для квадратичной модели со щелью.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W081b"
+    ],
+    "ref": "APEX-ARC-W081b: exact for r>=1 (r=0 wording refuted)"
    }
   ],
   "status": "OPEN",
@@ -3574,15 +3597,11 @@
   "claims": [
    {
     "text": "Нуль-пространство q сферических карт: размерность N_{L−q}, N_j = (j+1)(j+2)(2j+3)/6.",
-    "status": "OPEN",
+    "status": "KERNEL_PROVED",
     "lean": [
-     "FBS3R.Rank.rank_count",
-     "FBS3R.Rank.sector_count",
-     "FBS3R.Rank.N_closed",
-     "APEX.Cosmology.finrank_ker_shellObs",
-     "APEX.Cosmology.shellObs_injective_iff"
+     "APEX.Archive.W083b"
     ],
-    "ref": "в Lean — ранговый счёт и радиальная модель ядра; разложение по гармоникам S³ не формализовано"
+    "ref": "APEX-ARC-W083b: exact in the sector-block model (q=L+1 wording refuted)"
    },
    {
     "text": "Спектр тонкого слоя; условная двухоболочечная реконструкция кривизны.",
@@ -3591,11 +3610,11 @@
    },
    {
     "text": "Точная локальная статистическая вырожденность.",
-    "status": "OPEN",
+    "status": "KERNEL_PROVED",
     "lean": [
-     "APEX.Cosmology.nonident_local"
+     "APEX.Archive.W083b"
     ],
-    "ref": "близкое утверждение APEX-COS-1"
+    "ref": "APEX-ARC-W083b: exact (radial functions abstracted)"
    }
   ],
   "status": "OPEN",
@@ -3622,8 +3641,11 @@
   "claims": [
    {
     "text": "Критерий конечной редукции: AW ⊂ W, Q(W,W) ⊂ W ⇔ ‖D_W‖_HS = 0.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W084b"
+    ],
+    "ref": "APEX-ARC-W084b: exact"
    },
    {
     "text": "Конечные редуцирующие подпространства не несут взрыва ограниченной энергии.",
@@ -3811,8 +3833,11 @@
   "claims": [
    {
     "text": "Для однородного голоморфного p(z₁,z₂) степени m поле F₀ = pX: curl F₀ = (m+2)F₀, div F₀ = 0, F₀·F₀ = 0 ⇒ точное решение Максвелла.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W087"
+    ],
+    "ref": "APEX-ARC-W087: exact in the frame model"
    },
    {
     "text": "Обратное в рамках анзаца fX; (m+1)-мерное хиральное подпространство внутри (m+1)(m+3)-мерного собственного пространства curl.",
@@ -3990,8 +4015,11 @@
    },
    {
     "text": "Точный несингулярный замкнутый отскок для ограниченной области констант.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W092"
+    ],
+    "ref": "APEX-ARC-W092: forward, converse and uniqueness"
    },
    {
     "text": "Устойчивость по конформным направлениям и наблюдаемость.",
@@ -4026,9 +4054,11 @@
    },
    {
     "text": "Разделение линейной, неотрицательной и квантовой памяти: Thm 6 (предсказательный ранг 2 и классическая контрмодель), Thm 8 (четырёхвременное препятствие для двух классических скрытых состояний), Thm 9 (пятивременной ганкелев сертификат).",
-    "status": "OPEN",
-    "lean": [],
-    "ref": "211 стр.; доказательства в тексте, не формализованы",
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W093"
+    ],
+    "ref": "APEX-ARC-W093: Thms 6, 8, 9 exact",
     "pass2": "added"
    }
   ],

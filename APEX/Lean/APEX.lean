@@ -76,3 +76,13 @@ import APEX.PXP.Field
 import APEX.YM.FiniteSpeed
 import APEX.Archive.W098
 import APEX.Anyon.Universality
+import APEX.Archive.W038b
+import APEX.Archive.W047b
+import APEX.Archive.W081b
+import APEX.Archive.W083b
+import APEX.Archive.W084b
+import APEX.Archive.W059
+import APEX.Archive.W024
+import APEX.Archive.W087
+import APEX.S3.Density
+import APEX.AKLT.Chain

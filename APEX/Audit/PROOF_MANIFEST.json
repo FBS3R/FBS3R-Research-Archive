@@ -1,5 +1,5 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-30",
  "lean": "4.36.0 (611c117b)",
  "mathlib": "fc4f59e5 (v4.36.0)",
  "accepted_axioms": [
@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 727,
- "registered_results": 73,
- "targets_in_registry": 607,
+ "axiom_targets": 832,
+ "registered_results": 81,
+ "targets_in_registry": 676,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -319,24 +319,6 @@
    "scope": null
   },
   {
-   "claim": "APEX-AKLT-3",
-   "area": "AKLT",
-   "status": "KERNEL_PROVED",
-   "novelty": "NEW_FORMALIZATION",
-   "lean": [
-    "APEX.AKLT.singlet_complete",
-    "APEX.AKLT.finrank_singlets",
-    "APEX.AKLT.Leakage.finrank_range_leak",
-    "APEX.AKLT.Leakage.finrank_ker_leak",
-    "APEX.AKLT.Leakage.finrank_logicalImageA",
-    "APEX.AKLT.Leakage.adjoin_eq_top",
-    "APEX.AKLT.Leakage.finrank_ker_leak_algebra",
-    "APEX.AKLT.Leakage.finrank_logicalImageB"
-   ],
-   "file": null,
-   "scope": null
-  },
-  {
    "claim": "APEX-BLK-8",
    "area": "Blockade",
    "status": "KERNEL_PROVED",
@@ -552,44 +534,6 @@
     "APEX.Analysis.norm_bound_of_local_solution",
     "APEX.Analysis.no_blowup",
     "APEX.Analysis.no_blowup_integral"
-   ],
-   "file": null,
-   "scope": null
-  },
-  {
-   "claim": "APEX-S3-3",
-   "area": "S3",
-   "status": "KERNEL_PROVED",
-   "novelty": "KNOWN_RESULT",
-   "lean": [
-    "APEX.S3.Hopf.Q.normSq_mul",
-    "APEX.S3.Hopf.Q.mul_mem_unitSphere",
-    "APEX.S3.Hopf.Q.conj_mul_of_mem",
-    "APEX.S3.Hopf.Q.instGroupUnitQ",
-    "APEX.S3.Hopf.mem_sphere_iff",
-    "APEX.S3.Hopf.isometry_lmul",
-    "APEX.S3.Hopf.isometry_rmul",
-    "APEX.S3.Hopf.lmul_mapsTo_sphere",
-    "APEX.S3.Hopf.rmul_mapsTo_sphere",
-    "APEX.S3.Hopf.toMat_mul",
-    "APEX.S3.Hopf.toMat_add",
-    "APEX.S3.Hopf.toMat_injective",
-    "APEX.S3.Hopf.det_toMat",
-    "APEX.S3.Hopf.toMat_mem_SU2",
-    "APEX.S3.Hopf.unitToSU2_injective",
-    "APEX.S3.Hopf.unitToSU2_surjective",
-    "APEX.S3.Hopf.unitEquivSU2",
-    "APEX.S3.Hopf.toC2_bijective",
-    "APEX.S3.Hopf.toC2_mem_S3c_iff",
-    "APEX.S3.Hopf.hopf_normSq",
-    "APEX.S3.Hopf.hopf_mapsTo",
-    "APEX.S3.Hopf.hopf_smul",
-    "APEX.S3.Hopf.hopf_eq_iff_exists_smul",
-    "APEX.S3.Hopf.hopf_surjOn",
-    "APEX.S3.Hopf.hopf_fibres_disjoint",
-    "APEX.S3.Hopf.hopf_fibre_eq",
-    "APEX.S3.Hopf.finrank_hopf_plane",
-    "APEX.S3.Hopf.polar_existsUnique"
    ],
    "file": null,
    "scope": null
@@ -1167,7 +1111,9 @@
    "lean": [
     "APEX.Archive.W058.KB_eq_rm",
     "APEX.Archive.W058.fibre_forcing_deriv",
-    "APEX.Archive.W058.fibre_forcing_sign"
+    "APEX.Archive.W058.fibre_forcing_sign",
+    "APEX.Archive.W058.KB_eq_sectional",
+    "APEX.Archive.W058.fibre_forcing_target"
    ],
    "file": "APEX/Lean/APEX/Archive/W058.lean",
    "scope": "Berger-sector ODE algebra only."
@@ -1182,7 +1128,12 @@
     "APEX.Archive.W076.log_action",
     "APEX.Archive.W076.finrank_quotient",
     "APEX.Archive.W076.crossover_unique",
-    "APEX.Archive.W076.two_branch_normal_form"
+    "APEX.Archive.W076.two_branch_normal_form",
+    "APEX.Archive.W076.orbit_iff",
+    "APEX.Archive.W076.Φ_eq_iff",
+    "APEX.Archive.W076.Φ_surjective",
+    "APEX.Archive.W076.orbitEquiv",
+    "APEX.Archive.W076.thm_VI_6"
    ],
    "file": "APEX/Lean/APEX/Archive/W076.lean",
    "scope": "—"
@@ -1230,7 +1181,11 @@
    "novelty": "NEW_FORMALIZATION (archive claim)",
    "lean": [
     "APEX.Archive.W092.hopf_triad_bounce",
-    "APEX.Archive.W092.hopf_triad_bounce_eta"
+    "APEX.Archive.W092.hopf_triad_bounce_eta",
+    "APEX.Archive.W092.hopf_triad_bounce_target",
+    "APEX.Archive.W092.ode_zero",
+    "APEX.Archive.W092.energy_conserved",
+    "APEX.Archive.W092.bounce_converse_unique"
    ],
    "file": "APEX/Lean/APEX/Archive/W092.lean",
    "scope": "Converse of Prop. 1 not formalised."
@@ -1248,7 +1203,12 @@
     "APEX.Archive.W093.thm8_classical",
     "APEX.Archive.W093.stochastic_has_eigenvalue_one",
     "APEX.Archive.W093.thm9_qubit",
-    "APEX.Archive.W093.thm9_classical"
+    "APEX.Archive.W093.thm9_classical",
+    "APEX.Archive.W093.f_rec",
+    "APEX.Archive.W093.hankel_rank_le_three",
+    "APEX.Archive.W093.hankel_rank_eq_three",
+    "APEX.Archive.W093.five_time_obstruction",
+    "APEX.Archive.W093.four_time_obstruction"
    ],
    "file": "APEX/Lean/APEX/Archive/W093.lean",
    "scope": "Exact infinite Hankel rank 3 and Cor. 10-11 not done."
@@ -1345,6 +1305,195 @@
    ],
    "file": "APEX/Lean/APEX/Anyon/Universality.lean",
    "scope": "Infinitude only. Density in SU(2) (FLW universality) is NOT proved: needs the classification of closed subgroups of SU(2)/SO(3), absent in Mathlib. Stated for the 2x2 matrices of Anyon/Fibonacci.lean, not a formal B3 object."
+  },
+  {
+   "claim": "APEX-ARC-W038b",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W038b.schur_general",
+    "APEX.Archive.W038b.charpoly_recursion",
+    "APEX.Archive.W038b.charpoly_next",
+    "APEX.Archive.W038b.charpoly_recursion_rat",
+    "APEX.Archive.W038b.charpoly_recursion_resolvent",
+    "APEX.Archive.W038b.zero_mode_multiplicity",
+    "APEX.Archive.W038b.resolvent_equation",
+    "APEX.Archive.W038b.norm_nextM_le",
+    "APEX.Archive.W038b.card_T",
+    "APEX.Archive.W038b.hier_charpoly",
+    "APEX.Archive.W038b.hier_zero_mode",
+    "APEX.Archive.W038b.hier_norm_step",
+    "APEX.Archive.W038b.hier_norm_bigO"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W038b.lean",
+   "scope": "Equality ||B_n|| = sqrt(F_n F_{n-1}) not proved (only the upper bound used)."
+  },
+  {
+   "claim": "APEX-ARC-W047b",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W047b.cycle_invariant",
+    "APEX.Archive.W047b.no_scalar_visibility",
+    "APEX.Archive.W047b.no_scalar_visibility_ge3",
+    "APEX.Archive.W047b.visibility_d2"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W047b.lean",
+   "scope": "-"
+  },
+  {
+   "claim": "APEX-ARC-W081b",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W081b.speed_ratio_target",
+    "APEX.Archive.W081b.no_network_equalizes",
+    "APEX.Archive.W081b.det_cone_eq",
+    "APEX.Archive.W081b.common_cone_iff_eig",
+    "APEX.Archive.W081b.common_cone_target_false_r0"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W081b.lean",
+   "scope": "-"
+  },
+  {
+   "claim": "APEX-ARC-W083b",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W083b.mem_ker_blockObs",
+    "APEX.Archive.W083b.finrank_ker_sphericalMaps",
+    "APEX.Archive.W083b.finrank_ker_sphericalMaps_le",
+    "APEX.Archive.W083b.N_eq_sum_sq",
+    "APEX.Archive.W083b.finrank_field",
+    "APEX.Archive.W083b.finrank_range_blockObs",
+    "APEX.Archive.W083b.target_false_at_succ",
+    "APEX.Archive.W083b.profiled_fisher_zero",
+    "APEX.Archive.W083b.profiled_fisher_zero_posDef",
+    "APEX.Archive.W083b.profiled_fisher_zero_triangular"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W083b.lean",
+   "scope": "Radial Gegenbauer functions abstracted (upper triangular, positive diagonal); identification with harmonic analysis on S^3 not formalised; Gaussian determined by covariance used as model."
+  },
+  {
+   "claim": "APEX-ARC-W084b",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W084b.span_onb",
+    "APEX.Archive.W084b.finite_reduction_iff_onb",
+    "APEX.Archive.W084b.finite_reduction_iff_HS"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W084b.lean",
+   "scope": "-"
+  },
+  {
+   "claim": "APEX-ARC-W059",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W059.hasDerivAt_KB",
+    "APEX.Archive.W059.conformal_contribution",
+    "APEX.Archive.W059.traceless_contribution",
+    "APEX.Archive.W059.traceless_contribution_round",
+    "APEX.Archive.W059.fibre_contribution",
+    "APEX.Archive.W059.round_reaction",
+    "APEX.Archive.W059.not_coercive_round_quadratic",
+    "APEX.Archive.W059.fibre_coercive_at_round",
+    "APEX.Archive.W059.fibre_eternal_solution",
+    "APEX.Archive.W059.barrier_scalar",
+    "APEX.Archive.W059.KB_le_planck",
+    "APEX.Archive.W059.planck_barrier_invariant",
+    "APEX.Archive.W059.reflected_drift_barrier"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W059.lean",
+   "scope": "Existence of solutions of the projected ODE and the PDE/transfer part not formalised."
+  },
+  {
+   "claim": "APEX-ARC-W024",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W024.superstep_drift",
+    "APEX.Archive.W024.cumulative_drift_ge",
+    "APEX.Archive.W024.cumulative_halvings_le",
+    "APEX.Archive.W024.collatz_iff_oddOrbits",
+    "APEX.Archive.W024.reductionB_implies_collatz",
+    "APEX.Archive.W024.reductionB_iff_collatz",
+    "APEX.Archive.W024.descent_reaches_one",
+    "APEX.Archive.W024.reductionA_implies_collatz",
+    "APEX.Archive.W024.reductionA_vacuous",
+    "APEX.Archive.W024.reductionA_literal_false"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W024.lean",
+   "scope": "B' in Cesaro form, not with weak-* limit measures on Z_2."
+  },
+  {
+   "claim": "APEX-ARC-W087",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W087.bracket_12",
+    "APEX.Archive.W087.bracket_23",
+    "APEX.Archive.W087.bracket_31",
+    "APEX.Archive.W087.frame_tangent",
+    "APEX.Archive.W087.holomorphic_beltrami",
+    "APEX.Archive.W087.holomorphic_maxwell",
+    "APEX.S3.holomorphic_beltrami"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W087.lean",
+   "scope": "Identification of the frame calculus with the Riemannian curl/div of the round metric not formalised."
+  },
+  {
+   "claim": "APEX-S3-3",
+   "area": "S3",
+   "status": "KERNEL_PROVED",
+   "novelty": "standard (Stone-Weierstrass) formalized",
+   "lean": [
+    "APEX.S3.Density.res_range_le_Harm",
+    "APEX.S3.Density.eq_zero_of_res",
+    "APEX.S3.Density.res_injOn_HH",
+    "APEX.S3.Density.finrank_harm",
+    "APEX.S3.Density.Harm_dense",
+    "APEX.S3.Density.Harm_dense_Lp",
+    "APEX.S3.Density.Harm_dense_L2"
+   ],
+   "file": "APEX/Lean/APEX/S3/Density.lean",
+   "scope": "L^2 orthogonality of different degrees not proved (no surface measure in this Mathlib build)."
+  },
+  {
+   "claim": "APEX-AKLT-3",
+   "area": "AKLT",
+   "status": "KERNEL_PROVED",
+   "novelty": "standard facts formalized",
+   "lean": [
+    "APEX.AKLT.Chain.comm_Tp_Tm",
+    "APEX.AKLT.Chain.casimir",
+    "APEX.AKLT.Chain.SS_minpoly",
+    "APEX.AKLT.Chain.M6_sq",
+    "APEX.AKLT.Chain.M6_symm",
+    "APEX.AKLT.Chain.SS_M6",
+    "APEX.AKLT.Chain.trace_M6",
+    "APEX.AKLT.Chain.local_kernel",
+    "APEX.AKLT.Chain.bond_symm",
+    "APEX.AKLT.Chain.bond_idem",
+    "APEX.AKLT.Chain.energy_eq",
+    "APEX.AKLT.Chain.energy_nonneg",
+    "APEX.AKLT.Chain.H_eq_zero_iff",
+    "APEX.AKLT.Chain.bond_mps",
+    "APEX.AKLT.Chain.H_mps",
+    "APEX.AKLT.Chain.mps_injective",
+    "APEX.AKLT.Chain.four_le_finrank_ground"
+   ],
+   "file": "APEX/Lean/APEX/AKLT/Chain.lean",
+   "scope": "Ground space dimension exactly 4 and the spectral gap not proved."
   }
  ]
 }

@@ -62,7 +62,7 @@
  {
   "id": "S3-sphere",
   "statement": "-Delta_S3 Y_n = n(n+2) Y_n analytically",
-  "status": "PARTIAL (algebraic identity proved)",
+  "status": "PARTIAL: harmonics dense in C(S^3) and L^p (APEX-S3-3), dim (n+1)^2; holomorphic Beltrami/Maxwell fields (APEX-ARC-W087, frame model); L^2 orthogonality and Riemannian identification OPEN",
   "next": "polar decomposition of the Laplacian"
  },
  {
@@ -94,5 +94,11 @@
   "statement": "Fibonacci anyon braid image is dense in SU(2) (Freedman-Larsen-Wang)",
   "status": "PARTIAL: infinitude of linear and projective image kernel-checked (APEX-ANY-3); density OPEN in Lean",
   "next": "closed-subgroup classification of SU(2)/SO(3)"
+ },
+ {
+  "id": "AKLT-gap",
+  "statement": "spin-1 AKLT chain: ground space exactly 4-dimensional and uniform spectral gap",
+  "status": "PARTIAL: frustration-free, MPS ground states, dim >= 4 (APEX-AKLT-3)",
+  "next": "intersection property of bond kernels; Knabe/martingale gap bound"
  }
 ]

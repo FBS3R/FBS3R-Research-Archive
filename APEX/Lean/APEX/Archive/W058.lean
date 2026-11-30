@@ -26,6 +26,10 @@ Fibre-restoring forcing `h_fib = μ σ₃⊗σ₃`: `ẋ|fib = 0`, `ż|fib = μ`
   `d/dτ K_B = μ · 8 (11u − 12)/x³` (eq. 53), `u = z/x`.
 * `fibre_forcing_sign`: for `μ > 0`, `x > 0`: this derivative is `< 0 ↔ u < 12/11`, `= 0 ↔
   u = 12/11`, `> 0 ↔ u > 12/11`.
+* `KB_eq_sectional`: (35) also equals `4(K₁₂² + K₁₃² + K₂₃²)` from the paper's sectional curvatures.
+* `fibre_forcing_target`: the audit's lean target verbatim (derivative along `(x, z + μτ)` at
+  `τ = 0`, and the sign criterion `< 0 ↔ u < 12/11` for `μ > 0`).
+Status: the claim `FBS3R-W058#2` is proved exactly.
 -/
 
 namespace APEX.Archive.W058
@@ -92,5 +96,26 @@ theorem fibre_forcing_sign (x z μ : ℝ) (hx : 0 < x) (hμ : 0 < μ) :
       · linarith
     · intro h; left; exact ⟨mul_pos hc (by linarith), hx3⟩
 
+/-- Third independent check of (35): `|Rm|² = 4(K₁₂² + K₁₃² + K₂₃²)` with the sectional curvatures
+`K₁₂ = (4x − 3z)/x²`, `K₁₃ = K₂₃ = z/x²` of the paper (Appendix). -/
+theorem KB_eq_sectional (x z : ℝ) (hx : x ≠ 0) :
+    4 * (((4 * x - 3 * z) / x ^ 2) ^ 2 + (z / x ^ 2) ^ 2 + (z / x ^ 2) ^ 2) = KB x z := by
+  unfold KB; field_simp; ring
+
+/-- **Audit lean target of `FBS3R-W058#2`** (exact form): fibre-only forcing from `(x, z)`,
+i.e. the curve `τ ↦ (x, z + μτ)`, has `d/dτ K_B|_{τ=0} = μ·8(11u − 12)/x³`, and for `μ > 0`
+this is negative iff `u = z/x < 12/11` (sign change exactly at `u = 12/11`). -/
+theorem fibre_forcing_target (x z μ : ℝ) (hx : 0 < x) :
+    HasDerivAt (fun t => KB x (z + μ * t)) (μ * 8 * (11 * (z / x) - 12) / x ^ 3) 0 ∧
+    (0 < μ → (μ * 8 * (11 * (z / x) - 12) / x ^ 3 < 0 ↔ z / x < 12 / 11)) := by
+  refine ⟨?_, fun hμ => (fibre_forcing_sign x z μ hx hμ).1⟩
+  have hZ : HasDerivAt (fun t : ℝ => z + μ * t) μ 0 := by
+    have h := ((hasDerivAt_id (0 : ℝ)).const_mul μ).const_add z
+    rw [mul_one] at h; exact h
+  have := fibre_forcing_deriv (fun _ => x) (fun t => z + μ * t) μ 0 hx.ne'
+    (hasDerivAt_const 0 x) hZ
+  simpa using this
+
 end APEX.Archive.W058
+
 

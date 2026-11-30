@@ -4,15 +4,15 @@
  "status_vocabulary": {
   "HEURISTIC/PHYSICAL_MODEL": 80,
   "KNOWN_RESULT": 52,
-  "OPEN": 61,
-  "DISPROVED": 10,
+  "OPEN": 47,
+  "DISPROVED": 11,
   "NUMERICAL_EVIDENCE": 14,
-  "KERNEL_PROVED": 96
+  "KERNEL_PROVED": 109
  },
  "counts": {
-  "open": 61,
-  "closed_since_pass2": 2,
-  "refuted_DISPROVED": 10
+  "open": 47,
+  "closed_since_pass2": 16,
+  "refuted_DISPROVED": 11
  },
  "class_legend": {
   "A": "provable now in Lean with Mathlib-level tools",
@@ -151,35 +151,6 @@
    "proved_now": false
   },
   {
-   "claim_id": "FBS3R-W024#4",
-   "work_id": "FBS3R-W024",
-   "work_title": "Zeckendorf–φ Bounds for the Collatz Map",
-   "work_file": "All Preprints/2025_09_28_Zeckendorf_φ_Bounds_for_the_Collatz_Map_Strict_Local_Theory_Two_Sufficient_Reductions_and_No_Go_Results/2025_09_28_Zeckendorf_φ_Bounds_for_the_Collatz_Map_Strict_Local_Theory_Two_Sufficient_Reductions_and_No_Go_Results.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Глобальная сходимость Коллатца при редукциях A′, B′ (условно).",
-   "audit_ref": "гипотеза Коллатца открыта",
-   "statement": "Collatz global convergence follows from either sufficient reduction A' or B' (conditional implication).",
-   "classification": "A",
-   "a_subtarget": "Corrected B' (integrand 3 - nu2) and the vacuity of A' are class A; the Collatz conjecture itself is C.",
-   "next_step": "The implication is formalizable, but its B' half relies on inequality (2) and on Prop. 2 (refuted, A1). Re-prove B' with the correct integrand (3 - nu2), which is Prop. 1/B3, as the paper's own Remark 2 already does. Note also that APEX-COL-1 (no_bounded_height_correction) makes the conclusion of Theorem 4 (A') unsatisfiable when it is required for all odd n > 1, so A' is an empty reduction. The unconditional Collatz conjecture is C.",
-   "lean_target": "theorem APEX.Collatz.cumulative_halvings_le (o : ℕ → ℕ) (ho : ∀ j, o (j+1) = syracuse (o j)) (hodd : ∀ j, Odd (o j)) (J : ℕ) : (∑ j in Finset.range J, (padicValNat 2 (3 * o j + 1) : ℤ)) ≤ 3 * J + fibHeight (o 0)  -- corrected core of Thm 1/Thm 5; plus APEX.Collatz.reductionA_vacuous from no_bounded_height_correction",
-   "depends_on_apex": [
-    "APEX-COL-1",
-    "APEX-COL-2",
-    "APEX-COL-3",
-    "APEX-COL-4"
-   ],
-   "depends_on_fbs3r_lean": [
-    "A1",
-    "B1",
-    "B2",
-    "B3"
-   ],
-   "priority": 2,
-   "proposed_status": "UNSUPPORTED_AFTER_REFUTATION (B' part); A' vacuous by APEX-COL-1",
-   "proved_now": false
-  },
-  {
    "claim_id": "FBS3R-W034#6",
    "work_id": "FBS3R-W034",
    "work_title": "Compact Simply-Connected Cosmology and the Geometric Origin of Quantum Nonlocality: Bell Inequality Violations from S³ Topology and Fibonacci Geodesic Stratification",
@@ -247,27 +218,6 @@
    "proved_now": false
   },
   {
-   "claim_id": "FBS3R-W038#2",
-   "work_id": "FBS3R-W038",
-   "work_title": "Hierarchical Bethe-Type States on Fibonacci Graphs over S³",
-   "work_file": "All Preprints/2026_04_21_Hierarchical_Bethe_Type_States_on_Fibonacci_Graphs_over_S3/2026_04_21_Hierarchical_Bethe_Type_States_on_Fibonacci_Graphs_over_S3.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Рекурсия характеристического многочлена через дополнение Шура; резольвентное уравнение; оценки нормы.",
-   "audit_ref": null,
-   "statement": "Thm 2/3: Schur-complement recursion of the characteristic polynomial chi_{n+1}(l) = l^{F_{n-1}-1}[l chi_n(l) - F_{n-1} q_n(l)] (maximally coupled B_n = 1 1^T); resolvent equation; norm bounds.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Matrix.det_fromBlocks_zero₂₂ / det_fromBlocks₁₁ (Schur) plus the matrix determinant lemma (Matrix.det_add_col_mul_row) give Thm 2/3 directly. The norm bounds need the paper's exact statement. This claim does not depend on the refuted Binet formula: it only uses the block sizes F_n and F_{n-1}.",
-   "lean_target": "theorem APEX.Bethe.charpoly_recursion (A : Matrix (Fin p) (Fin p) ℚ) (q : ℕ) (hq : 1 ≤ q) (λ : ℚ) : (λ • 1 - Matrix.fromBlocks A (allOnes p q) (allOnes q p) 0).det = λ^(q-1) * (λ * (λ • 1 - A).det - q * (dotProduct 1 ((λ • 1 - A).adjugate.mulVec 1)))",
-   "depends_on_apex": [],
-   "depends_on_fbs3r_lean": [
-    "B36"
-   ],
-   "priority": 1,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
    "claim_id": "FBS3R-W046#2",
    "work_id": "FBS3R-W046",
    "work_title": "Planck-Boundary Geometry of Compact S³ Cosmology",
@@ -286,29 +236,6 @@
     "B46"
    ],
    "priority": 3,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W047#3",
-   "work_id": "FBS3R-W047",
-   "work_title": "Computable Multibranch Transfer Kernels for Endpoint Quantum Usefulness",
-   "work_file": "All Preprints/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness.pdf",
-   "audit_status": "OPEN",
-   "text_original": "При d ≥ 3 единой скалярной видимости нет.",
-   "audit_ref": null,
-   "statement": "Prop. 12: for d >= 3 no single scalar visibility exists: pair magnitudes |K_ij| and diagonals K_ii do not determine the branch kernel up to diagonal-unitary gauge (cycle phases remain).",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Explicit 3x3 family K(Phi) = eta Q(Phi). The gauge-invariant cycle product K_01 K_12 K_20 = eta^3 q^3 e^{i Phi} distinguishes Phi, while all moduli coincide.",
-   "lean_target": "theorem APEX.Transfer.no_scalar_visibility_d3 : ∃ K K' : Matrix (Fin 3) (Fin 3) ℂ, K.IsHermitian ∧ K'.IsHermitian ∧ (∀ i j, ‖K i j‖ = ‖K' i j‖) ∧ ¬ ∃ d : Fin 3 → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∀ i j, K' i j = d i * K i j * star (d j)",
-   "depends_on_apex": [
-    "APEX-TRN-1"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B65"
-   ],
-   "priority": 1,
    "proposed_status": "OPEN (unchanged)",
    "proved_now": false
   },
@@ -444,54 +371,6 @@
    "proved_now": false
   },
   {
-   "claim_id": "FBS3R-W058#2",
-   "work_id": "FBS3R-W058",
-   "work_title": "Expanding Hopf-Lifted Ricci-Type Flows and Planck-Boundary Curvature Control in Compact S³ Sectors",
-   "work_file": "All Preprints/2026_06_26_Expanding_Hopf_Lifted_Ricci_Type_Flows_and_Planck_Boundary_Curvature_Control_in_Compact_S3_Sectors/2026_06_26_Expanding_Hopf_Lifted_Ricci_Type_Flows_and_Planck_Boundary_Curvature_Control_in_Compact_S3_Sectors.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Форсинг только по слою меняет знак при u = (c/a)² = 12/11.",
-   "audit_ref": null,
-   "statement": "Fibre-only forcing mu sigma3 (x) sigma3 changes sign at u = (c/a)^2 = 12/11: dK_B/dtau|_fib = mu * 8(11u-12)/x^3.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Differentiate the Berger |Rm|^2 formula (B37 rm_sq) along x' = 0, z' = mu and factor the result. First check that B37's K_B matches the paper's eq. (35).",
-   "lean_target": "theorem APEX.Ricci.fibre_forcing_sign (x z μ : ℝ) (hx : 0 < x) (hz : 0 < z) : HasDerivAt (fun t => K_B x (z + μ*t)) (μ * 8 * (11*(z/x) - 12) / x^3) 0 ∧ (0 < μ → (μ * 8 * (11*(z/x) - 12) / x^3 < 0 ↔ z/x < 12/11))",
-   "depends_on_apex": [],
-   "depends_on_fbs3r_lean": [
-    "B37",
-    "B38"
-   ],
-   "priority": 1,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W059#2",
-   "work_id": "FBS3R-W059",
-   "work_title": "Hopf-Lifted Ricci-Type Flow on S³: A No-Go for Bounded and Engineered Forcing, and a Planck-Barrier Invariant Region",
-   "work_file": "All Preprints/2026_07_02_Hopf_Lifted_Ricci_Type_Flow_on_S3_A_No_Go_for_Bounded_and_Engineered_Forcing_and_a_Planck_Barrier_Invariant_Region/2026_07_02_Hopf_Lifted_Ricci_Type_Flow_on_S3_A_No_Go_for_Bounded_and_Engineered_Forcing_and_a_Planck_Barrier_Invariant_Region.pdf",
-   "audit_status": "OPEN",
-   "text_original": "No-go для ограниченного, бесследового и Λ-форсинга; инвариантная область Планк-барьера.",
-   "audit_ref": null,
-   "statement": "No-go for bounded, traceless and Lambda-forcing in the Hopf-lifted (Berger) flow; invariant region for the Planck barrier.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Within the homogeneous Berger ODE system (B37/B38): (i) for bounded forcing, a blow-up comparison for K_B; (ii) the traceless forcing vanishes at u = 1; (iii) Lambda-forcing gives dK/dtau = -4 Lambda K, i.e. order |Rm|^2; (iv) an invariant region {K <= K_P} by a barrier/sign argument (B48 barrier_sign).",
-   "lean_target": "theorem APEX.Ricci.planck_barrier_invariant (sol : ℝ → ℝ × ℝ) (hsol : ∀ t, HasDerivAt sol (bergerField F (sol t)) t) (h0 : K_B (sol 0) < K_P) (hbar : barrier condition of B48) : ∀ t ≥ 0, K_B (sol t) < K_P",
-   "depends_on_apex": [
-    "APEX-NS-2"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B37",
-    "B38",
-    "B47",
-    "B48"
-   ],
-   "priority": 2,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
    "claim_id": "FBS3R-W061#3",
    "work_id": "FBS3R-W061",
    "work_title": "Suspension of Spheres and the Minimal Role of S³ in Spin, Hopf Geometry, and Irreversible Hierarchy",
@@ -557,30 +436,6 @@
     "B53"
    ],
    "priority": 2,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W076#2",
-   "work_id": "FBS3R-W076",
-   "work_title": "Finite Dilation Algebra of Round Euclidean B⁴/S³ Valuation Profiles: Exact Invariants and Executed Homogeneous Null Tests",
-   "work_file": "All Preprints/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_and_Executed_Homogeneous_Null_Tests/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_and_Executed_Homogeneous_Null_Tests.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Полные инварианты на страте положительного носителя; нормальная форма двух ветвей.",
-   "audit_ref": null,
-   "statement": "Thm VI.6: R^2 acts freely on positive coefficient vectors by (a,b).c_i = e^{a+b s_i} c_i, quotient of dimension k-2; Thm VI.10: universal logistic/tanh two-branch normal form.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "In log coordinates the action is translation by span{1, s}, which is 2-dimensional for k >= 2 with distinct s_i, so the action is free and finrank of the quotient is k-2. Thm VI.10 is an elementary identity: p+(x) = 1/(1+e^{-Delta(x-x_x)}), kappa1 = s_bar + (Delta/2) tanh(Delta(x-x_x)/2).",
-   "lean_target": "theorem APEX.Valuation.two_branch_normal_form (c₋ c₊ s₋ s₊ x : ℝ) (hc : 0 < c₋ ∧ 0 < c₊) (hs : s₋ < s₊) : let Δ := s₊ - s₋; let xx := Real.log (c₋/c₊) / Δ; c₊*exp(s₊*x)/(c₋*exp(s₋*x)+c₊*exp(s₊*x)) = 1/(1+exp(-Δ*(x-xx))) ∧ (s₋*c₋*exp(s₋*x)+s₊*c₊*exp(s₊*x))/(c₋*exp(s₋*x)+c₊*exp(s₊*x)) = (s₋+s₊)/2 + Δ/2 * tanh(Δ*(x-xx)/2)   -- plus APEX.Valuation.finrank_quotient_eq (k-2)",
-   "depends_on_apex": [
-    "APEX-SPC-3"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B41",
-    "B51"
-   ],
-   "priority": 1,
    "proposed_status": "OPEN (unchanged)",
    "proved_now": false
   },
@@ -670,44 +525,6 @@
    "proved_now": false
   },
   {
-   "claim_id": "FBS3R-W081#0",
-   "work_id": "FBS3R-W081",
-   "work_title": "Pregeometric Relational Dynamics and Universal Causal Structure",
-   "work_file": "All Preprints/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Смена общего лапласиана графа при фиксированных кинетических коэффициентах не выравнивает скорости полей.",
-   "audit_ref": null,
-   "statement": "Prop. 3: for phi_a'' + alpha_a L(W) phi_a = 0, every nonzero eigenmode has omega_1^2/omega_2^2 = alpha_1/alpha_2; changing W at fixed distinct alpha_a cannot equalize speeds.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Immediate eigenvector computation: L z = nu z with nu != 0 gives omega_a^2 = alpha_a nu.",
-   "lean_target": "theorem APEX.Relational.speed_ratio_indep (L : Matrix n n ℝ) (z : n → ℝ) (ν α₁ α₂ : ℝ) (hz : L.mulVec z = ν • z) (hν : ν ≠ 0) (ha : 0 < α₁ ∧ 0 < α₂) : (α₁ * ν) / (α₂ * ν) = α₁ / α₂ ∧ (α₁ ≠ α₂ → α₁ * ν ≠ α₂ * ν)",
-   "depends_on_apex": [],
-   "depends_on_fbs3r_lean": [],
-   "priority": 1,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W081#1",
-   "work_id": "FBS3R-W081",
-   "work_title": "Pregeometric Relational Dynamics and Universal Causal Structure",
-   "work_file": "All Preprints/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Необходимое и достаточное условие общего характеристического конуса для квадратичной модели со щелью.",
-   "audit_ref": null,
-   "statement": "Thm 4: all r massless branches share one characteristic cone iff the kinetic matrix D00 = v^2 I_r for some v^2 > 0.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Spectral theorem for real symmetric matrices (Matrix.IsHermitian.spectral_theorem). det(-w^2 I + t D) = prod(-w^2 + t d_j), so the cones coincide iff all d_j are equal iff D = v^2 I.",
-   "lean_target": "theorem APEX.Relational.common_cone_iff (D : Matrix (Fin r) (Fin r) ℝ) (hD : D.PosDef) : (∀ t > 0, ∀ ω : ℝ, (-(ω^2) • 1 + t • D).det = 0 ↔ ∀ j, ω^2 = t * eig D j) ↔ ∃ v2 > 0, D = v2 • 1   -- or equivalently: Set.range (eig D) is a singleton ↔ D = v2 • 1",
-   "depends_on_apex": [],
-   "depends_on_fbs3r_lean": [],
-   "priority": 1,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
    "claim_id": "FBS3R-W082#0",
    "work_id": "FBS3R-W082",
    "work_title": "Pregeometric Relational Dynamics and Universal Causal Structure: Spectral Constraints, Response Limits, Universal Null Calibration, and Functional Consistency of Light",
@@ -723,31 +540,6 @@
    "depends_on_apex": [],
    "depends_on_fbs3r_lean": [],
    "priority": 3,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W083#0",
-   "work_id": "FBS3R-W083",
-   "work_title": "Field Reconstruction and Curvature Identifiability from Spherical Maps in a Closed Spatial Geometry",
-   "work_file": "All Preprints/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Нуль-пространство q сферических карт: размерность N_{L−q}, N_j = (j+1)(j+2)(2j+3)/6.",
-   "audit_ref": "в Lean — ранговый счёт и радиальная модель ядра; разложение по гармоникам S³ не формализовано",
-   "statement": "Null space of q spherical maps has dimension N_{L-q}, N_j = (j+1)(j+2)(2j+3)/6.",
-   "classification": "A",
-   "a_subtarget": "Block-model statement is A; the S^3 harmonic identification is B.",
-   "next_step": "In the sector-block model (one COS-1 shell-observation block of degree d = L - l for each (l,m), l <= L) combine finrank_ker_shellObs with Rank.rank_count/N_closed. Identifying that block model with harmonic analysis on S^3 (Gegenbauer radial factors) is B and must be stated as an explicit hypothesis.",
-   "lean_target": "theorem APEX.Cosmology.finrank_ker_sphericalMaps (L q : ℕ) (hq : q ≤ L + 1) (χ : Fin q → ℝ) (hχ : χ injective, in (0,π)) : Module.finrank ℝ (LinearMap.ker (blockObs L q χ)) = N (L - q)",
-   "depends_on_apex": [
-    "APEX-COS-1",
-    "APEX-S3-1",
-    "APEX-S3-2"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B69"
-   ],
-   "priority": 1,
    "proposed_status": "OPEN (unchanged)",
    "proved_now": false
   },
@@ -770,51 +562,6 @@
    ],
    "depends_on_fbs3r_lean": [],
    "priority": 2,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W083#2",
-   "work_id": "FBS3R-W083",
-   "work_title": "Field Reconstruction and Curvature Identifiability from Spherical Maps in a Closed Spatial Geometry",
-   "work_file": "All Preprints/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Точная локальная статистическая вырожденность.",
-   "audit_ref": "близкое утверждение APEX-COS-1",
-   "statement": "Thm 6: exact local statistical degeneracy: P(chi) = M(chi)^{-1} M(chi0) P(0) > 0 near chi0 leaves the Gaussian sky unchanged; profiled Fisher information for chi is zero.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Specialize APEX.Cosmology.nonident_local to the upper-triangular M with diagonal a_ll^2 sin^{2l} chi > 0 on (0, pi), so det != 0 and M^{-1} is continuous. Then add the linear-algebra lemma: if the chi-score lies in the span of the nuisance scores, the profiled Fisher information (a Schur complement) is 0.",
-   "lean_target": "theorem APEX.Cosmology.profiled_fisher_zero (I : Matrix (Fin (k+1)) (Fin (k+1)) ℝ) (hI : I = Jᵀ * W * J) (hspan : J.col 0 ∈ Submodule.span ℝ (Set.range fun i : Fin k => J.col i.succ)) : schurComplement I 0 = 0   -- with nonident_local applied to the triangular M",
-   "depends_on_apex": [
-    "APEX-COS-1"
-   ],
-   "depends_on_fbs3r_lean": [],
-   "priority": 1,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W084#0",
-   "work_id": "FBS3R-W084",
-   "work_title": "Finite-Dimensional Spectral Closure and a Relative Forced Singular Branch for Navier–Stokes on the Round Three-Sphere",
-   "work_file": "All Preprints/2026_09_20_Finite_Dimensional_Spectral_Closure_and_a_Relative_Forced_Singular_Branch_for_Navier_Stokes_on_the_Round_Three_Sphere/2026_09_20_Finite_Dimensional_Spectral_Closure_and_a_Relative_Forced_Singular_Branch_for_Navier_Stokes_on_the_Round_Three_Sphere.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Критерий конечной редукции: AW ⊂ W, Q(W,W) ⊂ W ⇔ ‖D_W‖_HS = 0.",
-   "audit_ref": null,
-   "statement": "Finite-reduction criterion: A W ⊆ W and Q(W,W) ⊆ W iff ‖D_W‖_HS = 0, with D_W = ((I-Pi_W)A e_i, (I-Pi_W)Q(e_i,e_j)) over an orthonormal basis of W.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Finite-dimensional inner-product-space lemma. orthogonalProjection plus Orthonormal basis expansion; ‖·‖_HS = 0 iff every component is 0.",
-   "lean_target": "theorem APEX.NS.finite_reduction_iff (A : E →ₗ[ℝ] E) (Q : E →ₗ[ℝ] E →ₗ[ℝ] E) (W : Submodule ℝ E) (b : OrthonormalBasis ι ℝ W) : ((∀ w ∈ W, A w ∈ W) ∧ ∀ x ∈ W, ∀ y ∈ W, Q x y ∈ W) ↔ (∑ i, ‖(W.orthogonalProjectionᗮ) (A (b i))‖^2 + ∑ i, ∑ j, ‖(Wᗮ.orthogonalProjection) (Q (b i) (b j))‖^2 = 0)",
-   "depends_on_apex": [
-    "APEX-NS-1",
-    "APEX-NS-2"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B50"
-   ],
-   "priority": 1,
    "proposed_status": "OPEN (unchanged)",
    "proved_now": false
   },
@@ -915,31 +662,6 @@
     "B9"
    ],
    "priority": 3,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W087#0",
-   "work_id": "FBS3R-W087",
-   "work_title": "Holomorphic Hopf–Beltrami Maxwell Modes on the Round Three-Sphere: Exact Construction, Conformal Transport, and Penrose Representation",
-   "work_file": "All Preprints/2026_10_06_Holomorphic_Hopf_Beltrami_Maxwell_Modes_on_the_Round_Three_Sphere_Exact_Construction_Conformal_Transport_and_Penrose_Representation/2026_10_06_Holomorphic_Hopf_Beltrami_Maxwell_Modes_on_the_Round_Three_Sphere_Exact_Construction_Conformal_Transport_and_Penrose_Representation.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Для однородного голоморфного p(z₁,z₂) степени m поле F₀ = pX: curl F₀ = (m+2)F₀, div F₀ = 0, F₀·F₀ = 0 ⇒ точное решение Максвелла.",
-   "audit_ref": null,
-   "statement": "For homogeneous holomorphic p(z1,z2) of degree m, F0 = pX satisfies curl F0 = (m+2)F0, div F0 = 0, F0.F0 = 0, hence an exact Maxwell solution.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "In the left-invariant-frame model (fields written as polynomial combinations of X1, X2, X3, with derivations on C[z1,z2,z1bar,z2bar] restricted to S^3), check the three identities by computation. The claim is A only in that model; identifying the model with Riemannian curl on S^3 is the S^3 library item 19 (PARTIAL).",
-   "lean_target": "theorem APEX.S3.holomorphic_beltrami (p : MvPolynomial (Fin 2) ℂ) (hp : p.IsHomogeneous m) : curlFrame (p • Xplus) = (m+2 : ℂ) • (p • Xplus) ∧ divFrame (p • Xplus) = 0 ∧ dotFrame (p • Xplus) (p • Xplus) = 0",
-   "depends_on_apex": [
-    "APEX-S3-1",
-    "APEX-S3-3"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B9",
-    "B10"
-   ],
-   "priority": 2,
    "proposed_status": "OPEN (unchanged)",
    "proved_now": false
   },
@@ -1138,29 +860,6 @@
    "proved_now": false
   },
   {
-   "claim_id": "FBS3R-W092#1",
-   "work_id": "FBS3R-W092",
-   "work_title": "Exact Closed Cosmological Backgrounds Sourced by an Isotropic Hopf Triad: Conformal-Direction Stability Bounds and Observability",
-   "work_file": "All Preprints/2026_10_15_Exact_closed_cosmological_backgrounds_sourced_by_an_isotropic_Hopf_triad_conformal_direction_stability_bounds_and_observability/2026_10_15_Exact_closed_cosmological_backgrounds_sourced_by_an_isotropic_Hopf_triad_conformal_direction_stability_bounds_and_observability.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Точный несингулярный замкнутый отскок для ограниченной области констант.",
-   "audit_ref": null,
-   "statement": "Prop. 1: for 0 < eta < 1 and 0 < 4h^2 D < C^2, a(t)^2 = (C + sqrt(C^2-4h^2 D) cosh(2h(t-t0)))/(2h^2) is a regular, time-symmetric bounce solving a'^2 = h^2a^2 - C + D/a^2, a'' = h^2 a - D/a^3.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Explicit ODE verification with x = a^2: x'^2 = 4(h^2x^2 - Cx + D). HasDerivAt computations plus a positivity lemma (x >= x_+ > 0). The converse (a nondegenerate upper-root bounce requires (9)) is the discriminant condition.",
-   "lean_target": "theorem APEX.Cosmology.hopf_triad_bounce (h C D t₀ : ℝ) (hh : 0 < h) (hD : 0 < D) (hdisc : 4*h^2*D < C^2) (hC : 0 < C) : let a := fun t => Real.sqrt ((C + Real.sqrt (C^2 - 4*h^2*D) * Real.cosh (2*h*(t-t₀)))/(2*h^2)); (∀ t, 0 < a t) ∧ (∀ t, (deriv a t)^2 = h^2*(a t)^2 - C + D/(a t)^2) ∧ (∀ t, deriv (deriv a) t = h^2 * a t - D/(a t)^3) ∧ (∀ t, a (2*t₀ - t) = a t)",
-   "depends_on_apex": [
-    "APEX-COS-2"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B46"
-   ],
-   "priority": 1,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
    "claim_id": "FBS3R-W093#0",
    "work_id": "FBS3R-W093",
    "work_title": "Meta-Causal: The Geometry of Predictive Memory and the Limits of Reconstructibility",
@@ -1198,29 +897,6 @@
     "B38"
    ],
    "priority": 3,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W093#2",
-   "work_id": "FBS3R-W093",
-   "work_title": "Meta-Causal: The Geometry of Predictive Memory and the Limits of Reconstructibility",
-   "work_file": "All Preprints/2026_10_15_Meta_Causal_The_Geometry_Of_Predictive_Memory_And_The_Limits_Of_Reconstructibility/2026_10_15_Meta_Causal_The_Geometry_Of_Predictive_Memory_And_The_Limits_Of_Reconstructibility.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Разделение линейной, неотрицательной и квантовой памяти: Thm 6 (предсказательный ранг 2 и классическая контрмодель), Thm 8 (четырёхвременное препятствие для двух классических скрытых состояний), Thm 9 (пятивременной ганкелев сертификат).",
-   "audit_ref": "211 стр.; доказательства в тексте, не формализованы",
-   "statement": "Thm 6 (predictive rank 2 with exact classical two-state countermodel), Thm 8 (four-time obstruction to two classical hidden states), Thm 9 (five-time Hankel certificate: -det H3(f) = rho^2 sin^2 theta (1+rho^2-2rho cos theta)^2/8 > 0, rank 3).",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Closed-form finite identities. Thm 6: c_t = (1+lambda^t)/2 = (M_lambda^t)_{11} and det = (1-lambda)^2/4. Thm 9: compute the 3x3 Hankel determinant symbolically. A two-state linear model has Hankel rank <= 2, so det H3 = 0, by APEX-SPC-3 (det_hankel_eq_zero_of_lt / rank_hankel).",
-   "lean_target": "theorem APEX.Memory.five_time_hankel (ρ θ : ℝ) (hρ : 0 < ρ ∧ ρ ≤ 1) (hθ : 0 < θ ∧ θ < π) : let f := fun k : ℕ => (1 - ρ^k * Real.cos (k*θ))/2; -(Matrix.of fun i j : Fin 3 => f (i+j)).det = ρ^2 * Real.sin θ^2 / 8 * (1 + ρ^2 - 2*ρ*Real.cos θ)^2 ∧ 0 < -(Matrix.of fun i j : Fin 3 => f (i+j)).det   -- plus rank_two_countermodel (Thm 6) and two_state_hankel_det_zero (via SPC-3)",
-   "depends_on_apex": [
-    "APEX-SPC-3"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B51"
-   ],
-   "priority": 1,
    "proposed_status": "OPEN (unchanged)",
    "proved_now": false
   },
@@ -1412,6 +1088,330 @@
    "depends_on_fbs3r_lean": [],
    "priority": 1,
    "proposed_status": "DISPROVED (kernel-checked: APEX.Archive.W014)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W024#4",
+   "work_id": "FBS3R-W024",
+   "work_title": "Zeckendorf–φ Bounds for the Collatz Map",
+   "work_file": "All Preprints/2025_09_28_Zeckendorf_φ_Bounds_for_the_Collatz_Map_Strict_Local_Theory_Two_Sufficient_Reductions_and_No_Go_Results/2025_09_28_Zeckendorf_φ_Bounds_for_the_Collatz_Map_Strict_Local_Theory_Two_Sufficient_Reductions_and_No_Go_Results.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Глобальная сходимость Коллатца при редукциях A′, B′ (условно).",
+   "audit_ref": "APEX-ARC-W024: conditional exact; A' unsatisfiable, B' equivalent to Collatz",
+   "statement": "Collatz global convergence follows from either sufficient reduction A' or B' (conditional implication).",
+   "classification": "A",
+   "a_subtarget": "Corrected B' (integrand 3 - nu2) and the vacuity of A' are class A; the Collatz conjecture itself is C.",
+   "next_step": "The implication is formalizable, but its B' half relies on inequality (2) and on Prop. 2 (refuted, A1). Re-prove B' with the correct integrand (3 - nu2), which is Prop. 1/B3, as the paper's own Remark 2 already does. Note also that APEX-COL-1 (no_bounded_height_correction) makes the conclusion of Theorem 4 (A') unsatisfiable when it is required for all odd n > 1, so A' is an empty reduction. The unconditional Collatz conjecture is C.",
+   "lean_target": "theorem APEX.Collatz.cumulative_halvings_le (o : ℕ → ℕ) (ho : ∀ j, o (j+1) = syracuse (o j)) (hodd : ∀ j, Odd (o j)) (J : ℕ) : (∑ j in Finset.range J, (padicValNat 2 (3 * o j + 1) : ℤ)) ≤ 3 * J + fibHeight (o 0)  -- corrected core of Thm 1/Thm 5; plus APEX.Collatz.reductionA_vacuous from no_bounded_height_correction",
+   "depends_on_apex": [
+    "APEX-COL-1",
+    "APEX-COL-2",
+    "APEX-COL-3",
+    "APEX-COL-4"
+   ],
+   "depends_on_fbs3r_lean": [
+    "A1",
+    "B1",
+    "B2",
+    "B3"
+   ],
+   "priority": 2,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W024)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W038#2",
+   "work_id": "FBS3R-W038",
+   "work_title": "Hierarchical Bethe-Type States on Fibonacci Graphs over S³",
+   "work_file": "All Preprints/2026_04_21_Hierarchical_Bethe_Type_States_on_Fibonacci_Graphs_over_S3/2026_04_21_Hierarchical_Bethe_Type_States_on_Fibonacci_Graphs_over_S3.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Рекурсия характеристического многочлена через дополнение Шура; резольвентное уравнение; оценки нормы.",
+   "audit_ref": "APEX-ARC-W038b: exact",
+   "statement": "Thm 2/3: Schur-complement recursion of the characteristic polynomial chi_{n+1}(l) = l^{F_{n-1}-1}[l chi_n(l) - F_{n-1} q_n(l)] (maximally coupled B_n = 1 1^T); resolvent equation; norm bounds.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Matrix.det_fromBlocks_zero₂₂ / det_fromBlocks₁₁ (Schur) plus the matrix determinant lemma (Matrix.det_add_col_mul_row) give Thm 2/3 directly. The norm bounds need the paper's exact statement. This claim does not depend on the refuted Binet formula: it only uses the block sizes F_n and F_{n-1}.",
+   "lean_target": "theorem APEX.Bethe.charpoly_recursion (A : Matrix (Fin p) (Fin p) ℚ) (q : ℕ) (hq : 1 ≤ q) (λ : ℚ) : (λ • 1 - Matrix.fromBlocks A (allOnes p q) (allOnes q p) 0).det = λ^(q-1) * (λ * (λ • 1 - A).det - q * (dotProduct 1 ((λ • 1 - A).adjugate.mulVec 1)))",
+   "depends_on_apex": [],
+   "depends_on_fbs3r_lean": [
+    "B36"
+   ],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W038b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W047#3",
+   "work_id": "FBS3R-W047",
+   "work_title": "Computable Multibranch Transfer Kernels for Endpoint Quantum Usefulness",
+   "work_file": "All Preprints/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "При d ≥ 3 единой скалярной видимости нет.",
+   "audit_ref": "APEX-ARC-W047b: exact, all d>=3",
+   "statement": "Prop. 12: for d >= 3 no single scalar visibility exists: pair magnitudes |K_ij| and diagonals K_ii do not determine the branch kernel up to diagonal-unitary gauge (cycle phases remain).",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Explicit 3x3 family K(Phi) = eta Q(Phi). The gauge-invariant cycle product K_01 K_12 K_20 = eta^3 q^3 e^{i Phi} distinguishes Phi, while all moduli coincide.",
+   "lean_target": "theorem APEX.Transfer.no_scalar_visibility_d3 : ∃ K K' : Matrix (Fin 3) (Fin 3) ℂ, K.IsHermitian ∧ K'.IsHermitian ∧ (∀ i j, ‖K i j‖ = ‖K' i j‖) ∧ ¬ ∃ d : Fin 3 → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∀ i j, K' i j = d i * K i j * star (d j)",
+   "depends_on_apex": [
+    "APEX-TRN-1"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B65"
+   ],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W047b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W058#2",
+   "work_id": "FBS3R-W058",
+   "work_title": "Expanding Hopf-Lifted Ricci-Type Flows and Planck-Boundary Curvature Control in Compact S³ Sectors",
+   "work_file": "All Preprints/2026_06_26_Expanding_Hopf_Lifted_Ricci_Type_Flows_and_Planck_Boundary_Curvature_Control_in_Compact_S3_Sectors/2026_06_26_Expanding_Hopf_Lifted_Ricci_Type_Flows_and_Planck_Boundary_Curvature_Control_in_Compact_S3_Sectors.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Форсинг только по слою меняет знак при u = (c/a)² = 12/11.",
+   "audit_ref": "APEX-ARC-W058: exact",
+   "statement": "Fibre-only forcing mu sigma3 (x) sigma3 changes sign at u = (c/a)^2 = 12/11: dK_B/dtau|_fib = mu * 8(11u-12)/x^3.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Differentiate the Berger |Rm|^2 formula (B37 rm_sq) along x' = 0, z' = mu and factor the result. First check that B37's K_B matches the paper's eq. (35).",
+   "lean_target": "theorem APEX.Ricci.fibre_forcing_sign (x z μ : ℝ) (hx : 0 < x) (hz : 0 < z) : HasDerivAt (fun t => K_B x (z + μ*t)) (μ * 8 * (11*(z/x) - 12) / x^3) 0 ∧ (0 < μ → (μ * 8 * (11*(z/x) - 12) / x^3 < 0 ↔ z/x < 12/11))",
+   "depends_on_apex": [],
+   "depends_on_fbs3r_lean": [
+    "B37",
+    "B38"
+   ],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W058)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W059#2",
+   "work_id": "FBS3R-W059",
+   "work_title": "Hopf-Lifted Ricci-Type Flow on S³: A No-Go for Bounded and Engineered Forcing, and a Planck-Barrier Invariant Region",
+   "work_file": "All Preprints/2026_07_02_Hopf_Lifted_Ricci_Type_Flow_on_S3_A_No_Go_for_Bounded_and_Engineered_Forcing_and_a_Planck_Barrier_Invariant_Region/2026_07_02_Hopf_Lifted_Ricci_Type_Flow_on_S3_A_No_Go_for_Bounded_and_Engineered_Forcing_and_a_Planck_Barrier_Invariant_Region.pdf",
+   "audit_status": "DISPROVED",
+   "text_original": "No-go для ограниченного, бесследового и Λ-форсинга; инвариантная область Планк-барьера.",
+   "audit_ref": "APEX-ARC-W059: fibre-forcing no-go refuted (constant mu>12 coercive at round configurations, explicit eternal solutions); Lambda/traceless no-go and Planck barrier proved exactly",
+   "statement": "No-go for bounded, traceless and Lambda-forcing in the Hopf-lifted (Berger) flow; invariant region for the Planck barrier.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Within the homogeneous Berger ODE system (B37/B38): (i) for bounded forcing, a blow-up comparison for K_B; (ii) the traceless forcing vanishes at u = 1; (iii) Lambda-forcing gives dK/dtau = -4 Lambda K, i.e. order |Rm|^2; (iv) an invariant region {K <= K_P} by a barrier/sign argument (B48 barrier_sign).",
+   "lean_target": "theorem APEX.Ricci.planck_barrier_invariant (sol : ℝ → ℝ × ℝ) (hsol : ∀ t, HasDerivAt sol (bergerField F (sol t)) t) (h0 : K_B (sol 0) < K_P) (hbar : barrier condition of B48) : ∀ t ≥ 0, K_B (sol t) < K_P",
+   "depends_on_apex": [
+    "APEX-NS-2"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B37",
+    "B38",
+    "B47",
+    "B48"
+   ],
+   "priority": 2,
+   "proposed_status": "DISPROVED (kernel-checked: APEX.Archive.W059)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W076#2",
+   "work_id": "FBS3R-W076",
+   "work_title": "Finite Dilation Algebra of Round Euclidean B⁴/S³ Valuation Profiles: Exact Invariants and Executed Homogeneous Null Tests",
+   "work_file": "All Preprints/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_and_Executed_Homogeneous_Null_Tests/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_and_Executed_Homogeneous_Null_Tests.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Полные инварианты на страте положительного носителя; нормальная форма двух ветвей.",
+   "audit_ref": "APEX-ARC-W076: Thm VI.6 and VI.10 exact",
+   "statement": "Thm VI.6: R^2 acts freely on positive coefficient vectors by (a,b).c_i = e^{a+b s_i} c_i, quotient of dimension k-2; Thm VI.10: universal logistic/tanh two-branch normal form.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "In log coordinates the action is translation by span{1, s}, which is 2-dimensional for k >= 2 with distinct s_i, so the action is free and finrank of the quotient is k-2. Thm VI.10 is an elementary identity: p+(x) = 1/(1+e^{-Delta(x-x_x)}), kappa1 = s_bar + (Delta/2) tanh(Delta(x-x_x)/2).",
+   "lean_target": "theorem APEX.Valuation.two_branch_normal_form (c₋ c₊ s₋ s₊ x : ℝ) (hc : 0 < c₋ ∧ 0 < c₊) (hs : s₋ < s₊) : let Δ := s₊ - s₋; let xx := Real.log (c₋/c₊) / Δ; c₊*exp(s₊*x)/(c₋*exp(s₋*x)+c₊*exp(s₊*x)) = 1/(1+exp(-Δ*(x-xx))) ∧ (s₋*c₋*exp(s₋*x)+s₊*c₊*exp(s₊*x))/(c₋*exp(s₋*x)+c₊*exp(s₊*x)) = (s₋+s₊)/2 + Δ/2 * tanh(Δ*(x-xx)/2)   -- plus APEX.Valuation.finrank_quotient_eq (k-2)",
+   "depends_on_apex": [
+    "APEX-SPC-3"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B41",
+    "B51"
+   ],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W076)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W081#0",
+   "work_id": "FBS3R-W081",
+   "work_title": "Pregeometric Relational Dynamics and Universal Causal Structure",
+   "work_file": "All Preprints/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Смена общего лапласиана графа при фиксированных кинетических коэффициентах не выравнивает скорости полей.",
+   "audit_ref": "APEX-ARC-W081b: exact",
+   "statement": "Prop. 3: for phi_a'' + alpha_a L(W) phi_a = 0, every nonzero eigenmode has omega_1^2/omega_2^2 = alpha_1/alpha_2; changing W at fixed distinct alpha_a cannot equalize speeds.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Immediate eigenvector computation: L z = nu z with nu != 0 gives omega_a^2 = alpha_a nu.",
+   "lean_target": "theorem APEX.Relational.speed_ratio_indep (L : Matrix n n ℝ) (z : n → ℝ) (ν α₁ α₂ : ℝ) (hz : L.mulVec z = ν • z) (hν : ν ≠ 0) (ha : 0 < α₁ ∧ 0 < α₂) : (α₁ * ν) / (α₂ * ν) = α₁ / α₂ ∧ (α₁ ≠ α₂ → α₁ * ν ≠ α₂ * ν)",
+   "depends_on_apex": [],
+   "depends_on_fbs3r_lean": [],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W081b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W081#1",
+   "work_id": "FBS3R-W081",
+   "work_title": "Pregeometric Relational Dynamics and Universal Causal Structure",
+   "work_file": "All Preprints/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Необходимое и достаточное условие общего характеристического конуса для квадратичной модели со щелью.",
+   "audit_ref": "APEX-ARC-W081b: exact for r>=1 (r=0 wording refuted)",
+   "statement": "Thm 4: all r massless branches share one characteristic cone iff the kinetic matrix D00 = v^2 I_r for some v^2 > 0.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Spectral theorem for real symmetric matrices (Matrix.IsHermitian.spectral_theorem). det(-w^2 I + t D) = prod(-w^2 + t d_j), so the cones coincide iff all d_j are equal iff D = v^2 I.",
+   "lean_target": "theorem APEX.Relational.common_cone_iff (D : Matrix (Fin r) (Fin r) ℝ) (hD : D.PosDef) : (∀ t > 0, ∀ ω : ℝ, (-(ω^2) • 1 + t • D).det = 0 ↔ ∀ j, ω^2 = t * eig D j) ↔ ∃ v2 > 0, D = v2 • 1   -- or equivalently: Set.range (eig D) is a singleton ↔ D = v2 • 1",
+   "depends_on_apex": [],
+   "depends_on_fbs3r_lean": [],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W081b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W083#0",
+   "work_id": "FBS3R-W083",
+   "work_title": "Field Reconstruction and Curvature Identifiability from Spherical Maps in a Closed Spatial Geometry",
+   "work_file": "All Preprints/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Нуль-пространство q сферических карт: размерность N_{L−q}, N_j = (j+1)(j+2)(2j+3)/6.",
+   "audit_ref": "APEX-ARC-W083b: exact in the sector-block model (q=L+1 wording refuted)",
+   "statement": "Null space of q spherical maps has dimension N_{L-q}, N_j = (j+1)(j+2)(2j+3)/6.",
+   "classification": "A",
+   "a_subtarget": "Block-model statement is A; the S^3 harmonic identification is B.",
+   "next_step": "In the sector-block model (one COS-1 shell-observation block of degree d = L - l for each (l,m), l <= L) combine finrank_ker_shellObs with Rank.rank_count/N_closed. Identifying that block model with harmonic analysis on S^3 (Gegenbauer radial factors) is B and must be stated as an explicit hypothesis.",
+   "lean_target": "theorem APEX.Cosmology.finrank_ker_sphericalMaps (L q : ℕ) (hq : q ≤ L + 1) (χ : Fin q → ℝ) (hχ : χ injective, in (0,π)) : Module.finrank ℝ (LinearMap.ker (blockObs L q χ)) = N (L - q)",
+   "depends_on_apex": [
+    "APEX-COS-1",
+    "APEX-S3-1",
+    "APEX-S3-2"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B69"
+   ],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W083b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W083#2",
+   "work_id": "FBS3R-W083",
+   "work_title": "Field Reconstruction and Curvature Identifiability from Spherical Maps in a Closed Spatial Geometry",
+   "work_file": "All Preprints/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Точная локальная статистическая вырожденность.",
+   "audit_ref": "APEX-ARC-W083b: exact (radial functions abstracted)",
+   "statement": "Thm 6: exact local statistical degeneracy: P(chi) = M(chi)^{-1} M(chi0) P(0) > 0 near chi0 leaves the Gaussian sky unchanged; profiled Fisher information for chi is zero.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Specialize APEX.Cosmology.nonident_local to the upper-triangular M with diagonal a_ll^2 sin^{2l} chi > 0 on (0, pi), so det != 0 and M^{-1} is continuous. Then add the linear-algebra lemma: if the chi-score lies in the span of the nuisance scores, the profiled Fisher information (a Schur complement) is 0.",
+   "lean_target": "theorem APEX.Cosmology.profiled_fisher_zero (I : Matrix (Fin (k+1)) (Fin (k+1)) ℝ) (hI : I = Jᵀ * W * J) (hspan : J.col 0 ∈ Submodule.span ℝ (Set.range fun i : Fin k => J.col i.succ)) : schurComplement I 0 = 0   -- with nonident_local applied to the triangular M",
+   "depends_on_apex": [
+    "APEX-COS-1"
+   ],
+   "depends_on_fbs3r_lean": [],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W083b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W084#0",
+   "work_id": "FBS3R-W084",
+   "work_title": "Finite-Dimensional Spectral Closure and a Relative Forced Singular Branch for Navier–Stokes on the Round Three-Sphere",
+   "work_file": "All Preprints/2026_09_20_Finite_Dimensional_Spectral_Closure_and_a_Relative_Forced_Singular_Branch_for_Navier_Stokes_on_the_Round_Three_Sphere/2026_09_20_Finite_Dimensional_Spectral_Closure_and_a_Relative_Forced_Singular_Branch_for_Navier_Stokes_on_the_Round_Three_Sphere.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Критерий конечной редукции: AW ⊂ W, Q(W,W) ⊂ W ⇔ ‖D_W‖_HS = 0.",
+   "audit_ref": "APEX-ARC-W084b: exact",
+   "statement": "Finite-reduction criterion: A W ⊆ W and Q(W,W) ⊆ W iff ‖D_W‖_HS = 0, with D_W = ((I-Pi_W)A e_i, (I-Pi_W)Q(e_i,e_j)) over an orthonormal basis of W.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Finite-dimensional inner-product-space lemma. orthogonalProjection plus Orthonormal basis expansion; ‖·‖_HS = 0 iff every component is 0.",
+   "lean_target": "theorem APEX.NS.finite_reduction_iff (A : E →ₗ[ℝ] E) (Q : E →ₗ[ℝ] E →ₗ[ℝ] E) (W : Submodule ℝ E) (b : OrthonormalBasis ι ℝ W) : ((∀ w ∈ W, A w ∈ W) ∧ ∀ x ∈ W, ∀ y ∈ W, Q x y ∈ W) ↔ (∑ i, ‖(W.orthogonalProjectionᗮ) (A (b i))‖^2 + ∑ i, ∑ j, ‖(Wᗮ.orthogonalProjection) (Q (b i) (b j))‖^2 = 0)",
+   "depends_on_apex": [
+    "APEX-NS-1",
+    "APEX-NS-2"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B50"
+   ],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W084b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W087#0",
+   "work_id": "FBS3R-W087",
+   "work_title": "Holomorphic Hopf–Beltrami Maxwell Modes on the Round Three-Sphere: Exact Construction, Conformal Transport, and Penrose Representation",
+   "work_file": "All Preprints/2026_10_06_Holomorphic_Hopf_Beltrami_Maxwell_Modes_on_the_Round_Three_Sphere_Exact_Construction_Conformal_Transport_and_Penrose_Representation/2026_10_06_Holomorphic_Hopf_Beltrami_Maxwell_Modes_on_the_Round_Three_Sphere_Exact_Construction_Conformal_Transport_and_Penrose_Representation.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Для однородного голоморфного p(z₁,z₂) степени m поле F₀ = pX: curl F₀ = (m+2)F₀, div F₀ = 0, F₀·F₀ = 0 ⇒ точное решение Максвелла.",
+   "audit_ref": "APEX-ARC-W087: exact in the frame model",
+   "statement": "For homogeneous holomorphic p(z1,z2) of degree m, F0 = pX satisfies curl F0 = (m+2)F0, div F0 = 0, F0.F0 = 0, hence an exact Maxwell solution.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "In the left-invariant-frame model (fields written as polynomial combinations of X1, X2, X3, with derivations on C[z1,z2,z1bar,z2bar] restricted to S^3), check the three identities by computation. The claim is A only in that model; identifying the model with Riemannian curl on S^3 is the S^3 library item 19 (PARTIAL).",
+   "lean_target": "theorem APEX.S3.holomorphic_beltrami (p : MvPolynomial (Fin 2) ℂ) (hp : p.IsHomogeneous m) : curlFrame (p • Xplus) = (m+2 : ℂ) • (p • Xplus) ∧ divFrame (p • Xplus) = 0 ∧ dotFrame (p • Xplus) (p • Xplus) = 0",
+   "depends_on_apex": [
+    "APEX-S3-1",
+    "APEX-S3-3"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B9",
+    "B10"
+   ],
+   "priority": 2,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W087)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W092#1",
+   "work_id": "FBS3R-W092",
+   "work_title": "Exact Closed Cosmological Backgrounds Sourced by an Isotropic Hopf Triad: Conformal-Direction Stability Bounds and Observability",
+   "work_file": "All Preprints/2026_10_15_Exact_closed_cosmological_backgrounds_sourced_by_an_isotropic_Hopf_triad_conformal_direction_stability_bounds_and_observability/2026_10_15_Exact_closed_cosmological_backgrounds_sourced_by_an_isotropic_Hopf_triad_conformal_direction_stability_bounds_and_observability.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Точный несингулярный замкнутый отскок для ограниченной области констант.",
+   "audit_ref": "APEX-ARC-W092: forward, converse and uniqueness",
+   "statement": "Prop. 1: for 0 < eta < 1 and 0 < 4h^2 D < C^2, a(t)^2 = (C + sqrt(C^2-4h^2 D) cosh(2h(t-t0)))/(2h^2) is a regular, time-symmetric bounce solving a'^2 = h^2a^2 - C + D/a^2, a'' = h^2 a - D/a^3.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Explicit ODE verification with x = a^2: x'^2 = 4(h^2x^2 - Cx + D). HasDerivAt computations plus a positivity lemma (x >= x_+ > 0). The converse (a nondegenerate upper-root bounce requires (9)) is the discriminant condition.",
+   "lean_target": "theorem APEX.Cosmology.hopf_triad_bounce (h C D t₀ : ℝ) (hh : 0 < h) (hD : 0 < D) (hdisc : 4*h^2*D < C^2) (hC : 0 < C) : let a := fun t => Real.sqrt ((C + Real.sqrt (C^2 - 4*h^2*D) * Real.cosh (2*h*(t-t₀)))/(2*h^2)); (∀ t, 0 < a t) ∧ (∀ t, (deriv a t)^2 = h^2*(a t)^2 - C + D/(a t)^2) ∧ (∀ t, deriv (deriv a) t = h^2 * a t - D/(a t)^3) ∧ (∀ t, a (2*t₀ - t) = a t)",
+   "depends_on_apex": [
+    "APEX-COS-2"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B46"
+   ],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W092)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W093#2",
+   "work_id": "FBS3R-W093",
+   "work_title": "Meta-Causal: The Geometry of Predictive Memory and the Limits of Reconstructibility",
+   "work_file": "All Preprints/2026_10_15_Meta_Causal_The_Geometry_Of_Predictive_Memory_And_The_Limits_Of_Reconstructibility/2026_10_15_Meta_Causal_The_Geometry_Of_Predictive_Memory_And_The_Limits_Of_Reconstructibility.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Разделение линейной, неотрицательной и квантовой памяти: Thm 6 (предсказательный ранг 2 и классическая контрмодель), Thm 8 (четырёхвременное препятствие для двух классических скрытых состояний), Thm 9 (пятивременной ганкелев сертификат).",
+   "audit_ref": "APEX-ARC-W093: Thms 6, 8, 9 exact",
+   "statement": "Thm 6 (predictive rank 2 with exact classical two-state countermodel), Thm 8 (four-time obstruction to two classical hidden states), Thm 9 (five-time Hankel certificate: -det H3(f) = rho^2 sin^2 theta (1+rho^2-2rho cos theta)^2/8 > 0, rank 3).",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Closed-form finite identities. Thm 6: c_t = (1+lambda^t)/2 = (M_lambda^t)_{11} and det = (1-lambda)^2/4. Thm 9: compute the 3x3 Hankel determinant symbolically. A two-state linear model has Hankel rank <= 2, so det H3 = 0, by APEX-SPC-3 (det_hankel_eq_zero_of_lt / rank_hankel).",
+   "lean_target": "theorem APEX.Memory.five_time_hankel (ρ θ : ℝ) (hρ : 0 < ρ ∧ ρ ≤ 1) (hθ : 0 < θ ∧ θ < π) : let f := fun k : ℕ => (1 - ρ^k * Real.cos (k*θ))/2; -(Matrix.of fun i j : Fin 3 => f (i+j)).det = ρ^2 * Real.sin θ^2 / 8 * (1 + ρ^2 - 2*ρ*Real.cos θ)^2 ∧ 0 < -(Matrix.of fun i j : Fin 3 => f (i+j)).det   -- plus rank_two_countermodel (Thm 6) and two_state_hankel_det_zero (via SPC-3)",
+   "depends_on_apex": [
+    "APEX-SPC-3"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B51"
+   ],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W093)",
    "proved_now": true
   }
  ]
