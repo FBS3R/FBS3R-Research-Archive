@@ -215,10 +215,24 @@ jobs:
         run: |
           sudo sysctl -w vm.max_map_count=262144
           echo "restored cache: '${{ steps.restore1104.outputs.cache-matched-key }}'"; du -sh .lake/build 2>/dev/null || echo "no restored build"
+          # Watchdog: three runs lost the runner late in the build (no logs survive). If memory runs
+          # out, kill the largest `lean` process instead, so the job, its log and the cache survive and
+          # the failing module is named. Also record root-disk headroom every 5 minutes.
+          ( n=0; while sleep 20; do
+              a=$(awk '/MemAvailable/{print $2}' /proc/meminfo)
+              if [ "$a" -lt 1200000 ]; then
+                p=$(ps -eo pid,rss,comm --sort=-rss | awk '$3=="lean"{print $1; exit}')
+                [ -n "$p" ] && { echo "WATCHDOG $(date -u +%T): MemAvailable=${a}kB, killing lean $p: $(ps -o args= -p $p | cut -c1-240)" >> watchdog.log; kill -9 "$p"; }
+              fi
+              n=$((n+1)); [ $((n % 15)) -eq 0 ] && echo "$(date -u +%T) mem_avail=${a}kB disk_avail=$(df --output=avail -BG / | tail -1)" >> watchdog.log
+            done ) &
+          WD=$!
           set +e
           timeout 16200 lake build > build.log 2>&1
           code=$?
           set -e
+          kill $WD 2>/dev/null || true
+          echo "--- watchdog ---"; tail -40 watchdog.log 2>/dev/null || true
           tail -40 build.log
           echo "exit=$code" | tee build-exit.txt
           if [ "$code" -ne 0 ] && [ "$code" -ne 124 ]; then echo "lake build FAILED"; exit 1; fi
