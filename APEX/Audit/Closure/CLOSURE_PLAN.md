@@ -2,7 +2,7 @@
 
 Date: 2026-11-28. Sources: `APEX/Audit/ARCHIVE_AUDIT.json` (313 claims, 101 works), `APEX_RESULTS.json` (44 APEX results), `Lean/FBS3R-Lean/RESULTS.md` (A1–A7, B1–B70). Nothing was compiled, and no original file was changed.
 
-**Status vocabulary in the audit:** KERNEL_PROVED 112, HEURISTIC/PHYSICAL_MODEL 80, KNOWN_RESULT 52, OPEN 44, NUMERICAL_EVIDENCE 14, DISPROVED 11. Of the 63 claims that were `OPEN` in pass 2, 19 have since been closed by kernel-checked APEX-ARC modules (now 44 OPEN); `DISPROVED` now counts 11 claims (8 from A1–A7 plus the APEX-ARC counterexamples). REFUTED_PROPAGATION covers the original 8.
+**Status vocabulary in the audit:** KERNEL_PROVED 114, HEURISTIC/PHYSICAL_MODEL 80, KNOWN_RESULT 52, OPEN 42, NUMERICAL_EVIDENCE 14, DISPROVED 11. Of the 63 claims that were `OPEN` in pass 2, 21 have since been closed by kernel-checked APEX-ARC modules (now 42 OPEN); `DISPROVED` now counts 11 claims (8 from A1–A7 plus the APEX-ARC counterexamples). REFUTED_PROPAGATION covers the original 8.
 
 **Honesty rule.** No OPEN claim is proved exactly by an APEX Lean id, so none is marked proved. The Lean targets below are proposals and have not been compiled.
 
@@ -130,27 +130,15 @@ theorem APEX.Quantum.diamondDist_telescope (E U : Fin n → KrausChannel d) : di
 
 | Claim | Statement | Next step | Deps (APEX ids / FBS3R-Lean A,B ids) | Proposed status |
 |---|---|---|---|---|
-| FBS3R-W075#2 | Complete invariants, Fisher-length rigidity, Koopman-Hankel spectral fingerprint for finite dilation profiles (Thms VI.1-VI.9). | All of these are finite-dimensional algebra on positive exponential mixtures. Hankel-pencil fingerprint = Prony (APEX-SPC-3). Bhatia-Davis and Hankel PSD are already proved (B51-B53). Formalize Thm VI.1 (pencil) and VI.8 (Koopman-Hankel) first, then the Fisher sum rules VI.9. | APEX-SPC-3, APEX-SPC-2, B41, B51, B52, B53 | OPEN (unchanged) |
-| FBS3R-W085#3 | Thm V.3: Parseval Killing-response frame sum_{tau,a} R_{a tau}^* R_{a tau} = I_H; two orthonormal same-chirality probes determine the field; conditioning bounds. | Finite-dimensional frame identity in the Killing-Beltrami shell model (so(4) = su(2)_L + su(2)_R acting on E_{k,sigma}). Uses the structure coefficients B12 and the Casimir B10. Conditioning bounds follow from the frame identity. | APEX-S3-3, B5, B7, B10, B12 | OPEN (unchanged) |
 | FBS3R-W024#4 | Collatz global convergence follows from either sufficient reduction A' or B' (conditional implication). | The implication is formalizable, but its B' half relies on inequality (2) and on Prop. 2 (refuted, A1). Re-prove B' with the correct integrand (3 - nu2), which is Prop. 1/B3, as the paper's own Remark 2 already does. Note also that APEX-COL-1 (no_bounded_height_correction) makes the conclusion of Theorem 4 (A') unsatisfiable when it is required for all odd n > 1, so A' is an empty reduction. The unconditional Collatz conjecture is C. *A-subtarget:* Corrected B' (integrand 3 - nu2) and the vacuity of A' are class A; the Collatz conjecture itself is C. | APEX-COL-1, APEX-COL-2, APEX-COL-3, APEX-COL-4, A1, B1, B2, B3 | KERNEL_PROVED (kernel-checked: APEX.Archive.W024) |
 | FBS3R-W059#2 | No-go for bounded, traceless and Lambda-forcing in the Hopf-lifted (Berger) flow; invariant region for the Planck barrier. | Within the homogeneous Berger ODE system (B37/B38): (i) for bounded forcing, a blow-up comparison for K_B; (ii) the traceless forcing vanishes at u = 1; (iii) Lambda-forcing gives dK/dtau = -4 Lambda K, i.e. order \|Rm\|^2; (iv) an invariant region {K <= K_P} by a barrier/sign argument (B48 barrier_sign). | APEX-NS-2, B37, B38, B47, B48 | DISPROVED (kernel-checked: APEX.Archive.W059) |
+| FBS3R-W075#2 | Complete invariants, Fisher-length rigidity, Koopman-Hankel spectral fingerprint for finite dilation profiles (Thms VI.1-VI.9). | All of these are finite-dimensional algebra on positive exponential mixtures. Hankel-pencil fingerprint = Prony (APEX-SPC-3). Bhatia-Davis and Hankel PSD are already proved (B51-B53). Formalize Thm VI.1 (pencil) and VI.8 (Koopman-Hankel) first, then the Fisher sum rules VI.9. | APEX-SPC-3, APEX-SPC-2, B41, B51, B52, B53 | KERNEL_PROVED (kernel-checked: APEX.Archive.W075.hankel_pencil_profile) |
+| FBS3R-W085#3 | Thm V.3: Parseval Killing-response frame sum_{tau,a} R_{a tau}^* R_{a tau} = I_H; two orthonormal same-chirality probes determine the field; conditioning bounds. | Finite-dimensional frame identity in the Killing-Beltrami shell model (so(4) = su(2)_L + su(2)_R acting on E_{k,sigma}). Uses the structure coefficients B12 and the Casimir B10. Conditioning bounds follow from the frame identity. | APEX-S3-3, B5, B7, B10, B12 | KERNEL_PROVED (kernel-checked: APEX.Archive.W085.parseval_killing_frame) |
 | FBS3R-W087#0 | For homogeneous holomorphic p(z1,z2) of degree m, F0 = pX satisfies curl F0 = (m+2)F0, div F0 = 0, F0.F0 = 0, hence an exact Maxwell solution. | In the left-invariant-frame model (fields written as polynomial combinations of X1, X2, X3, with derivations on C[z1,z2,z1bar,z2bar] restricted to S^3), check the three identities by computation. The claim is A only in that model; identifying the model with Riemannian curl on S^3 is the S^3 library item 19 (PARTIAL). | APEX-S3-1, APEX-S3-3, B9, B10 | KERNEL_PROVED (kernel-checked: APEX.Archive.W087) |
 | FBS3R-W097#3 | Exact weighted fourth-moment certificate in O(n) under diagonal disorder (Thm 2.1, Zeckendorf-indexed phase response). | Finite combinatorial identity for Tr (A_n + D)^4 on the Fibonacci cube. Extend the proved mask-DP (APEX-PXP-6) with diagonal weights; the Zeckendorf address bijection is B44. | APEX-PXP-6, APEX-PXP-1, B44 | KERNEL_PROVED (kernel-checked: APEX.Archive.W097) |
 | FBS3R-W098#2 | Prop. 1: detuning/calibration budget: ‖[U(T)-U0(T)]P‖ <= int_0^T e(t)dt =: eps_T, ‖QU(T)P‖^2 <= eps_T^2, ‖U_T - U_{0,T}‖_⋄ <= 2 eps_T. | Time-independent (or piecewise-constant) case first: ‖e^{-iT(H0+E)} - e^{-iTH0}‖ <= T‖E‖ through the Duhamel integral (Mathlib NormedSpace.exp + HasDerivAt). Then use APEX-QI-1..4 to get diamondDist(U,U0) <= 2‖U-U0‖. The time-dependent version needs propagators of linear ODEs (Mathlib-level through Gronwall, but longer). | APEX-QI-1, APEX-QI-2, APEX-QI-3, APEX-QI-4 | KERNEL_PROVED (kernel-checked: APEX.Archive.W098b) |
 
 Proposed Lean statements:
-
-- **FBS3R-W075#2**
-
-```lean
-theorem APEX.Valuation.hankel_pencil_fingerprint (w : Fin p → ℝ) (s : Fin p → ℝ) (hw : ∀ i, 0 < w i) (hs : Function.Injective s) : eigenvalues of the pencil (H₁, H₀) of moments m_n = ∑ w_i (e^{s_i})^n are exactly {e^{s_i}}
-```
-
-- **FBS3R-W085#3**
-
-```lean
-theorem APEX.KB.parseval_killing_frame (k : ℕ) (σ : Sign) : ∑ τ, ∑ a : Fin 3, (R a τ)† ∘L (R a τ) = ContinuousLinearMap.id ℝ (Shell k σ)
-```
 
 - **FBS3R-W024#4**
 
@@ -162,6 +150,18 @@ theorem APEX.Collatz.cumulative_halvings_le (o : ℕ → ℕ) (ho : ∀ j, o (j+
 
 ```lean
 theorem APEX.Ricci.planck_barrier_invariant (sol : ℝ → ℝ × ℝ) (hsol : ∀ t, HasDerivAt sol (bergerField F (sol t)) t) (h0 : K_B (sol 0) < K_P) (hbar : barrier condition of B48) : ∀ t ≥ 0, K_B (sol t) < K_P
+```
+
+- **FBS3R-W075#2**
+
+```lean
+theorem APEX.Valuation.hankel_pencil_fingerprint (w : Fin p → ℝ) (s : Fin p → ℝ) (hw : ∀ i, 0 < w i) (hs : Function.Injective s) : eigenvalues of the pencil (H₁, H₀) of moments m_n = ∑ w_i (e^{s_i})^n are exactly {e^{s_i}}
+```
+
+- **FBS3R-W085#3**
+
+```lean
+theorem APEX.KB.parseval_killing_frame (k : ℕ) (σ : Sign) : ∑ τ, ∑ a : Fin 3, (R a τ)† ∘L (R a τ) = ContinuousLinearMap.id ℝ (Shell k σ)
 ```
 
 - **FBS3R-W087#0**

@@ -4,14 +4,14 @@
  "status_vocabulary": {
   "HEURISTIC/PHYSICAL_MODEL": 80,
   "KNOWN_RESULT": 52,
-  "OPEN": 44,
+  "OPEN": 42,
   "DISPROVED": 11,
   "NUMERICAL_EVIDENCE": 14,
-  "KERNEL_PROVED": 112
+  "KERNEL_PROVED": 114
  },
  "counts": {
-  "open": 44,
-  "closed_since_pass2": 19,
+  "open": 42,
+  "closed_since_pass2": 21,
   "refuted_DISPROVED": 11
  },
  "class_legend": {
@@ -413,33 +413,6 @@
    "proved_now": false
   },
   {
-   "claim_id": "FBS3R-W075#2",
-   "work_id": "FBS3R-W075",
-   "work_title": "Finite Dilation Algebra of Round Euclidean B⁴/S³ Valuation Profiles: Exact Invariants, Homogeneous Gravity Closure, and Executed Null Tests",
-   "work_file": "All Preprints/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_Homogeneous_Gravity_Closure_and_Executed_Null_Tests/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_Homogeneous_Gravity_Closure_and_Executed_Null_Tests.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Полные инварианты, жёсткость длины Фишера, спектральный отпечаток Купмана–Ганкеля.",
-   "audit_ref": null,
-   "statement": "Complete invariants, Fisher-length rigidity, Koopman-Hankel spectral fingerprint for finite dilation profiles (Thms VI.1-VI.9).",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "All of these are finite-dimensional algebra on positive exponential mixtures. Hankel-pencil fingerprint = Prony (APEX-SPC-3). Bhatia-Davis and Hankel PSD are already proved (B51-B53). Formalize Thm VI.1 (pencil) and VI.8 (Koopman-Hankel) first, then the Fisher sum rules VI.9.",
-   "lean_target": "theorem APEX.Valuation.hankel_pencil_fingerprint (w : Fin p → ℝ) (s : Fin p → ℝ) (hw : ∀ i, 0 < w i) (hs : Function.Injective s) : eigenvalues of the pencil (H₁, H₀) of moments m_n = ∑ w_i (e^{s_i})^n are exactly {e^{s_i}}",
-   "depends_on_apex": [
-    "APEX-SPC-3",
-    "APEX-SPC-2"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B41",
-    "B51",
-    "B52",
-    "B53"
-   ],
-   "priority": 2,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
    "claim_id": "FBS3R-W077#2",
    "work_id": "FBS3R-W077",
    "work_title": "Capacity-Fixed Trace-Free Gravity and Non-Perturbative Edge-Partition Boundary Selection",
@@ -608,32 +581,6 @@
     "B15",
     "B16",
     "B17"
-   ],
-   "priority": 2,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W085#3",
-   "work_id": "FBS3R-W085",
-   "work_title": "Geometric Reduction, Killing-Response Reconstruction, and Spectral Tomography for Navier–Stokes Flow on the Round Three-Sphere",
-   "work_file": "All Preprints/2026_09_22_Geometric_Reduction_Killing_Response_Reconstruction_and_Spectral_Tomography_for_Navier_Stokes_Flow_on_the_Round_Three_Sphere/2026_09_22_Geometric_Reduction_Killing_Response_Reconstruction_and_Spectral_Tomography_for_Navier_Stokes_Flow_on_the_Round_Three_Sphere.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Парсевалева рамка откликов Киллинга; число зондов; оценки обусловленности.",
-   "audit_ref": null,
-   "statement": "Thm V.3: Parseval Killing-response frame sum_{tau,a} R_{a tau}^* R_{a tau} = I_H; two orthonormal same-chirality probes determine the field; conditioning bounds.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Finite-dimensional frame identity in the Killing-Beltrami shell model (so(4) = su(2)_L + su(2)_R acting on E_{k,sigma}). Uses the structure coefficients B12 and the Casimir B10. Conditioning bounds follow from the frame identity.",
-   "lean_target": "theorem APEX.KB.parseval_killing_frame (k : ℕ) (σ : Sign) : ∑ τ, ∑ a : Fin 3, (R a τ)† ∘L (R a τ) = ContinuousLinearMap.id ℝ (Shell k σ)",
-   "depends_on_apex": [
-    "APEX-S3-3"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B5",
-    "B7",
-    "B10",
-    "B12"
    ],
    "priority": 2,
    "proposed_status": "OPEN (unchanged)",
@@ -1140,6 +1087,33 @@
    "proved_now": true
   },
   {
+   "claim_id": "FBS3R-W075#2",
+   "work_id": "FBS3R-W075",
+   "work_title": "Finite Dilation Algebra of Round Euclidean B⁴/S³ Valuation Profiles: Exact Invariants, Homogeneous Gravity Closure, and Executed Null Tests",
+   "work_file": "All Preprints/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_Homogeneous_Gravity_Closure_and_Executed_Null_Tests/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_Homogeneous_Gravity_Closure_and_Executed_Null_Tests.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Полные инварианты, жёсткость длины Фишера, спектральный отпечаток Купмана–Ганкеля.",
+   "audit_ref": "APEX-ARC-W075: Thms VI.1-VI.9, VI.12 exact for finite exponential mixtures; VI.10, VI.13 open",
+   "statement": "Complete invariants, Fisher-length rigidity, Koopman-Hankel spectral fingerprint for finite dilation profiles (Thms VI.1-VI.9).",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "All of these are finite-dimensional algebra on positive exponential mixtures. Hankel-pencil fingerprint = Prony (APEX-SPC-3). Bhatia-Davis and Hankel PSD are already proved (B51-B53). Formalize Thm VI.1 (pencil) and VI.8 (Koopman-Hankel) first, then the Fisher sum rules VI.9.",
+   "lean_target": "theorem APEX.Valuation.hankel_pencil_fingerprint (w : Fin p → ℝ) (s : Fin p → ℝ) (hw : ∀ i, 0 < w i) (hs : Function.Injective s) : eigenvalues of the pencil (H₁, H₀) of moments m_n = ∑ w_i (e^{s_i})^n are exactly {e^{s_i}}",
+   "depends_on_apex": [
+    "APEX-SPC-3",
+    "APEX-SPC-2"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B41",
+    "B51",
+    "B52",
+    "B53"
+   ],
+   "priority": 2,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W075.hankel_pencil_profile)",
+   "proved_now": true
+  },
+  {
    "claim_id": "FBS3R-W076#2",
    "work_id": "FBS3R-W076",
    "work_title": "Finite Dilation Algebra of Round Euclidean B⁴/S³ Valuation Profiles: Exact Invariants and Executed Homogeneous Null Tests",
@@ -1269,6 +1243,32 @@
    ],
    "priority": 1,
    "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W084b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W085#3",
+   "work_id": "FBS3R-W085",
+   "work_title": "Geometric Reduction, Killing-Response Reconstruction, and Spectral Tomography for Navier–Stokes Flow on the Round Three-Sphere",
+   "work_file": "All Preprints/2026_09_22_Geometric_Reduction_Killing_Response_Reconstruction_and_Spectral_Tomography_for_Navier_Stokes_Flow_on_the_Round_Three_Sphere/2026_09_22_Geometric_Reduction_Killing_Response_Reconstruction_and_Spectral_Tomography_for_Navier_Stokes_Flow_on_the_Round_Three_Sphere.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Парсевалева рамка откликов Киллинга; число зондов; оценки обусловленности.",
+   "audit_ref": "APEX-ARC-W085: exact in the finite-dimensional shell model; S^3 identification and response lemma are model inputs",
+   "statement": "Thm V.3: Parseval Killing-response frame sum_{tau,a} R_{a tau}^* R_{a tau} = I_H; two orthonormal same-chirality probes determine the field; conditioning bounds.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Finite-dimensional frame identity in the Killing-Beltrami shell model (so(4) = su(2)_L + su(2)_R acting on E_{k,sigma}). Uses the structure coefficients B12 and the Casimir B10. Conditioning bounds follow from the frame identity.",
+   "lean_target": "theorem APEX.KB.parseval_killing_frame (k : ℕ) (σ : Sign) : ∑ τ, ∑ a : Fin 3, (R a τ)† ∘L (R a τ) = ContinuousLinearMap.id ℝ (Shell k σ)",
+   "depends_on_apex": [
+    "APEX-S3-3"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B5",
+    "B7",
+    "B10",
+    "B12"
+   ],
+   "priority": 2,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W085.parseval_killing_frame)",
    "proved_now": true
   },
   {

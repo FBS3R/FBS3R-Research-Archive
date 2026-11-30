@@ -92,3 +92,5 @@ import APEX.Archive.W100b
 import APEX.Archive.W097
 import APEX.PXP.Parity
 import APEX.Archive.W047c
+import APEX.Archive.W075
+import APEX.Archive.W085

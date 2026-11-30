@@ -1,16 +1,16 @@
 {
- "updated": "2026-11-28 (Frontier II)",
+ "updated": "2026-11-30 (раунд 7)",
  "branch": "research/fbs3r-apex",
  "pr": "https://github.com/FBS3R/FBS3R-Research-Archive/pull/3",
  "lean": "4.36.0",
  "mathlib": "fc4f59e5 (v4.36.0)",
- "axiom_targets": 727,
+ "axiom_targets": 945,
  "directions": [
   {
    "id": 1,
    "name": "Аудит/CI/сертификация",
    "status": "PARTIAL",
-   "note": "Frontier II: OpenAI-YM-20261028 CERTIFIED в CI (run 46163894420: сборка, VerifyJoint, Comparator); строгий CI без || true; 1104 — сборка идёт; sync_registries.py"
+   "note": "Frontier II: OpenAI-YM-20261028 CERTIFIED в CI (run 46163894420: сборка, VerifyJoint, Comparator); строгий CI без || true; 1104 — сборка идёт; sync_registries.py; раунд 7: 1104 заблокирован ресурсами GitHub-раннеров (4 потери раннера подряд на 25907/26058) — нужен больший/self-hosted раннер"
   },
   {
    "id": 2,
@@ -184,5 +184,45 @@
   "NOT_STARTED",
   "PARTIAL",
   "IN_PROGRESS"
- ]
+ ],
+ "rounds": {
+  "round7": {
+   "archive_closed": [
+    "W038#2",
+    "W047#3",
+    "W081#0",
+    "W081#1",
+    "W084#0",
+    "W083#0",
+    "W083#2",
+    "W058#2",
+    "W076#2",
+    "W092#1",
+    "W093#2",
+    "W024#4",
+    "W087#0",
+    "W098#2",
+    "W100#3",
+    "W097#3",
+    "W075#2",
+    "W085#3"
+   ],
+   "archive_disproved": [
+    "W059#2 (буквальное sup|μ| прочтение)"
+   ],
+   "new": [
+    "APEX-S3-3",
+    "APEX-AKLT-3",
+    "APEX-PXP-10"
+   ],
+   "archive_counts": {
+    "KERNEL_PROVED": 114,
+    "OPEN": 42,
+    "DISPROVED": 11,
+    "HEURISTIC": 80,
+    "KNOWN": 52,
+    "NUMERICAL": 14
+   }
+  }
+ }
 }

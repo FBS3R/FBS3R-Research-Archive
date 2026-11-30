@@ -1,6 +1,6 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **865** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **945** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
@@ -111,6 +111,8 @@
 | APEX-ARC-W100b | Archive | 🟩 KERNEL_PROVED | NEW_FORMALIZATION (archive claim) | W100#3 EXACT for the completely bounded (all-ancilla) diamond norm: telescoping d(E_m...E_1, U_m...U_1) <= sum_j d(E_j,U_j) for Kraus channel chains between arbitrary spaces; also for the standard APEX diamondNormDist on one common space, and between different spaces when the first input space is the smallest. |
 | APEX-ARC-W097 | Archive | 🟩 KERNEL_PROVED | NEW_FORMALIZATION (archive claim) | W097#3 EXACT (paper's Thm 2.1): for the phase-twisted PXP Hamiltonian H_{n,phi} = diag V + R + R^dagger with arbitrary couplings J and diagonal V, Tr H_{n,phi}^4 - Tr H_{n,0}^4 = 8(cos phi - 1) S_n, with S_n the O(n) certificate from R_j = R_{j-1}+R_{j-2}+w_{j-2}F_{j-2}, w_j = J_j^2; /C_n/ = F_{n+2}. |
 | APEX-PXP-10 | PXP | 🟩 KERNEL_PROVED | new theorem candidate; elementary | PXP parity rule: S H_n(mu) S = -H_n(-mu) with S = diag((-1)^{#excited}); Tr H_n(-mu)^k = (-1)^k Tr H_n(mu)^k over every commutative ring; over Z[mu] only powers mu^j with j = k (mod 2) occur in Tr (A_n + mu N_n)^k. |
+| APEX-ARC-W075 | Archive | 🟩 KERNEL_PROVED | archive-exact | FBS3R-W075#2: Hankel-pencil fingerprint of finite exponential branch mixtures, Thms VI.1-VI.9 and VI.12 (pencil spectrum = branch exponents, jet simplex, cumulant/Bell closure, Hankel inertia, cross-ratio and ker-B orbit invariants, replicator integrals, discrete Koopman-Hankel, Fisher sum rules, Fisher-length rigidity L_F >= pi) |
+| APEX-ARC-W085 | Archive | 🟩 KERNEL_PROVED | archive-exact-model | FBS3R-W085#3: Parseval Killing frame on each Beltrami shell E_{k,sigma} = V_{j+} (x) V_{j-}: sum of R^* R = 1, Casimir factorisation, chiral frame bounds 1/6 <= S_tau <= 5/6 (sharp), two-probe bound with sharp constant 1/(3R^2), pair-operator spectrum and condition number |
 
 ## Сводка по 27 направлениям
 

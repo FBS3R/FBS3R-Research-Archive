@@ -3016,8 +3016,11 @@
    },
    {
     "text": "Полные инварианты, жёсткость длины Фишера, спектральный отпечаток Купмана–Ганкеля.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W075.hankel_pencil_profile"
+    ],
+    "ref": "APEX-ARC-W075: Thms VI.1-VI.9, VI.12 exact for finite exponential mixtures; VI.10, VI.13 open"
    },
    {
     "text": "«Выполненные» нуль-тесты замыкания гравитации.",
@@ -3710,8 +3713,11 @@
    },
    {
     "text": "Парсевалева рамка откликов Киллинга; число зондов; оценки обусловленности.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W085.parseval_killing_frame"
+    ],
+    "ref": "APEX-ARC-W085: exact in the finite-dimensional shell model; S^3 identification and response lemma are model inputs"
    },
    {
     "text": "Thm VII.12 «Exact finite-band tomography»: m₀…m_{2r} и h₀…h_{r−1} однозначно определяют r, уровни Стокса k_j и энергии E_{k_j,±} (алгебраический шаг Прони).",
