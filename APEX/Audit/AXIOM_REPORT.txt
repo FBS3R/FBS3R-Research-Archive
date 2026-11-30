@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-11-30 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 832; lines: 832; non-standard: 0
+Targets: 833; lines: 833; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -834,3 +834,4 @@ Targets: 832; lines: 832; non-standard: 0
 'APEX.AKLT.Chain.H_mps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.AKLT.Chain.mps_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.AKLT.Chain.four_le_finrank_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W059b.fibre_geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

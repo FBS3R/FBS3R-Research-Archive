@@ -831,3 +831,4 @@ import APEX
 #print axioms APEX.AKLT.Chain.H_mps
 #print axioms APEX.AKLT.Chain.mps_injective
 #print axioms APEX.AKLT.Chain.four_le_finrank_ground
+#print axioms APEX.Archive.W059b.fibre_geometric_bound

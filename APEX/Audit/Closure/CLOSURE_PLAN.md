@@ -2,7 +2,7 @@
 
 Date: 2026-11-28. Sources: `APEX/Audit/ARCHIVE_AUDIT.json` (313 claims, 101 works), `APEX_RESULTS.json` (44 APEX results), `Lean/FBS3R-Lean/RESULTS.md` (A1–A7, B1–B70). Nothing was compiled, and no original file was changed.
 
-**Status vocabulary in the audit:** KERNEL_PROVED 109, HEURISTIC/PHYSICAL_MODEL 80, KNOWN_RESULT 52, OPEN 47, NUMERICAL_EVIDENCE 14, DISPROVED 11. Of the 63 claims that were `OPEN` in pass 2, 16 have since been closed by kernel-checked APEX-ARC modules (now 47 OPEN); `DISPROVED` now counts 11 claims (8 from A1–A7 plus the APEX-ARC counterexamples). REFUTED_PROPAGATION covers the original 8.
+**Status vocabulary in the audit:** KERNEL_PROVED 108, HEURISTIC/PHYSICAL_MODEL 80, KNOWN_RESULT 52, OPEN 48, NUMERICAL_EVIDENCE 14, DISPROVED 11. Of the 63 claims that were `OPEN` in pass 2, 15 have since been closed by kernel-checked APEX-ARC modules (now 48 OPEN); `DISPROVED` now counts 11 claims (8 from A1–A7 plus the APEX-ARC counterexamples). REFUTED_PROPAGATION covers the original 8.
 
 **Honesty rule.** No OPEN claim is proved exactly by an APEX Lean id, so none is marked proved. The Lean targets below are proposals and have not been compiled.
 
@@ -25,11 +25,11 @@ Claim id format: `<work-id>#<index in the work's claims[] array>`.
 
 | Claim | Statement | Next step | Deps (APEX ids / FBS3R-Lean A,B ids) | Proposed status |
 |---|---|---|---|---|
+| FBS3R-W047#3 | Prop. 12: for d >= 3 no single scalar visibility exists: pair magnitudes \|K_ij\| and diagonals K_ii do not determine the branch kernel up to diagonal-unitary gauge (cycle phases remain). | Explicit 3x3 family K(Phi) = eta Q(Phi). The gauge-invariant cycle product K_01 K_12 K_20 = eta^3 q^3 e^{i Phi} distinguishes Phi, while all moduli coincide. | APEX-TRN-1, B65 | OPEN (unchanged) |
 | FBS3R-W100#3 | Thm 7.1: telescoping bound d(E_n∘...∘E_1, U_n∘...∘U_1) <= sum_j d(E_j, U_j) for CPTP maps. | APEX-QI-4 gives post-composition monotonicity. Still missing: pre-composition monotonicity d(E∘Phi, U∘Phi) <= d(E,U), which holds because Phi ⊗ id maps density matrices to density matrices (APEX-QI-2 completelyPositive plus trace preservation), and the triangle inequality for diamondDist (APEX-QI-1 traceNorm_sum_le, Hermitian case). Then induct on n. | APEX-QI-1, APEX-QI-2, APEX-QI-3, APEX-QI-4 | OPEN (unchanged) |
 | FBS3R-W005#2 | If local regions are simply connected (pi_1 = 0), then the space is locally connected. | Prove the counterexample: a star-convex (so contractible, so simply connected) planar set that is not locally connected, the 'harmonic fan' (union of segments from 0 to (1,1/n) and to (1,0)). Mathlib has StarConvex.contractibleSpace and SimplyConnectedSpace.ofContractible. | A5 | DISPROVED (kernel-checked: APEX.Archive.W005) |
 | FBS3R-W014#4 | Prop. IV.1 example: int d^4p e^{-2sp^2}/(p^2)^2 converges thanks to Gaussian suppression. | False as stated: in 4D the integrand behaves like r^3 dr / r^4 near 0, so the integral diverges logarithmically in the IR. Formalize the divergence through the radial reduction (MeasureTheory.integral_fun_norm_addHaar or polar lintegral) together with the non-integrability of 1/r on (0,1). | — | DISPROVED (kernel-checked: APEX.Archive.W014) |
 | FBS3R-W038#2 | Thm 2/3: Schur-complement recursion of the characteristic polynomial chi_{n+1}(l) = l^{F_{n-1}-1}[l chi_n(l) - F_{n-1} q_n(l)] (maximally coupled B_n = 1 1^T); resolvent equation; norm bounds. | Matrix.det_fromBlocks_zero₂₂ / det_fromBlocks₁₁ (Schur) plus the matrix determinant lemma (Matrix.det_add_col_mul_row) give Thm 2/3 directly. The norm bounds need the paper's exact statement. This claim does not depend on the refuted Binet formula: it only uses the block sizes F_n and F_{n-1}. | B36 | KERNEL_PROVED (kernel-checked: APEX.Archive.W038b) |
-| FBS3R-W047#3 | Prop. 12: for d >= 3 no single scalar visibility exists: pair magnitudes \|K_ij\| and diagonals K_ii do not determine the branch kernel up to diagonal-unitary gauge (cycle phases remain). | Explicit 3x3 family K(Phi) = eta Q(Phi). The gauge-invariant cycle product K_01 K_12 K_20 = eta^3 q^3 e^{i Phi} distinguishes Phi, while all moduli coincide. | APEX-TRN-1, B65 | KERNEL_PROVED (kernel-checked: APEX.Archive.W047b) |
 | FBS3R-W058#2 | Fibre-only forcing mu sigma3 (x) sigma3 changes sign at u = (c/a)^2 = 12/11: dK_B/dtau\|_fib = mu * 8(11u-12)/x^3. | Differentiate the Berger \|Rm\|^2 formula (B37 rm_sq) along x' = 0, z' = mu and factor the result. First check that B37's K_B matches the paper's eq. (35). | B37, B38 | KERNEL_PROVED (kernel-checked: APEX.Archive.W058) |
 | FBS3R-W076#2 | Thm VI.6: R^2 acts freely on positive coefficient vectors by (a,b).c_i = e^{a+b s_i} c_i, quotient of dimension k-2; Thm VI.10: universal logistic/tanh two-branch normal form. | In log coordinates the action is translation by span{1, s}, which is 2-dimensional for k >= 2 with distinct s_i, so the action is free and finrank of the quotient is k-2. Thm VI.10 is an elementary identity: p+(x) = 1/(1+e^{-Delta(x-x_x)}), kappa1 = s_bar + (Delta/2) tanh(Delta(x-x_x)/2). | APEX-SPC-3, B41, B51 | KERNEL_PROVED (kernel-checked: APEX.Archive.W076) |
 | FBS3R-W081#0 | Prop. 3: for phi_a'' + alpha_a L(W) phi_a = 0, every nonzero eigenmode has omega_1^2/omega_2^2 = alpha_1/alpha_2; changing W at fixed distinct alpha_a cannot equalize speeds. | Immediate eigenvector computation: L z = nu z with nu != 0 gives omega_a^2 = alpha_a nu. | — | KERNEL_PROVED (kernel-checked: APEX.Archive.W081b) |
@@ -41,6 +41,12 @@ Claim id format: `<work-id>#<index in the work's claims[] array>`.
 | FBS3R-W093#2 | Thm 6 (predictive rank 2 with exact classical two-state countermodel), Thm 8 (four-time obstruction to two classical hidden states), Thm 9 (five-time Hankel certificate: -det H3(f) = rho^2 sin^2 theta (1+rho^2-2rho cos theta)^2/8 > 0, rank 3). | Closed-form finite identities. Thm 6: c_t = (1+lambda^t)/2 = (M_lambda^t)_{11} and det = (1-lambda)^2/4. Thm 9: compute the 3x3 Hankel determinant symbolically. A two-state linear model has Hankel rank <= 2, so det H3 = 0, by APEX-SPC-3 (det_hankel_eq_zero_of_lt / rank_hankel). | APEX-SPC-3, B51 | KERNEL_PROVED (kernel-checked: APEX.Archive.W093) |
 
 Proposed Lean statements:
+
+- **FBS3R-W047#3**
+
+```lean
+theorem APEX.Transfer.no_scalar_visibility_d3 : ∃ K K' : Matrix (Fin 3) (Fin 3) ℂ, K.IsHermitian ∧ K'.IsHermitian ∧ (∀ i j, ‖K i j‖ = ‖K' i j‖) ∧ ¬ ∃ d : Fin 3 → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∀ i j, K' i j = d i * K i j * star (d j)
+```
 
 - **FBS3R-W100#3**
 
@@ -64,12 +70,6 @@ theorem APEX.Gravity.oneLoop_ir_divergent (s : ℝ) : ¬ MeasureTheory.Integrabl
 
 ```lean
 theorem APEX.Bethe.charpoly_recursion (A : Matrix (Fin p) (Fin p) ℚ) (q : ℕ) (hq : 1 ≤ q) (λ : ℚ) : (λ • 1 - Matrix.fromBlocks A (allOnes p q) (allOnes q p) 0).det = λ^(q-1) * (λ * (λ • 1 - A).det - q * (dotProduct 1 ((λ • 1 - A).adjugate.mulVec 1)))
-```
-
-- **FBS3R-W047#3**
-
-```lean
-theorem APEX.Transfer.no_scalar_visibility_d3 : ∃ K K' : Matrix (Fin 3) (Fin 3) ℂ, K.IsHermitian ∧ K'.IsHermitian ∧ (∀ i j, ‖K i j‖ = ‖K' i j‖) ∧ ¬ ∃ d : Fin 3 → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∀ i j, K' i j = d i * K i j * star (d j)
 ```
 
 - **FBS3R-W058#2**

@@ -111,3 +111,24 @@ Independence caveat: YM-2 and YM-3 were audited by the agent that wrote them (se
 No module rejected; nothing disproved.
 
 Second independent review of YM-2/YM-3 (2026-11-28): YM-2 ACCEPT. YM-3 ACCEPT_WITH_CAVEAT: the temporal-gauge kernel is the correct one (not tautological), ŵ ≥ 0 and ρ < 1 are non-trivial; but the L-uniform sharp gap lives on the full temporal-gauge space — the sharpness witness is a charged single-link state; in the gauge-invariant sector the statement is empty (open BC) or the holonomy states have eigenvalues λ(q)^L (periodic BC). Registry wording fixed accordingly.
+
+## Round 7 (2026-11-30): audit of the archive-closure modules
+
+AUDITOR verdicts: 5 ACCEPT (W038b, W084b, W058, S3-3, AKLT-3), 9 ACCEPT_WITH_CAVEAT, 0 REJECT. All 123 names re-checked on fresh oleans: only propext, Classical.choice, Quot.sound.
+
+| id | verdict | action |
+|---|---|---|
+| APEX-ARC-W038b | ACCEPT | — |
+| APEX-ARC-W047b | ACCEPT_WITH_CAVEAT | witnesses (eta=q=1) are not admissible kernels 0<=K<=I (kernel-checked probe); W047#3 set back to OPEN/PARTIAL until admissible witnesses are proved |
+| APEX-ARC-W081b | ACCEPT_WITH_CAVEAT | r = 0 counterexample refutes only the plan wording; the paper assumes r >= 1 |
+| APEX-ARC-W083b | ACCEPT_WITH_CAVEAT | q = L+1 counterexample refutes only the plan's truncated subtraction; paper not refuted |
+| APEX-ARC-W084b | ACCEPT | — |
+| APEX-ARC-W058 | ACCEPT | — |
+| APEX-ARC-W076 | ACCEPT_WITH_CAVEAT | orbit space identified as a set (complete invariant), no topology |
+| APEX-ARC-W092 | ACCEPT_WITH_CAVEAT | registry scope corrected (converse is proved); eta > 0 not derived |
+| APEX-ARC-W093 | ACCEPT_WITH_CAVEAT | Thm 6 rank formalised via determinants; Cor. 10-11 not done |
+| APEX-ARC-W059 | ACCEPT_WITH_CAVEAT | fibre no-go refuted for literal sup|mu| bound; holds under the geometric reading (new lemma W059b.fibre_geometric_bound) |
+| APEX-ARC-W024 | ACCEPT_WITH_CAVEAT | B' (Cesaro) equivalent to Collatz; A' formalised by its conclusion |
+| APEX-ARC-W087 | ACCEPT_WITH_CAVEAT | frame model; Riemannian identification not formalised |
+| APEX-S3-3 | ACCEPT | — |
+| APEX-AKLT-3 | ACCEPT | — |

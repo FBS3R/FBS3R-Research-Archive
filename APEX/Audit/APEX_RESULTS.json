@@ -1100,7 +1100,7 @@
    "APEX.Archive.W076.thm_VI_6"
   ],
   "statement": "W076#2 EXACT: Thm VI.6 (free R^2 action on positive coefficient vectors; log-class in R^k/span{1,s} is a complete invariant, bijection orbit space ~ R^k/span{1,s}, dimension k-2) and Thm VI.10 (two-branch logistic/tanh normal form, unique crossover).",
-  "scope": "—",
+  "scope": "The orbit space is identified with R^k/span{1,s} by the explicit complete invariant [log c]; 'dimension k-2' is the linear dimension of that target. No topology or manifold structure on the orbit space is formalised.",
   "file": "APEX/Lean/APEX/Archive/W076.lean"
  },
  {
@@ -1156,7 +1156,7 @@
    "APEX.Archive.W092.bounce_converse_unique"
   ],
   "statement": "W092#1 EXACT: the closed-form bounce a(t)^2 = (C + sqrt(C^2-4h^2D) cosh(2h(t-t0)))/(2h^2) is positive, time-symmetric and solves both Friedmann equations; converse and uniqueness: any global positive solution with a turning point satisfies 0 < C, 4h^2 D < C^2 and equals the closed form.",
-  "scope": "Converse of Prop. 1 not formalised.",
+  "scope": "Converse and uniqueness proved for global C^2 positive solutions of a'' = h^2 a - D/a^3 (h, D > 0) with a nondegenerate turning point. eta > 0 is a sign assumption on the source and is not derived.",
   "file": "APEX/Lean/APEX/Archive/W092.lean"
  },
  {
@@ -1180,7 +1180,7 @@
    "APEX.Archive.W093.four_time_obstruction"
   ],
   "statement": "W093#2 EXACT: Thms 6, 8, 9 plus order-3 recursion, Hankel rank exactly 3 (n>=3, rho>0, 0<theta<pi), five-time obstruction for any real 2x2 linear model, four-time obstruction with eigenvalue 1.",
-  "scope": "Exact infinite Hankel rank 3 and Cor. 10-11 not done.",
+  "scope": "Thm 6 'rank = 2' formalised as: 2x2 determinant (1-lambda)^2/4 and every consecutive 3x3 Hankel block singular (no Matrix.rank statement for c). For f, every n x n section has rank exactly 3 (n >= 3). Cor. 10-11 not done.",
   "file": "APEX/Lean/APEX/Archive/W093.lean"
  },
  {
@@ -1317,7 +1317,7 @@
    "APEX.Archive.W047b.visibility_d2"
   ],
   "statement": "W047#3 EXACT: for every d >= 3 there are Hermitian d x d kernels with equal diagonals and equal entrywise moduli not related by any diagonal-unitary gauge (cycle product is gauge invariant); for d = 2 diagonals and pair modulus do determine the kernel up to gauge.",
-  "scope": "-",
+  "scope": "AUDIT CAVEAT: proved for Hermitian kernels; the paper's admissibility 0 <= K <= I of the exhibited kernels is not proved (the witnesses with eta=q=1 are not admissible). W047#3 counted PARTIAL until admissible witnesses are kernel-checked.",
   "file": "APEX/Lean/APEX/Archive/W047b.lean"
  },
  {
@@ -1333,7 +1333,7 @@
    "APEX.Archive.W081b.common_cone_target_false_r0"
   ],
   "statement": "W081#0 EXACT (speed ratio omega1^2/omega2^2 = alpha1/alpha2 for every eigenmode; no network equalizes fixed distinct alphas). W081#1 EXACT for r >= 1: for positive-definite D, all branches share one characteristic cone iff D = v^2 I; kernel-checked counterexample to the plan wording at r = 0.",
-  "scope": "-",
+  "scope": "speed_ratio_target is the plan wording (pure arithmetic); dynamical content in W081.speed_ratio_indep and no_network_equalizes. The r = 0 counterexample refutes only the CLOSURE_PLAN Lean-target wording; the paper assumes r >= 1, so Thm 4 is not refuted and is EXACT for r >= 1.",
   "file": "APEX/Lean/APEX/Archive/W081b.lean"
  },
  {
@@ -1351,10 +1351,11 @@
    "APEX.Archive.W083b.target_false_at_succ",
    "APEX.Archive.W083b.profiled_fisher_zero",
    "APEX.Archive.W083b.profiled_fisher_zero_posDef",
-   "APEX.Archive.W083b.profiled_fisher_zero_triangular"
+   "APEX.Archive.W083b.profiled_fisher_zero_triangular",
+   "APEX.Archive.W083.exact_local_degeneracy"
   ],
   "statement": "W083#0 EXACT in the sector-block model: kernel of q spherical maps = sector-wise multiples of prod(t - cos chi_j); dim ker = N_{L-q} for q <= L and 0 for q >= L+1, N_j = (j+1)(j+2)(2j+3)/6; counterexample to the plan wording at q = L+1. W083#2 EXACT: profiled Fisher information is zero when the chi-score lies in the span of the nuisance columns (general, posdef and triangular forms).",
-  "scope": "Radial Gegenbauer functions abstracted (upper triangular, positive diagonal); identification with harmonic analysis on S^3 not formalised; Gaussian determined by covariance used as model.",
+  "scope": "Radial Gegenbauer functions abstracted (upper triangular, positive diagonal); identification with harmonic analysis on S^3 not formalised; Gaussian determined by covariance used as model. The q = L+1 counterexample refutes only the plan's N-truncated subtraction; the paper sets N_j = 0 for j < 0, which is what is proved. Local-degeneracy half: APEX.Archive.W083.exact_local_degeneracy.",
   "file": "APEX/Lean/APEX/Archive/W083b.lean"
  },
  {
@@ -1377,22 +1378,23 @@
   "status": "KERNEL_PROVED",
   "novelty": "NEW_FORMALIZATION (archive claim)",
   "lean": [
-   "APEX.Archive.W059.hasDerivAt_KB",
+   "APEX.Archive.W059.KB_le_planck",
+   "APEX.Archive.W059.barrier_scalar",
    "APEX.Archive.W059.conformal_contribution",
+   "APEX.Archive.W059.fibre_coercive_at_round",
+   "APEX.Archive.W059.fibre_contribution",
+   "APEX.Archive.W059.fibre_eternal_solution",
+   "APEX.Archive.W059.hasDerivAt_KB",
+   "APEX.Archive.W059.not_coercive_round_quadratic",
+   "APEX.Archive.W059.planck_barrier_invariant",
+   "APEX.Archive.W059.reflected_drift_barrier",
+   "APEX.Archive.W059.round_reaction",
    "APEX.Archive.W059.traceless_contribution",
    "APEX.Archive.W059.traceless_contribution_round",
-   "APEX.Archive.W059.fibre_contribution",
-   "APEX.Archive.W059.round_reaction",
-   "APEX.Archive.W059.not_coercive_round_quadratic",
-   "APEX.Archive.W059.fibre_coercive_at_round",
-   "APEX.Archive.W059.fibre_eternal_solution",
-   "APEX.Archive.W059.barrier_scalar",
-   "APEX.Archive.W059.KB_le_planck",
-   "APEX.Archive.W059.planck_barrier_invariant",
-   "APEX.Archive.W059.reflected_drift_barrier"
+   "APEX.Archive.W059b.fibre_geometric_bound"
   ],
   "statement": "W059#2: exact forcing contributions to dK_B (conformal -4 Lambda K_B, traceless, fibre, round reaction 96/x^3); no-go EXACT for constant Lambda and traceless forcing; fibre-forcing no-go DISPROVED (constant mu > 12 is coercive at round configurations; explicit eternal solutions, stationary at mu = 16); Planck barrier region forward invariant with K_B <= 4(11u+^2+16)/l^4.",
-  "scope": "Existence of solutions of the projected ODE and the PDE/transfer part not formalised.",
+  "scope": "Fibre no-go DISPROVED for the literal hypothesis sup|mu| < infinity (constant mu > 12 gives -(mu/(3 sqrt 3))|Rm|^3 with gamma > C3 = 4/sqrt 3; explicit eternal solutions). Under the geometric reading |h|_g = |mu|/z <= M the no-go holds (APEX.Archive.W059b.fibre_geometric_bound: contribution >= -(2M/3) K_B at round points). Planck barrier formalised via inward-pointing sign conditions. Existence of solutions of the projected ODE and the PDE part not formalised.",
   "file": "APEX/Lean/APEX/Archive/W059.lean"
  },
  {
@@ -1413,7 +1415,7 @@
    "APEX.Archive.W024.reductionA_literal_false"
   ],
   "statement": "W024#4 EXACT as conditional: corrected superstep drift and cumulative halvings bound sum nu2(3o_j+1) <= 3J + h(o_0); A' => Collatz and B' => Collatz proved; A' unsatisfiable (via APEX-COL-1), literal A' false at n = 1; B' equivalent to Collatz. Collatz itself remains OPEN.",
-  "scope": "B' in Cesaro form, not with weak-* limit measures on Z_2.",
+  "scope": "B' in Cesaro form is equivalent to Collatz, so it is not a genuine reduction; the weak-* limit-measure form on Z_2 is not formalised. A' formalised by its conclusion (Thm 4's potential inequality for odd n > 1); max-cycle-mean hypothesis and Bellman-Ford step not formalised.",
   "file": "APEX/Lean/APEX/Archive/W024.lean"
  },
  {
@@ -1431,7 +1433,7 @@
    "APEX.S3.holomorphic_beltrami"
   ],
   "statement": "W087#0 EXACT in the frame model: for homogeneous holomorphic p of degree m, F0 = p X+ satisfies curl F0 = (m+2) F0, div F0 = 0, F0.F0 = 0 (frame brackets [E_i,E_j] = -2 E_k proved as derivation identities on C[z,zbar]); e^{-i(m+2)t} p X+ solves source-free Maxwell in Riemann-Silberstein form.",
-  "scope": "Identification of the frame calculus with the Riemannian curl/div of the round metric not formalised.",
+  "scope": "Identification with the Riemannian curl/div of the round metric not formalised. curl/div/dot are the standard Cartan frame formulas ([E_i,E_j] = -2E_k proved; frame orthonormal at (1,0)); the sign of curl = +(m+2) depends on orientation; the Maxwell part is the Beltrami identity times e^{-i(m+2)t}.",
   "file": "APEX/Lean/APEX/Archive/W087.lean"
  },
  {

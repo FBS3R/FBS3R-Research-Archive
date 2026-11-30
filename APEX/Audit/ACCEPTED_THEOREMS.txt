@@ -830,3 +830,4 @@ APEX.AKLT.Chain.bond_mps
 APEX.AKLT.Chain.H_mps
 APEX.AKLT.Chain.mps_injective
 APEX.AKLT.Chain.four_le_finrank_ground
+APEX.Archive.W059b.fibre_geometric_bound

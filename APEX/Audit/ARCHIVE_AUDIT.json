@@ -1752,11 +1752,11 @@
    },
    {
     "text": "При d ≥ 3 единой скалярной видимости нет.",
-    "status": "KERNEL_PROVED",
+    "status": "OPEN",
     "lean": [
      "APEX.Archive.W047b"
     ],
-    "ref": "APEX-ARC-W047b: exact, all d>=3"
+    "ref": "PARTIAL: APEX-ARC-W047b proves the obstruction for Hermitian kernels; admissibility 0<=K<=I of witnesses not yet kernel-checked"
    }
   ],
   "status": "KNOWN_RESULT",
@@ -2230,7 +2230,7 @@
     "lean": [
      "APEX.Archive.W059"
     ],
-    "ref": "APEX-ARC-W059: fibre-forcing no-go refuted (constant mu>12 coercive at round configurations, explicit eternal solutions); Lambda/traceless no-go and Planck barrier proved exactly"
+    "ref": "APEX-ARC-W059: fibre-forcing no-go refuted (constant mu>12 coercive at round configurations, explicit eternal solutions); Lambda/traceless no-go and Planck barrier proved exactly; under the geometric reading of 'bounded' the no-go holds (W059b)"
    }
   ],
   "status": "DISPROVED",

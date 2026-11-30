@@ -4,14 +4,14 @@
  "status_vocabulary": {
   "HEURISTIC/PHYSICAL_MODEL": 80,
   "KNOWN_RESULT": 52,
-  "OPEN": 47,
+  "OPEN": 48,
   "DISPROVED": 11,
   "NUMERICAL_EVIDENCE": 14,
-  "KERNEL_PROVED": 109
+  "KERNEL_PROVED": 108
  },
  "counts": {
-  "open": 47,
-  "closed_since_pass2": 16,
+  "open": 48,
+  "closed_since_pass2": 15,
   "refuted_DISPROVED": 11
  },
  "class_legend": {
@@ -236,6 +236,29 @@
     "B46"
    ],
    "priority": 3,
+   "proposed_status": "OPEN (unchanged)",
+   "proved_now": false
+  },
+  {
+   "claim_id": "FBS3R-W047#3",
+   "work_id": "FBS3R-W047",
+   "work_title": "Computable Multibranch Transfer Kernels for Endpoint Quantum Usefulness",
+   "work_file": "All Preprints/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness.pdf",
+   "audit_status": "OPEN",
+   "text_original": "При d ≥ 3 единой скалярной видимости нет.",
+   "audit_ref": "PARTIAL: APEX-ARC-W047b proves the obstruction for Hermitian kernels; admissibility 0<=K<=I of witnesses not yet kernel-checked",
+   "statement": "Prop. 12: for d >= 3 no single scalar visibility exists: pair magnitudes |K_ij| and diagonals K_ii do not determine the branch kernel up to diagonal-unitary gauge (cycle phases remain).",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Explicit 3x3 family K(Phi) = eta Q(Phi). The gauge-invariant cycle product K_01 K_12 K_20 = eta^3 q^3 e^{i Phi} distinguishes Phi, while all moduli coincide.",
+   "lean_target": "theorem APEX.Transfer.no_scalar_visibility_d3 : ∃ K K' : Matrix (Fin 3) (Fin 3) ℂ, K.IsHermitian ∧ K'.IsHermitian ∧ (∀ i j, ‖K i j‖ = ‖K' i j‖) ∧ ¬ ∃ d : Fin 3 → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∀ i j, K' i j = d i * K i j * star (d j)",
+   "depends_on_apex": [
+    "APEX-TRN-1"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B65"
+   ],
+   "priority": 1,
    "proposed_status": "OPEN (unchanged)",
    "proved_now": false
   },
@@ -1141,29 +1164,6 @@
    "proved_now": true
   },
   {
-   "claim_id": "FBS3R-W047#3",
-   "work_id": "FBS3R-W047",
-   "work_title": "Computable Multibranch Transfer Kernels for Endpoint Quantum Usefulness",
-   "work_file": "All Preprints/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness.pdf",
-   "audit_status": "KERNEL_PROVED",
-   "text_original": "При d ≥ 3 единой скалярной видимости нет.",
-   "audit_ref": "APEX-ARC-W047b: exact, all d>=3",
-   "statement": "Prop. 12: for d >= 3 no single scalar visibility exists: pair magnitudes |K_ij| and diagonals K_ii do not determine the branch kernel up to diagonal-unitary gauge (cycle phases remain).",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Explicit 3x3 family K(Phi) = eta Q(Phi). The gauge-invariant cycle product K_01 K_12 K_20 = eta^3 q^3 e^{i Phi} distinguishes Phi, while all moduli coincide.",
-   "lean_target": "theorem APEX.Transfer.no_scalar_visibility_d3 : ∃ K K' : Matrix (Fin 3) (Fin 3) ℂ, K.IsHermitian ∧ K'.IsHermitian ∧ (∀ i j, ‖K i j‖ = ‖K' i j‖) ∧ ¬ ∃ d : Fin 3 → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∀ i j, K' i j = d i * K i j * star (d j)",
-   "depends_on_apex": [
-    "APEX-TRN-1"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B65"
-   ],
-   "priority": 1,
-   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W047b)",
-   "proved_now": true
-  },
-  {
    "claim_id": "FBS3R-W058#2",
    "work_id": "FBS3R-W058",
    "work_title": "Expanding Hopf-Lifted Ricci-Type Flows and Planck-Boundary Curvature Control in Compact S³ Sectors",
@@ -1192,7 +1192,7 @@
    "work_file": "All Preprints/2026_07_02_Hopf_Lifted_Ricci_Type_Flow_on_S3_A_No_Go_for_Bounded_and_Engineered_Forcing_and_a_Planck_Barrier_Invariant_Region/2026_07_02_Hopf_Lifted_Ricci_Type_Flow_on_S3_A_No_Go_for_Bounded_and_Engineered_Forcing_and_a_Planck_Barrier_Invariant_Region.pdf",
    "audit_status": "DISPROVED",
    "text_original": "No-go для ограниченного, бесследового и Λ-форсинга; инвариантная область Планк-барьера.",
-   "audit_ref": "APEX-ARC-W059: fibre-forcing no-go refuted (constant mu>12 coercive at round configurations, explicit eternal solutions); Lambda/traceless no-go and Planck barrier proved exactly",
+   "audit_ref": "APEX-ARC-W059: fibre-forcing no-go refuted (constant mu>12 coercive at round configurations, explicit eternal solutions); Lambda/traceless no-go and Planck barrier proved exactly; under the geometric reading of 'bounded' the no-go holds (W059b)",
    "statement": "No-go for bounded, traceless and Lambda-forcing in the Hopf-lifted (Berger) flow; invariant region for the Planck barrier.",
    "classification": "A",
    "a_subtarget": null,
