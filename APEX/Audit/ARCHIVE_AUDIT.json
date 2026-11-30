@@ -1752,11 +1752,11 @@
    },
    {
     "text": "При d ≥ 3 единой скалярной видимости нет.",
-    "status": "OPEN",
+    "status": "KERNEL_PROVED",
     "lean": [
-     "APEX.Archive.W047b"
+     "APEX.Archive.W047c"
     ],
-    "ref": "PARTIAL: APEX-ARC-W047b proves the obstruction for Hermitian kernels; admissibility 0<=K<=I of witnesses not yet kernel-checked"
+    "ref": "APEX-ARC-W047b/W047c: exact, with admissible kernels 0<=K<=I"
    }
   ],
   "status": "KNOWN_RESULT",
@@ -4212,8 +4212,11 @@
    },
    {
     "text": "Точный взвешенный сертификат четвёртого момента за O(n) при диагональном беспорядке.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W097"
+    ],
+    "ref": "APEX-ARC-W097: Thm 2.1 exact"
    },
    {
     "text": "Резольвентное тождество (14) в бесквадратной алгебре событий: (I − zT)⁻¹ = Σ_{r≤m} R₀(zUR₀)^r при k = 2m и универсальный знаменатель.",
@@ -4287,8 +4290,11 @@
    },
    {
     "text": "Бюджет расстройки и калибровки (алмазная норма).",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W098b"
+    ],
+    "ref": "APEX-ARC-W098b: exact for time-dependent Hamiltonians (propagators presupposed)"
    }
   ],
   "status": "KERNEL_PROVED",
@@ -4390,11 +4396,11 @@
    },
    {
     "text": "Телескопическая оценка для цепочек.",
-    "status": "OPEN",
+    "status": "KERNEL_PROVED",
     "lean": [
-     "APEX.Quantum.diamondDist_comp_le"
+     "APEX.Archive.W100b"
     ],
-    "ref": "APEX-QI-4: diamondDist_comp_le — только пост-композиция; пре-композиция не доказана",
+    "ref": "APEX-ARC-W100b: exact for the cb diamond norm",
     "apex": [
      "APEX-QI-4"
     ],

@@ -4,14 +4,14 @@
  "status_vocabulary": {
   "HEURISTIC/PHYSICAL_MODEL": 80,
   "KNOWN_RESULT": 52,
-  "OPEN": 48,
+  "OPEN": 44,
   "DISPROVED": 11,
   "NUMERICAL_EVIDENCE": 14,
-  "KERNEL_PROVED": 108
+  "KERNEL_PROVED": 112
  },
  "counts": {
-  "open": 48,
-  "closed_since_pass2": 15,
+  "open": 44,
+  "closed_since_pass2": 19,
   "refuted_DISPROVED": 11
  },
  "class_legend": {
@@ -236,29 +236,6 @@
     "B46"
    ],
    "priority": 3,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W047#3",
-   "work_id": "FBS3R-W047",
-   "work_title": "Computable Multibranch Transfer Kernels for Endpoint Quantum Usefulness",
-   "work_file": "All Preprints/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness.pdf",
-   "audit_status": "OPEN",
-   "text_original": "При d ≥ 3 единой скалярной видимости нет.",
-   "audit_ref": "PARTIAL: APEX-ARC-W047b proves the obstruction for Hermitian kernels; admissibility 0<=K<=I of witnesses not yet kernel-checked",
-   "statement": "Prop. 12: for d >= 3 no single scalar visibility exists: pair magnitudes |K_ij| and diagonals K_ii do not determine the branch kernel up to diagonal-unitary gauge (cycle phases remain).",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Explicit 3x3 family K(Phi) = eta Q(Phi). The gauge-invariant cycle product K_01 K_12 K_20 = eta^3 q^3 e^{i Phi} distinguishes Phi, while all moduli coincide.",
-   "lean_target": "theorem APEX.Transfer.no_scalar_visibility_d3 : ∃ K K' : Matrix (Fin 3) (Fin 3) ℂ, K.IsHermitian ∧ K'.IsHermitian ∧ (∀ i j, ‖K i j‖ = ‖K' i j‖) ∧ ¬ ∃ d : Fin 3 → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∀ i j, K' i j = d i * K i j * star (d j)",
-   "depends_on_apex": [
-    "APEX-TRN-1"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B65"
-   ],
-   "priority": 1,
    "proposed_status": "OPEN (unchanged)",
    "proved_now": false
   },
@@ -1002,78 +979,6 @@
    "proved_now": false
   },
   {
-   "claim_id": "FBS3R-W097#3",
-   "work_id": "FBS3R-W097",
-   "work_title": "Rational Spectral Hierarchies and Matrix-Free Gauge Certificates",
-   "work_file": "All Preprints/2026_10_23_Rational_Spectral_Hierarchies_and_Matrix_Free_Gauge_Certificates/2026_10_23_Rational_Spectral_Hierarchies_and_Matrix_Free_Gauge_Certificates.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Точный взвешенный сертификат четвёртого момента за O(n) при диагональном беспорядке.",
-   "audit_ref": null,
-   "statement": "Exact weighted fourth-moment certificate in O(n) under diagonal disorder (Thm 2.1, Zeckendorf-indexed phase response).",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Finite combinatorial identity for Tr (A_n + D)^4 on the Fibonacci cube. Extend the proved mask-DP (APEX-PXP-6) with diagonal weights; the Zeckendorf address bijection is B44.",
-   "lean_target": "theorem APEX.PXP.weighted_fourth_moment_certificate (n : ℕ) (d : FibCube n → ℝ) : Matrix.trace ((A n + Matrix.diagonal d)^4) = linearCertificate n d   -- certificate as defined in Thm 2.1, computed by an O(n) recursion",
-   "depends_on_apex": [
-    "APEX-PXP-6",
-    "APEX-PXP-1"
-   ],
-   "depends_on_fbs3r_lean": [
-    "B44"
-   ],
-   "priority": 2,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W098#2",
-   "work_id": "FBS3R-W098",
-   "work_title": "Measurement-Free Encoded-Qubit Control and a Two-Local Qutrit Obstruction in a Spin-2 AKLT Plaquette",
-   "work_file": "All Preprints/2026_10_28_Measurement_Free_Encoded_Qubit_Control_and_a_Two_Local_Qutrit_Obstruction_in_a_Spin_2_AKLT_Plaquette/2026_10_28_Measurement_Free_Encoded_Qubit_Control_and_a_Two_Local_Qutrit_Obstruction_in_a_Spin_2_AKLT_Plaquette.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Бюджет расстройки и калибровки (алмазная норма).",
-   "audit_ref": null,
-   "statement": "Prop. 1: detuning/calibration budget: ‖[U(T)-U0(T)]P‖ <= int_0^T e(t)dt =: eps_T, ‖QU(T)P‖^2 <= eps_T^2, ‖U_T - U_{0,T}‖_⋄ <= 2 eps_T.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "Time-independent (or piecewise-constant) case first: ‖e^{-iT(H0+E)} - e^{-iTH0}‖ <= T‖E‖ through the Duhamel integral (Mathlib NormedSpace.exp + HasDerivAt). Then use APEX-QI-1..4 to get diamondDist(U,U0) <= 2‖U-U0‖. The time-dependent version needs propagators of linear ODEs (Mathlib-level through Gronwall, but longer).",
-   "lean_target": "theorem APEX.Quantum.detuning_budget_const (H₀ E : Matrix n n ℂ) (hH : H₀.IsHermitian) (hE : E.IsHermitian) (T : ℝ) (hT : 0 ≤ T) : ‖exp (-(I*T) • (H₀+E)) - exp (-(I*T) • H₀)‖ ≤ T * ‖E‖ ∧ diamondDist (unitaryChannel (exp (-(I*T) • (H₀+E)))) (unitaryChannel (exp (-(I*T) • H₀))) ≤ 2 * T * ‖E‖",
-   "depends_on_apex": [
-    "APEX-QI-1",
-    "APEX-QI-2",
-    "APEX-QI-3",
-    "APEX-QI-4"
-   ],
-   "depends_on_fbs3r_lean": [],
-   "priority": 2,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
-   "claim_id": "FBS3R-W100#3",
-   "work_id": "FBS3R-W100",
-   "work_title": "Exact Braid Algebra and Diamond-Norm Bounds for a Phenomenological Noisy Fibonacci Anyon Qubit",
-   "work_file": "All Preprints/2026_11_09_Exact_Braid_Algebra_and_Diamond_Norm_Bounds_for_a_Phenomenological_Noisy_Fibonacci_Anyon_Qubit/2026_11_09_Exact_Braid_Algebra_and_Diamond_Norm_Bounds_for_a_Phenomenological_Noisy_Fibonacci_Anyon_Qubit.pdf",
-   "audit_status": "OPEN",
-   "text_original": "Телескопическая оценка для цепочек.",
-   "audit_ref": "APEX-QI-4: diamondDist_comp_le — только пост-композиция; пре-композиция не доказана",
-   "statement": "Thm 7.1: telescoping bound d(E_n∘...∘E_1, U_n∘...∘U_1) <= sum_j d(E_j, U_j) for CPTP maps.",
-   "classification": "A",
-   "a_subtarget": null,
-   "next_step": "APEX-QI-4 gives post-composition monotonicity. Still missing: pre-composition monotonicity d(E∘Phi, U∘Phi) <= d(E,U), which holds because Phi ⊗ id maps density matrices to density matrices (APEX-QI-2 completelyPositive plus trace preservation), and the triangle inequality for diamondDist (APEX-QI-1 traceNorm_sum_le, Hermitian case). Then induct on n.",
-   "lean_target": "theorem APEX.Quantum.diamondDist_telescope (E U : Fin n → KrausChannel d) : diamondDist (compList E) (compList U) ≤ ∑ j, diamondDist (E j) (U j)   -- via APEX.Quantum.diamondDist_precomp_le and diamondDist_triangle",
-   "depends_on_apex": [
-    "APEX-QI-1",
-    "APEX-QI-2",
-    "APEX-QI-3",
-    "APEX-QI-4"
-   ],
-   "depends_on_fbs3r_lean": [],
-   "priority": 1,
-   "proposed_status": "OPEN (unchanged)",
-   "proved_now": false
-  },
-  {
    "claim_id": "FBS3R-W005#2",
    "work_id": "FBS3R-W005",
    "work_title": "Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set",
@@ -1161,6 +1066,29 @@
    ],
    "priority": 1,
    "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W038b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W047#3",
+   "work_id": "FBS3R-W047",
+   "work_title": "Computable Multibranch Transfer Kernels for Endpoint Quantum Usefulness",
+   "work_file": "All Preprints/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "При d ≥ 3 единой скалярной видимости нет.",
+   "audit_ref": "APEX-ARC-W047b/W047c: exact, with admissible kernels 0<=K<=I",
+   "statement": "Prop. 12: for d >= 3 no single scalar visibility exists: pair magnitudes |K_ij| and diagonals K_ii do not determine the branch kernel up to diagonal-unitary gauge (cycle phases remain).",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Explicit 3x3 family K(Phi) = eta Q(Phi). The gauge-invariant cycle product K_01 K_12 K_20 = eta^3 q^3 e^{i Phi} distinguishes Phi, while all moduli coincide.",
+   "lean_target": "theorem APEX.Transfer.no_scalar_visibility_d3 : ∃ K K' : Matrix (Fin 3) (Fin 3) ℂ, K.IsHermitian ∧ K'.IsHermitian ∧ (∀ i j, ‖K i j‖ = ‖K' i j‖) ∧ ¬ ∃ d : Fin 3 → ℂ, (∀ i, ‖d i‖ = 1) ∧ ∀ i j, K' i j = d i * K i j * star (d j)",
+   "depends_on_apex": [
+    "APEX-TRN-1"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B65"
+   ],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W047c)",
    "proved_now": true
   },
   {
@@ -1412,6 +1340,78 @@
    ],
    "priority": 1,
    "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W093)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W097#3",
+   "work_id": "FBS3R-W097",
+   "work_title": "Rational Spectral Hierarchies and Matrix-Free Gauge Certificates",
+   "work_file": "All Preprints/2026_10_23_Rational_Spectral_Hierarchies_and_Matrix_Free_Gauge_Certificates/2026_10_23_Rational_Spectral_Hierarchies_and_Matrix_Free_Gauge_Certificates.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Точный взвешенный сертификат четвёртого момента за O(n) при диагональном беспорядке.",
+   "audit_ref": "APEX-ARC-W097: Thm 2.1 exact",
+   "statement": "Exact weighted fourth-moment certificate in O(n) under diagonal disorder (Thm 2.1, Zeckendorf-indexed phase response).",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Finite combinatorial identity for Tr (A_n + D)^4 on the Fibonacci cube. Extend the proved mask-DP (APEX-PXP-6) with diagonal weights; the Zeckendorf address bijection is B44.",
+   "lean_target": "theorem APEX.PXP.weighted_fourth_moment_certificate (n : ℕ) (d : FibCube n → ℝ) : Matrix.trace ((A n + Matrix.diagonal d)^4) = linearCertificate n d   -- certificate as defined in Thm 2.1, computed by an O(n) recursion",
+   "depends_on_apex": [
+    "APEX-PXP-6",
+    "APEX-PXP-1"
+   ],
+   "depends_on_fbs3r_lean": [
+    "B44"
+   ],
+   "priority": 2,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W097)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W098#2",
+   "work_id": "FBS3R-W098",
+   "work_title": "Measurement-Free Encoded-Qubit Control and a Two-Local Qutrit Obstruction in a Spin-2 AKLT Plaquette",
+   "work_file": "All Preprints/2026_10_28_Measurement_Free_Encoded_Qubit_Control_and_a_Two_Local_Qutrit_Obstruction_in_a_Spin_2_AKLT_Plaquette/2026_10_28_Measurement_Free_Encoded_Qubit_Control_and_a_Two_Local_Qutrit_Obstruction_in_a_Spin_2_AKLT_Plaquette.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Бюджет расстройки и калибровки (алмазная норма).",
+   "audit_ref": "APEX-ARC-W098b: exact for time-dependent Hamiltonians (propagators presupposed)",
+   "statement": "Prop. 1: detuning/calibration budget: ‖[U(T)-U0(T)]P‖ <= int_0^T e(t)dt =: eps_T, ‖QU(T)P‖^2 <= eps_T^2, ‖U_T - U_{0,T}‖_⋄ <= 2 eps_T.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "Time-independent (or piecewise-constant) case first: ‖e^{-iT(H0+E)} - e^{-iTH0}‖ <= T‖E‖ through the Duhamel integral (Mathlib NormedSpace.exp + HasDerivAt). Then use APEX-QI-1..4 to get diamondDist(U,U0) <= 2‖U-U0‖. The time-dependent version needs propagators of linear ODEs (Mathlib-level through Gronwall, but longer).",
+   "lean_target": "theorem APEX.Quantum.detuning_budget_const (H₀ E : Matrix n n ℂ) (hH : H₀.IsHermitian) (hE : E.IsHermitian) (T : ℝ) (hT : 0 ≤ T) : ‖exp (-(I*T) • (H₀+E)) - exp (-(I*T) • H₀)‖ ≤ T * ‖E‖ ∧ diamondDist (unitaryChannel (exp (-(I*T) • (H₀+E)))) (unitaryChannel (exp (-(I*T) • H₀))) ≤ 2 * T * ‖E‖",
+   "depends_on_apex": [
+    "APEX-QI-1",
+    "APEX-QI-2",
+    "APEX-QI-3",
+    "APEX-QI-4"
+   ],
+   "depends_on_fbs3r_lean": [],
+   "priority": 2,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W098b)",
+   "proved_now": true
+  },
+  {
+   "claim_id": "FBS3R-W100#3",
+   "work_id": "FBS3R-W100",
+   "work_title": "Exact Braid Algebra and Diamond-Norm Bounds for a Phenomenological Noisy Fibonacci Anyon Qubit",
+   "work_file": "All Preprints/2026_11_09_Exact_Braid_Algebra_and_Diamond_Norm_Bounds_for_a_Phenomenological_Noisy_Fibonacci_Anyon_Qubit/2026_11_09_Exact_Braid_Algebra_and_Diamond_Norm_Bounds_for_a_Phenomenological_Noisy_Fibonacci_Anyon_Qubit.pdf",
+   "audit_status": "KERNEL_PROVED",
+   "text_original": "Телескопическая оценка для цепочек.",
+   "audit_ref": "APEX-ARC-W100b: exact for the cb diamond norm",
+   "statement": "Thm 7.1: telescoping bound d(E_n∘...∘E_1, U_n∘...∘U_1) <= sum_j d(E_j, U_j) for CPTP maps.",
+   "classification": "A",
+   "a_subtarget": null,
+   "next_step": "APEX-QI-4 gives post-composition monotonicity. Still missing: pre-composition monotonicity d(E∘Phi, U∘Phi) <= d(E,U), which holds because Phi ⊗ id maps density matrices to density matrices (APEX-QI-2 completelyPositive plus trace preservation), and the triangle inequality for diamondDist (APEX-QI-1 traceNorm_sum_le, Hermitian case). Then induct on n.",
+   "lean_target": "theorem APEX.Quantum.diamondDist_telescope (E U : Fin n → KrausChannel d) : diamondDist (compList E) (compList U) ≤ ∑ j, diamondDist (E j) (U j)   -- via APEX.Quantum.diamondDist_precomp_le and diamondDist_triangle",
+   "depends_on_apex": [
+    "APEX-QI-1",
+    "APEX-QI-2",
+    "APEX-QI-3",
+    "APEX-QI-4"
+   ],
+   "depends_on_fbs3r_lean": [],
+   "priority": 1,
+   "proposed_status": "KERNEL_PROVED (kernel-checked: APEX.Archive.W100b)",
    "proved_now": true
   }
  ]

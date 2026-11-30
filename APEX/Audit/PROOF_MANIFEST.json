@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 833,
- "registered_results": 81,
- "targets_in_registry": 677,
+ "axiom_targets": 865,
+ "registered_results": 85,
+ "targets_in_registry": 709,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1338,10 +1338,14 @@
     "APEX.Archive.W047b.cycle_invariant",
     "APEX.Archive.W047b.no_scalar_visibility",
     "APEX.Archive.W047b.no_scalar_visibility_ge3",
-    "APEX.Archive.W047b.visibility_d2"
+    "APEX.Archive.W047b.visibility_d2",
+    "APEX.Archive.W047c.Kd_admissible",
+    "APEX.Archive.W047c.contraction_of_bounds",
+    "APEX.Archive.W047c.no_scalar_visibility_admissible",
+    "APEX.Archive.W047c.quad_bounds"
    ],
    "file": "APEX/Lean/APEX/Archive/W047b.lean",
-   "scope": "AUDIT CAVEAT: proved for Hermitian kernels; the paper's admissibility 0 <= K <= I of the exhibited kernels is not proved (the witnesses with eta=q=1 are not admissible). W047#3 counted PARTIAL until admissible witnesses are kernel-checked."
+   "scope": "Admissible witnesses 0 <= K <= I (eta = 1/2, q = 1/(d-1)) kernel-checked in APEX.Archive.W047c.no_scalar_visibility_admissible; the eta = q = 1 witnesses of W047b are not admissible and serve only the Hermitian statement."
   },
   {
    "claim": "APEX-ARC-W081b",
@@ -1496,6 +1500,74 @@
    ],
    "file": "APEX/Lean/APEX/AKLT/Chain.lean",
    "scope": "Ground space dimension exactly 4 and the spectral gap not proved."
+  },
+  {
+   "claim": "APEX-ARC-W098b",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W098b.norm_sub_le_integral",
+    "APEX.Archive.W098b.duhamel_P",
+    "APEX.Archive.W098b.code_preserved",
+    "APEX.Archive.W098b.detuning_budget",
+    "APEX.Archive.W098b.exp_propagator"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W098b.lean",
+   "scope": "Existence of propagators for measurable H(t) is presupposed, not proved."
+  },
+  {
+   "claim": "APEX-ARC-W100b",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W100b.traceNorm_add_le'",
+    "APEX.Archive.W100b.traceNorm_ampliate_le",
+    "APEX.Archive.W100b.stabNorm_comp_le",
+    "APEX.Archive.W100b.stabNorm_telescope",
+    "APEX.Archive.W100b.cbDist_telescope",
+    "APEX.Archive.W100b.diamondNormDist_telescope",
+    "APEX.Archive.W100b.diamondNormDist_le_cbDist",
+    "APEX.Archive.W100b.stabNorm_mono",
+    "APEX.Archive.W100b.diamondNormDist_telescope_mono"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W100b.lean",
+   "scope": "Watrous Thm 3.46 (input-dimension ancilla attains the supremum) not formalised, so cbDist = diamondNormDist is not established in general."
+  },
+  {
+   "claim": "APEX-ARC-W097",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "NEW_FORMALIZATION (archive claim)",
+   "lean": [
+    "APEX.Archive.W097.trace_four_diff",
+    "APEX.Archive.W097.Rs_comm",
+    "APEX.Archive.W097.flux_trace_omega",
+    "APEX.Archive.W097.Eflux_eq_Scert",
+    "APEX.Archive.W097.Hphi_apply_up",
+    "APEX.Archive.W097.Hphi_apply_down",
+    "APEX.Archive.W097.Hphi_apply_diag",
+    "APEX.Archive.W097.Hphi_apply_other",
+    "APEX.Archive.W097.Hphi_isHermitian",
+    "APEX.Archive.W097.weighted_fourth_moment_certificate",
+    "APEX.Archive.W097.card_Cfg"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W097.lean",
+   "scope": "The CLOSURE_PLAN paraphrase (a linear formula for Tr(A+diag d)^4 for arbitrary d) is not what the paper states and cannot hold in O(n); the paper's phase-response identity is what is proved."
+  },
+  {
+   "claim": "APEX-PXP-10",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "new theorem candidate; elementary",
+   "lean": [
+    "APEX.PXP.Parity.Mf_neg",
+    "APEX.PXP.Parity.parity_rule",
+    "APEX.PXP.Parity.parity_rule'"
+   ],
+   "file": "APEX/Lean/APEX/PXP/Parity.lean",
+   "scope": "-"
   }
  ]
 }

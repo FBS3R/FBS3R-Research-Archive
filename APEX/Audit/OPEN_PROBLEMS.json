@@ -3,7 +3,7 @@
   "id": "PXP-field",
   "statement": "sum_n Tr(A_n+mu N)^k z^n = P_k(mu,z)/(1-z-z^2)^(k+1)",
   "status": "PROVED for all k (APEX-PXP-9, kernel-checked): exponent k+1, deg_z <= dz(k), mu-degree <= k",
-  "next": "sharpness of dz(k), parity rule, periodic fields (numerical only)"
+  "next": "sharpness of dz(k) and periodic fields (numerical); parity rule PROVED (APEX-PXP-10)"
  },
  {
   "id": "blockade-range-r",
