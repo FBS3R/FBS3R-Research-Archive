@@ -3609,7 +3609,10 @@
    {
     "text": "Спектр тонкого слоя; условная двухоболочечная реконструкция кривизны.",
     "status": "OPEN",
-    "lean": []
+    "lean": [
+     "APEX.Archive.W083c.two_shell_reconstruction"
+    ],
+    "ref": "APEX-ARC-W083c: PARTIAL (two-shell exact; thin-layer lower bounds open)"
    },
    {
     "text": "Точная локальная статистическая вырожденность.",
@@ -3688,8 +3691,11 @@
   "claims": [
    {
     "text": "Проецированная квадратичная конвекция исчезает на каждой знаковой оболочке curl; грассманиан точных редукций.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W085c.grassmannian_exact_reduction"
+    ],
+    "ref": "APEX-ARC-W085c: exact in the Killing-frame model (unforced); forced formula not formalised"
    },
    {
     "text": "Моменты m_n = ΣE_kκ_kⁿ: ганкелева положительность, лог-выпуклость, тождество дисперсии, монотонность частоты.",
@@ -3849,9 +3855,9 @@
     "text": "Обратное в рамках анзаца fX; (m+1)-мерное хиральное подпространство внутри (m+1)(m+3)-мерного собственного пространства curl.",
     "status": "OPEN",
     "lean": [
-     "FBS3R.KillingBeltrami.shell_dim"
+     "APEX.Archive.W087c.ansatz_curl_iff"
     ],
-    "ref": "dim (m+1)(m+3) — B9"
+    "ref": "APEX-ARC-W087c: PARTIAL (ansatz equations, dim C_m=m+1; converse on S^3 open)"
    },
    {
     "text": "Конформный перенос в Минковский, форма Бейтмана, представление Пенроуза степени −4.",
@@ -3976,8 +3982,11 @@
    },
    {
     "text": "No-go: топологию нельзя восстановить только из интегральных временных рядов.",
-    "status": "OPEN",
-    "lean": []
+    "status": "KERNEL_PROVED",
+    "lean": [
+     "APEX.Archive.W091.no_go_topology"
+    ],
+    "ref": "APEX-ARC-W091c: exact; volume integral in Hopf coordinates, traces as functions of (m,int|p|^2)"
    },
    {
     "text": "Thm 13.3 (непрерывная версия): H_n(t) = [(−1)^{i+j}W^{(i+j)}(t)/(2ν)^{i+j}] ⪰ 0 ранга min(n, r).",

@@ -2,7 +2,7 @@
 
 Date: 2026-11-28. Sources: `APEX/Audit/ARCHIVE_AUDIT.json` (313 claims, 101 works), `APEX_RESULTS.json` (44 APEX results), `Lean/FBS3R-Lean/RESULTS.md` (A1–A7, B1–B70). Nothing was compiled, and no original file was changed.
 
-**Status vocabulary in the audit:** KERNEL_PROVED 114, HEURISTIC/PHYSICAL_MODEL 80, KNOWN_RESULT 52, OPEN 42, NUMERICAL_EVIDENCE 14, DISPROVED 11. Of the 63 claims that were `OPEN` in pass 2, 21 have since been closed by kernel-checked APEX-ARC modules (now 42 OPEN); `DISPROVED` now counts 11 claims (8 from A1–A7 plus the APEX-ARC counterexamples). REFUTED_PROPAGATION covers the original 8.
+**Status vocabulary in the audit:** KERNEL_PROVED 116, HEURISTIC/PHYSICAL_MODEL 80, KNOWN_RESULT 52, OPEN 40, NUMERICAL_EVIDENCE 14, DISPROVED 11. Of the 63 claims that were `OPEN` in pass 2, 23 have since been closed by kernel-checked APEX-ARC modules (now 40 OPEN); `DISPROVED` now counts 11 claims (8 from A1–A7 plus the APEX-ARC counterexamples). REFUTED_PROPAGATION covers the original 8.
 
 **Honesty rule.** No OPEN claim is proved exactly by an APEX Lean id, so none is marked proved. The Lean targets below are proposals and have not been compiled.
 
@@ -187,8 +187,8 @@ theorem APEX.Quantum.detuning_budget_const (H₀ E : Matrix n n ℂ) (hH : H₀.
 | Claim | Statement | Next step | Deps (APEX ids / FBS3R-Lean A,B ids) | Proposed status |
 |---|---|---|---|---|
 | FBS3R-W083#1 | Thin-shell spectrum; conditional two-shell curvature reconstruction. | Needs radial (Gegenbauer) eigenfunctions on S^3 and their nodal structure. After APEX-S3-2 the step is to formalize the radial factors r_{nl}(chi) as explicit polynomials in cos chi times sin^l chi. | APEX-COS-1, APEX-S3-2 | OPEN (unchanged) |
-| FBS3R-W085#0 | Projected quadratic convection vanishes on every signed curl shell; Grassmannian of exact reductions. | Needs the Leray projection on S^3 (Hodge decomposition of vector fields). The flat analogue is B17 (beltrami_advection_is_gradient). In the algebraic shell model of FBS3R.KillingBeltrami, Q(u,u) in gradients for u in one shell is A. *A-subtarget:* Shell-model identity Q(u,u) = 0 after projection (A). | B5, B12, B15, B16, B17 | OPEN (unchanged) |
-| FBS3R-W091#2 | Prop. 14.3: topology cannot be recovered from integrated time traces alone (p = z1^m and q = sqrt(m) z1^{m-1} z2 have equal integrated intensity but different root divisors). | Needs integration on S^3 (the moment identity (107): int \|sum c_k z1^{m-k} z2^k\|^2 = Vol/(m+1) sum \|c_k\|^2/C(m,k)). Given (107) as a hypothesis, the rest is A: both sums equal 1, and the root multiplicities (m) and (m-1,1) differ. *A-subtarget:* Conditional on (107): equality of intensities and non-equivalence of divisors (A). | APEX-S3-3, APEX-UNI-1 | OPEN (unchanged) |
+| FBS3R-W085#0 | Projected quadratic convection vanishes on every signed curl shell; Grassmannian of exact reductions. | Needs the Leray projection on S^3 (Hodge decomposition of vector fields). The flat analogue is B17 (beltrami_advection_is_gradient). In the algebraic shell model of FBS3R.KillingBeltrami, Q(u,u) in gradients for u in one shell is A. *A-subtarget:* Shell-model identity Q(u,u) = 0 after projection (A). | B5, B12, B15, B16, B17 | KERNEL_PROVED (kernel-checked: APEX.Archive.W085c.grassmannian_exact_reduction) |
+| FBS3R-W091#2 | Prop. 14.3: topology cannot be recovered from integrated time traces alone (p = z1^m and q = sqrt(m) z1^{m-1} z2 have equal integrated intensity but different root divisors). | Needs integration on S^3 (the moment identity (107): int \|sum c_k z1^{m-k} z2^k\|^2 = Vol/(m+1) sum \|c_k\|^2/C(m,k)). Given (107) as a hypothesis, the rest is A: both sums equal 1, and the root multiplicities (m) and (m-1,1) differ. *A-subtarget:* Conditional on (107): equality of intensities and non-equivalence of divisors (A). | APEX-S3-3, APEX-UNI-1 | KERNEL_PROVED (kernel-checked: APEX.Archive.W091.no_go_topology) |
 
 ## Class B: needs a new library, priority 3
 

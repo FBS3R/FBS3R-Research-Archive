@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 965,
- "registered_results": 89,
- "targets_in_registry": 809,
+ "axiom_targets": 992,
+ "registered_results": 93,
+ "targets_in_registry": 836,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1707,6 +1707,73 @@
    ],
    "file": "APEX/Lean/APEX/Transfer/Universal.lean",
    "scope": "Divisibility, not exact denominator (exponent drops in degenerate automata, numerically). No numerator degree bound. Single-site move dynamics restricted by legality; kinetically constrained models (FA, East) not covered. Generalises APEX.PXP.pxp_moment_rational and APEX.Blockade.General.moment_rational."
+  },
+  {
+   "claim": "APEX-ARC-W091c",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "archive-exact-model",
+   "lean": [
+    "APEX.Archive.W091.moment_identity",
+    "APEX.Archive.W091.no_go_topology",
+    "APEX.Archive.W091.hopfPt_surj",
+    "APEX.Archive.W091.S3int_one",
+    "APEX.Archive.W091.hopf_gram",
+    "APEX.Archive.W091.hopfR_partials"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W091c.lean",
+   "scope": "Hopf-coordinate volume integral on S^3 (area formula itself not formalised; parametrisation, surjectivity, Gram determinant and total volume 2pi^2 proved); traces modelled as functions of (m, int|p|^2), as in the paper's proof"
+  },
+  {
+   "claim": "APEX-ARC-W085c",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "archive-exact-model",
+   "lean": [
+    "APEX.Archive.W085c.convection_identity",
+    "APEX.Archive.W085c.nabla_torsion_free",
+    "APEX.Archive.W085c.nabla_metric",
+    "APEX.Archive.W085c.curl_eq_nabla",
+    "APEX.Archive.W085c.Q_shell_zero",
+    "APEX.Archive.W085c.grassmannian_exact_reduction",
+    "APEX.Archive.W085c.holomorphic_shell_cancel"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W085c.lean",
+   "scope": "Killing-frame polynomial model (W087); Leray projector by its defining property P(grad f)=0; identification of the shell with E_{k,sigma} and the forced variation-of-constants formula not formalised"
+  },
+  {
+   "claim": "APEX-ARC-W083c",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "archive-partial",
+   "lean": [
+    "APEX.Archive.W083c.fk_strictAnti",
+    "APEX.Archive.W083c.fk_surj",
+    "APEX.Archive.W083c.radius_existsUnique",
+    "APEX.Archive.W083c.two_shell_reconstruction",
+    "APEX.Archive.W083c.closed_form_kappa_two",
+    "APEX.Archive.W083c.layer_injective_sector",
+    "APEX.Archive.W083c.layer_injective",
+    "APEX.Archive.W083c.layer_upper",
+    "APEX.Archive.W083c.thin_multiplicity"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W083c.lean",
+   "scope": "Top-sector model b_j = a sin^L(d_j/R) x; lower Omega(eps^{2k}) bounds, lambda_min coefficient and closed forms not done"
+  },
+  {
+   "claim": "APEX-ARC-W087c",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "archive-partial",
+   "lean": [
+    "APEX.Archive.W087c.ansatz_curl_iff",
+    "APEX.Archive.W087c.ansatz_div",
+    "APEX.Archive.W087c.ansatz_not_polynomial_converse",
+    "APEX.Archive.W087c.finrank_chiral",
+    "APEX.Archive.W087c.chiral_sub_shell"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W087c.lean",
+   "scope": "Converse on S^3 (ker V_- = C[z1,z2,|z|^2]) not formalised; (m+1)(m+3) is B9"
   }
  ]
 }

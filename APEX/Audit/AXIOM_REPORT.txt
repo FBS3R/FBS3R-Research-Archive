@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-04 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 965; lines: 965; non-standard: 0
+Targets: 992; lines: 992; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -967,3 +967,30 @@ Targets: 965; lines: 965; non-standard: 0
 'APEX.Transfer.Universal.odd_moment_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Transfer.Universal.ring_odd_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Transfer.Universal.pxp_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W091.moment_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W091.no_go_topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W091.hopfPt_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W091.S3int_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W091.hopf_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W091.hopfR_partials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W085c.convection_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W085c.nabla_torsion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W085c.nabla_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W085c.curl_eq_nabla' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W085c.Q_shell_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W085c.grassmannian_exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W085c.holomorphic_shell_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W083c.fk_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W083c.fk_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W083c.radius_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W083c.two_shell_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W083c.closed_form_kappa_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W083c.layer_injective_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W083c.layer_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W083c.layer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W083c.thin_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W087c.ansatz_curl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W087c.ansatz_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W087c.ansatz_not_polynomial_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W087c.finrank_chiral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W087c.chiral_sub_shell' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **965** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **992** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
@@ -115,6 +115,10 @@
 | APEX-ARC-W085 | Archive | 🟩 KERNEL_PROVED | archive-exact-model | FBS3R-W085#3: Parseval Killing frame on each Beltrami shell E_{k,sigma} = V_{j+} (x) V_{j-}: sum of R^* R = 1, Casimir factorisation, chiral frame bounds 1/6 <= S_tau <= 5/6 (sharp), two-probe bound with sharp constant 1/(3R^2), pair-operator spectrum and condition number |
 | APEX-AKLT-4 | AKLT | 🟩 KERNEL_PROVED | formalization-first | Spin-1 AKLT open chain: for every length L >= 2 the ground space ker H_L (joint kernel of all bond projectors P_2) equals the range of the valence-bond MPS map and has dimension exactly 4 |
 | APEX-TRN-UNIV | Transfer | 🟩 KERNEL_PROVED | new | Universal rationality: for any finite state set Q, any compatibility relation R and any allowed-move relation H, and every k >= 1, sum_n Tr A_n^k z^n times det(1 - z T_0)^(floor(k/2)+1) is an integer polynomial, for open chains and rings (T_0 = 0/1 matrix of R). Odd k included; odd moments need not vanish (kernel-checked example). |
+| APEX-ARC-W091c | Archive | 🟩 KERNEL_PROVED | archive-exact-model | FBS3R-W091#2 (Prop. 14.3): p = z1^m and q = sqrt(m) z1^(m-1) z2 give curl eigenfields pX, qX on the same shell with equal intensity 2pi^2/(m+1) (general moment identity Eq. 107 proved), hence equal traces F(m, int/p/^2) for every F, but nodal sets {z1=0} vs {z1=0}u{z2=0} that are inequivalent under every linear/Moebius map: topology is not recoverable from integrated traces |
+| APEX-ARC-W085c | Archive | 🟩 KERNEL_PROVED | archive-exact-model | FBS3R-W085#0: the projected quadratic convection Q(u,v) vanishes for all u,v in one signed curl shell (convection identity with the Levi-Civita connection proved torsion-free and metric in the Killing-frame model); every real subspace of a shell is an exact (unforced) Navier-Stokes reduction u(t)=e^{-nu kappa t}u0 |
+| APEX-ARC-W083c | Archive | 🟩 KERNEL_PROVED | archive-partial | FBS3R-W083#1 (partial): exact conditional two-shell reconstruction (sin(kx)/sin x strictly decreasing and onto (0,k); unique radius R reproducing the measured ratio; closed form for kappa=2); thin-layer operator injective, upper O(eps^{2k}) bounds and multiplicity (L-k+1)^2 |
+| APEX-ARC-W087c | Archive | 🟩 KERNEL_PROVED | archive-partial | FBS3R-W087#1 (partial): within the ansatz fX, curl(fX)=lambda fX iff V_- f = 0 and E_3 f = i(lambda-2) f; div and nullity; chiral space C_m of binary forms has dimension m+1 and lies in the m+2 shell; the polynomial model admits non-holomorphic solutions /z/^2 p (converse only on S^3) |
 
 ## Сводка по 27 направлениям
 
