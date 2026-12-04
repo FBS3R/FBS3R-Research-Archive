@@ -132,3 +132,134 @@ AUDITOR verdicts: 5 ACCEPT (W038b, W084b, W058, S3-3, AKLT-3), 9 ACCEPT_WITH_CAV
 | APEX-ARC-W087 | ACCEPT_WITH_CAVEAT | frame model; Riemannian identification not formalised |
 | APEX-S3-3 | ACCEPT | — |
 | APEX-AKLT-3 | ACCEPT | — |
+
+## Round 8
+
+Auditor: red-team subagent, 2026-12-04. Scope: APEX-TRN-UNIV, APEX-TRN-UNIV-PAR, APEX-TRN-UNIV-KCM, APEX-TRN-UNIV-DEG, APEX-AKLT-4, APEX-AKLT-5, APEX-PXP-11, APEX-ARC-W091c, W085c, W083c, W087c. No Lean file and no git state was modified.
+
+### Mechanical checks
+* `lake env lean` (one file at a time) exits 0 with no errors on: UniversalCore, UniversalWalks, Universal, UniversalExamples, UniversalParity, UniversalKCM, UniversalDegree, GroundSpace, GapKnabe, GapRing, ChainEGFLiteral, W091c, W085c, W083c, W087c. All take 3–13 s, except GapKnabe at 207 s, probably because other processes were using the machine.
+* I ran `#print axioms` from a scratch file that imports the modules (`/tmp/claude-0/redteam8/Ax.lean` and `Ax2.lean`). It covers all 81 registry-listed theorems of the 11 entries, and every one gives `[propext, Classical.choice, Quot.sound]`. A grep finds no `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by` or `unsafe`. The `decide +kernel` calls are only small table checks: `M6_eq`, the 3-state, FA and East examples, and `recurrence_upto_15`.
+* **Process deviation (all 18 files):** no file ends with the `#print axioms` lines that the round-7 rule asks for. The axioms are clean, so I am not withholding acceptance over this, but the lines should be put back.
+* Two new files appeared during the audit and were **not reviewed**: `APEX/AKLT/GapPeriodic.lean` and `APEX/PXP/ChainEGFAll.lean`.
+
+### Independent numerics (Python, scripts in /tmp/claude-0/redteam8/)
+* **Universal theorem (`univ3.py`).** Test automaton: Q = {0,1,2}, a non-symmetric and non-reflexive R (pairs (0,0), (1,2), (2,2) forbidden), and an asymmetric H = {0→1, 1→2, 2→0, 1→0}. Here det(1−zT0) = 1 − z − 2z². I computed Tr A_n^k for n ≤ 12 and k = 3, 4, 5, for both chain and ring. The series times det^(⌊k/2⌋+1) gives a polynomial each time:
+  * chain, k=3 (traces 0,3,3,6,12,…): product = 3z − 3z² − 9z³ + 3z⁴ + 6z⁵, then zeros;
+  * chain, k=4: degree 7; chain, k=5: degree 8; ring, k=4: degree 8.
+  * Odd moments are nonzero on the chain, because H has a directed 3-cycle. All degrees are within the APEX-TRN-UNIV-DEG bound of 14 (or 9 for k=3).
+* **KCM (`kcm.py`).** I reproduced FA chain n=3 Tr A² = 14 and East ring n=4 Tr A² = 32. For FA chain, FA ring and East ring at k = 2 and 4, the series times (1−2z)^(k/2+1) is a polynomial.
+* **AKLT (`aklt.py`).** I checked P₂ = (2 + 3SS + SS²)/6: it is idempotent and has rank 5, and SS equals the true S·S with S± = √2 T±.
+  * Open chain, L = 2..6: the zero-energy space has dimension 4 for every L.
+  * 4-site block gap: 0.44896 ≥ 2/5.
+  * Ring gap: N=5: 0.454, N=6: 0.348, N=7: 0.402, all ≥ 1/10. N=4 gives 0.333, which is outside the theorem's scope.
+  * Ring kernel dimension is 1 for N = 4..7.
+* **PXP chain EGF (`egf.py`).** The W-triangle gives c_m = 2m·u_m = 2, 4, 36, 568, 14560, 546492, 28289184, 1930982576, 168054225408, 18162775533620. These equal the coefficients (2m)!·[s^{2m}] of 2s·sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2) − sinh(s/2)sin(s/2)) for m ≤ 10 (sympy).
+  * The recurrence `recurrenceHolds` holds for m ≤ 15.
+  * It is not vacuous: it fixes u uniquely (the j=0 term has coefficient 2^{m−1}), and changing u₅ by 1 makes it fail from m=5 on.
+
+### Verdicts
+
+**APEX-TRN-UNIV — ACCEPT.**
+* `chainMat`/`ringMat` = `adjMat H (LegChain/LegRing R)`. Two configurations are adjacent only if they differ at exactly one site and that change is an H-move. Both configurations are legal because the matrix is indexed by legal configurations only. So this is exactly single-site move dynamics restricted by legality, as the docstring and scope say. The ring wraps around through `finRotate`.
+* `chain_rational`/`ring_rational` state ∃P, (Σₙ Tr A_n^k zⁿ)·(charpolyRev T0)^(k/2+1) = P for every k ≥ 1, with no other hypotheses. This matches the registry.
+* Minor notes, none affecting correctness:
+  * H need not be symmetric, so A_n can be the adjacency matrix of a directed graph. The theorem still holds; for a Hamiltonian reading, take H symmetric.
+  * The ring conventions for n = 1 (R(x₀,x₀)) and n = 2 (a double bond) are degenerate but harmless.
+  * `odd_moment_ne_zero` actually states that the trace equals 6.
+  * The scope correctly says the result is divisibility only.
+
+**APEX-TRN-UNIV-PAR — ACCEPT.** The parity argument is general: any relation whose steps flip a ZMod 2 parity has no closed walks of odd length. The hypothesis on H (a 2-colouring c with H a b → c a ≠ c b) is honest and not vacuous; PXP satisfies it, and the 3-cycle example shows it is necessary.
+
+**APEX-TRN-UNIV-KCM — ACCEPT.**
+* `KAdj` requires a single-site H-move allowed by `C l a b r`, where l and r are the neighbour values at the time of the move (they do not change during a single-site move). Boundaries are `none` on the chain and wrap-around on the ring.
+* The kernel examples agree with my independent Python.
+* Caveat: in the ring with n = 1 a site is its own left and right neighbour, and with n = 2 its two neighbours are the same site. These are conventions and only affect finitely many coefficients.
+
+**APEX-TRN-UNIV-DEG — ACCEPT.** The bound deg P ≤ (|Q|+2)⌊k/2⌋ + |Q| + 1 is stated with ∃P and both conjuncts together. It is consistent with the numerics, and its lack of sharpness is disclosed.
+
+**APEX-AKLT-4 — ACCEPT.**
+* `ground L = ker (H L)`, where `H L = Σ_{k<L−1} bondL k (k+1)` and `bond` applies P₂ on sites (k, k+1). `H_eq_zero_iff` proves ker H = the joint kernel of all bonds, and `finrank_joint_kernel` states that form directly.
+* M6 = 6P₂ is the genuine spin-2 projector: it satisfies M6² = 6·M6 in the kernel and has rank 5 numerically.
+* `finrank_ground` holds for every L ≥ 2, by induction on the length, not a finite check.
+* Real coefficients; the complex dimension is the same because the operators are real.
+* The novelty claim ("first machine-checked") cannot be verified by me.
+
+**APEX-AKLT-5 — ACCEPT.**
+* **Wrap-around bond:** `Hring N = Σ_{j : Fin N} bond j (j+1)` uses `Fin N` addition, so j = N−1 pairs with 0. `ring_ground` handles that bond explicitly (`bond_wrap`, using cyclicity of the trace).
+* **Knabe hypotheses discharged honestly:**
+  * Weights: w(j,k) = W(k−j) counts offset pairs in blocks {i, i+1, i+2}. `hw` (covering identity) and `hd` (r = 3) are proved by translation reindexing, not assumed.
+  * Offset values: w = 3 on the diagonal, w = 2 for adjacent bonds (differences ±1), w = 1 for differences ±2, and 0 otherwise. This needs the offsets 0, ±1, ±2 to be distinct, which `offsets_ne` proves for N ≥ 5.
+  * Commutation: non-adjacent distinct bonds act on disjoint site pairs, and `bond_comm` proves they commute.
+  * Local gap: `local_gap` comes from an exact rational sum-of-squares certificate, 5‖G y‖² − 12⟨y, G y⟩ = Σ (77 weighted squares), checked by `ring`. This gives h₄² ≥ (2/5)·h₄; numerically Δ₄ = 0.449.
+  * Constant: (3·2/5 − 1)/2 = 1/10.
+* **`ring_spectrum` is not vacuous:**
+  * Its hypotheses are ψ ≠ 0 with Hψ = Eψ. `ring_ground` provides a nonzero eigenvector with E = 0.
+  * The proof uses the real inner product. Since H is real symmetric, all eigenvalues have real eigenvectors, so the restriction loses nothing.
+* Scope is honest: N ≤ 4 is excluded, the periodic ground-space dimension is not proved (numerically 1), and 1/10 is not sharp.
+
+**APEX-PXP-11 — ACCEPT_WITH_CAVEAT.**
+* `cnt_eq_W` and `chainCount_eq_two_mul_u` hold for all m. `chainCount_values` (m = 4..12) and `recurrence_upto_15` are kernel computations.
+* **The conjecture as recorded:** `git show HEAD~3:APEX/Audit/OPEN_PROBLEMS.json`, entry PXP-top-EGF, reads "sum #chains_m s^m/m! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2)−sinh(s/2)sin(s/2))", with status CONJECTURE. `literal_conjecture_false` encodes exactly this:
+  * the left side is `mk (chainCount m / m!)`;
+  * the right side is numerator × (denominator)⁻¹, and the denominator has constant term 1.
+  * It includes the m = 0 term, which only affects the s⁰ coefficient and is irrelevant to the s¹ argument.
+* **Caveat:** this refutes a transcription error, not a mathematical conjecture. The right side is an even function of s, so any series in s^m/m! with c₁ = 2 differs from it at s¹. The registry and the current OPEN_PROBLEMS should present it as "recorded statement mis-transcribed; corrected form verified", which is mostly how it already reads.
+* The corrected EGF for all m is only on paper or in sympy, and this is disclosed.
+
+**APEX-ARC-W091c — ACCEPT_WITH_CAVEAT.**
+* Eq. (107) (`moment_identity`) is proved in full generality for the Hopf-coordinate integral `S3int`. The Gram determinant, surjectivity and Vol = 2π² sanity checks are real.
+* The area formula linking `S3int` to the true Riemannian measure is not formalised; this is disclosed.
+* **The trace modelling does not make the no-go trivial, but it carries the physics.** The clause ∀F, F(m, ∫|p|²) = F(m, ∫|q|²) follows immediately from the two intensities being equal. The real mathematical content is the proved intensity identity, the shared curl shell (m+2) and the divisor inequivalence.
+* The claim that every integrated time trace factors through (m, ∫|p|²) is a modelling assumption taken from the paper's proof, not proved. That is acceptable for an archive-exact-model entry and is disclosed in the scope.
+* **Wording:** the registry says the "nodal sets … are inequivalent under every linear/Moebius map". Lean proves that the root divisors are inequivalent: there is no A and λ with q = λ·p∘A, including singular A. It also proves the nodal sets are {z₁=0} versus {z₁=0}∪{z₂=0} on ℂ², with q(1,0) = 0 ≠ p(1,0).
+* It does not prove that the nodal sets are topologically inequivalent on S³ (one Hopf circle versus a Hopf link). Suggest rewording to "root divisors".
+
+**APEX-ARC-W085c — ACCEPT_WITH_CAVEAT (model).**
+* **The connection is justified, not assumed:**
+  * ∇ = directional derivative + (c/2)·u×v is proved torsion-free (against the W087 structure equations) and metric-compatible along each frame direction. Metric compatibility along a general vector field follows by linearity.
+  * `curl_eq_nabla` ties ∇ to the W087 curl.
+  * `convection_identity` is a genuine identity.
+* **The Leray modelling is faithful in the safe direction.** `Q_shell_zero` is stated for every linear P with P(grad f) = 0. That covers the true Leray projector, so the statement is stronger than needed.
+* The hypothesis is also satisfied by P = 0, so it cannot certify that a non-trivial projector exists in the polynomial model. This is irrelevant to a universally quantified statement.
+* **Caveats:**
+  * Functions are polynomials on ℂ², not on S³ (the frame is tangent to S³). The shell is the polynomial-model shell, and its identification with E_{k,σ} is not formalised; this is disclosed.
+  * The time-dependent "solution" is the scalar derivative (HasDerivAt) combined with the algebraic equation, not a PDE statement in a function space.
+  * The forced formula is not done; this is disclosed.
+
+**APEX-ARC-W083c — ACCEPT_WITH_CAVEAT (partial).**
+* The two-shell part is honest. Given the model b_j = a·sin^L(d_j/R)·x, the relation b₂ = g·b₁ is immediate. The real content is `fk_strictAnti`, `fk_surj` and `radius_existsUnique`, which are correct, with the domain R > d₂/π matching the condition x < π/κ.
+* **The registry statement overstates two points:**
+  * `layer_upper` bounds the layer norm of one explicit test profile (sin θ)^ℓ(cos θ − cos χ₀)^k by ε^{2k}·∫w. It is not an upper bound on the eigenvalue λ_{ℓk}(ε); that would need a min–max argument over a k-dimensional test space and a normalisation that does not depend on ε.
+  * `thin_multiplicity` is only the arithmetic identity Σ_{ℓ ≤ L−k}(2ℓ+1) = (L−k+1)². It does not prove that the spectrum has this multiplicity.
+* Suggested rewording: "Rayleigh-numerator bound O(ε^{2k}) for the test profiles; multiplicity count identity".
+* Injectivity (`layer_injective`) is a genuine result under weak hypotheses on the weight.
+
+**APEX-ARC-W087c — ACCEPT (partial, honestly labelled).**
+* `ansatz_curl_iff` is an exact equivalence for arbitrary f. `finrank_chiral` = m+1 is proved via `Sym`, and the claim that C_m lies in the m+2 shell is proved.
+* `ansatz_not_polynomial_converse` correctly shows that the converse can only hold on S³: |z|²p satisfies the eigen-conditions but is not holomorphic.
+* Not done, and disclosed: the converse itself, and the dimension (m+1)(m+3) (B9).
+
+### Summary
+| Result | Verdict |
+|---|---|
+| APEX-TRN-UNIV | ACCEPT |
+| APEX-TRN-UNIV-PAR | ACCEPT |
+| APEX-TRN-UNIV-KCM | ACCEPT (n ≤ 2 ring conventions noted) |
+| APEX-TRN-UNIV-DEG | ACCEPT |
+| APEX-AKLT-4 | ACCEPT |
+| APEX-AKLT-5 | ACCEPT |
+| APEX-PXP-11 | ACCEPT_WITH_CAVEAT (literal refutation is of a typo) |
+| APEX-ARC-W091c | ACCEPT_WITH_CAVEAT (trace dependence is a model input; "nodal sets" → "root divisors") |
+| APEX-ARC-W085c | ACCEPT_WITH_CAVEAT (polynomial frame model; Leray by its defining property) |
+| APEX-ARC-W083c | ACCEPT_WITH_CAVEAT (registry overstates "upper bounds" and "multiplicity") |
+| APEX-ARC-W087c | ACCEPT |
+
+No REJECT. Required follow-ups:
+1. Restore the `#print axioms` footers in all 18 files.
+2. Reword the W083c and W091c registry statements as indicated.
+3. Review `GapPeriodic.lean` and `ChainEGFAll.lean` in the next round.
+
+Integration note (round 8): the missing end-of-file `#print axioms` lines are by design — `integrate.sh` moves them into
+`APEX/Lean/scripts/Axioms.lean`, which is the single gated list (ACCEPTED_THEOREMS.txt, ci_check). Registry wording for
+W083c and W091c was corrected as recommended.

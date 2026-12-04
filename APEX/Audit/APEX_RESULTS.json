@@ -1706,8 +1706,8 @@
   "area": "Archive",
   "status": "KERNEL_PROVED",
   "novelty": "archive-exact-model",
-  "statement": "FBS3R-W091#2 (Prop. 14.3): p = z1^m and q = sqrt(m) z1^(m-1) z2 give curl eigenfields pX, qX on the same shell with equal intensity 2pi^2/(m+1) (general moment identity Eq. 107 proved), hence equal traces F(m, int|p|^2) for every F, but nodal sets {z1=0} vs {z1=0}u{z2=0} that are inequivalent under every linear/Moebius map: topology is not recoverable from integrated traces",
-  "scope": "Hopf-coordinate volume integral on S^3 (area formula itself not formalised; parametrisation, surjectivity, Gram determinant and total volume 2pi^2 proved); traces modelled as functions of (m, int|p|^2), as in the paper's proof",
+  "statement": "FBS3R-W091#2 (Prop. 14.3): p = z1^m and q = sqrt(m) z1^(m-1) z2 give curl eigenfields pX, qX on the same shell with equal intensity 2pi^2/(m+1) (general moment identity Eq. 107 proved), hence equal traces F(m, int|p|^2) for every F, but root divisors {z1=0} vs {z1=0}u{z2=0} that are inequivalent under every linear/Moebius map: topology is not recoverable from integrated traces",
+  "scope": "Hopf-coordinate volume integral on S^3 (area formula itself not formalised; parametrisation, surjectivity, Gram determinant and total volume 2pi^2 proved); traces modelled as functions of (m, int|p|^2), as in the paper's proof; topological inequivalence of nodal sets on S^3 not formalised (only root-divisor inequivalence)",
   "lean": [
    "APEX.Archive.W091.moment_identity",
    "APEX.Archive.W091.no_go_topology",
@@ -1741,8 +1741,8 @@
   "area": "Archive",
   "status": "KERNEL_PROVED",
   "novelty": "archive-partial",
-  "statement": "FBS3R-W083#1 (partial): exact conditional two-shell reconstruction (sin(kx)/sin x strictly decreasing and onto (0,k); unique radius R reproducing the measured ratio; closed form for kappa=2); thin-layer operator injective, upper O(eps^{2k}) bounds and multiplicity (L-k+1)^2",
-  "scope": "Top-sector model b_j = a sin^L(d_j/R) x; lower Omega(eps^{2k}) bounds, lambda_min coefficient and closed forms not done",
+  "statement": "FBS3R-W083#1 (partial): exact conditional two-shell reconstruction (sin(kx)/sin x strictly decreasing and onto (0,k); unique radius R reproducing the measured ratio; closed form for kappa=2); thin-layer operator injective, O(eps^{2k}) upper bound on the layer norm of test profiles and the count sum_{l<=L-k}(2l+1)=(L-k+1)^2",
+  "scope": "Top-sector model b_j = a sin^L(d_j/R) x; lower Omega(eps^{2k}) bounds, lambda_min coefficient and closed forms not done; no eigenvalue bound and no spectral multiplicity proved",
   "lean": [
    "APEX.Archive.W083c.fk_strictAnti",
    "APEX.Archive.W083c.fk_surj",
