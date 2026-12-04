@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-04 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1031; lines: 1031; non-standard: 0
+Targets: 1057; lines: 1057; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1033,3 +1033,29 @@ Targets: 1031; lines: 1031; non-standard: 0
 'APEX.PXP.ChainEGF.recurrence_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.ChainEGF.egfLHS_mul_den' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.ChainEGF.corrected_egf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.wrap_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.wrap_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.ring_ker_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.finrank_ring_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sec5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.quad5_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.local_gap5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.ring_gap5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.ring_spectrum5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sos_GR3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.sos_GR4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.ring4_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.ring3_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.ring_gap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.ring_spectrum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.Gap.ring_spectrum_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-30 (раунд 7)",
+ "updated": "2026-12-04 (раунд 8)",
  "branch": "research/fbs3r-apex",
  "pr": "https://github.com/FBS3R/FBS3R-Research-Archive/pull/3",
  "lean": "4.36.0",
  "mathlib": "fc4f59e5 (v4.36.0)",
- "axiom_targets": 945,
+ "axiom_targets": 1057,
  "directions": [
   {
    "id": 1,
@@ -223,6 +223,23 @@
     "KNOWN": 52,
     "NUMERICAL": 14
    }
+  },
+  "round8": {
+   "new": [
+    "APEX-TRN-UNIV (+PAR, KCM, DEG): universal rationality for constraint automata and nearest-neighbour KCM, chain and ring, all k",
+    "APEX-PXP-11/12: chain-count triangle recurrence; corrected EGF proved for all m; recorded s^m/m! form disproved",
+    "APEX-AKLT-4/5/6: open-chain ground space dim 4; ring ground space dim 1; uniform gap >= 1/10 (N>=3)"
+   ],
+   "archive_closed": [
+    "W091#2",
+    "W085#0"
+   ],
+   "archive_partial": [
+    "W083#1",
+    "W087#1"
+   ],
+   "red_team": "7 ACCEPT, 4 ACCEPT_WITH_CAVEAT, 0 REJECT",
+   "repo": "FBS3R/FBS3R-Research-Archive (new repo since 2026-12-04, default branch research/fbs3r-apex; old PR #3 stays in the old archive repo)"
   }
  }
 }
