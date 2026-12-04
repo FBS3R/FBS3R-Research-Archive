@@ -1,15 +1,15 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **992** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **1017** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
 
 | № | Обязательство | Направления (MISSION_STATE) | Результаты | Lean-целей |
 |---|---|---|---|---|
-| 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟩 4. PXP старший коэффициент W(m,m,1) — KERNEL_PROVED<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9, PXP-10 | 32 |
+| 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟩 4. PXP старший коэффициент W(m,m,1) — KERNEL_PROVED<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9, PXP-10, PXP-11 | 37 |
 | 2 | ConjGeneral для всех m, r | 🟩 6. Блокада r: размерности — KERNEL_PROVED<br>🟩 7. Блокада r: моменты, D_r^{m+1}, степень, конгруэнция — KERNEL_PROVED | BLK-1, BLK-2, BLK-2b, BLK-3, BLK-4, BLK-5, BLK-6, BLK-7, BLK-8, BLK-9, BLK-10 | 42 |
-| 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1, TRN-UNIV | 27 |
+| 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1, TRN-UNIV, TRN-UNIV-PAR, TRN-UNIV-KCM, TRN-UNIV-DEG | 47 |
 | 4 | AKLT: полнота, ранг 6 / ядро 18, интерпретации | 🟩 10. AKLT 625: физическая карта утечки — KERNEL_PROVED | AKLT-1, AKLT-2, AKLT-3, AKLT-4 | 25 |
 | 5 | Квантовая информация, каналы, diamond; FibonacciAnyon | 🟩 13. FibonacciAnyon: braid-классификация 2×2, норма дефекта — KERNEL_PROVED<br>🟨 14. FibonacciAnyon: пентагон, гексагон, универсальность — PARTIAL<br>🟩 15. Квантовые каналы, алмазная норма (BINDU VECTRA) — KERNEL_PROVED | ANY-1, QI-1, QI-2, QI-3, QI-4, ANY-2, QI-5, ANY-3 | 71 |
 | 6 | S³: гармоники, спектр, геометрия | 🟩 18. S³: гармонические многочлены, Фишер, dim (n+1)² — KERNEL_PROVED<br>🟨 19. S³: риманова геометрия, Ходж, Дирак — PARTIAL | S3-1, S3-2, S3-3 | 15 |
@@ -119,6 +119,10 @@
 | APEX-ARC-W085c | Archive | 🟩 KERNEL_PROVED | archive-exact-model | FBS3R-W085#0: the projected quadratic convection Q(u,v) vanishes for all u,v in one signed curl shell (convection identity with the Levi-Civita connection proved torsion-free and metric in the Killing-frame model); every real subspace of a shell is an exact (unforced) Navier-Stokes reduction u(t)=e^{-nu kappa t}u0 |
 | APEX-ARC-W083c | Archive | 🟩 KERNEL_PROVED | archive-partial | FBS3R-W083#1 (partial): exact conditional two-shell reconstruction (sin(kx)/sin x strictly decreasing and onto (0,k); unique radius R reproducing the measured ratio; closed form for kappa=2); thin-layer operator injective, upper O(eps^{2k}) bounds and multiplicity (L-k+1)^2 |
 | APEX-ARC-W087c | Archive | 🟩 KERNEL_PROVED | archive-partial | FBS3R-W087#1 (partial): within the ansatz fX, curl(fX)=lambda fX iff V_- f = 0 and E_3 f = i(lambda-2) f; div and nullity; chiral space C_m of binary forms has dimension m+1 and lies in the m+2 shell; the polynomial model admits non-holomorphic solutions /z/^2 p (converse only on S^3) |
+| APEX-PXP-11 | PXP | 🟩 KERNEL_PROVED | new | Chain counts of the PXP top coefficient: chainCount(m+1) = 2(m+1) u(m+1) with u_m = sum over a new triangle recurrence W (u = 1,1,6,71,1456,45541,...); c_4..c_12 kernel-checked; the recorded EGF conjecture with s^m/m! is false (coefficient of s^1); the corrected identity sum c_m s^{2m}/(2m)! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2)-sinh(s/2)sin(s/2)) is kernel-checked in coefficient form for m <= 15 |
+| APEX-TRN-UNIV-PAR | Transfer | 🟩 KERNEL_PROVED | new | Odd moments vanish for bipartite move graphs: if H a b -> c a != c b for some c : Q -> Bool, then Tr A_n^k = 0 for every odd k, every n, every legality predicate (chain, ring, and KCM versions) |
+| APEX-TRN-UNIV-KCM | Transfer | 🟩 KERNEL_PROVED | new | Universal rationality for nearest-neighbour kinetically constrained models (Fredrickson-Andersen, East, PXP-as-KCM, any C(left,a,b,right), free boundaries; chain and ring): series times det(1 - z T_0)^(floor(k/2)+1) is an integer polynomial; for R = T it is (1-/Q/z)^(floor(k/2)+1). Kernel sanity checks FA n=3 Tr A^2=14, East ring n=4 Tr A^2=32 |
+| APEX-TRN-UNIV-DEG | Transfer | 🟩 KERNEL_PROVED | new | Numerator degree bound for universal automata: deg P <= (/Q/+2) floor(k/2) + /Q/ + 1 (chain and ring) |
 
 ## Сводка по 27 направлениям
 

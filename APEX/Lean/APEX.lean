@@ -103,3 +103,9 @@ import APEX.Archive.W091c
 import APEX.Archive.W085c
 import APEX.Archive.W083c
 import APEX.Archive.W087c
+import APEX.PXP.ChainEGF
+import APEX.PXP.ChainEGFLiteral
+import APEX.Transfer.UniversalParity
+import APEX.Transfer.UniversalKCMCore
+import APEX.Transfer.UniversalKCM
+import APEX.Transfer.UniversalDegree

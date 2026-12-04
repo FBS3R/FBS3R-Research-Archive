@@ -1771,5 +1771,74 @@
    "APEX.Archive.W087c.chiral_sub_shell"
   ],
   "file": "APEX/Lean/APEX/Archive/W087c.lean"
+ },
+ {
+  "id": "APEX-PXP-11",
+  "area": "PXP",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "lean": [
+   "APEX.PXP.ChainEGF.cnt_eq_W",
+   "APEX.PXP.ChainEGF.chainCount_eq_two_mul_u",
+   "APEX.PXP.ChainEGF.chainCount_values",
+   "APEX.PXP.ChainEGF.recurrence_upto_15",
+   "APEX.PXP.ChainEGF.literal_conjecture_false"
+  ],
+  "statement": "Chain counts of the PXP top coefficient: chainCount(m+1) = 2(m+1) u(m+1) with u_m = sum over a new triangle recurrence W (u = 1,1,6,71,1456,45541,...); c_4..c_12 kernel-checked; the recorded EGF conjecture with s^m/m! is false (coefficient of s^1); the corrected identity sum c_m s^{2m}/(2m)! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2)-sinh(s/2)sin(s/2)) is kernel-checked in coefficient form for m <= 15",
+  "scope": "Corrected EGF for all m: paper proof (two-variable transport system, sympy-verified), NOT in Lean; asymptotics c_m ~ 2.1556 (2m)! s0^{-2m}, s0 = first root of cos s cosh s = -1, numerical",
+  "file": "APEX/Lean/APEX/PXP/ChainEGF.lean"
+ },
+ {
+  "id": "APEX-TRN-UNIV-PAR",
+  "area": "Transfer",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "statement": "Odd moments vanish for bipartite move graphs: if H a b -> c a != c b for some c : Q -> Bool, then Tr A_n^k = 0 for every odd k, every n, every legality predicate (chain, ring, and KCM versions)",
+  "scope": "Sufficient condition only; non-bipartite H can give nonzero odd moments (odd_moment_ne_zero)",
+  "lean": [
+   "APEX.Transfer.Universal.trace_relMat_pow_odd",
+   "APEX.Transfer.Universal.trace_adjMat_pow_odd",
+   "APEX.Transfer.Universal.chain_odd_moment_eq_zero",
+   "APEX.Transfer.Universal.ring_odd_moment_eq_zero"
+  ],
+  "file": "APEX/Lean/APEX/Transfer/UniversalParity.lean"
+ },
+ {
+  "id": "APEX-TRN-UNIV-KCM",
+  "area": "Transfer",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "statement": "Universal rationality for nearest-neighbour kinetically constrained models (Fredrickson-Andersen, East, PXP-as-KCM, any C(left,a,b,right), free boundaries; chain and ring): series times det(1 - z T_0)^(floor(k/2)+1) is an integer polynomial; for R = T it is (1-|Q|z)^(floor(k/2)+1). Kernel sanity checks FA n=3 Tr A^2=14, East ring n=4 Tr A^2=32",
+  "scope": "Divisibility only; nearest-neighbour rules only; no degree bound for KCM; k>=1",
+  "lean": [
+   "APEX.Transfer.Universal.kgood_cst",
+   "APEX.Transfer.Universal.kgood_act",
+   "APEX.Transfer.Universal.kgood_all",
+   "APEX.Transfer.Universal.kchain_rational",
+   "APEX.Transfer.Universal.kring_rational",
+   "APEX.Transfer.Universal.kchain_trace",
+   "APEX.Transfer.Universal.kring_trace",
+   "APEX.Transfer.Universal.kg_succ_eq_kcnt",
+   "APEX.Transfer.Universal.charpolyRev_T0_top",
+   "APEX.Transfer.Universal.kchain_odd_moment_eq_zero",
+   "APEX.Transfer.Universal.kring_odd_moment_eq_zero",
+   "APEX.Transfer.Universal.fa_chain_example",
+   "APEX.Transfer.Universal.east_ring_example"
+  ],
+  "file": "APEX/Lean/APEX/Transfer/UniversalKCM.lean"
+ },
+ {
+  "id": "APEX-TRN-UNIV-DEG",
+  "area": "Transfer",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "statement": "Numerator degree bound for universal automata: deg P <= (|Q|+2) floor(k/2) + |Q| + 1 (chain and ring)",
+  "scope": "Not sharp (PXP: 4m+3 vs sharp 3m-2)",
+  "lean": [
+   "APEX.Transfer.Universal.chain_rational_deg",
+   "APEX.Transfer.Universal.ring_rational_deg",
+   "APEX.Transfer.Universal.goodD_all"
+  ],
+  "file": "APEX/Lean/APEX/Transfer/UniversalDegree.lean"
  }
 ]

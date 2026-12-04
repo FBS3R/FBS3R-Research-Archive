@@ -14,8 +14,8 @@
  {
   "id": "universal-automaton",
   "statement": "for any nearest-neighbour constraint automaton with single-site flip dynamics, sum_n Tr A_n^k z^n has denominator det(I - z T_0)^(floor(k/2)+1), T_0 the transfer matrix of constant trajectories",
-  "status": "PROVED as divisibility for all finite Q, R, H, k>=1, chain and ring (APEX-TRN-UNIV, kernel-checked); exact denominator false in degenerate cases (numerical)",
-  "next": "numerator degree bound; kinetically constrained (FA/East) dynamics; odd-k vanishing for bipartite H"
+  "status": "PROVED as divisibility for all finite Q, R, H, k>=1, chain and ring (APEX-TRN-UNIV, kernel-checked); exact denominator false in degenerate cases (numerical); bipartite odd vanishing, nearest-neighbour KCM (FA/East) and a degree bound also PROVED (APEX-TRN-UNIV-PAR/KCM/DEG)",
+  "next": "sharp numerator degree; exact-denominator criterion; longer-range kinetic rules"
  },
  {
   "id": "PXP-eighth",
@@ -73,9 +73,9 @@
  },
  {
   "id": "PXP-top-EGF",
-  "statement": "sum #chains_m s^m/m! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2)-sinh(s/2)sin(s/2))",
-  "status": "CONJECTURE (checked to m=12)",
-  "next": "bijective/transfer-matrix proof of the chain EGF"
+  "statement": "sum_{m>=1} #chains_m s^{2m}/(2m)! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2)-sinh(s/2)sin(s/2))  [corrected: the earlier s^m/m! version is false, APEX.PXP.ChainEGF.literal_conjecture_false]",
+  "status": "PARTIAL: triangle recurrence for chainCount proved for all m (APEX-PXP-11); EGF identity kernel-checked for m<=15; paper proof via two-variable transport system; asymptotics c_m ~ 2.1556 (2m)! s0^{-2m}, cos s0 cosh s0 = -1",
+  "next": "formalise the transport-system uniqueness argument"
  },
  {
   "id": "LAMBDA-principle",

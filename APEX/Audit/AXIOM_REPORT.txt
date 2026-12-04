@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-04 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 992; lines: 992; non-standard: 0
+Targets: 1017; lines: 1017; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -994,3 +994,28 @@ Targets: 992; lines: 992; non-standard: 0
 'APEX.Archive.W087c.ansatz_not_polynomial_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Archive.W087c.finrank_chiral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Archive.W087c.chiral_sub_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.ChainEGF.cnt_eq_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.ChainEGF.chainCount_eq_two_mul_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.ChainEGF.chainCount_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.ChainEGF.recurrence_upto_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.ChainEGF.literal_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.trace_relMat_pow_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.trace_adjMat_pow_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.chain_odd_moment_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.ring_odd_moment_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kgood_cst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kgood_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kgood_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kchain_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kring_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kchain_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kring_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kg_succ_eq_kcnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.charpolyRev_T0_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kchain_odd_moment_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.kring_odd_moment_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.fa_chain_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.east_ring_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.chain_rational_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.ring_rational_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.goodD_all' depends on axioms: [propext, Classical.choice, Quot.sound]

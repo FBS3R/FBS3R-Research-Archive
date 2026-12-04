@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 992,
- "registered_results": 93,
- "targets_in_registry": 836,
+ "axiom_targets": 1017,
+ "registered_results": 97,
+ "targets_in_registry": 861,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1774,6 +1774,71 @@
    ],
    "file": "APEX/Lean/APEX/Archive/W087c.lean",
    "scope": "Converse on S^3 (ker V_- = C[z1,z2,|z|^2]) not formalised; (m+1)(m+3) is B9"
+  },
+  {
+   "claim": "APEX-PXP-11",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.PXP.ChainEGF.cnt_eq_W",
+    "APEX.PXP.ChainEGF.chainCount_eq_two_mul_u",
+    "APEX.PXP.ChainEGF.chainCount_values",
+    "APEX.PXP.ChainEGF.recurrence_upto_15",
+    "APEX.PXP.ChainEGF.literal_conjecture_false"
+   ],
+   "file": "APEX/Lean/APEX/PXP/ChainEGF.lean",
+   "scope": "Corrected EGF for all m: paper proof (two-variable transport system, sympy-verified), NOT in Lean; asymptotics c_m ~ 2.1556 (2m)! s0^{-2m}, s0 = first root of cos s cosh s = -1, numerical"
+  },
+  {
+   "claim": "APEX-TRN-UNIV-PAR",
+   "area": "Transfer",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.Transfer.Universal.trace_relMat_pow_odd",
+    "APEX.Transfer.Universal.trace_adjMat_pow_odd",
+    "APEX.Transfer.Universal.chain_odd_moment_eq_zero",
+    "APEX.Transfer.Universal.ring_odd_moment_eq_zero"
+   ],
+   "file": "APEX/Lean/APEX/Transfer/UniversalParity.lean",
+   "scope": "Sufficient condition only; non-bipartite H can give nonzero odd moments (odd_moment_ne_zero)"
+  },
+  {
+   "claim": "APEX-TRN-UNIV-KCM",
+   "area": "Transfer",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.Transfer.Universal.kgood_cst",
+    "APEX.Transfer.Universal.kgood_act",
+    "APEX.Transfer.Universal.kgood_all",
+    "APEX.Transfer.Universal.kchain_rational",
+    "APEX.Transfer.Universal.kring_rational",
+    "APEX.Transfer.Universal.kchain_trace",
+    "APEX.Transfer.Universal.kring_trace",
+    "APEX.Transfer.Universal.kg_succ_eq_kcnt",
+    "APEX.Transfer.Universal.charpolyRev_T0_top",
+    "APEX.Transfer.Universal.kchain_odd_moment_eq_zero",
+    "APEX.Transfer.Universal.kring_odd_moment_eq_zero",
+    "APEX.Transfer.Universal.fa_chain_example",
+    "APEX.Transfer.Universal.east_ring_example"
+   ],
+   "file": "APEX/Lean/APEX/Transfer/UniversalKCM.lean",
+   "scope": "Divisibility only; nearest-neighbour rules only; no degree bound for KCM; k>=1"
+  },
+  {
+   "claim": "APEX-TRN-UNIV-DEG",
+   "area": "Transfer",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.Transfer.Universal.chain_rational_deg",
+    "APEX.Transfer.Universal.ring_rational_deg",
+    "APEX.Transfer.Universal.goodD_all"
+   ],
+   "file": "APEX/Lean/APEX/Transfer/UniversalDegree.lean",
+   "scope": "Not sharp (PXP: 4m+3 vs sharp 3m-2)"
   }
  ]
 }
