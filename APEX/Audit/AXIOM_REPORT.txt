@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-04 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1027; lines: 1027; non-standard: 0
+Targets: 1031; lines: 1031; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1029,3 +1029,7 @@ Targets: 1027; lines: 1027; non-standard: 0
 'APEX.AKLT.Gap.ring_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.AKLT.Gap.ring_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.AKLT.Gap.ring_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.ChainEGF.conv_wR_eq_numA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.ChainEGF.recurrence_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.ChainEGF.egfLHS_mul_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.ChainEGF.corrected_egf' depends on axioms: [propext, Classical.choice, Quot.sound]

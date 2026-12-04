@@ -1,13 +1,13 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **1027** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **1031** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
 
 | № | Обязательство | Направления (MISSION_STATE) | Результаты | Lean-целей |
 |---|---|---|---|---|
-| 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟩 4. PXP старший коэффициент W(m,m,1) — KERNEL_PROVED<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9, PXP-10, PXP-11 | 37 |
+| 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟩 4. PXP старший коэффициент W(m,m,1) — KERNEL_PROVED<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9, PXP-10, PXP-11, PXP-12 | 41 |
 | 2 | ConjGeneral для всех m, r | 🟩 6. Блокада r: размерности — KERNEL_PROVED<br>🟩 7. Блокада r: моменты, D_r^{m+1}, степень, конгруэнция — KERNEL_PROVED | BLK-1, BLK-2, BLK-2b, BLK-3, BLK-4, BLK-5, BLK-6, BLK-7, BLK-8, BLK-9, BLK-10 | 42 |
 | 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1, TRN-UNIV, TRN-UNIV-PAR, TRN-UNIV-KCM, TRN-UNIV-DEG | 47 |
 | 4 | AKLT: полнота, ранг 6 / ядро 18, интерпретации | 🟩 10. AKLT 625: физическая карта утечки — KERNEL_PROVED | AKLT-1, AKLT-2, AKLT-3, AKLT-4, AKLT-5 | 35 |
@@ -124,6 +124,7 @@
 | APEX-TRN-UNIV-KCM | Transfer | 🟩 KERNEL_PROVED | new | Universal rationality for nearest-neighbour kinetically constrained models (Fredrickson-Andersen, East, PXP-as-KCM, any C(left,a,b,right), free boundaries; chain and ring): series times det(1 - z T_0)^(floor(k/2)+1) is an integer polynomial; for R = T it is (1-/Q/z)^(floor(k/2)+1). Kernel sanity checks FA n=3 Tr A^2=14, East ring n=4 Tr A^2=32 |
 | APEX-TRN-UNIV-DEG | Transfer | 🟩 KERNEL_PROVED | new | Numerator degree bound for universal automata: deg P <= (/Q/+2) floor(k/2) + /Q/ + 1 (chain and ring) |
 | APEX-AKLT-5 | AKLT | 🟩 KERNEL_PROVED | formalization-first | Uniform spectral gap of the spin-1 AKLT ring: for every N >= 5, H_ring^2 >= H_ring/10, ground energy exactly 0 (periodic valence-bond state), every other eigenvalue >= 1/10. Via an abstract Knabe inequality for projector families and an exact rational SOS certificate h_4^2 >= (2/5) h_4 for the 4-site block |
+| APEX-PXP-12 | PXP | 🟩 KERNEL_PROVED | new | Exponential generating function of the PXP top-coefficient chain counts, for all m: sum_{m>=1} c_m s^{2m}/(2m)! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2) - sinh(s/2)sin(s/2)) as formal power series over Q (corrected_egf), via the all-m recurrence (recurrence_all) proved from a reflected transport identity of the triangle W and a uniqueness lemma |
 
 ## Сводка по 27 направлениям
 

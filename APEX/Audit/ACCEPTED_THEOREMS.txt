@@ -1025,3 +1025,7 @@ APEX.AKLT.Gap.bond_comm
 APEX.AKLT.Gap.ring_gap
 APEX.AKLT.Gap.ring_spectrum
 APEX.AKLT.Gap.ring_ground
+APEX.PXP.ChainEGF.conv_wR_eq_numA
+APEX.PXP.ChainEGF.recurrence_all
+APEX.PXP.ChainEGF.egfLHS_mul_den
+APEX.PXP.ChainEGF.corrected_egf

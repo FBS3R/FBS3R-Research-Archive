@@ -1861,5 +1861,20 @@
   "statement": "Uniform spectral gap of the spin-1 AKLT ring: for every N >= 5, H_ring^2 >= H_ring/10, ground energy exactly 0 (periodic valence-bond state), every other eigenvalue >= 1/10. Via an abstract Knabe inequality for projector families and an exact rational SOS certificate h_4^2 >= (2/5) h_4 for the 4-site block",
   "scope": "Classical result (AKLT 1988, Knabe 1988), first machine-checked proof here. Constant 1/10 not sharp (true ~0.350); N <= 4 not covered; periodic ground-space dimension not proved; open chain only L=4 (gap >= 2/5)",
   "file": "APEX/Lean/APEX/AKLT/GapRing.lean"
+ },
+ {
+  "id": "APEX-PXP-12",
+  "area": "PXP",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "statement": "Exponential generating function of the PXP top-coefficient chain counts, for all m: sum_{m>=1} c_m s^{2m}/(2m)! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2) - sinh(s/2)sin(s/2)) as formal power series over Q (corrected_egf), via the all-m recurrence (recurrence_all) proved from a reflected transport identity of the triangle W and a uniqueness lemma",
+  "scope": "Formal power series. Asymptotics c_m ~ 2.1556 (2m)! s0^{-2m} (cos s0 cosh s0 = -1) follows by singularity analysis, not formalised. The recorded s^m/m! version is disproved (APEX-PXP-11).",
+  "lean": [
+   "APEX.PXP.ChainEGF.conv_wR_eq_numA",
+   "APEX.PXP.ChainEGF.recurrence_all",
+   "APEX.PXP.ChainEGF.egfLHS_mul_den",
+   "APEX.PXP.ChainEGF.corrected_egf"
+  ],
+  "file": "APEX/Lean/APEX/PXP/ChainEGFAll.lean"
  }
 ]

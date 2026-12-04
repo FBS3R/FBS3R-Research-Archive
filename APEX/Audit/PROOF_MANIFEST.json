@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1027,
- "registered_results": 98,
- "targets_in_registry": 871,
+ "axiom_targets": 1031,
+ "registered_results": 99,
+ "targets_in_registry": 875,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1722,7 +1722,7 @@
     "APEX.Archive.W091.hopfR_partials"
    ],
    "file": "APEX/Lean/APEX/Archive/W091c.lean",
-   "scope": "Hopf-coordinate volume integral on S^3 (area formula itself not formalised; parametrisation, surjectivity, Gram determinant and total volume 2pi^2 proved); traces modelled as functions of (m, int|p|^2), as in the paper's proof"
+   "scope": "Hopf-coordinate volume integral on S^3 (area formula itself not formalised; parametrisation, surjectivity, Gram determinant and total volume 2pi^2 proved); traces modelled as functions of (m, int|p|^2), as in the paper's proof; topological inequivalence of nodal sets on S^3 not formalised (only root-divisor inequivalence)"
   },
   {
    "claim": "APEX-ARC-W085c",
@@ -1758,7 +1758,7 @@
     "APEX.Archive.W083c.thin_multiplicity"
    ],
    "file": "APEX/Lean/APEX/Archive/W083c.lean",
-   "scope": "Top-sector model b_j = a sin^L(d_j/R) x; lower Omega(eps^{2k}) bounds, lambda_min coefficient and closed forms not done"
+   "scope": "Top-sector model b_j = a sin^L(d_j/R) x; lower Omega(eps^{2k}) bounds, lambda_min coefficient and closed forms not done; no eigenvalue bound and no spectral multiplicity proved"
   },
   {
    "claim": "APEX-ARC-W087c",
@@ -1859,6 +1859,20 @@
    ],
    "file": "APEX/Lean/APEX/AKLT/GapRing.lean",
    "scope": "Classical result (AKLT 1988, Knabe 1988), first machine-checked proof here. Constant 1/10 not sharp (true ~0.350); N <= 4 not covered; periodic ground-space dimension not proved; open chain only L=4 (gap >= 2/5)"
+  },
+  {
+   "claim": "APEX-PXP-12",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.PXP.ChainEGF.conv_wR_eq_numA",
+    "APEX.PXP.ChainEGF.recurrence_all",
+    "APEX.PXP.ChainEGF.egfLHS_mul_den",
+    "APEX.PXP.ChainEGF.corrected_egf"
+   ],
+   "file": "APEX/Lean/APEX/PXP/ChainEGFAll.lean",
+   "scope": "Formal power series. Asymptotics c_m ~ 2.1556 (2m)! s0^{-2m} (cos s0 cosh s0 = -1) follows by singularity analysis, not formalised. The recorded s^m/m! version is disproved (APEX-PXP-11)."
   }
  ]
 }

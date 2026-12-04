@@ -74,8 +74,8 @@
  {
   "id": "PXP-top-EGF",
   "statement": "sum_{m>=1} #chains_m s^{2m}/(2m)! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2)-sinh(s/2)sin(s/2))  [corrected: the earlier s^m/m! version is false, APEX.PXP.ChainEGF.literal_conjecture_false]",
-  "status": "PARTIAL: triangle recurrence for chainCount proved for all m (APEX-PXP-11); EGF identity kernel-checked for m<=15; paper proof via two-variable transport system; asymptotics c_m ~ 2.1556 (2m)! s0^{-2m}, cos s0 cosh s0 = -1",
-  "next": "formalise the transport-system uniqueness argument"
+  "status": "PROVED in corrected form s^{2m}/(2m)! for all m (APEX-PXP-12, APEX.PXP.ChainEGF.corrected_egf); recorded s^m/m! form DISPROVED (literal_conjecture_false)",
+  "next": "formalise asymptotics c_m ~ 2.1556 (2m)! s0^{-2m}"
  },
  {
   "id": "LAMBDA-principle",

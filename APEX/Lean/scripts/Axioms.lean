@@ -1026,3 +1026,7 @@ import APEX
 #print axioms APEX.AKLT.Gap.ring_gap
 #print axioms APEX.AKLT.Gap.ring_spectrum
 #print axioms APEX.AKLT.Gap.ring_ground
+#print axioms APEX.PXP.ChainEGF.conv_wR_eq_numA
+#print axioms APEX.PXP.ChainEGF.recurrence_all
+#print axioms APEX.PXP.ChainEGF.egfLHS_mul_den
+#print axioms APEX.PXP.ChainEGF.corrected_egf
