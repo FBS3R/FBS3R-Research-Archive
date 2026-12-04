@@ -1016,3 +1016,13 @@ import APEX
 #print axioms APEX.Transfer.Universal.chain_rational_deg
 #print axioms APEX.Transfer.Universal.ring_rational_deg
 #print axioms APEX.Transfer.Universal.goodD_all
+#print axioms APEX.AKLT.Gap.cross_nonneg
+#print axioms APEX.AKLT.Gap.knabe
+#print axioms APEX.AKLT.Gap.sos4
+#print axioms APEX.AKLT.Gap.quad4_nonneg
+#print axioms APEX.AKLT.Gap.local_gap
+#print axioms APEX.AKLT.Gap.open4_gap
+#print axioms APEX.AKLT.Gap.bond_comm
+#print axioms APEX.AKLT.Gap.ring_gap
+#print axioms APEX.AKLT.Gap.ring_spectrum
+#print axioms APEX.AKLT.Gap.ring_ground

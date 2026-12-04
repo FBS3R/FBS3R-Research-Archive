@@ -1840,5 +1840,26 @@
    "APEX.Transfer.Universal.goodD_all"
   ],
   "file": "APEX/Lean/APEX/Transfer/UniversalDegree.lean"
+ },
+ {
+  "id": "APEX-AKLT-5",
+  "area": "AKLT",
+  "status": "KERNEL_PROVED",
+  "novelty": "formalization-first",
+  "lean": [
+   "APEX.AKLT.Gap.cross_nonneg",
+   "APEX.AKLT.Gap.knabe",
+   "APEX.AKLT.Gap.sos4",
+   "APEX.AKLT.Gap.quad4_nonneg",
+   "APEX.AKLT.Gap.local_gap",
+   "APEX.AKLT.Gap.open4_gap",
+   "APEX.AKLT.Gap.bond_comm",
+   "APEX.AKLT.Gap.ring_gap",
+   "APEX.AKLT.Gap.ring_spectrum",
+   "APEX.AKLT.Gap.ring_ground"
+  ],
+  "statement": "Uniform spectral gap of the spin-1 AKLT ring: for every N >= 5, H_ring^2 >= H_ring/10, ground energy exactly 0 (periodic valence-bond state), every other eigenvalue >= 1/10. Via an abstract Knabe inequality for projector families and an exact rational SOS certificate h_4^2 >= (2/5) h_4 for the 4-site block",
+  "scope": "Classical result (AKLT 1988, Knabe 1988), first machine-checked proof here. Constant 1/10 not sharp (true ~0.350); N <= 4 not covered; periodic ground-space dimension not proved; open chain only L=4 (gap >= 2/5)",
+  "file": "APEX/Lean/APEX/AKLT/GapRing.lean"
  }
 ]

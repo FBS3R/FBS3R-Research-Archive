@@ -1015,3 +1015,13 @@ APEX.Transfer.Universal.east_ring_example
 APEX.Transfer.Universal.chain_rational_deg
 APEX.Transfer.Universal.ring_rational_deg
 APEX.Transfer.Universal.goodD_all
+APEX.AKLT.Gap.cross_nonneg
+APEX.AKLT.Gap.knabe
+APEX.AKLT.Gap.sos4
+APEX.AKLT.Gap.quad4_nonneg
+APEX.AKLT.Gap.local_gap
+APEX.AKLT.Gap.open4_gap
+APEX.AKLT.Gap.bond_comm
+APEX.AKLT.Gap.ring_gap
+APEX.AKLT.Gap.ring_spectrum
+APEX.AKLT.Gap.ring_ground

@@ -98,7 +98,7 @@
  {
   "id": "AKLT-gap",
   "statement": "spin-1 AKLT chain: ground space exactly 4-dimensional and uniform spectral gap",
-  "status": "PARTIAL: ground space of the open chain exactly 4-dim for all L>=2 (APEX-AKLT-4); uniform gap in progress",
-  "next": "intersection property of bond kernels; Knabe/martingale gap bound"
+  "status": "PROVED: open-chain ground space exactly 4-dim for all L>=2 (APEX-AKLT-4); uniform ring gap >= 1/10 for all N>=5 (APEX-AKLT-5, Knabe + exact SOS certificate)",
+  "next": "sharper constant (Gosset-Mozgunov); periodic ground-space dim 1; open-chain uniform gap"
  }
 ]

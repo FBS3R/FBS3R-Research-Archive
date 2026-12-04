@@ -109,3 +109,6 @@ import APEX.Transfer.UniversalParity
 import APEX.Transfer.UniversalKCMCore
 import APEX.Transfer.UniversalKCM
 import APEX.Transfer.UniversalDegree
+import APEX.AKLT.GapKnabe
+import APEX.AKLT.GapLocal
+import APEX.AKLT.GapRing

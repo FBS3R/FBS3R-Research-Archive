@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1017,
- "registered_results": 97,
- "targets_in_registry": 861,
+ "axiom_targets": 1027,
+ "registered_results": 98,
+ "targets_in_registry": 871,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1839,6 +1839,26 @@
    ],
    "file": "APEX/Lean/APEX/Transfer/UniversalDegree.lean",
    "scope": "Not sharp (PXP: 4m+3 vs sharp 3m-2)"
+  },
+  {
+   "claim": "APEX-AKLT-5",
+   "area": "AKLT",
+   "status": "KERNEL_PROVED",
+   "novelty": "formalization-first",
+   "lean": [
+    "APEX.AKLT.Gap.cross_nonneg",
+    "APEX.AKLT.Gap.knabe",
+    "APEX.AKLT.Gap.sos4",
+    "APEX.AKLT.Gap.quad4_nonneg",
+    "APEX.AKLT.Gap.local_gap",
+    "APEX.AKLT.Gap.open4_gap",
+    "APEX.AKLT.Gap.bond_comm",
+    "APEX.AKLT.Gap.ring_gap",
+    "APEX.AKLT.Gap.ring_spectrum",
+    "APEX.AKLT.Gap.ring_ground"
+   ],
+   "file": "APEX/Lean/APEX/AKLT/GapRing.lean",
+   "scope": "Classical result (AKLT 1988, Knabe 1988), first machine-checked proof here. Constant 1/10 not sharp (true ~0.350); N <= 4 not covered; periodic ground-space dimension not proved; open chain only L=4 (gap >= 2/5)"
   }
  ]
 }

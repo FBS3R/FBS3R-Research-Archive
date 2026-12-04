@@ -1,6 +1,6 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **1017** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **1027** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
@@ -10,7 +10,7 @@
 | 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟩 4. PXP старший коэффициент W(m,m,1) — KERNEL_PROVED<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9, PXP-10, PXP-11 | 37 |
 | 2 | ConjGeneral для всех m, r | 🟩 6. Блокада r: размерности — KERNEL_PROVED<br>🟩 7. Блокада r: моменты, D_r^{m+1}, степень, конгруэнция — KERNEL_PROVED | BLK-1, BLK-2, BLK-2b, BLK-3, BLK-4, BLK-5, BLK-6, BLK-7, BLK-8, BLK-9, BLK-10 | 42 |
 | 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1, TRN-UNIV, TRN-UNIV-PAR, TRN-UNIV-KCM, TRN-UNIV-DEG | 47 |
-| 4 | AKLT: полнота, ранг 6 / ядро 18, интерпретации | 🟩 10. AKLT 625: физическая карта утечки — KERNEL_PROVED | AKLT-1, AKLT-2, AKLT-3, AKLT-4 | 25 |
+| 4 | AKLT: полнота, ранг 6 / ядро 18, интерпретации | 🟩 10. AKLT 625: физическая карта утечки — KERNEL_PROVED | AKLT-1, AKLT-2, AKLT-3, AKLT-4, AKLT-5 | 35 |
 | 5 | Квантовая информация, каналы, diamond; FibonacciAnyon | 🟩 13. FibonacciAnyon: braid-классификация 2×2, норма дефекта — KERNEL_PROVED<br>🟨 14. FibonacciAnyon: пентагон, гексагон, универсальность — PARTIAL<br>🟩 15. Квантовые каналы, алмазная норма (BINDU VECTRA) — KERNEL_PROVED | ANY-1, QI-1, QI-2, QI-3, QI-4, ANY-2, QI-5, ANY-3 | 71 |
 | 6 | S³: гармоники, спектр, геометрия | 🟩 18. S³: гармонические многочлены, Фишер, dim (n+1)² — KERNEL_PROVED<br>🟨 19. S³: риманова геометрия, Ходж, Дирак — PARTIAL | S3-1, S3-2, S3-3 | 15 |
 | 7 | Навье–Стокс | 🟩 16. Навье–Стокс: энергетическая оценка с силой (конечномерная) — KERNEL_PROVED<br>⬜ 17. Навье–Стокс: регулярность в ℝ³ — OPEN | NS-1, NS-2 | 11 |
@@ -123,6 +123,7 @@
 | APEX-TRN-UNIV-PAR | Transfer | 🟩 KERNEL_PROVED | new | Odd moments vanish for bipartite move graphs: if H a b -> c a != c b for some c : Q -> Bool, then Tr A_n^k = 0 for every odd k, every n, every legality predicate (chain, ring, and KCM versions) |
 | APEX-TRN-UNIV-KCM | Transfer | 🟩 KERNEL_PROVED | new | Universal rationality for nearest-neighbour kinetically constrained models (Fredrickson-Andersen, East, PXP-as-KCM, any C(left,a,b,right), free boundaries; chain and ring): series times det(1 - z T_0)^(floor(k/2)+1) is an integer polynomial; for R = T it is (1-/Q/z)^(floor(k/2)+1). Kernel sanity checks FA n=3 Tr A^2=14, East ring n=4 Tr A^2=32 |
 | APEX-TRN-UNIV-DEG | Transfer | 🟩 KERNEL_PROVED | new | Numerator degree bound for universal automata: deg P <= (/Q/+2) floor(k/2) + /Q/ + 1 (chain and ring) |
+| APEX-AKLT-5 | AKLT | 🟩 KERNEL_PROVED | formalization-first | Uniform spectral gap of the spin-1 AKLT ring: for every N >= 5, H_ring^2 >= H_ring/10, ground energy exactly 0 (periodic valence-bond state), every other eigenvalue >= 1/10. Via an abstract Knabe inequality for projector families and an exact rational SOS certificate h_4^2 >= (2/5) h_4 for the 4-site block |
 
 ## Сводка по 27 направлениям
 
