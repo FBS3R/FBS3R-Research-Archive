@@ -1,6 +1,6 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **945** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **965** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
@@ -9,8 +9,8 @@
 |---|---|---|---|---|
 | 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟩 4. PXP старший коэффициент W(m,m,1) — KERNEL_PROVED<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9, PXP-10 | 32 |
 | 2 | ConjGeneral для всех m, r | 🟩 6. Блокада r: размерности — KERNEL_PROVED<br>🟩 7. Блокада r: моменты, D_r^{m+1}, степень, конгруэнция — KERNEL_PROVED | BLK-1, BLK-2, BLK-2b, BLK-3, BLK-4, BLK-5, BLK-6, BLK-7, BLK-8, BLK-9, BLK-10 | 42 |
-| 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1 | 12 |
-| 4 | AKLT: полнота, ранг 6 / ядро 18, интерпретации | 🟩 10. AKLT 625: физическая карта утечки — KERNEL_PROVED | AKLT-1, AKLT-2, AKLT-3 | 20 |
+| 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1, TRN-UNIV | 27 |
+| 4 | AKLT: полнота, ранг 6 / ядро 18, интерпретации | 🟩 10. AKLT 625: физическая карта утечки — KERNEL_PROVED | AKLT-1, AKLT-2, AKLT-3, AKLT-4 | 25 |
 | 5 | Квантовая информация, каналы, diamond; FibonacciAnyon | 🟩 13. FibonacciAnyon: braid-классификация 2×2, норма дефекта — KERNEL_PROVED<br>🟨 14. FibonacciAnyon: пентагон, гексагон, универсальность — PARTIAL<br>🟩 15. Квантовые каналы, алмазная норма (BINDU VECTRA) — KERNEL_PROVED | ANY-1, QI-1, QI-2, QI-3, QI-4, ANY-2, QI-5, ANY-3 | 71 |
 | 6 | S³: гармоники, спектр, геометрия | 🟩 18. S³: гармонические многочлены, Фишер, dim (n+1)² — KERNEL_PROVED<br>🟨 19. S³: риманова геометрия, Ходж, Дирак — PARTIAL | S3-1, S3-2, S3-3 | 15 |
 | 7 | Навье–Стокс | 🟩 16. Навье–Стокс: энергетическая оценка с силой (конечномерная) — KERNEL_PROVED<br>⬜ 17. Навье–Стокс: регулярность в ℝ³ — OPEN | NS-1, NS-2 | 11 |
@@ -113,6 +113,8 @@
 | APEX-PXP-10 | PXP | 🟩 KERNEL_PROVED | new theorem candidate; elementary | PXP parity rule: S H_n(mu) S = -H_n(-mu) with S = diag((-1)^{#excited}); Tr H_n(-mu)^k = (-1)^k Tr H_n(mu)^k over every commutative ring; over Z[mu] only powers mu^j with j = k (mod 2) occur in Tr (A_n + mu N_n)^k. |
 | APEX-ARC-W075 | Archive | 🟩 KERNEL_PROVED | archive-exact | FBS3R-W075#2: Hankel-pencil fingerprint of finite exponential branch mixtures, Thms VI.1-VI.9 and VI.12 (pencil spectrum = branch exponents, jet simplex, cumulant/Bell closure, Hankel inertia, cross-ratio and ker-B orbit invariants, replicator integrals, discrete Koopman-Hankel, Fisher sum rules, Fisher-length rigidity L_F >= pi) |
 | APEX-ARC-W085 | Archive | 🟩 KERNEL_PROVED | archive-exact-model | FBS3R-W085#3: Parseval Killing frame on each Beltrami shell E_{k,sigma} = V_{j+} (x) V_{j-}: sum of R^* R = 1, Casimir factorisation, chiral frame bounds 1/6 <= S_tau <= 5/6 (sharp), two-probe bound with sharp constant 1/(3R^2), pair-operator spectrum and condition number |
+| APEX-AKLT-4 | AKLT | 🟩 KERNEL_PROVED | formalization-first | Spin-1 AKLT open chain: for every length L >= 2 the ground space ker H_L (joint kernel of all bond projectors P_2) equals the range of the valence-bond MPS map and has dimension exactly 4 |
+| APEX-TRN-UNIV | Transfer | 🟩 KERNEL_PROVED | new | Universal rationality: for any finite state set Q, any compatibility relation R and any allowed-move relation H, and every k >= 1, sum_n Tr A_n^k z^n times det(1 - z T_0)^(floor(k/2)+1) is an integer polynomial, for open chains and rings (T_0 = 0/1 matrix of R). Odd k included; odd moments need not vanish (kernel-checked example). |
 
 ## Сводка по 27 направлениям
 

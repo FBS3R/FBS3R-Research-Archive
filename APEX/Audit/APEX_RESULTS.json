@@ -1355,8 +1355,7 @@
    "APEX.Archive.W083b.target_false_at_succ",
    "APEX.Archive.W083b.profiled_fisher_zero",
    "APEX.Archive.W083b.profiled_fisher_zero_posDef",
-   "APEX.Archive.W083b.profiled_fisher_zero_triangular",
-   "APEX.Archive.W083.exact_local_degeneracy"
+   "APEX.Archive.W083b.profiled_fisher_zero_triangular"
   ],
   "statement": "W083#0 EXACT in the sector-block model: kernel of q spherical maps = sector-wise multiples of prod(t - cos chi_j); dim ker = N_{L-q} for q <= L and 0 for q >= L+1, N_j = (j+1)(j+2)(2j+3)/6; counterexample to the plan wording at q = L+1. W083#2 EXACT: profiled Fisher information is zero when the chi-score lies in the span of the nuisance columns (general, posdef and triangular forms).",
   "scope": "Radial Gegenbauer functions abstracted (upper triangular, positive diagonal); identification with harmonic analysis on S^3 not formalised; Gaussian determined by covariance used as model. The q = L+1 counterexample refutes only the plan's N-truncated subtraction; the paper sets N_j = 0 for j < 0, which is what is proved. Local-degeneracy half: APEX.Archive.W083.exact_local_degeneracy.",
@@ -1659,5 +1658,47 @@
   "statement": "FBS3R-W085#3: Parseval Killing frame on each Beltrami shell E_{k,sigma} = V_{j+} (x) V_{j-}: sum of R^* R = 1, Casimir factorisation, chiral frame bounds 1/6 <= S_tau <= 5/6 (sharp), two-probe bound with sharp constant 1/(3R^2), pair-operator spectrum and condition number",
   "scope": "Finite-dimensional shell model. Model inputs (not proved): identification with divergence-free fields on S^3, Killing-Beltrami response lemma, Killing-basis normalisation; two-probe results for the standard pair (K1,K2) only; per-shell statements (no global L^2 shell orthogonality).",
   "file": "APEX/Lean/APEX/Archive/W085.lean"
+ },
+ {
+  "id": "APEX-AKLT-4",
+  "area": "AKLT",
+  "status": "KERNEL_PROVED",
+  "novelty": "formalization-first",
+  "lean": [
+   "APEX.AKLT.GroundSpace.base_alg",
+   "APEX.AKLT.GroundSpace.step_alg",
+   "APEX.AKLT.GroundSpace.ground_eq_range",
+   "APEX.AKLT.GroundSpace.finrank_ground",
+   "APEX.AKLT.GroundSpace.finrank_joint_kernel"
+  ],
+  "statement": "Spin-1 AKLT open chain: for every length L >= 2 the ground space ker H_L (joint kernel of all bond projectors P_2) equals the range of the valence-bond MPS map and has dimension exactly 4",
+  "scope": "Open chain, real coefficients. Classical result (AKLT 1988), first machine-checked proof here. Spectral gap NOT proved; periodic chain not treated.",
+  "file": "APEX/Lean/APEX/AKLT/GroundSpace.lean"
+ },
+ {
+  "id": "APEX-TRN-UNIV",
+  "area": "Transfer",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "lean": [
+   "APEX.Transfer.Universal.two_le_card_flips",
+   "APEX.Transfer.Universal.good_of_vecMul",
+   "APEX.Transfer.Universal.good_cst",
+   "APEX.Transfer.Universal.good_act",
+   "APEX.Transfer.Universal.good_all",
+   "APEX.Transfer.Universal.card_walks_eq_card_arrays",
+   "APEX.Transfer.Universal.trace_adjMat_pow",
+   "APEX.Transfer.Universal.g_succ_eq_count",
+   "APEX.Transfer.Universal.chain_rational",
+   "APEX.Transfer.Universal.ring_rational",
+   "APEX.Transfer.Universal.chain_trace",
+   "APEX.Transfer.Universal.ring_trace",
+   "APEX.Transfer.Universal.odd_moment_ne_zero",
+   "APEX.Transfer.Universal.ring_odd_moment",
+   "APEX.Transfer.Universal.pxp_denominator"
+  ],
+  "statement": "Universal rationality: for any finite state set Q, any compatibility relation R and any allowed-move relation H, and every k >= 1, sum_n Tr A_n^k z^n times det(1 - z T_0)^(floor(k/2)+1) is an integer polynomial, for open chains and rings (T_0 = 0/1 matrix of R). Odd k included; odd moments need not vanish (kernel-checked example).",
+  "scope": "Divisibility, not exact denominator (exponent drops in degenerate automata, numerically). No numerator degree bound. Single-site move dynamics restricted by legality; kinetically constrained models (FA, East) not covered. Generalises APEX.PXP.pxp_moment_rational and APEX.Blockade.General.moment_rational.",
+  "file": "APEX/Lean/APEX/Transfer/Universal.lean"
  }
 ]

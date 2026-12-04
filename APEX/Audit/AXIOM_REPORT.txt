@@ -1,6 +1,6 @@
-AXIOM REPORT — FBS3R-APEX (generated 2026-11-30 by sync_registries.py)
+AXIOM REPORT — FBS3R-APEX (generated 2026-12-04 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 945; lines: 945; non-standard: 0
+Targets: 965; lines: 965; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -947,3 +947,23 @@ Targets: 945; lines: 945; non-standard: 0
 'APEX.Archive.W085.two_probes_determine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Archive.W085.two_probe_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Archive.W085.pair_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.GroundSpace.base_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.GroundSpace.step_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.GroundSpace.ground_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.GroundSpace.finrank_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.AKLT.GroundSpace.finrank_joint_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.two_le_card_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.good_of_vecMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.good_cst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.good_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.good_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.card_walks_eq_card_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.trace_adjMat_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.g_succ_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.chain_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.ring_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.chain_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.ring_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.odd_moment_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.ring_odd_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.pxp_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,5 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-04",
  "lean": "4.36.0 (611c117b)",
  "mathlib": "fc4f59e5 (v4.36.0)",
  "accepted_axioms": [
@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 945,
- "registered_results": 87,
- "targets_in_registry": 789,
+ "axiom_targets": 965,
+ "registered_results": 89,
+ "targets_in_registry": 809,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1377,8 +1377,7 @@
     "APEX.Archive.W083b.target_false_at_succ",
     "APEX.Archive.W083b.profiled_fisher_zero",
     "APEX.Archive.W083b.profiled_fisher_zero_posDef",
-    "APEX.Archive.W083b.profiled_fisher_zero_triangular",
-    "APEX.Archive.W083.exact_local_degeneracy"
+    "APEX.Archive.W083b.profiled_fisher_zero_triangular"
    ],
    "file": "APEX/Lean/APEX/Archive/W083b.lean",
    "scope": "Radial Gegenbauer functions abstracted (upper triangular, positive diagonal); identification with harmonic analysis on S^3 not formalised; Gaussian determined by covariance used as model. The q = L+1 counterexample refutes only the plan's N-truncated subtraction; the paper sets N_j = 0 for j < 0, which is what is proved. Local-degeneracy half: APEX.Archive.W083.exact_local_degeneracy."
@@ -1668,6 +1667,46 @@
    ],
    "file": "APEX/Lean/APEX/Archive/W085.lean",
    "scope": "Finite-dimensional shell model. Model inputs (not proved): identification with divergence-free fields on S^3, Killing-Beltrami response lemma, Killing-basis normalisation; two-probe results for the standard pair (K1,K2) only; per-shell statements (no global L^2 shell orthogonality)."
+  },
+  {
+   "claim": "APEX-AKLT-4",
+   "area": "AKLT",
+   "status": "KERNEL_PROVED",
+   "novelty": "formalization-first",
+   "lean": [
+    "APEX.AKLT.GroundSpace.base_alg",
+    "APEX.AKLT.GroundSpace.step_alg",
+    "APEX.AKLT.GroundSpace.ground_eq_range",
+    "APEX.AKLT.GroundSpace.finrank_ground",
+    "APEX.AKLT.GroundSpace.finrank_joint_kernel"
+   ],
+   "file": "APEX/Lean/APEX/AKLT/GroundSpace.lean",
+   "scope": "Open chain, real coefficients. Classical result (AKLT 1988), first machine-checked proof here. Spectral gap NOT proved; periodic chain not treated."
+  },
+  {
+   "claim": "APEX-TRN-UNIV",
+   "area": "Transfer",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.Transfer.Universal.two_le_card_flips",
+    "APEX.Transfer.Universal.good_of_vecMul",
+    "APEX.Transfer.Universal.good_cst",
+    "APEX.Transfer.Universal.good_act",
+    "APEX.Transfer.Universal.good_all",
+    "APEX.Transfer.Universal.card_walks_eq_card_arrays",
+    "APEX.Transfer.Universal.trace_adjMat_pow",
+    "APEX.Transfer.Universal.g_succ_eq_count",
+    "APEX.Transfer.Universal.chain_rational",
+    "APEX.Transfer.Universal.ring_rational",
+    "APEX.Transfer.Universal.chain_trace",
+    "APEX.Transfer.Universal.ring_trace",
+    "APEX.Transfer.Universal.odd_moment_ne_zero",
+    "APEX.Transfer.Universal.ring_odd_moment",
+    "APEX.Transfer.Universal.pxp_denominator"
+   ],
+   "file": "APEX/Lean/APEX/Transfer/Universal.lean",
+   "scope": "Divisibility, not exact denominator (exponent drops in degenerate automata, numerically). No numerator degree bound. Single-site move dynamics restricted by legality; kinetically constrained models (FA, East) not covered. Generalises APEX.PXP.pxp_moment_rational and APEX.Blockade.General.moment_rational."
   }
  ]
 }

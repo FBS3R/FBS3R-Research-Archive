@@ -8,14 +8,14 @@
  {
   "id": "blockade-range-r",
   "statement": "for range-r blockade chains the moment GFs have denominator (1-z-z^(r+1))^(m+1)",
-  "status": "CONJECTURE (r=2, 2m<=4)",
-  "next": "state = last r trajectories; generalise Good induction"
+  "status": "PROVED for all r>=1, m>=1 (APEX.Blockade.General.moment_rational, kernel-checked; deg P <= (2r+1)(m-1)+1)",
+  "next": "generalisation: universal-automaton"
  },
  {
   "id": "universal-automaton",
   "statement": "for any nearest-neighbour constraint automaton with single-site flip dynamics, sum_n Tr A_n^k z^n has denominator det(I - z T_0)^(floor(k/2)+1), T_0 the transfer matrix of constant trajectories",
-  "status": "CONJECTURE (APEX-16 universality question)",
-  "next": "abstract the proof over a finite compatibility graph"
+  "status": "PROVED as divisibility for all finite Q, R, H, k>=1, chain and ring (APEX-TRN-UNIV, kernel-checked); exact denominator false in degenerate cases (numerical)",
+  "next": "numerator degree bound; kinetically constrained (FA/East) dynamics; odd-k vanishing for bipartite H"
  },
  {
   "id": "PXP-eighth",
@@ -98,7 +98,7 @@
  {
   "id": "AKLT-gap",
   "statement": "spin-1 AKLT chain: ground space exactly 4-dimensional and uniform spectral gap",
-  "status": "PARTIAL: frustration-free, MPS ground states, dim >= 4 (APEX-AKLT-3)",
+  "status": "PARTIAL: ground space of the open chain exactly 4-dim for all L>=2 (APEX-AKLT-4); uniform gap in progress",
   "next": "intersection property of bond kernels; Knabe/martingale gap bound"
  }
 ]
