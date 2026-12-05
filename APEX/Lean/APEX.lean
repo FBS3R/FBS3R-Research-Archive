@@ -133,3 +133,5 @@ import APEX.Topology.CrystallographicGeneral
 import APEX.Topology.FlatSpaceForms
 import APEX.Topology.DiagonalBieberbach
 import APEX.Transfer.UniversalLaw
+import APEX.Transfer.UniversalExactGirth
+import APEX.Transfer.UniversalExactFree

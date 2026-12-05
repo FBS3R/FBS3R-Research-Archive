@@ -2129,5 +2129,39 @@
   "statement": "Exact low-moment convolution law for universal constraint automata (any Q, R, H; open chain): for 1 <= k <= 3, Tr A_{n+1}^k = sum over full single-site move cycles beta of sum_i Lc(beta,i) Rc(beta,n-i), with Lc, Rc linear recurrences driven by T_0 (Lvec = 1^T T_0^i, Rvec = T_0^j 1); k <= 3 is sharp (fails for PXP at k = 4)",
   "scope": "New as far as checked. Numerical only (not in Lean): slope sigma^2 = l^T W r/(lambda^2 l^T r) (Parry-measure expectation of reversible moves; PXP 1-1/sqrt5), linear cumulant growth, Gaussian limit and residue law (1-lambda z)^{m+1} GF -> c (2m)!/2^m sigma^{2m}; PXP cumulant slopes a_4=(67 sqrt5-175)/25, a_6=(6025-2609 sqrt5)/25 identified by PSLQ only",
   "file": "APEX/Lean/APEX/Transfer/UniversalLaw.lean"
+ },
+ {
+  "id": "APEX-TRN-GIRTH",
+  "area": "Transfer",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "statement": "Flip-girth law and Z/g selection rule for universal automata: if every non-constant admissible trajectory has >= g flips, series times det(1-zT_0)^(floor(k/g)+1) is in Z[z] (chain and ring); for g-graded H (H a b -> h b = h a + 1 in Z/g), Tr A_n^k = 0 whenever g does not divide k",
+  "scope": "New as far as checked. No general lemma from short-cycle-free H to FlipGirth (graded case only)",
+  "lean": [
+   "APEX.Transfer.Universal.chain_rational_girth",
+   "APEX.Transfer.Universal.ring_rational_girth",
+   "APEX.Transfer.Universal.flipGirth_of_graded",
+   "APEX.Transfer.Universal.chain_rational_graded",
+   "APEX.Transfer.Universal.ring_rational_graded",
+   "APEX.Transfer.Universal.chain_trace_eq_zero_of_graded",
+   "APEX.Transfer.Universal.ring_trace_eq_zero_of_graded"
+  ],
+  "file": "APEX/Lean/APEX/Transfer/UniversalExactGirth.lean"
+ },
+ {
+  "id": "APEX-TRN-FREE",
+  "area": "Transfer",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "statement": "Exact denominator exponent for unconstrained automata (R total, det(1-zT_0) = 1-|Q|z): exponent = J+1 with J the largest number of disjoint non-constant trajectories covering all times; under flip girth g exactly floor(k/g)+1 when attained; sharp example: free 3-state clock, k = 6, exponent 3 < generic 4",
+  "scope": "Free case essentially classical (Cartesian products); ring version not done. Laws A (Perron-factor exponent = max pole gaps) and B (numerator degree) numerical conjectures only",
+  "lean": [
+   "APEX.Transfer.Universal.E_formula",
+   "APEX.Transfer.Universal.free_chain_exact",
+   "APEX.Transfer.Universal.free_chain_exact_girth",
+   "APEX.Transfer.Universal.Dpol_of_total",
+   "APEX.Transfer.Universal.clock3_six_exact"
+  ],
+  "file": "APEX/Lean/APEX/Transfer/UniversalExactFree.lean"
  }
 ]

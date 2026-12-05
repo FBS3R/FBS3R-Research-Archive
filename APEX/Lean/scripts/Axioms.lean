@@ -1151,3 +1151,15 @@ import APEX
 #print axioms APEX.Transfer.UniversalLaw.Rvec_eq
 #print axioms APEX.Transfer.UniversalLaw.Lc_pair
 #print axioms APEX.Transfer.UniversalLaw.Rc_pair
+#print axioms APEX.Transfer.Universal.chain_rational_girth
+#print axioms APEX.Transfer.Universal.ring_rational_girth
+#print axioms APEX.Transfer.Universal.flipGirth_of_graded
+#print axioms APEX.Transfer.Universal.chain_rational_graded
+#print axioms APEX.Transfer.Universal.ring_rational_graded
+#print axioms APEX.Transfer.Universal.chain_trace_eq_zero_of_graded
+#print axioms APEX.Transfer.Universal.ring_trace_eq_zero_of_graded
+#print axioms APEX.Transfer.Universal.E_formula
+#print axioms APEX.Transfer.Universal.free_chain_exact
+#print axioms APEX.Transfer.Universal.free_chain_exact_girth
+#print axioms APEX.Transfer.Universal.Dpol_of_total
+#print axioms APEX.Transfer.Universal.clock3_six_exact

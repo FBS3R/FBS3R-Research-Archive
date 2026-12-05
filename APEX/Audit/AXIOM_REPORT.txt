@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-05 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1152; lines: 1152; non-standard: 0
+Targets: 1164; lines: 1164; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1154,3 +1154,15 @@ Targets: 1152; lines: 1152; non-standard: 0
 'APEX.Transfer.UniversalLaw.Rvec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Transfer.UniversalLaw.Lc_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Transfer.UniversalLaw.Rc_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.chain_rational_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.ring_rational_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.flipGirth_of_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.chain_rational_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.ring_rational_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.chain_trace_eq_zero_of_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.ring_trace_eq_zero_of_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.E_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.free_chain_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.free_chain_exact_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.Dpol_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.Universal.clock3_six_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
