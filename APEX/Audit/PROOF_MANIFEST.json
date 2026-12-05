@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1100,
- "registered_results": 105,
- "targets_in_registry": 944,
+ "axiom_targets": 1116,
+ "registered_results": 107,
+ "targets_in_registry": 960,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2002,6 +2002,42 @@
    ],
    "file": "APEX/Lean/APEX/Cosmology/LensSpectrum.lean",
    "scope": "Cited, not formalised: harmonic splitting P_k = H_k + r^2 P_{k-2} and identification of Laplacian eigenspaces with H_k; isometry classification of lens spaces (encoded as LensEquiv). Known theorem for all p: Ikeda-Yamamoto 1979. Not a statement about the real universe."
+  },
+  {
+   "claim": "APEX-ARC-W053c",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "archive-partial",
+   "lean": [
+    "APEX.Archive.W053c.irtc",
+    "APEX.Archive.W053c.multiplicity_formula",
+    "APEX.Archive.W053c.trajectory_inv_iff",
+    "APEX.Archive.W053c.evolQ_mul",
+    "APEX.Archive.W053c.Example.finrank_inv",
+    "APEX.Archive.W053c.Example.quotient_kills_mode",
+    "APEX.Archive.W053c.Example.mode_mem",
+    "APEX.Archive.W053c.Example.quotient_V0",
+    "APEX.Archive.W053c.Example.trace_sum"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W053c.lean",
+   "scope": "Riemannian coverings S^3 -> S^3/Gamma, PDE evolution on manifolds and the sky projection not formalised"
+  },
+  {
+   "claim": "APEX-ARC-W092c",
+   "area": "Archive",
+   "status": "KERNEL_PROVED",
+   "novelty": "archive-partial",
+   "lean": [
+    "APEX.Archive.W092c.hopf_triad_stress",
+    "APEX.Archive.W092c.frame_identities_S3",
+    "APEX.Archive.W092c.hasDerivAt_n_flow",
+    "APEX.Archive.W092c.dn_dot_single",
+    "APEX.Archive.W092c.flow_flow",
+    "APEX.Archive.W092c.continuity_quadratic",
+    "APEX.Archive.W092c.continuity_quartic"
+   ],
+   "file": "APEX/Lean/APEX/Archive/W092c.lean",
+   "scope": "T_mu_nu taken as the standard sigma-model/Maxwell-type formula (not derived from the action); frame calculus not identified with tensor calculus on the manifold"
   }
  ]
 }

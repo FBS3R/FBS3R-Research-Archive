@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-05 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1100; lines: 1100; non-standard: 0
+Targets: 1116; lines: 1116; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1102,3 +1102,19 @@ Targets: 1100; lines: 1100; non-standard: 0
 'APEX.Cosmology.LensSpectrum.spectral_certificate_20_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Cosmology.LensSpectrum.spectral_certificate_30' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Cosmology.LensSpectrum.spectral_certificate_30_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W053c.irtc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W053c.multiplicity_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W053c.trajectory_inv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W053c.evolQ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W053c.Example.finrank_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W053c.Example.quotient_kills_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W053c.Example.mode_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W053c.Example.quotient_V0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W053c.Example.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W092c.hopf_triad_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W092c.frame_identities_S3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W092c.hasDerivAt_n_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W092c.dn_dot_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W092c.flow_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W092c.continuity_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Archive.W092c.continuity_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]

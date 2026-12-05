@@ -2012,7 +2012,10 @@
    {
     "text": "Теорема о разделении локального переноса и фактор-проекции (IRTC).",
     "status": "OPEN",
-    "lean": []
+    "lean": [
+     "APEX.Archive.W053c.irtc"
+    ],
+    "ref": "APEX-ARC-W053c: PARTIAL (linear-algebra core general; manifold/PDE part open)"
    }
   ],
   "status": "OPEN",
@@ -4026,7 +4029,10 @@
    {
     "text": "Ортогональная триада отображений Хопфа даёт однородный изотропный тензор энергии-импульса (квадратичный сектор ∝ a⁻², квартичный ∝ a⁻⁴).",
     "status": "OPEN",
-    "lean": []
+    "lean": [
+     "APEX.Archive.W092c.hopf_triad_stress"
+    ],
+    "ref": "APEX-ARC-W092c: PARTIAL (exact eqs. 3-6 in quaternion frame model; T_mu_nu as definition)"
    },
    {
     "text": "Точный несингулярный замкнутый отскок для ограниченной области констант.",
