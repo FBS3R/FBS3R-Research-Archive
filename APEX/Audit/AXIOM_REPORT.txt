@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-05 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1131; lines: 1131; non-standard: 0
+Targets: 1145; lines: 1145; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1133,3 +1133,17 @@ Targets: 1131; lines: 1131; non-standard: 0
 'APEX.Topology.FlatSpaceForms.E_conds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Topology.FlatSpaceForms.E_square_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Topology.FlatSpaceForms.E_hex_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.act_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.mem_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.act_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.mem_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.act_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.HW_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.E1_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.E2_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.G1_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.hw_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.hw_orientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.hw_holonomy_not_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.DiagonalBieberbach.G1_nonorientable' depends on axioms: [propext, Classical.choice, Quot.sound]

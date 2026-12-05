@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1131,
- "registered_results": 109,
- "targets_in_registry": 975,
+ "axiom_targets": 1145,
+ "registered_results": 110,
+ "targets_in_registry": 989,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2073,6 +2073,30 @@
    ],
    "file": "APEX/Lean/APEX/Topology/FlatSpaceForms.lean",
    "scope": "KNOWN_RESULT (Wolf 3.5); E6 Hantzsche-Wendt not covered; completeness of the classification not formalised"
+  },
+  {
+   "claim": "APEX-TOP-4",
+   "area": "Topology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Topology.DiagonalBieberbach.act_comp",
+    "APEX.Topology.DiagonalBieberbach.mem_comp",
+    "APEX.Topology.DiagonalBieberbach.act_inv",
+    "APEX.Topology.DiagonalBieberbach.mem_inv",
+    "APEX.Topology.DiagonalBieberbach.act_free",
+    "APEX.Topology.DiagonalBieberbach.one_eq",
+    "APEX.Topology.DiagonalBieberbach.HW_valid",
+    "APEX.Topology.DiagonalBieberbach.E1_valid",
+    "APEX.Topology.DiagonalBieberbach.E2_valid",
+    "APEX.Topology.DiagonalBieberbach.G1_valid",
+    "APEX.Topology.DiagonalBieberbach.hw_free",
+    "APEX.Topology.DiagonalBieberbach.hw_orientable",
+    "APEX.Topology.DiagonalBieberbach.hw_holonomy_not_cyclic",
+    "APEX.Topology.DiagonalBieberbach.G1_nonorientable"
+   ],
+   "file": "APEX/Lean/APEX/Topology/DiagonalBieberbach.lean",
+   "scope": "KNOWN_RESULT (Hantzsche-Wendt 1935, Wolf 3.5); compactness of quotient and homology not covered"
   }
  ]
 }

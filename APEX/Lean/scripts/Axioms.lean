@@ -1130,3 +1130,17 @@ import APEX
 #print axioms APEX.Topology.FlatSpaceForms.E_conds
 #print axioms APEX.Topology.FlatSpaceForms.E_square_isometry
 #print axioms APEX.Topology.FlatSpaceForms.E_hex_isometry
+#print axioms APEX.Topology.DiagonalBieberbach.act_comp
+#print axioms APEX.Topology.DiagonalBieberbach.mem_comp
+#print axioms APEX.Topology.DiagonalBieberbach.act_inv
+#print axioms APEX.Topology.DiagonalBieberbach.mem_inv
+#print axioms APEX.Topology.DiagonalBieberbach.act_free
+#print axioms APEX.Topology.DiagonalBieberbach.one_eq
+#print axioms APEX.Topology.DiagonalBieberbach.HW_valid
+#print axioms APEX.Topology.DiagonalBieberbach.E1_valid
+#print axioms APEX.Topology.DiagonalBieberbach.E2_valid
+#print axioms APEX.Topology.DiagonalBieberbach.G1_valid
+#print axioms APEX.Topology.DiagonalBieberbach.hw_free
+#print axioms APEX.Topology.DiagonalBieberbach.hw_orientable
+#print axioms APEX.Topology.DiagonalBieberbach.hw_holonomy_not_cyclic
+#print axioms APEX.Topology.DiagonalBieberbach.G1_nonorientable

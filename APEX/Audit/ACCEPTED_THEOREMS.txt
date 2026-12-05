@@ -1129,3 +1129,17 @@ APEX.Topology.FlatSpaceForms.rep_unique
 APEX.Topology.FlatSpaceForms.E_conds
 APEX.Topology.FlatSpaceForms.E_square_isometry
 APEX.Topology.FlatSpaceForms.E_hex_isometry
+APEX.Topology.DiagonalBieberbach.act_comp
+APEX.Topology.DiagonalBieberbach.mem_comp
+APEX.Topology.DiagonalBieberbach.act_inv
+APEX.Topology.DiagonalBieberbach.mem_inv
+APEX.Topology.DiagonalBieberbach.act_free
+APEX.Topology.DiagonalBieberbach.one_eq
+APEX.Topology.DiagonalBieberbach.HW_valid
+APEX.Topology.DiagonalBieberbach.E1_valid
+APEX.Topology.DiagonalBieberbach.E2_valid
+APEX.Topology.DiagonalBieberbach.G1_valid
+APEX.Topology.DiagonalBieberbach.hw_free
+APEX.Topology.DiagonalBieberbach.hw_orientable
+APEX.Topology.DiagonalBieberbach.hw_holonomy_not_cyclic
+APEX.Topology.DiagonalBieberbach.G1_nonorientable
