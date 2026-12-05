@@ -263,3 +263,185 @@ No REJECT. Required follow-ups:
 Integration note (round 8): the missing end-of-file `#print axioms` lines are by design — `integrate.sh` moves them into
 `APEX/Lean/scripts/Axioms.lean`, which is the single gated list (ACCEPTED_THEOREMS.txt, ci_check). Registry wording for
 W083c and W091c was corrected as recommended.
+
+## Round 9–10
+
+Auditor: red-team subagent, 2026-12-05. Scope: APEX-AKLT-6, APEX-PXP-12, APEX-COS-4..7, APEX-ARC-W053c, APEX-ARC-W092c, APEX-TOP-1..4, APEX-QG-2, APEX-TRN-LAW, APEX-TRN-LAW2, APEX-PXP-13, APEX-TRN-GIRTH, APEX-TRN-FREE. No Lean file, registry or git state was modified. Scripts are in `/tmp/claude-0/rt910/`.
+
+### Mechanical checks
+* **Names and axioms.** Every Lean name listed in the 18 entries exists as a declaration. Each one appears in `/tmp/claude-0/axioms_out.txt` (generated 2026-12-05 11:13, after the last source edit at 11:11) with only `[propext, Classical.choice, Quot.sound]`.
+* **Repository sync.** The work copies are byte-identical to `/home/claude/repo/APEX/Lean/APEX/…`.
+* **Re-checks.** I re-ran `lake env lean`, one file at a time, on GapPeriodic, ChainEGFAll, UniversalExactFree, LensSpectrum2, UniversalLawPXP, UniversalExactGirth and MatchedCircles. All exit 0 with no errors, in 2–12 s each.
+* **Forbidden constructs.** A grep finds no `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by` or `unsafe`. The only kernel computations are `decide +kernel` table checks (lens table p ≤ 30, clock3 trajectories, M2 values).
+* **Round-8 leftovers.** GapPeriodic.lean and ChainEGFAll.lean are now reviewed (see AKLT-6 and PXP-12 below).
+* **Metadata nit.** The `file` field of APEX-AKLT-6 says `GapSmall.lean`, but its 26 names are spread over GapPeriodic, GapSOS5a–d, GapLocal5, GapRing5, GapSmallSOS and GapSmall.
+
+### Independent numerics (Python)
+* **Lens spaces (`lens.py`, `lens2.py`).**
+  * `lensMult` agrees with a character computation that does not use the weight formula: (1/p)·Σ_l [χ_{P_k}(g^l) − χ_{P_{k−2}}(g^l)] over the monomial basis. Checked for all p ≤ 9, all units q and k ≤ 8, with 0 mismatches. p = 1 gives (k+1)².
+  * The closed generating function (Σ m_k t^k)(1−t²)(1−t^p)² = Σ_b (t^b+t^{p−b})(t^{qb mod p}+t^{p−qb mod p}) holds coefficient by coefficient for p ≤ 24 and q ∈ [−3, p+2], with 0 mismatches.
+  * **Certificate minimality.** The first index where non-isometric pairs differ has maximum 3 for p ≤ 12 (attained at p = 11), 8 for p ≤ 20 (p = 20) and 10 for p ≤ 30 (p = 28). This matches K = 3, 8, 10.
+  * **Family.** L(4m,3) vs L(4m,2m−1) agree below r₀ = 2⌊2m/3⌋+2, differ at r₀, and are not LensEquiv. Checked for m ∈ {4,5,7,8,10,11,13,14,16,17,20,22,25,50}.
+  * **Stated numerical law.** For p ≤ 60, k*(p) ≤ 2⌊p/6⌋+2, with equality exactly at p ∈ {5,16,20,28,32,40,44,52,56}. This is consistent with the stated law.
+* **PXP moments (`pxp.py`).** I brute-forced the Fibonacci-cube adjacency matrix for n = 0..10.
+  * `5 Tr A² = (4n+4)F_n + 2nF_{n+1}`, `25 Tr A⁴ = (60n²+36n−24)F_n − 22nF_{n+1}`, `5 Tr A⁶ = (72n³−132n²+16n+40)F_n + (−24n³+48n²−10n)F_{n+1}` and dim = F_{n+2} all hold for every n ≤ 10.
+  * The cumulants κ₂, κ₄, κ₆ computed exactly from these closed forms satisfy κ_j(n) − (a_j n + b_j) ≈ 1e-13 and κ_j(n+1) − κ_j(n) − a_j ≈ 1e-12 at n = 40 and 80.
+* **Universal law (`univ.py`).** I brute-forced Tr A_{n+1}^k and compared it with Σ_{β full} Σ_i Lc·Rc.
+  * Random automaton (|Q| = 3, R non-symmetric, H directed with a 3-cycle) and PXP: the two agree for k = 1, 2, 3 and n ≤ 7.
+  * They **fail at k = 4**: PXP n+1 = 2 gives 8 vs 4, and the random automaton gives 20 vs 8. So "k ≤ 3 is sharp" is confirmed numerically, but it is **not** a Lean theorem.
+* **clock3 (`univ.py`).** Brute-force Tr A_n⁶ = 3ⁿ(10n² − 9n) for n ≤ 5, which I also derived by hand (each site must be used 0, 3 or 6 times). The generating function therefore has a pole of exact order 3 at z = 1/3, matching `clock3_six_exact`. The generic exponent would be ⌊6/2⌋+1 = 4.
+* **PXP chain EGF (`egf.py`, sympy).**
+  * (2m)!·[s^{2m}] of 2s·sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2) − sinh(s/2)sin(s/2)) = 2, 4, 36, 568, 14560, 546492, 28289184, 1930982576, 168054225408, 18162775533620. These are the round-8 W-triangle counts c_m.
+  * All odd coefficients are 0.
+* **LAW2 by hand (PXP, k = 2).** adj(1−zT₀) = [[1, z], [z, 1−z]], so lnum = rnum = 1+z and D + z(1+z) = 1. The right side is therefore 2z, matching `second_moment_gf`.
+* **AKLT (`aklt.py`).** Exact diagonalisation:
+  * The ring kernel has dimension 1 for N = 3..7.
+  * Ring gaps: 0.833 (N=3), 0.333 (N=4), 0.454 (N=5), 0.348 (N=6), 0.402 (N=7). All are ≥ 1/10, and ≥ 1/5 where claimed.
+  * Open 5-site block: gap 0.41324 ≥ 2/5, kernel dimension 4.
+
+### Verdicts
+
+**APEX-AKLT-6 — ACCEPT.**
+* **Ground space.** `ring_ker_eq` proves ker(Hring N) = span{mps N 1} for every N ≥ 3. The proof is genuine:
+  1. a ring-kernel vector is killed by every bond;
+  2. so it lies in the open-chain range of `mps`;
+  3. the wrap-around bond then forces the boundary matrix B to be a scalar (`wrap_alg`, `wrap_scalar`; the case m = 1 is treated separately).
+* **Dimension.** `finrank_ring_ker` follows, using `mps_injective`.
+* **Gap.** `ring_gap_all` covers N = 3, 4 (separate SOS certificates, constant 1/5) and N ≥ 5 (the round-8 Knabe result, constant 1/10). `ring_spectrum_fifth` gives 1/5 for N ∈ {3, 4} and N ≥ 7, via `local_gap5`: h₅² ≥ (2/5)h₅ from 11 sector LDLᵀ certificates. The Knabe constant (4/3)(2/5 − 1/4) = 1/5 is correct.
+* **Statement and scope.** The Lean statements match the registry. The scope is honest: constants are not sharp, and 1/5 is not proved for N = 5, 6. Only the `file` metadata needs fixing.
+
+**APEX-PXP-12 — ACCEPT.**
+* `egfLHS = mk (n ↦ [n even]·chainCount(n/2)/n!)`, which is exactly Σ_{m≥1} c_m s^{2m}/(2m)!, because `chainCount 0 = 0` is proved.
+* `egfDen = coshH·cosH − sinhH·sinH` and `egfNum = 2·X·sinhH·cosH` are built from Mathlib's `exp`, `sin` and `cos` power series, rescaled by 1/2, so they encode the corrected EGF faithfully.
+* `corrected_egf` is derived from `egfLHS_mul_den` and the invertibility of egfDen (constant coefficient 1). That identity in turn rests on `recurrence_all`, proved for **all** m through the reflected transport identity L²W = Wᵀ and the uniqueness lemma `unique_zero`. This is not a finite check.
+* `chainCount` is the same quantity as in `pxp_top_coeff` (round 7/8), so the theorem is about the PXP numerator top coefficient.
+* Coefficients match sympy for m ≤ 10. The scope (asymptotics not formalised; the s^m/m! version disproved) is honest. The "new" label is plausible.
+
+**APEX-COS-4 (FinitePast) — ACCEPT_WITH_CAVEAT.**
+* The statements match the registry, and the result is not a restatement. Still, the mathematical content is just the tangent-line inequality for concave functions. All the physics (Einstein equations ⇒ ä ≤ 0) sits in the hypothesis `ConcaveOn ℝ (Iic t₀) a`; this is disclosed.
+* **Caveat 1.** The hypothesis asks for concavity on all of (−∞, t₀], which includes times where a ≤ 0 and the FRW model no longer makes sense. It is stronger than needed, though not vacuous: `age_bound_sharp` exhibits the linear solution.
+* **Caveat 2.** "Finite past" means only a(t₀ − 1/H₀) ≤ 0. The theorem says nothing about a = 0 being reached as a curvature singularity.
+* Label "known-formalised" is correct.
+
+**APEX-COS-5 (MatchedCircles) — ACCEPT_WITH_CAVEAT.**
+* The statements match the registry. However, the content is elementary, and part of it is a trivial restatement:
+  * `image_sphere_eq` is literally Mathlib's `IsometryEquiv.image_sphere`;
+  * `matched_pair` is a set identity that holds for any bijection;
+  * `dist_le_of_circle` and `no_circles_of_far` are the triangle inequality.
+* Only `inner_plane` and `circle_radius` (Euclidean bisector plane, r² = R² − |v|²/4) carry modest content. The fact that S ∩ gS is a circle is proved only in the Euclidean, translation case; it is not proved for S³ or H³.
+* Recommendation: count this as one small result. Mark `image_sphere_eq` as a Mathlib alias.
+* No data claim is made, and the label is correct.
+
+**APEX-COS-6 (LensSpectrum) — ACCEPT.**
+* **Modelling.** The model is correct:
+  * the generator acts on z₁^a z̄₁^b z₂^c z̄₂^d by ζ^{(a−b)+q(c−d)}, so `monoSet` = dim P_k^G;
+  * `harmDim` = dim P_k^G − dim P_{k−2}^G, with the k = 0, 1 cases correct;
+  * natural-number truncation is harmless, because `card_monoSet_succ_succ` shows the difference is nonnegative;
+  * the only cited input is the harmonic splitting, which is disclosed.
+* **Closed formula.** `harmDim_eq_lensMult` is proved for all p, q, k. It agrees with an independent character computation.
+* **Certificates.**
+  * `LensEquiv` is the standard r ≡ ±q or rq ≡ ±1 (mod p).
+  * Each certificate is an iff for coprime q, r < p, proved through `fastMult_eq` and a kernel `decide`.
+  * The sharpness witnesses agree with my computation.
+* Scope (Ikeda–Yamamoto cited) and label are honest.
+
+**APEX-COS-7 (LensSpectrum2) — ACCEPT_WITH_CAVEAT.**
+* **What is proved.** The proofs are genuine and hold for all p and all q:
+  * the ℓ¹ ball identity;
+  * m_{k+2} = m_k + N(k+2);
+  * the residue decomposition;
+  * `molien_closed_form`, whose `numerator` is Σ_b sPoly(−qb)·sPoly(b), rewritten by `numerator_eq` into the registry form;
+  * palindromy and degree ≤ 2p.
+* **The k ≤ p theorem.** `lensMult_eq_of_le` states exactly: (∀k ≤ p, m_k(p,q) = m_k(p,q')) → ∀k, m_k(p,q) = m_k(p,q'), for any integers q, q'. No coprimality is needed. It is true but far from sharp: the observed k* is about p/3.
+* **Lower-bound family.** `lens_family_sharp` matches the registry, since 2⌊2m/3⌋+2 = 2⌊p/6⌋+2. It includes the coprimality and non-equivalence conjuncts.
+* **Caveats.**
+  * The registry wording "effective isospectrality" should make clear that this concerns equality of the combinatorial m_k only.
+  * The closed generating function is essentially a rearrangement of Ikeda's generating function, together with the Lauret–Miatello–Rossetti one-norm theta series, so "new" should apply only to the lower-bound family and the explicit k ≤ p bound. The registry already hedges this ("possibly known").
+  * The numerical law k*(p) ≤ 2⌊p/6⌋+2 is unproved; I confirmed it for p ≤ 60.
+
+**APEX-ARC-W053c — ACCEPT (archive-partial).**
+* This is general linear algebra: G finite, |G| invertible in K, V any module, U any family of equivariant operators. P² = P, range P = Inv, and U commutes with P. `evolQ` is the restriction (so `evolQ_apply` holds by `rfl`), as the registry says.
+* `trajectory_inv_iff` assumes U t₀ = 1, which is honest (a semigroup identity).
+* `multiplicity_formula` is the genuine trace formula on a finite-dimensional stable subspace.
+* The Z/3 example is not vacuous: one mode is killed, and P V₀ has dimension 1.
+* The geometric parts (coverings, PDE, sky projection) are disclosed as not formalised.
+
+**APEX-ARC-W092c — ACCEPT (archive-partial).**
+* I recomputed the numbers by hand:
+  * |dn_a(E_i)|² = 4 for i ≠ a, giving Σ_a = 8δ_ij and total 24;
+  * F = 4ε, giving ΣF_{a,ik}F_{a,jk} = 32δ and |F|² = 48;
+  * ρ₂ = 12κ/s², p₂ = −4κ/s²; ρ₄ = 24λ/s⁴, p₄ = 8λ/s⁴.
+* `hasDerivAt_n_flow` genuinely identifies dn with the derivative along the left-invariant flow.
+* **Minor caveat 1.** `continuity_quadratic` and `continuity_quartic` are stated for the closed forms 12κ/s² etc., not for `rho2` and `T2` directly. The link goes through `hopf_triad_stress`.
+* **Minor caveat 2.** T_μν is taken as a definition; this is disclosed.
+
+**APEX-TOP-1 — ACCEPT.** `crystallographic_restriction` states: A ∈ M₂(ℤ), A^n = 1, n ≥ 1 ⇒ A⁴ = 1 ∨ A⁶ = 1. The witnesses show that orders 2, 3, 4 and 6 are exact, and `no_order_five` is a corollary. Statement and label match.
+
+**APEX-TOP-2 — ACCEPT.** `finite_order_cyclotomic` matches the registry: S ⊆ divisors(N), Σφ(d) ≤ n, A^{lcm S} = 1, over ℚ. It uses the cyclotomic factors of the minimal polynomial. The M₃(ℤ) corollary goes through the injective cast. Classical result, labelled correctly.
+
+**APEX-TOP-3 — ACCEPT.**
+* The construction is the standard one: g_{k,v}(u,z) = (R^{k mod n}u + v, z + k/n), for arbitrary R with Rⁿ = 1.
+* Proved: closure under composition, freeness, and a strict fundamental domain (`exists_rep` and `rep_unique`).
+* The square and hexagonal Gram invariance is checked, and the E1–E5 numbering follows Wolf.
+* **Minor point.** Inverses are not stated as a lemma; they are trivial from `act_comp`. "Group law" in the registry means closure.
+* E6 and completeness are disclosed as not covered.
+
+**APEX-TOP-4 — ACCEPT.**
+* I checked the HW table: a∘b has type c (signs (−,−,+), pattern (1,0,1)).
+* The type-table calculus is correct: the pattern is additive mod 2 because ε = ±1.
+* The freeness criterion is genuine: some coordinate is fixed and translated by ½.
+* Holonomy is V₄: four distinct involutions, so not cyclic.
+* G1 has det −1.
+* Compactness and homology are disclosed as not covered.
+
+**APEX-QG-2 — ACCEPT.**
+* Ising: fusion rules, Ω = diag-like [[3,0,1],[0,4,0],[1,0,3]], tr Ωᵏ = 2·4ᵏ + 2ᵏ, so dim V(Σ_g) = 2^{g−1}(2^g + 1) (g=1: 3, g=2: 10).
+* Ising: S² = 1, and the Verlinde diagonalisations are exact matrix identities.
+* Fibonacci: dims 2, 5, 15, 50, … = λ₊ᵏ + λ₋ᵏ, with the stated recurrence.
+* dim V(Σ_g) = tr Ω^{g−1} is the gluing formula, taken as the definition. This is disclosed ("TQFT axioms not proved").
+* Label "known-formalised" is correct.
+
+**APEX-TRN-LAW — ACCEPT_WITH_CAVEAT.**
+* `trace_low_moment` matches the registry for 1 ≤ k ≤ 3, any Q, R, H and every n. It agrees with brute force on two automata.
+* **Caveat 1.** "k ≤ 3 is sharp (fails for PXP at k = 4)" is **not** a Lean theorem. I confirmed it numerically (PXP n = 2: 8 vs 4). The registry should mark it as numerical, or a small `decide` counterexample should be added.
+* **Caveat 2 (novelty).** For k = 2 the law is a site-by-site count of ordered edges (Tr A² = 2|E|). For k = 3 it counts single-site directed triangles, using left and right transfer-matrix contexts. This is elementary combinatorics, so "new" is plausible only as the general bookkeeping. It is not a "fundamental law".
+* The Parry/σ² and Gaussian statements are correctly listed as numerical only.
+
+**APEX-TRN-LAW2 — ACCEPT.**
+* `moment_gf_closed`: (Σ Tr A_n^k zⁿ)·D² = z·Σ_{β full}(D + z·lnum β)(D + z·rnum β). lnum and rnum are honest adjugate sums.
+* The PXP specialisation reproduces 2z by hand.
+* It is a routine corollary of LAW: geometric series of 1ᵀT₀ⁱ via the adjugate. Novelty is minor.
+* The scope (ring version and pole order not done) is honest.
+
+**APEX-PXP-13 — ACCEPT_WITH_CAVEAT.**
+* **Lean side.** `M2_closed`, `M4_closed` and `M6_closed` are exact for all n, and match brute force for n ≤ 10.
+* **Cumulant definitions.** κ₂ = m₂, κ₄ = m₄ − 3m₂² and κ₆ = m₆ − 15m₄m₂ + 30m₂³ are the true cumulants when m₁ = m₃ = 0. That is the case for PXP: the zero diagonal gives m₁ = 0, and bipartiteness gives m₃ = 0. The latter is cited, not re-proved here; this is disclosed.
+* **Remainders are not vacuous.** `kappa*_exact` gives an explicit polynomial E_j(φ, F_n, ψⁿ, n) times ψⁿ / dim^{j/2}. `kappa*_asymp` and `kappa*_slope` are proved limits. The values of a_j and b_j agree numerically to 1e-12.
+* **Novelty caveat.** 5 Tr A_n² = (4n+4)F_n + 2nF_{n+1} is twice the classical edge count of the Fibonacci cube, |E(Γ_n)| = (nF_{n+1} + 2(n+1)F_n)/5 (Hsu 1993; OEIS A001629). It is therefore **known**. a₂ = 1 − 1/√5 follows immediately from it. "New" should be limited to the Tr A⁴ and Tr A⁶ closed forms and to a₄, a₆, b₄, b₆. Even these are derivable from known Fibonacci-cube square and degree counts, so "new as far as checked" is the right hedge.
+
+**APEX-TRN-GIRTH — ACCEPT_WITH_CAVEAT.**
+* `chain_rational_girth` and `ring_rational_girth` match the registry. `FlipGirth H k g` is a genuine hypothesis, and the graded case discharges it for the Z/3 clock.
+* **Important undisclosed scope caveat.** For any **symmetric** H with at least one move a ↔ b, FlipGirth H k g with g ≥ 3 is **false** for every k ≥ 2: the trajectory (a, b, a, …, a) has exactly 2 flips. So the girth law improves on ⌊k/2⌋+1 only for directed, non-Hermitian automata such as chiral clocks. It gives nothing new for Hermitian Hamiltonians like PXP. The registry should say so.
+* The selection rule (Tr A^k = 0 when g ∤ k, for graded H) is the elementary fact that every closed walk winds around Z/g. It is correctly proved, but has minor novelty.
+
+**APEX-TRN-FREE — ACCEPT_WITH_CAVEAT.**
+* `free_chain_exact` takes J with cF J univ ≠ 0 and maximal; this is the honest definition of "the largest number of disjoint non-constant trajectories covering all times". It proves both that multiplying by D^{J+1} gives a polynomial and that multiplying by D^J does not.
+* `free_chain_exact_girth` needs the attainment hypothesis cF(⌊k/g⌋) ≠ 0, as stated in the registry.
+* `clock3_six_exact` agrees with my closed form Tr A_n⁶ = 3ⁿ(10n² − 9n): pole order exactly 3, generic 4.
+* **Caveat (novelty).** With R total, A_n is the adjacency matrix of a Cartesian product graph, so the result is classical in substance; the registry admits this ("essentially classical"). The "new" label should be downgraded to formalization-first, or restricted to the girth-attainment corollary.
+* The ring version is not done; this is disclosed.
+
+### Summary
+* ACCEPT (11): AKLT-6, PXP-12, COS-6, ARC-W053c, ARC-W092c, TOP-1, TOP-2, TOP-3, TOP-4, QG-2, TRN-LAW2.
+* ACCEPT_WITH_CAVEAT (7): COS-4, COS-5, COS-7, TRN-LAW, PXP-13, TRN-GIRTH, TRN-FREE.
+* REJECT: none.
+
+Requested registry edits:
+1. **TRN-GIRTH.** Add that FlipGirth with g ≥ 3 never holds for symmetric (Hermitian) H that has a move.
+2. **PXP-13.** Mark the M2 closed form and a₂ as known (Fibonacci-cube edge count).
+3. **TRN-LAW.** Mark "k ≤ 3 sharp" as numerical, or add a Lean counterexample.
+4. **TRN-FREE.** Downgrade novelty.
+5. **COS-5.** Note that `image_sphere_eq` is a Mathlib alias and that the result is elementary.
+6. **AKLT-6.** Fix the `file` field.
+
+Integration note (rounds 9-10): all six requested registry edits applied.

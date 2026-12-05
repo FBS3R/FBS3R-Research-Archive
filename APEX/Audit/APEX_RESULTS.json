@@ -1912,7 +1912,7 @@
    "APEX.AKLT.Gap.ring_spectrum_all",
    "APEX.AKLT.Gap.ring_spectrum_fifth"
   ],
-  "file": "APEX/Lean/APEX/AKLT/GapSmall.lean"
+  "file": "APEX/Lean/APEX/AKLT/{GapPeriodic,GapSOS5a-d,GapLocal5,GapRing5,GapSmallSOS,GapSmall}.lean"
  },
  {
   "id": "APEX-TOP-1",
@@ -1970,7 +1970,7 @@
    "APEX.Cosmology.FinitePast.age_bound_sharp"
   ],
   "statement": "Finite past for FRW: a concave scale factor (strong energy condition, Lambda <= 0) with adot(t0) = H0 a(t0) > 0 has a(t0 - 1/H0) <= 0; age <= 1/H0, sharp (linear solution)",
-  "scope": "FRW classical core only; general Penrose-Hawking theorems need Lorentzian geometry",
+  "scope": "FRW classical core only; general Penrose-Hawking theorems need Lorentzian geometry; content is the tangent-line inequality for concave a; concavity is assumed on all of (-inf, t0]",
   "file": "APEX/Lean/APEX/Cosmology/FinitePast.lean"
  },
  {
@@ -1987,7 +1987,7 @@
    "APEX.Cosmology.MatchedCircles.circle_radius"
   ],
   "statement": "Matched-circles geometry: an isometry g maps S cap g^-1 S to gS cap S (circles come in pairs); no circles if d(o, go) > 2R; in the Euclidean case the circle lies in the bisector plane with radius^2 = R^2 - |v|^2/4",
-  "scope": "Geometric core of the circles-in-the-sky test; no statement about observational data",
+  "scope": "Geometric core of the circles-in-the-sky test; no statement about observational data; red team: image_sphere_eq is a Mathlib alias and matched_pair holds for any bijection; content is the Euclidean bisector/radius lemmas",
   "file": "APEX/Lean/APEX/Cosmology/MatchedCircles.lean"
  },
  {
@@ -2127,7 +2127,7 @@
    "APEX.Transfer.UniversalLaw.Rc_pair"
   ],
   "statement": "Exact low-moment convolution law for universal constraint automata (any Q, R, H; open chain): for 1 <= k <= 3, Tr A_{n+1}^k = sum over full single-site move cycles beta of sum_i Lc(beta,i) Rc(beta,n-i), with Lc, Rc linear recurrences driven by T_0 (Lvec = 1^T T_0^i, Rvec = T_0^j 1); k <= 3 is sharp (fails for PXP at k = 4)",
-  "scope": "New as far as checked. Numerical only (not in Lean): slope sigma^2 = l^T W r/(lambda^2 l^T r) (Parry-measure expectation of reversible moves; PXP 1-1/sqrt5), linear cumulant growth, Gaussian limit and residue law (1-lambda z)^{m+1} GF -> c (2m)!/2^m sigma^{2m}; PXP cumulant slopes a_4=(67 sqrt5-175)/25, a_6=(6025-2609 sqrt5)/25 identified by PSLQ only",
+  "scope": "New as far as checked. Numerical only (not in Lean): slope sigma^2 = l^T W r/(lambda^2 l^T r) (Parry-measure expectation of reversible moves; PXP 1-1/sqrt5), linear cumulant growth, Gaussian limit and residue law (1-lambda z)^{m+1} GF -> c (2m)!/2^m sigma^{2m}; PXP cumulant slopes a_4=(67 sqrt5-175)/25, a_6=(6025-2609 sqrt5)/25 identified by PSLQ only; \"k <= 3 sharp\" is numerical (PXP n=2: 8 vs 4), not a Lean theorem; the law is elementary edge/triangle bookkeeping",
   "file": "APEX/Lean/APEX/Transfer/UniversalLaw.lean"
  },
  {
@@ -2136,7 +2136,7 @@
   "status": "KERNEL_PROVED",
   "novelty": "new",
   "statement": "Flip-girth law and Z/g selection rule for universal automata: if every non-constant admissible trajectory has >= g flips, series times det(1-zT_0)^(floor(k/g)+1) is in Z[z] (chain and ring); for g-graded H (H a b -> h b = h a + 1 in Z/g), Tr A_n^k = 0 whenever g does not divide k",
-  "scope": "New as far as checked. No general lemma from short-cycle-free H to FlipGirth (graded case only)",
+  "scope": "New as far as checked. No general lemma from short-cycle-free H to FlipGirth (graded case only); red team: FlipGirth with g >= 3 never holds for symmetric H with a move (a,b,a,... has 2 flips), so the gain applies only to directed/chiral automata; the selection rule is elementary",
   "lean": [
    "APEX.Transfer.Universal.chain_rational_girth",
    "APEX.Transfer.Universal.ring_rational_girth",
@@ -2152,9 +2152,9 @@
   "id": "APEX-TRN-FREE",
   "area": "Transfer",
   "status": "KERNEL_PROVED",
-  "novelty": "new",
+  "novelty": "known-formalised",
   "statement": "Exact denominator exponent for unconstrained automata (R total, det(1-zT_0) = 1-|Q|z): exponent = J+1 with J the largest number of disjoint non-constant trajectories covering all times; under flip girth g exactly floor(k/g)+1 when attained; sharp example: free 3-state clock, k = 6, exponent 3 < generic 4",
-  "scope": "Free case essentially classical (Cartesian products); ring version not done. Laws A (Perron-factor exponent = max pole gaps) and B (numerator degree) numerical conjectures only",
+  "scope": "Free case essentially classical (Cartesian products); ring version not done. Laws A (Perron-factor exponent = max pole gaps) and B (numerator degree) numerical conjectures only; classical in substance (Cartesian products)",
   "lean": [
    "APEX.Transfer.Universal.E_formula",
    "APEX.Transfer.Universal.free_chain_exact",
@@ -2186,7 +2186,7 @@
    "APEX.Cosmology.LensSpectrum2.lens_family_1000"
   ],
   "statement": "Lens spaces L(p,q), all p: closed generating function (sum m_k t^k)(1-t^2)(1-t^p)^2 = sum_{b<p} (t^b + t^{p-b})(t^{qb mod p} + t^{p - qb mod p}), palindromic numerator of degree <= 2p; effective isospectrality: m_k equal for k <= p implies equal for all k; linear lower bound: for p = 4m (m >= 4, 3 does not divide m), L(p,3) and L(p,2m-1) are non-isometric yet agree for all k < 2 floor(p/6) + 2 and differ there",
-  "scope": "Ikeda-Yamamoto (isospectral => isometric) not formalised; l1-lattice reformulation known (Lauret-Miatello-Rossetti); effective bound k <= p possibly known; numerical law k*(p) <= 2 floor(p/6)+2 for p <= 1000 (equality iff p = 4,8 mod 12, p >= 16, extremal pair {3, p/2-1}) not proved. Lower-bound family new as far as checked.",
+  "scope": "Ikeda-Yamamoto (isospectral => isometric) not formalised; l1-lattice reformulation known (Lauret-Miatello-Rossetti); effective bound k <= p possibly known; numerical law k*(p) <= 2 floor(p/6)+2 for p <= 1000 (equality iff p = 4,8 mod 12, p >= 16, extremal pair {3, p/2-1}) not proved. Lower-bound family new as far as checked.; red team: k <= p bound true but loose (observed ~p/3); \"new\" applies mainly to the lower-bound family",
   "file": "APEX/Lean/APEX/Cosmology/LensSpectrum2.lean"
  },
  {
@@ -2213,7 +2213,7 @@
   "status": "KERNEL_PROVED",
   "novelty": "new",
   "statement": "Exact PXP (Fibonacci cube) moments and cumulant slopes: sum Tr A_n^2 z^n (1-z-z^2)^2 = 2z; 5 Tr A_n^2 = (4n+4)F_n + 2nF_{n+1}; 25 Tr A_n^4 = (60n^2+36n-24)F_n - 22nF_{n+1}; closed form for Tr A_n^6; cumulants kappa_j(n) = a_j n + b_j + exact exponentially small remainder with a_2 = 1-1/sqrt5, a_4 = (67 sqrt5-175)/25, a_6 = (6025-2609 sqrt5)/25 (and b_j), limits proved",
-  "scope": "New as far as checked (no priority claimed). kappa_j defined via moment formulas valid since odd moments vanish (cited APEX result); a_8 not done",
+  "scope": "New as far as checked (no priority claimed). kappa_j defined via moment formulas valid since odd moments vanish (cited APEX result); a_8 not done; M2 closed form and a_2 = 1-1/sqrt5 are KNOWN (Fibonacci-cube edge count, Hsu 1993, OEIS A001629); only M4/M6 and a_4, a_6 possibly new",
   "lean": [
    "APEX.Transfer.UniversalLaw.M2_closed",
    "APEX.Transfer.UniversalLaw.M4_closed",
