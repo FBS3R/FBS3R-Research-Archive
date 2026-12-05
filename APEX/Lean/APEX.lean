@@ -130,3 +130,4 @@ import APEX.Cosmology.LensSpectrum
 import APEX.Archive.W053c
 import APEX.Archive.W092c
 import APEX.Topology.CrystallographicGeneral
+import APEX.Topology.FlatSpaceForms

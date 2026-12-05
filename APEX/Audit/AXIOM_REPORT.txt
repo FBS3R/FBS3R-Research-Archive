@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-05 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1121; lines: 1121; non-standard: 0
+Targets: 1131; lines: 1131; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1123,3 +1123,13 @@ Targets: 1121; lines: 1121; non-standard: 0
 'APEX.Topology.CrystallographicGeneral.totient_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.rotZ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.cast_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.map_cast_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.act_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.act_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.exists_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.rep_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.E_conds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.E_square_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.FlatSpaceForms.E_hex_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1119,3 +1119,13 @@ APEX.Topology.CrystallographicGeneral.finite_order_cyclotomic
 APEX.Topology.CrystallographicGeneral.totient_le_three
 APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three
 APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three_int
+APEX.Topology.FlatSpaceForms.rotZ_add
+APEX.Topology.FlatSpaceForms.cast_mulVec
+APEX.Topology.FlatSpaceForms.map_cast_mul
+APEX.Topology.FlatSpaceForms.act_comp
+APEX.Topology.FlatSpaceForms.act_free
+APEX.Topology.FlatSpaceForms.exists_rep
+APEX.Topology.FlatSpaceForms.rep_unique
+APEX.Topology.FlatSpaceForms.E_conds
+APEX.Topology.FlatSpaceForms.E_square_isometry
+APEX.Topology.FlatSpaceForms.E_hex_isometry

@@ -1120,3 +1120,13 @@ import APEX
 #print axioms APEX.Topology.CrystallographicGeneral.totient_le_three
 #print axioms APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three
 #print axioms APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three_int
+#print axioms APEX.Topology.FlatSpaceForms.rotZ_add
+#print axioms APEX.Topology.FlatSpaceForms.cast_mulVec
+#print axioms APEX.Topology.FlatSpaceForms.map_cast_mul
+#print axioms APEX.Topology.FlatSpaceForms.act_comp
+#print axioms APEX.Topology.FlatSpaceForms.act_free
+#print axioms APEX.Topology.FlatSpaceForms.exists_rep
+#print axioms APEX.Topology.FlatSpaceForms.rep_unique
+#print axioms APEX.Topology.FlatSpaceForms.E_conds
+#print axioms APEX.Topology.FlatSpaceForms.E_square_isometry
+#print axioms APEX.Topology.FlatSpaceForms.E_hex_isometry

@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1121,
- "registered_results": 108,
- "targets_in_registry": 965,
+ "axiom_targets": 1131,
+ "registered_results": 109,
+ "targets_in_registry": 975,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2053,6 +2053,26 @@
    ],
    "file": "APEX/Lean/APEX/Topology/CrystallographicGeneral.lean",
    "scope": "KNOWN_RESULT (classical; Hiller 1985 sharp form)"
+  },
+  {
+   "claim": "APEX-TOP-3",
+   "area": "Topology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Topology.FlatSpaceForms.rotZ_add",
+    "APEX.Topology.FlatSpaceForms.cast_mulVec",
+    "APEX.Topology.FlatSpaceForms.map_cast_mul",
+    "APEX.Topology.FlatSpaceForms.act_comp",
+    "APEX.Topology.FlatSpaceForms.act_free",
+    "APEX.Topology.FlatSpaceForms.exists_rep",
+    "APEX.Topology.FlatSpaceForms.rep_unique",
+    "APEX.Topology.FlatSpaceForms.E_conds",
+    "APEX.Topology.FlatSpaceForms.E_square_isometry",
+    "APEX.Topology.FlatSpaceForms.E_hex_isometry"
+   ],
+   "file": "APEX/Lean/APEX/Topology/FlatSpaceForms.lean",
+   "scope": "KNOWN_RESULT (Wolf 3.5); E6 Hantzsche-Wendt not covered; completeness of the classification not formalised"
   }
  ]
 }
