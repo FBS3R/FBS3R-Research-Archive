@@ -122,3 +122,7 @@ import APEX.AKLT.GapLocal5
 import APEX.AKLT.GapRing5
 import APEX.AKLT.GapSmallSOS
 import APEX.AKLT.GapSmall
+import APEX.Topology.Crystallographic
+import APEX.QG.TQFTSurfaces
+import APEX.Cosmology.FinitePast
+import APEX.Cosmology.MatchedCircles

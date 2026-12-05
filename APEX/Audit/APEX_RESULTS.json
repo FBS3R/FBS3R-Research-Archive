@@ -1913,5 +1913,81 @@
    "APEX.AKLT.Gap.ring_spectrum_fifth"
   ],
   "file": "APEX/Lean/APEX/AKLT/GapSmall.lean"
+ },
+ {
+  "id": "APEX-TOP-1",
+  "area": "Topology",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.Topology.Crystallographic.cayley_hamilton_two",
+   "APEX.Topology.Crystallographic.pow_succ_eq",
+   "APEX.Topology.Crystallographic.crystallographic_restriction",
+   "APEX.Topology.Crystallographic.order_two_witness",
+   "APEX.Topology.Crystallographic.order_three_witness",
+   "APEX.Topology.Crystallographic.order_four_witness",
+   "APEX.Topology.Crystallographic.order_six_witness",
+   "APEX.Topology.Crystallographic.no_order_five"
+  ],
+  "statement": "Crystallographic restriction: A in M_2(Z), A^n = 1, n >= 1 implies A^4 = 1 or A^6 = 1 (order in {1,2,3,4,6}); all five orders realised; no order 5",
+  "scope": "Key step for flat space forms E2-E5; full classification of the 10 closed flat 3-manifolds not formalised",
+  "file": "APEX/Lean/APEX/Topology/Crystallographic.lean"
+ },
+ {
+  "id": "APEX-QG-2",
+  "area": "QG",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.QG.TQFTSurfaces.ising_fusion",
+   "APEX.QG.TQFTSurfaces.ising_Omega",
+   "APEX.QG.TQFTSurfaces.ising_dim",
+   "APEX.QG.TQFTSurfaces.ising_dim_genus",
+   "APEX.QG.TQFTSurfaces.ising_S_sq",
+   "APEX.QG.TQFTSurfaces.ising_verlinde_sigma",
+   "APEX.QG.TQFTSurfaces.ising_verlinde_psi",
+   "APEX.QG.TQFTSurfaces.ising_dim_verlinde",
+   "APEX.QG.TQFTSurfaces.fib_fusion",
+   "APEX.QG.TQFTSurfaces.fib_Omega",
+   "APEX.QG.TQFTSurfaces.fib_dim_rec",
+   "APEX.QG.TQFTSurfaces.fib_dim_values",
+   "APEX.QG.TQFTSurfaces.fib_dim",
+   "APEX.QG.TQFTSurfaces.fib_quantum_dims"
+  ],
+  "statement": "2+1D TQFT state spaces on genus-g surfaces: Ising dim V(Sigma_g) = 2^(g-1)(2^g+1) for all g, S^2 = 1, Verlinde for sigma, psi; Fibonacci dim V(Sigma_{k+1}) = lambda_+^k + lambda_-^k, lambda_pm = (5 pm sqrt5)/2, d_{k+2} = 5 d_{k+1} - 5 d_k",
+  "scope": "Verlinde formula used for these two categories; general modular categories not formalised",
+  "file": "APEX/Lean/APEX/QG/TQFTSurfaces.lean"
+ },
+ {
+  "id": "APEX-COS-4",
+  "area": "Cosmology",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.Cosmology.FinitePast.scale_factor_le_tangent",
+   "APEX.Cosmology.FinitePast.finite_past",
+   "APEX.Cosmology.FinitePast.age_le_hubble_time",
+   "APEX.Cosmology.FinitePast.age_bound_sharp"
+  ],
+  "statement": "Finite past for FRW: a concave scale factor (strong energy condition, Lambda <= 0) with adot(t0) = H0 a(t0) > 0 has a(t0 - 1/H0) <= 0; age <= 1/H0, sharp (linear solution)",
+  "scope": "FRW classical core only; general Penrose-Hawking theorems need Lorentzian geometry",
+  "file": "APEX/Lean/APEX/Cosmology/FinitePast.lean"
+ },
+ {
+  "id": "APEX-COS-5",
+  "area": "Cosmology",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.Cosmology.MatchedCircles.image_sphere_eq",
+   "APEX.Cosmology.MatchedCircles.matched_pair",
+   "APEX.Cosmology.MatchedCircles.dist_le_of_circle",
+   "APEX.Cosmology.MatchedCircles.no_circles_of_far",
+   "APEX.Cosmology.MatchedCircles.inner_plane",
+   "APEX.Cosmology.MatchedCircles.circle_radius"
+  ],
+  "statement": "Matched-circles geometry: an isometry g maps S cap g^-1 S to gS cap S (circles come in pairs); no circles if d(o, go) > 2R; in the Euclidean case the circle lies in the bisector plane with radius^2 = R^2 - |v|^2/4",
+  "scope": "Geometric core of the circles-in-the-sky test; no statement about observational data",
+  "file": "APEX/Lean/APEX/Cosmology/MatchedCircles.lean"
  }
 ]

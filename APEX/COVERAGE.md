@@ -1,6 +1,6 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **1057** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **1089** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
@@ -16,7 +16,7 @@
 | 7 | Навье–Стокс | 🟩 16. Навье–Стокс: энергетическая оценка с силой (конечномерная) — KERNEL_PROVED<br>⬜ 17. Навье–Стокс: регулярность в ℝ³ — OPEN | NS-1, NS-2 | 11 |
 | 8 | Янг–Миллс: масштаб, массовая щель | 🟨 21. Янга–Миллса: масштабирование λ(R)=R⁻²λ(1), массовая щель — PARTIAL | YM-1, YM-2, YM-3, YM-4, YM-5 | 113 |
 | 9 | Квантовая гравитация, спектральное препятствие | 🟩 20. Спектральное препятствие exp(−ax)/x — KERNEL_PROVED<br>🟨 22. Квантовая гравитация (Fractal Foliation, CMC, связи, унитарность) — PARTIAL | SPC-1, SPC-4 | 19 |
-| 10 | Космология: кумулянты, ядро оболочек | 🟨 23. Топология Вселенной, идентифицируемость (S³, RP³, S³/Γ) — PARTIAL<br>🟨 24. Космологическая постоянная Λ=3π/(ℓ_P² q), выбор q — PARTIAL<br>🟨 25. Тёмный сектор, кумулянты смесей — PARTIAL | SPC-2, COS-1, SPC-3, COS-2, COS-3 | 75 |
+| 10 | Космология: кумулянты, ядро оболочек | 🟨 23. Топология Вселенной, идентифицируемость (S³, RP³, S³/Γ) — PARTIAL<br>🟨 24. Космологическая постоянная Λ=3π/(ℓ_P² q), выбор q — PARTIAL<br>🟨 25. Тёмный сектор, кумулянты смесей — PARTIAL | SPC-2, COS-1, SPC-3, COS-2, COS-3, COS-4, COS-5 | 85 |
 | 11 | Коллатц: stopping time, циклы | 🟩 11. Коллатц: no-go ограниченной поправки (log и высота Цекендорфа) — KERNEL_PROVED<br>🟨 12. Коллатц: stopping-time сертификаты, циклы, 2-адика — PARTIAL | COL-1, COL-2, COL-3, COL-4 | 19 |
 | 12 | Каталог открытых задач | ⬜ 27. Каталог открытых задач (Риман, P vs NP, Ходж, BSD, MLC, Гольдбах, близнецы, совершенные, Эрдёш, Рамсей) — OPEN | — | 0 |
 | 13 | Единый закон | 🟨 26. Причинность, свет, единый закон — PARTIAL | UNI-1, UNI-2, UNI-3, UNI-4 | 73 |
@@ -126,6 +126,10 @@
 | APEX-AKLT-5 | AKLT | 🟩 KERNEL_PROVED | formalization-first | Uniform spectral gap of the spin-1 AKLT ring: for every N >= 5, H_ring^2 >= H_ring/10, ground energy exactly 0 (periodic valence-bond state), every other eigenvalue >= 1/10. Via an abstract Knabe inequality for projector families and an exact rational SOS certificate h_4^2 >= (2/5) h_4 for the 4-site block |
 | APEX-PXP-12 | PXP | 🟩 KERNEL_PROVED | new | Exponential generating function of the PXP top-coefficient chain counts, for all m: sum_{m>=1} c_m s^{2m}/(2m)! = 2s sinh(s/2)cos(s/2)/(cosh(s/2)cos(s/2) - sinh(s/2)sin(s/2)) as formal power series over Q (corrected_egf), via the all-m recurrence (recurrence_all) proved from a reflected transport identity of the triangle W and a uniqueness lemma |
 | APEX-AKLT-6 | AKLT | 🟩 KERNEL_PROVED | formalization-first | AKLT ring, all lengths: for every N >= 3 the ground space of the periodic chain is exactly 1-dimensional (spanned by the periodic valence-bond state) and every other eigenvalue is >= 1/10; >= 1/5 for N in {3,4} and N >= 7 (Knabe with an exact 239-square SOS certificate for the 5-site block, h_5^2 >= (2/5) h_5) |
+| APEX-TOP-1 | Topology | 🟩 KERNEL_PROVED | known-formalised | Crystallographic restriction: A in M_2(Z), A^n = 1, n >= 1 implies A^4 = 1 or A^6 = 1 (order in {1,2,3,4,6}); all five orders realised; no order 5 |
+| APEX-QG-2 | QG | 🟩 KERNEL_PROVED | known-formalised | 2+1D TQFT state spaces on genus-g surfaces: Ising dim V(Sigma_g) = 2^(g-1)(2^g+1) for all g, S^2 = 1, Verlinde for sigma, psi; Fibonacci dim V(Sigma_{k+1}) = lambda_+^k + lambda_-^k, lambda_pm = (5 pm sqrt5)/2, d_{k+2} = 5 d_{k+1} - 5 d_k |
+| APEX-COS-4 | Cosmology | 🟩 KERNEL_PROVED | known-formalised | Finite past for FRW: a concave scale factor (strong energy condition, Lambda <= 0) with adot(t0) = H0 a(t0) > 0 has a(t0 - 1/H0) <= 0; age <= 1/H0, sharp (linear solution) |
+| APEX-COS-5 | Cosmology | 🟩 KERNEL_PROVED | known-formalised | Matched-circles geometry: an isometry g maps S cap g^-1 S to gS cap S (circles come in pairs); no circles if d(o, go) > 2R; in the Euclidean case the circle lies in the bisector plane with radius^2 = R^2 - /v/^2/4 |
 
 ## Сводка по 27 направлениям
 

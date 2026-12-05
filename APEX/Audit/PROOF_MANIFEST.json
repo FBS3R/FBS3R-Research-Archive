@@ -1,5 +1,5 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "lean": "4.36.0 (611c117b)",
  "mathlib": "fc4f59e5 (v4.36.0)",
  "accepted_axioms": [
@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1057,
- "registered_results": 100,
- "targets_in_registry": 901,
+ "axiom_targets": 1089,
+ "registered_results": 104,
+ "targets_in_registry": 933,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1909,6 +1909,78 @@
    ],
    "file": "APEX/Lean/APEX/AKLT/GapSmall.lean",
    "scope": "Constants not sharp (true gap ~0.350); 1/5 not proved for N = 5, 6; open-chain uniform gap not treated (open L=4 only)"
+  },
+  {
+   "claim": "APEX-TOP-1",
+   "area": "Topology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Topology.Crystallographic.cayley_hamilton_two",
+    "APEX.Topology.Crystallographic.pow_succ_eq",
+    "APEX.Topology.Crystallographic.crystallographic_restriction",
+    "APEX.Topology.Crystallographic.order_two_witness",
+    "APEX.Topology.Crystallographic.order_three_witness",
+    "APEX.Topology.Crystallographic.order_four_witness",
+    "APEX.Topology.Crystallographic.order_six_witness",
+    "APEX.Topology.Crystallographic.no_order_five"
+   ],
+   "file": "APEX/Lean/APEX/Topology/Crystallographic.lean",
+   "scope": "Key step for flat space forms E2-E5; full classification of the 10 closed flat 3-manifolds not formalised"
+  },
+  {
+   "claim": "APEX-QG-2",
+   "area": "QG",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.QG.TQFTSurfaces.ising_fusion",
+    "APEX.QG.TQFTSurfaces.ising_Omega",
+    "APEX.QG.TQFTSurfaces.ising_dim",
+    "APEX.QG.TQFTSurfaces.ising_dim_genus",
+    "APEX.QG.TQFTSurfaces.ising_S_sq",
+    "APEX.QG.TQFTSurfaces.ising_verlinde_sigma",
+    "APEX.QG.TQFTSurfaces.ising_verlinde_psi",
+    "APEX.QG.TQFTSurfaces.ising_dim_verlinde",
+    "APEX.QG.TQFTSurfaces.fib_fusion",
+    "APEX.QG.TQFTSurfaces.fib_Omega",
+    "APEX.QG.TQFTSurfaces.fib_dim_rec",
+    "APEX.QG.TQFTSurfaces.fib_dim_values",
+    "APEX.QG.TQFTSurfaces.fib_dim",
+    "APEX.QG.TQFTSurfaces.fib_quantum_dims"
+   ],
+   "file": "APEX/Lean/APEX/QG/TQFTSurfaces.lean",
+   "scope": "Verlinde formula used for these two categories; general modular categories not formalised"
+  },
+  {
+   "claim": "APEX-COS-4",
+   "area": "Cosmology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Cosmology.FinitePast.scale_factor_le_tangent",
+    "APEX.Cosmology.FinitePast.finite_past",
+    "APEX.Cosmology.FinitePast.age_le_hubble_time",
+    "APEX.Cosmology.FinitePast.age_bound_sharp"
+   ],
+   "file": "APEX/Lean/APEX/Cosmology/FinitePast.lean",
+   "scope": "FRW classical core only; general Penrose-Hawking theorems need Lorentzian geometry"
+  },
+  {
+   "claim": "APEX-COS-5",
+   "area": "Cosmology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Cosmology.MatchedCircles.image_sphere_eq",
+    "APEX.Cosmology.MatchedCircles.matched_pair",
+    "APEX.Cosmology.MatchedCircles.dist_le_of_circle",
+    "APEX.Cosmology.MatchedCircles.no_circles_of_far",
+    "APEX.Cosmology.MatchedCircles.inner_plane",
+    "APEX.Cosmology.MatchedCircles.circle_radius"
+   ],
+   "file": "APEX/Lean/APEX/Cosmology/MatchedCircles.lean",
+   "scope": "Geometric core of the circles-in-the-sky test; no statement about observational data"
   }
  ]
 }
