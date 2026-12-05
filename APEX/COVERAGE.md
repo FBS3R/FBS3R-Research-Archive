@@ -1,15 +1,15 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **1178** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **1198** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
 
 | № | Обязательство | Направления (MISSION_STATE) | Результаты | Lean-целей |
 |---|---|---|---|---|
-| 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟩 4. PXP старший коэффициент W(m,m,1) — KERNEL_PROVED<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9, PXP-10, PXP-11, PXP-12 | 41 |
+| 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟩 4. PXP старший коэффициент W(m,m,1) — KERNEL_PROVED<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9, PXP-10, PXP-11, PXP-12, PXP-13 | 54 |
 | 2 | ConjGeneral для всех m, r | 🟩 6. Блокада r: размерности — KERNEL_PROVED<br>🟩 7. Блокада r: моменты, D_r^{m+1}, степень, конгруэнция — KERNEL_PROVED | BLK-1, BLK-2, BLK-2b, BLK-3, BLK-4, BLK-5, BLK-6, BLK-7, BLK-8, BLK-9, BLK-10 | 42 |
-| 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1, TRN-UNIV, TRN-UNIV-PAR, TRN-UNIV-KCM, TRN-UNIV-DEG, TRN-LAW, TRN-GIRTH, TRN-FREE | 66 |
+| 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1, TRN-UNIV, TRN-UNIV-PAR, TRN-UNIV-KCM, TRN-UNIV-DEG, TRN-LAW, TRN-GIRTH, TRN-FREE, TRN-LAW2 | 73 |
 | 4 | AKLT: полнота, ранг 6 / ядро 18, интерпретации | 🟩 10. AKLT 625: физическая карта утечки — KERNEL_PROVED | AKLT-1, AKLT-2, AKLT-3, AKLT-4, AKLT-5, AKLT-6 | 61 |
 | 5 | Квантовая информация, каналы, diamond; FibonacciAnyon | 🟩 13. FibonacciAnyon: braid-классификация 2×2, норма дефекта — KERNEL_PROVED<br>🟨 14. FibonacciAnyon: пентагон, гексагон, универсальность — PARTIAL<br>🟩 15. Квантовые каналы, алмазная норма (BINDU VECTRA) — KERNEL_PROVED | ANY-1, QI-1, QI-2, QI-3, QI-4, ANY-2, QI-5, ANY-3 | 71 |
 | 6 | S³: гармоники, спектр, геометрия | 🟩 18. S³: гармонические многочлены, Фишер, dim (n+1)² — KERNEL_PROVED<br>🟨 19. S³: риманова геометрия, Ходж, Дирак — PARTIAL | S3-1, S3-2, S3-3 | 15 |
@@ -140,6 +140,8 @@
 | APEX-TRN-GIRTH | Transfer | 🟩 KERNEL_PROVED | new | Flip-girth law and Z/g selection rule for universal automata: if every non-constant admissible trajectory has >= g flips, series times det(1-zT_0)^(floor(k/g)+1) is in Z[z] (chain and ring); for g-graded H (H a b -> h b = h a + 1 in Z/g), Tr A_n^k = 0 whenever g does not divide k |
 | APEX-TRN-FREE | Transfer | 🟩 KERNEL_PROVED | new | Exact denominator exponent for unconstrained automata (R total, det(1-zT_0) = 1-/Q/z): exponent = J+1 with J the largest number of disjoint non-constant trajectories covering all times; under flip girth g exactly floor(k/g)+1 when attained; sharp example: free 3-state clock, k = 6, exponent 3 < generic 4 |
 | APEX-COS-7 | Cosmology | 🟩 KERNEL_PROVED | new | Lens spaces L(p,q), all p: closed generating function (sum m_k t^k)(1-t^2)(1-t^p)^2 = sum_{b<p} (t^b + t^{p-b})(t^{qb mod p} + t^{p - qb mod p}), palindromic numerator of degree <= 2p; effective isospectrality: m_k equal for k <= p implies equal for all k; linear lower bound: for p = 4m (m >= 4, 3 does not divide m), L(p,3) and L(p,2m-1) are non-isometric yet agree for all k < 2 floor(p/6) + 2 and differ there |
+| APEX-TRN-LAW2 | Transfer | 🟩 KERNEL_PROVED | new | Closed-form moment generating functions for universal automata (open chain, k = 1,2,3): (sum_n Tr A_n^k z^n) det(1-zT_0)^2 = z sum_{beta full} (D + z lnum beta)(D + z rnum beta), explicit adjugate numerators |
+| APEX-PXP-13 | PXP | 🟩 KERNEL_PROVED | new | Exact PXP (Fibonacci cube) moments and cumulant slopes: sum Tr A_n^2 z^n (1-z-z^2)^2 = 2z; 5 Tr A_n^2 = (4n+4)F_n + 2nF_{n+1}; 25 Tr A_n^4 = (60n^2+36n-24)F_n - 22nF_{n+1}; closed form for Tr A_n^6; cumulants kappa_j(n) = a_j n + b_j + exact exponentially small remainder with a_2 = 1-1/sqrt5, a_4 = (67 sqrt5-175)/25, a_6 = (6025-2609 sqrt5)/25 (and b_j), limits proved |
 
 ## Сводка по 27 направлениям
 

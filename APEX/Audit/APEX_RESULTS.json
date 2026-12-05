@@ -2188,5 +2188,47 @@
   "statement": "Lens spaces L(p,q), all p: closed generating function (sum m_k t^k)(1-t^2)(1-t^p)^2 = sum_{b<p} (t^b + t^{p-b})(t^{qb mod p} + t^{p - qb mod p}), palindromic numerator of degree <= 2p; effective isospectrality: m_k equal for k <= p implies equal for all k; linear lower bound: for p = 4m (m >= 4, 3 does not divide m), L(p,3) and L(p,2m-1) are non-isometric yet agree for all k < 2 floor(p/6) + 2 and differ there",
   "scope": "Ikeda-Yamamoto (isospectral => isometric) not formalised; l1-lattice reformulation known (Lauret-Miatello-Rossetti); effective bound k <= p possibly known; numerical law k*(p) <= 2 floor(p/6)+2 for p <= 1000 (equality iff p = 4,8 mod 12, p >= 16, extremal pair {3, p/2-1}) not proved. Lower-bound family new as far as checked.",
   "file": "APEX/Lean/APEX/Cosmology/LensSpectrum2.lean"
+ },
+ {
+  "id": "APEX-TRN-LAW2",
+  "area": "Transfer",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "statement": "Closed-form moment generating functions for universal automata (open chain, k = 1,2,3): (sum_n Tr A_n^k z^n) det(1-zT_0)^2 = z sum_{beta full} (D + z lnum beta)(D + z rnum beta), explicit adjugate numerators",
+  "scope": "Ring version not done; pole order/leading coefficient for general automata not done",
+  "lean": [
+   "APEX.Transfer.UniversalLaw.moment_gf_closed",
+   "APEX.Transfer.UniversalLaw.second_moment_gf_closed",
+   "APEX.Transfer.UniversalLaw.series_conv",
+   "APEX.Transfer.UniversalLaw.Lser_mul_D",
+   "APEX.Transfer.UniversalLaw.Rser_mul_D",
+   "APEX.Transfer.UniversalLaw.Lc_mul_D",
+   "APEX.Transfer.UniversalLaw.Rc_mul_D"
+  ],
+  "file": "APEX/Lean/APEX/Transfer/UniversalLaw2.lean"
+ },
+ {
+  "id": "APEX-PXP-13",
+  "area": "PXP",
+  "status": "KERNEL_PROVED",
+  "novelty": "new",
+  "statement": "Exact PXP (Fibonacci cube) moments and cumulant slopes: sum Tr A_n^2 z^n (1-z-z^2)^2 = 2z; 5 Tr A_n^2 = (4n+4)F_n + 2nF_{n+1}; 25 Tr A_n^4 = (60n^2+36n-24)F_n - 22nF_{n+1}; closed form for Tr A_n^6; cumulants kappa_j(n) = a_j n + b_j + exact exponentially small remainder with a_2 = 1-1/sqrt5, a_4 = (67 sqrt5-175)/25, a_6 = (6025-2609 sqrt5)/25 (and b_j), limits proved",
+  "scope": "New as far as checked (no priority claimed). kappa_j defined via moment formulas valid since odd moments vanish (cited APEX result); a_8 not done",
+  "lean": [
+   "APEX.Transfer.UniversalLaw.M2_closed",
+   "APEX.Transfer.UniversalLaw.M4_closed",
+   "APEX.Transfer.UniversalLaw.M6_closed",
+   "APEX.Transfer.UniversalLaw.second_moment_gf",
+   "APEX.Transfer.UniversalLaw.kappa2_exact",
+   "APEX.Transfer.UniversalLaw.kappa4_exact",
+   "APEX.Transfer.UniversalLaw.kappa6_exact",
+   "APEX.Transfer.UniversalLaw.kappa2_asymp",
+   "APEX.Transfer.UniversalLaw.kappa4_asymp",
+   "APEX.Transfer.UniversalLaw.kappa6_asymp",
+   "APEX.Transfer.UniversalLaw.kappa2_slope",
+   "APEX.Transfer.UniversalLaw.kappa4_slope",
+   "APEX.Transfer.UniversalLaw.kappa6_slope"
+  ],
+  "file": "APEX/Lean/APEX/Transfer/UniversalLawPXP.lean"
  }
 ]

@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1178,
- "registered_results": 114,
- "targets_in_registry": 1022,
+ "axiom_targets": 1198,
+ "registered_results": 116,
+ "targets_in_registry": 1042,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2170,6 +2170,46 @@
    ],
    "file": "APEX/Lean/APEX/Cosmology/LensSpectrum2.lean",
    "scope": "Ikeda-Yamamoto (isospectral => isometric) not formalised; l1-lattice reformulation known (Lauret-Miatello-Rossetti); effective bound k <= p possibly known; numerical law k*(p) <= 2 floor(p/6)+2 for p <= 1000 (equality iff p = 4,8 mod 12, p >= 16, extremal pair {3, p/2-1}) not proved. Lower-bound family new as far as checked."
+  },
+  {
+   "claim": "APEX-TRN-LAW2",
+   "area": "Transfer",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.Transfer.UniversalLaw.moment_gf_closed",
+    "APEX.Transfer.UniversalLaw.second_moment_gf_closed",
+    "APEX.Transfer.UniversalLaw.series_conv",
+    "APEX.Transfer.UniversalLaw.Lser_mul_D",
+    "APEX.Transfer.UniversalLaw.Rser_mul_D",
+    "APEX.Transfer.UniversalLaw.Lc_mul_D",
+    "APEX.Transfer.UniversalLaw.Rc_mul_D"
+   ],
+   "file": "APEX/Lean/APEX/Transfer/UniversalLaw2.lean",
+   "scope": "Ring version not done; pole order/leading coefficient for general automata not done"
+  },
+  {
+   "claim": "APEX-PXP-13",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.Transfer.UniversalLaw.M2_closed",
+    "APEX.Transfer.UniversalLaw.M4_closed",
+    "APEX.Transfer.UniversalLaw.M6_closed",
+    "APEX.Transfer.UniversalLaw.second_moment_gf",
+    "APEX.Transfer.UniversalLaw.kappa2_exact",
+    "APEX.Transfer.UniversalLaw.kappa4_exact",
+    "APEX.Transfer.UniversalLaw.kappa6_exact",
+    "APEX.Transfer.UniversalLaw.kappa2_asymp",
+    "APEX.Transfer.UniversalLaw.kappa4_asymp",
+    "APEX.Transfer.UniversalLaw.kappa6_asymp",
+    "APEX.Transfer.UniversalLaw.kappa2_slope",
+    "APEX.Transfer.UniversalLaw.kappa4_slope",
+    "APEX.Transfer.UniversalLaw.kappa6_slope"
+   ],
+   "file": "APEX/Lean/APEX/Transfer/UniversalLawPXP.lean",
+   "scope": "New as far as checked (no priority claimed). kappa_j defined via moment formulas valid since odd moments vanish (cited APEX result); a_8 not done"
   }
  ]
 }

@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-05 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1178; lines: 1178; non-standard: 0
+Targets: 1198; lines: 1198; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1180,3 +1180,23 @@ Targets: 1178; lines: 1178; non-standard: 0
 'APEX.Cosmology.LensSpectrum2.isospectral_iff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Cosmology.LensSpectrum2.lens_family_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Cosmology.LensSpectrum2.lens_family_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.moment_gf_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.second_moment_gf_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.series_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.Lser_mul_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.Rser_mul_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.Lc_mul_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.Rc_mul_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.M2_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.M4_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.M6_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.second_moment_gf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.kappa2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.kappa4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.kappa6_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.kappa2_asymp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.kappa4_asymp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.kappa6_asymp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.kappa2_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.kappa4_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.kappa6_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
