@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1116,
- "registered_results": 107,
- "targets_in_registry": 960,
+ "axiom_targets": 1121,
+ "registered_results": 108,
+ "targets_in_registry": 965,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2038,6 +2038,21 @@
    ],
    "file": "APEX/Lean/APEX/Archive/W092c.lean",
    "scope": "T_mu_nu taken as the standard sigma-model/Maxwell-type formula (not derived from the action); frame calculus not identified with tensor calculus on the manifold"
+  },
+  {
+   "claim": "APEX-TOP-2",
+   "area": "Topology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Topology.CrystallographicGeneral.aeval_eq_zero_of_minpoly_dvd",
+    "APEX.Topology.CrystallographicGeneral.finite_order_cyclotomic",
+    "APEX.Topology.CrystallographicGeneral.totient_le_three",
+    "APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three",
+    "APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three_int"
+   ],
+   "file": "APEX/Lean/APEX/Topology/CrystallographicGeneral.lean",
+   "scope": "KNOWN_RESULT (classical; Hiller 1985 sharp form)"
   }
  ]
 }

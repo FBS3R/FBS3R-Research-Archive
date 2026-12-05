@@ -1115,3 +1115,8 @@ import APEX
 #print axioms APEX.Archive.W092c.flow_flow
 #print axioms APEX.Archive.W092c.continuity_quadratic
 #print axioms APEX.Archive.W092c.continuity_quartic
+#print axioms APEX.Topology.CrystallographicGeneral.aeval_eq_zero_of_minpoly_dvd
+#print axioms APEX.Topology.CrystallographicGeneral.finite_order_cyclotomic
+#print axioms APEX.Topology.CrystallographicGeneral.totient_le_three
+#print axioms APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three
+#print axioms APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three_int

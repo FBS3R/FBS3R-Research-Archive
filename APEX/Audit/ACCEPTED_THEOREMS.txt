@@ -1114,3 +1114,8 @@ APEX.Archive.W092c.dn_dot_single
 APEX.Archive.W092c.flow_flow
 APEX.Archive.W092c.continuity_quadratic
 APEX.Archive.W092c.continuity_quartic
+APEX.Topology.CrystallographicGeneral.aeval_eq_zero_of_minpoly_dvd
+APEX.Topology.CrystallographicGeneral.finite_order_cyclotomic
+APEX.Topology.CrystallographicGeneral.totient_le_three
+APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three
+APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three_int

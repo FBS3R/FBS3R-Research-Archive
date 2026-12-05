@@ -1,6 +1,6 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **1116** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **1121** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
@@ -133,6 +133,7 @@
 | APEX-COS-6 | Cosmology | 🟩 KERNEL_PROVED | formalization-first | Spectral topology of lens spaces L(p,q) = S^3/Z_p: closed formula m_k(p,q) = #{(i,j) in [0,k]^2 : p / (k-i-j) + q(j-i)} for the multiplicity of eigenvalue k(k+2), for all k; invariance under q -> q', -q, q^-1, -q^-1 mod p; finite-data certificates: for all p <= 12 (resp. 20, 30), two lens spaces have equal m_k for k <= 3 (resp. 8, 10) iff they are isometric, and these bounds K are minimal (L(11,2)/L(11,3), L(20,3)/L(20,9), L(28,3)/L(28,13)) |
 | APEX-ARC-W053c | Archive | 🟩 KERNEL_PROVED | archive-partial | FBS3R-W053#1 (IRTC), linear-algebra core in full generality: for a finite group G acting on V over a field with /G/ invertible, the averaging projector P is idempotent with range = invariants; any G-equivariant evolution commutes with P, preserves invariants and eigenspaces V_beta, so the quotient evolution is the restriction and only initial data change; quotient multiplicity dim P V_beta = /G/^-1 sum tr(g/V_beta); non-vacuous Z/3 example |
 | APEX-ARC-W092c | Archive | 🟩 KERNEL_PROVED | archive-partial | FBS3R-W092#0: for the orthogonal triad of Hopf maps n_a(q) = q e_a qbar on S^3 (quaternion model, derivative along the left-invariant frame flow proved): sum_a dn_a(E_i).dn_a(E_j) = 8 delta_ij, /dn/^2 = 24, F_a = 4 eps, /F/^2 = 48 (single map anisotropic); stress tensor homogeneous and isotropic, quadratic sector rho = 12 kappa/s^2, quartic rho = 24 lambda/s^4, each satisfying the FLRW continuity equation |
+| APEX-TOP-2 | Topology | 🟩 KERNEL_PROVED | known-formalised | General crystallographic restriction: for A in M_n(Q) with A^N = 1 there is S subset of divisors of N with sum_{d in S} phi(d) <= n and A^(lcm S) = 1; corollaries phi(d) <= 3 => d in {1,2,3,4,6}, and A^4 = 1 or A^6 = 1 for n <= 3 over Q and for M_3(Z) |
 
 ## Сводка по 27 направлениям
 

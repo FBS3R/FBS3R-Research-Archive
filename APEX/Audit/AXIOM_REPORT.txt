@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-05 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1116; lines: 1116; non-standard: 0
+Targets: 1121; lines: 1121; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1118,3 +1118,8 @@ Targets: 1116; lines: 1116; non-standard: 0
 'APEX.Archive.W092c.flow_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Archive.W092c.continuity_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Archive.W092c.continuity_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.CrystallographicGeneral.aeval_eq_zero_of_minpoly_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.CrystallographicGeneral.finite_order_cyclotomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.CrystallographicGeneral.totient_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three_int' depends on axioms: [propext, Classical.choice, Quot.sound]

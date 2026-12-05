@@ -2049,5 +2049,21 @@
   "statement": "FBS3R-W092#0: for the orthogonal triad of Hopf maps n_a(q) = q e_a qbar on S^3 (quaternion model, derivative along the left-invariant frame flow proved): sum_a dn_a(E_i).dn_a(E_j) = 8 delta_ij, |dn|^2 = 24, F_a = 4 eps, |F|^2 = 48 (single map anisotropic); stress tensor homogeneous and isotropic, quadratic sector rho = 12 kappa/s^2, quartic rho = 24 lambda/s^4, each satisfying the FLRW continuity equation",
   "scope": "T_mu_nu taken as the standard sigma-model/Maxwell-type formula (not derived from the action); frame calculus not identified with tensor calculus on the manifold",
   "file": "APEX/Lean/APEX/Archive/W092c.lean"
+ },
+ {
+  "id": "APEX-TOP-2",
+  "area": "Topology",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.Topology.CrystallographicGeneral.aeval_eq_zero_of_minpoly_dvd",
+   "APEX.Topology.CrystallographicGeneral.finite_order_cyclotomic",
+   "APEX.Topology.CrystallographicGeneral.totient_le_three",
+   "APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three",
+   "APEX.Topology.CrystallographicGeneral.crystallographic_restriction_three_int"
+  ],
+  "statement": "General crystallographic restriction: for A in M_n(Q) with A^N = 1 there is S subset of divisors of N with sum_{d in S} phi(d) <= n and A^(lcm S) = 1; corollaries phi(d) <= 3 => d in {1,2,3,4,6}, and A^4 = 1 or A^6 = 1 for n <= 3 over Q and for M_3(Z)",
+  "scope": "KNOWN_RESULT (classical; Hiller 1985 sharp form)",
+  "file": "APEX/Lean/APEX/Topology/CrystallographicGeneral.lean"
  }
 ]
