@@ -1088,3 +1088,14 @@ import APEX
 #print axioms APEX.Cosmology.MatchedCircles.no_circles_of_far
 #print axioms APEX.Cosmology.MatchedCircles.inner_plane
 #print axioms APEX.Cosmology.MatchedCircles.circle_radius
+#print axioms APEX.Cosmology.LensSpectrum.harmDim_eq_lensMult
+#print axioms APEX.Cosmology.LensSpectrum.card_monoSet_succ_succ
+#print axioms APEX.Cosmology.LensSpectrum.lensMult_one
+#print axioms APEX.Cosmology.LensSpectrum.lensMult_of_lensEquiv
+#print axioms APEX.Cosmology.LensSpectrum.fastMult_eq
+#print axioms APEX.Cosmology.LensSpectrum.spectral_certificate_12
+#print axioms APEX.Cosmology.LensSpectrum.spectral_certificate_12_sharp
+#print axioms APEX.Cosmology.LensSpectrum.spectral_certificate_20
+#print axioms APEX.Cosmology.LensSpectrum.spectral_certificate_20_sharp
+#print axioms APEX.Cosmology.LensSpectrum.spectral_certificate_30
+#print axioms APEX.Cosmology.LensSpectrum.spectral_certificate_30_sharp

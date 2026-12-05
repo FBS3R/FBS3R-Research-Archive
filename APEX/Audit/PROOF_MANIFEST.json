@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1089,
- "registered_results": 104,
- "targets_in_registry": 933,
+ "axiom_targets": 1100,
+ "registered_results": 105,
+ "targets_in_registry": 944,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1981,6 +1981,27 @@
    ],
    "file": "APEX/Lean/APEX/Cosmology/MatchedCircles.lean",
    "scope": "Geometric core of the circles-in-the-sky test; no statement about observational data"
+  },
+  {
+   "claim": "APEX-COS-6",
+   "area": "Cosmology",
+   "status": "KERNEL_PROVED",
+   "novelty": "formalization-first",
+   "lean": [
+    "APEX.Cosmology.LensSpectrum.harmDim_eq_lensMult",
+    "APEX.Cosmology.LensSpectrum.card_monoSet_succ_succ",
+    "APEX.Cosmology.LensSpectrum.lensMult_one",
+    "APEX.Cosmology.LensSpectrum.lensMult_of_lensEquiv",
+    "APEX.Cosmology.LensSpectrum.fastMult_eq",
+    "APEX.Cosmology.LensSpectrum.spectral_certificate_12",
+    "APEX.Cosmology.LensSpectrum.spectral_certificate_12_sharp",
+    "APEX.Cosmology.LensSpectrum.spectral_certificate_20",
+    "APEX.Cosmology.LensSpectrum.spectral_certificate_20_sharp",
+    "APEX.Cosmology.LensSpectrum.spectral_certificate_30",
+    "APEX.Cosmology.LensSpectrum.spectral_certificate_30_sharp"
+   ],
+   "file": "APEX/Lean/APEX/Cosmology/LensSpectrum.lean",
+   "scope": "Cited, not formalised: harmonic splitting P_k = H_k + r^2 P_{k-2} and identification of Laplacian eigenspaces with H_k; isometry classification of lens spaces (encoded as LensEquiv). Known theorem for all p: Ikeda-Yamamoto 1979. Not a statement about the real universe."
   }
  ]
 }

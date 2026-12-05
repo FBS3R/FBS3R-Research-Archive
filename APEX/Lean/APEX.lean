@@ -126,3 +126,4 @@ import APEX.Topology.Crystallographic
 import APEX.QG.TQFTSurfaces
 import APEX.Cosmology.FinitePast
 import APEX.Cosmology.MatchedCircles
+import APEX.Cosmology.LensSpectrum

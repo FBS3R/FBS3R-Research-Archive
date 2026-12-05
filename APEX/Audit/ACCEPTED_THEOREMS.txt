@@ -1087,3 +1087,14 @@ APEX.Cosmology.MatchedCircles.dist_le_of_circle
 APEX.Cosmology.MatchedCircles.no_circles_of_far
 APEX.Cosmology.MatchedCircles.inner_plane
 APEX.Cosmology.MatchedCircles.circle_radius
+APEX.Cosmology.LensSpectrum.harmDim_eq_lensMult
+APEX.Cosmology.LensSpectrum.card_monoSet_succ_succ
+APEX.Cosmology.LensSpectrum.lensMult_one
+APEX.Cosmology.LensSpectrum.lensMult_of_lensEquiv
+APEX.Cosmology.LensSpectrum.fastMult_eq
+APEX.Cosmology.LensSpectrum.spectral_certificate_12
+APEX.Cosmology.LensSpectrum.spectral_certificate_12_sharp
+APEX.Cosmology.LensSpectrum.spectral_certificate_20
+APEX.Cosmology.LensSpectrum.spectral_certificate_20_sharp
+APEX.Cosmology.LensSpectrum.spectral_certificate_30
+APEX.Cosmology.LensSpectrum.spectral_certificate_30_sharp
