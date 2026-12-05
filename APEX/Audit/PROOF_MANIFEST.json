@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1145,
- "registered_results": 110,
- "targets_in_registry": 989,
+ "axiom_targets": 1152,
+ "registered_results": 111,
+ "targets_in_registry": 996,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2097,6 +2097,23 @@
    ],
    "file": "APEX/Lean/APEX/Topology/DiagonalBieberbach.lean",
    "scope": "KNOWN_RESULT (Hantzsche-Wendt 1935, Wolf 3.5); compactness of quotient and homology not covered"
+  },
+  {
+   "claim": "APEX-TRN-LAW",
+   "area": "Transfer",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.Transfer.UniversalLaw.trace_low_moment",
+    "APEX.Transfer.UniversalLaw.second_moment",
+    "APEX.Transfer.UniversalLaw.trace_zero_chain",
+    "APEX.Transfer.UniversalLaw.Lvec_eq",
+    "APEX.Transfer.UniversalLaw.Rvec_eq",
+    "APEX.Transfer.UniversalLaw.Lc_pair",
+    "APEX.Transfer.UniversalLaw.Rc_pair"
+   ],
+   "file": "APEX/Lean/APEX/Transfer/UniversalLaw.lean",
+   "scope": "New as far as checked. Numerical only (not in Lean): slope sigma^2 = l^T W r/(lambda^2 l^T r) (Parry-measure expectation of reversible moves; PXP 1-1/sqrt5), linear cumulant growth, Gaussian limit and residue law (1-lambda z)^{m+1} GF -> c (2m)!/2^m sigma^{2m}; PXP cumulant slopes a_4=(67 sqrt5-175)/25, a_6=(6025-2609 sqrt5)/25 identified by PSLQ only"
   }
  ]
 }

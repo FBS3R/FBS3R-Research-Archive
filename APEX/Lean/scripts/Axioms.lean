@@ -1144,3 +1144,10 @@ import APEX
 #print axioms APEX.Topology.DiagonalBieberbach.hw_orientable
 #print axioms APEX.Topology.DiagonalBieberbach.hw_holonomy_not_cyclic
 #print axioms APEX.Topology.DiagonalBieberbach.G1_nonorientable
+#print axioms APEX.Transfer.UniversalLaw.trace_low_moment
+#print axioms APEX.Transfer.UniversalLaw.second_moment
+#print axioms APEX.Transfer.UniversalLaw.trace_zero_chain
+#print axioms APEX.Transfer.UniversalLaw.Lvec_eq
+#print axioms APEX.Transfer.UniversalLaw.Rvec_eq
+#print axioms APEX.Transfer.UniversalLaw.Lc_pair
+#print axioms APEX.Transfer.UniversalLaw.Rc_pair

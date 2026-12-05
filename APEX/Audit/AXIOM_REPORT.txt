@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-05 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1145; lines: 1145; non-standard: 0
+Targets: 1152; lines: 1152; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1147,3 +1147,10 @@ Targets: 1145; lines: 1145; non-standard: 0
 'APEX.Topology.DiagonalBieberbach.hw_orientable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Topology.DiagonalBieberbach.hw_holonomy_not_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Topology.DiagonalBieberbach.G1_nonorientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.trace_low_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.trace_zero_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.Lvec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.Rvec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.Lc_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Transfer.UniversalLaw.Rc_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

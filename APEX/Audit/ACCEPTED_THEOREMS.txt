@@ -1143,3 +1143,10 @@ APEX.Topology.DiagonalBieberbach.hw_free
 APEX.Topology.DiagonalBieberbach.hw_orientable
 APEX.Topology.DiagonalBieberbach.hw_holonomy_not_cyclic
 APEX.Topology.DiagonalBieberbach.G1_nonorientable
+APEX.Transfer.UniversalLaw.trace_low_moment
+APEX.Transfer.UniversalLaw.second_moment
+APEX.Transfer.UniversalLaw.trace_zero_chain
+APEX.Transfer.UniversalLaw.Lvec_eq
+APEX.Transfer.UniversalLaw.Rvec_eq
+APEX.Transfer.UniversalLaw.Lc_pair
+APEX.Transfer.UniversalLaw.Rc_pair

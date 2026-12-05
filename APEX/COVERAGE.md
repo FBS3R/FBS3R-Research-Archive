@@ -1,6 +1,6 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **1145** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **1152** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | 1 | PXP: 10-й момент, старший коэффициент, асимптотика, гауссов предел | 🟩 2. PXP рациональная иерархия (deg=3m−2, вычет, знак) — KERNEL_PROVED<br>🟩 3. PXP 8-й момент (доказанный DP) — KERNEL_PROVED<br>🟩 4. PXP старший коэффициент W(m,m,1) — KERNEL_PROVED<br>🟩 5. PXP/блокада: асимптотика и гауссов предел — KERNEL_PROVED | PXP-1, PXP-2, PXP-3, PXP-5, PXP-6, PXP-7, PXP-8, PXP-9, PXP-10, PXP-11, PXP-12 | 41 |
 | 2 | ConjGeneral для всех m, r | 🟩 6. Блокада r: размерности — KERNEL_PROVED<br>🟩 7. Блокада r: моменты, D_r^{m+1}, степень, конгруэнция — KERNEL_PROVED | BLK-1, BLK-2, BLK-2b, BLK-3, BLK-4, BLK-5, BLK-6, BLK-7, BLK-8, BLK-9, BLK-10 | 42 |
-| 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1, TRN-UNIV, TRN-UNIV-PAR, TRN-UNIV-KCM, TRN-UNIV-DEG | 47 |
+| 3 | Универсальные автоматы R[x]/(x²), закон переноса | 🟨 9. Общий закон переноса для автоматов (R[x]/(x²)) — PARTIAL | TRN-1, TRN-UNIV, TRN-UNIV-PAR, TRN-UNIV-KCM, TRN-UNIV-DEG, TRN-LAW | 54 |
 | 4 | AKLT: полнота, ранг 6 / ядро 18, интерпретации | 🟩 10. AKLT 625: физическая карта утечки — KERNEL_PROVED | AKLT-1, AKLT-2, AKLT-3, AKLT-4, AKLT-5, AKLT-6 | 61 |
 | 5 | Квантовая информация, каналы, diamond; FibonacciAnyon | 🟩 13. FibonacciAnyon: braid-классификация 2×2, норма дефекта — KERNEL_PROVED<br>🟨 14. FibonacciAnyon: пентагон, гексагон, универсальность — PARTIAL<br>🟩 15. Квантовые каналы, алмазная норма (BINDU VECTRA) — KERNEL_PROVED | ANY-1, QI-1, QI-2, QI-3, QI-4, ANY-2, QI-5, ANY-3 | 71 |
 | 6 | S³: гармоники, спектр, геометрия | 🟩 18. S³: гармонические многочлены, Фишер, dim (n+1)² — KERNEL_PROVED<br>🟨 19. S³: риманова геометрия, Ходж, Дирак — PARTIAL | S3-1, S3-2, S3-3 | 15 |
@@ -136,6 +136,7 @@
 | APEX-TOP-2 | Topology | 🟩 KERNEL_PROVED | known-formalised | General crystallographic restriction: for A in M_n(Q) with A^N = 1 there is S subset of divisors of N with sum_{d in S} phi(d) <= n and A^(lcm S) = 1; corollaries phi(d) <= 3 => d in {1,2,3,4,6}, and A^4 = 1 or A^6 = 1 for n <= 3 over Q and for M_3(Z) |
 | APEX-TOP-3 | Topology | 🟩 KERNEL_PROVED | known-formalised | Uniform model of the flat space forms E1-E5 as R^3/Gamma with g_{k,v}(u,z) = (R^k u + v, z + k/n), R^n = 1: group law, free action, strict fundamental domain [0,1)^2 x [0,1/n), generators for n = 1,2,4,3,6, invariance of square/hexagonal Gram matrices |
 | APEX-TOP-4 | Topology | 🟩 KERNEL_PROVED | known-formalised | Flat 3-manifolds with diagonal holonomy: group Gamma_T of maps x -> eps x + s/2 (eps diagonal), closed under composition and inverse, freeness criterion; Hantzsche-Wendt E6 (free, orientable, holonomy Klein four-group), E1, E2 and the non-orientable glide space G1 |
+| APEX-TRN-LAW | Transfer | 🟩 KERNEL_PROVED | new | Exact low-moment convolution law for universal constraint automata (any Q, R, H; open chain): for 1 <= k <= 3, Tr A_{n+1}^k = sum over full single-site move cycles beta of sum_i Lc(beta,i) Rc(beta,n-i), with Lc, Rc linear recurrences driven by T_0 (Lvec = 1^T T_0^i, Rvec = T_0^j 1); k <= 3 is sharp (fails for PXP at k = 4) |
 
 ## Сводка по 27 направлениям
 
