@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1164,
- "registered_results": 113,
- "targets_in_registry": 1008,
+ "axiom_targets": 1178,
+ "registered_results": 114,
+ "targets_in_registry": 1022,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2146,6 +2146,30 @@
    ],
    "file": "APEX/Lean/APEX/Transfer/UniversalExactFree.lean",
    "scope": "Free case essentially classical (Cartesian products); ring version not done. Laws A (Perron-factor exponent = max pole gaps) and B (numerator degree) numerical conjectures only"
+  },
+  {
+   "claim": "APEX-COS-7",
+   "area": "Cosmology",
+   "status": "KERNEL_PROVED",
+   "novelty": "new",
+   "lean": [
+    "APEX.Cosmology.LensSpectrum2.lensMult_eq_card_ballSet",
+    "APEX.Cosmology.LensSpectrum2.lensMult_add_two",
+    "APEX.Cosmology.LensSpectrum2.normCount_decomp",
+    "APEX.Cosmology.LensSpectrum2.resSeries_mul",
+    "APEX.Cosmology.LensSpectrum2.theta_closed_form",
+    "APEX.Cosmology.LensSpectrum2.molien_closed_form",
+    "APEX.Cosmology.LensSpectrum2.numerator_eq",
+    "APEX.Cosmology.LensSpectrum2.numerator_palindromic",
+    "APEX.Cosmology.LensSpectrum2.numerator_coeff_eq_zero",
+    "APEX.Cosmology.LensSpectrum2.theta_eq_of_le",
+    "APEX.Cosmology.LensSpectrum2.lensMult_eq_of_le",
+    "APEX.Cosmology.LensSpectrum2.isospectral_iff_le",
+    "APEX.Cosmology.LensSpectrum2.lens_family_sharp",
+    "APEX.Cosmology.LensSpectrum2.lens_family_1000"
+   ],
+   "file": "APEX/Lean/APEX/Cosmology/LensSpectrum2.lean",
+   "scope": "Ikeda-Yamamoto (isospectral => isometric) not formalised; l1-lattice reformulation known (Lauret-Miatello-Rossetti); effective bound k <= p possibly known; numerical law k*(p) <= 2 floor(p/6)+2 for p <= 1000 (equality iff p = 4,8 mod 12, p >= 16, extremal pair {3, p/2-1}) not proved. Lower-bound family new as far as checked."
   }
  ]
 }

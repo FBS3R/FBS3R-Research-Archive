@@ -1,6 +1,6 @@
 # COVERAGE — покрытие обязательств APEX (раунд 5)
 
-Сгенерировано `Audit/mk_coverage.py`. Реестр: **1164** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
+Сгенерировано `Audit/mk_coverage.py`. Реестр: **1178** Lean-целей (`Audit/ACCEPTED_THEOREMS.txt`), все проверены ядром Lean 4.36 / Mathlib v4.36, аксиомы только `propext`, `Classical.choice`, `Quot.sound`.
 
 Легенда: 🟩 KERNEL_PROVED · 🟨 PARTIAL · 🟦 IN_PROGRESS · 🟧 NUMERICAL_EVIDENCE · ⬜ OPEN / NOT_STARTED.
 Статус «KERNEL_PROVED» означает доказанность сформулированного в Lean утверждения, а не решение открытой задачи.
@@ -16,7 +16,7 @@
 | 7 | Навье–Стокс | 🟩 16. Навье–Стокс: энергетическая оценка с силой (конечномерная) — KERNEL_PROVED<br>⬜ 17. Навье–Стокс: регулярность в ℝ³ — OPEN | NS-1, NS-2 | 11 |
 | 8 | Янг–Миллс: масштаб, массовая щель | 🟨 21. Янга–Миллса: масштабирование λ(R)=R⁻²λ(1), массовая щель — PARTIAL | YM-1, YM-2, YM-3, YM-4, YM-5 | 113 |
 | 9 | Квантовая гравитация, спектральное препятствие | 🟩 20. Спектральное препятствие exp(−ax)/x — KERNEL_PROVED<br>🟨 22. Квантовая гравитация (Fractal Foliation, CMC, связи, унитарность) — PARTIAL | SPC-1, SPC-4 | 19 |
-| 10 | Космология: кумулянты, ядро оболочек | 🟨 23. Топология Вселенной, идентифицируемость (S³, RP³, S³/Γ) — PARTIAL<br>🟨 24. Космологическая постоянная Λ=3π/(ℓ_P² q), выбор q — PARTIAL<br>🟨 25. Тёмный сектор, кумулянты смесей — PARTIAL | SPC-2, COS-1, SPC-3, COS-2, COS-3, COS-4, COS-5, COS-6 | 96 |
+| 10 | Космология: кумулянты, ядро оболочек | 🟨 23. Топология Вселенной, идентифицируемость (S³, RP³, S³/Γ) — PARTIAL<br>🟨 24. Космологическая постоянная Λ=3π/(ℓ_P² q), выбор q — PARTIAL<br>🟨 25. Тёмный сектор, кумулянты смесей — PARTIAL | SPC-2, COS-1, SPC-3, COS-2, COS-3, COS-4, COS-5, COS-6, COS-7 | 110 |
 | 11 | Коллатц: stopping time, циклы | 🟩 11. Коллатц: no-go ограниченной поправки (log и высота Цекендорфа) — KERNEL_PROVED<br>🟨 12. Коллатц: stopping-time сертификаты, циклы, 2-адика — PARTIAL | COL-1, COL-2, COL-3, COL-4 | 19 |
 | 12 | Каталог открытых задач | ⬜ 27. Каталог открытых задач (Риман, P vs NP, Ходж, BSD, MLC, Гольдбах, близнецы, совершенные, Эрдёш, Рамсей) — OPEN | — | 0 |
 | 13 | Единый закон | 🟨 26. Причинность, свет, единый закон — PARTIAL | UNI-1, UNI-2, UNI-3, UNI-4 | 73 |
@@ -139,6 +139,7 @@
 | APEX-TRN-LAW | Transfer | 🟩 KERNEL_PROVED | new | Exact low-moment convolution law for universal constraint automata (any Q, R, H; open chain): for 1 <= k <= 3, Tr A_{n+1}^k = sum over full single-site move cycles beta of sum_i Lc(beta,i) Rc(beta,n-i), with Lc, Rc linear recurrences driven by T_0 (Lvec = 1^T T_0^i, Rvec = T_0^j 1); k <= 3 is sharp (fails for PXP at k = 4) |
 | APEX-TRN-GIRTH | Transfer | 🟩 KERNEL_PROVED | new | Flip-girth law and Z/g selection rule for universal automata: if every non-constant admissible trajectory has >= g flips, series times det(1-zT_0)^(floor(k/g)+1) is in Z[z] (chain and ring); for g-graded H (H a b -> h b = h a + 1 in Z/g), Tr A_n^k = 0 whenever g does not divide k |
 | APEX-TRN-FREE | Transfer | 🟩 KERNEL_PROVED | new | Exact denominator exponent for unconstrained automata (R total, det(1-zT_0) = 1-/Q/z): exponent = J+1 with J the largest number of disjoint non-constant trajectories covering all times; under flip girth g exactly floor(k/g)+1 when attained; sharp example: free 3-state clock, k = 6, exponent 3 < generic 4 |
+| APEX-COS-7 | Cosmology | 🟩 KERNEL_PROVED | new | Lens spaces L(p,q), all p: closed generating function (sum m_k t^k)(1-t^2)(1-t^p)^2 = sum_{b<p} (t^b + t^{p-b})(t^{qb mod p} + t^{p - qb mod p}), palindromic numerator of degree <= 2p; effective isospectrality: m_k equal for k <= p implies equal for all k; linear lower bound: for p = 4m (m >= 4, 3 does not divide m), L(p,3) and L(p,2m-1) are non-isometric yet agree for all k < 2 floor(p/6) + 2 and differ there |
 
 ## Сводка по 27 направлениям
 

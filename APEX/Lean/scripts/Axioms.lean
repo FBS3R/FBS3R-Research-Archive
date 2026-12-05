@@ -1163,3 +1163,17 @@ import APEX
 #print axioms APEX.Transfer.Universal.free_chain_exact_girth
 #print axioms APEX.Transfer.Universal.Dpol_of_total
 #print axioms APEX.Transfer.Universal.clock3_six_exact
+#print axioms APEX.Cosmology.LensSpectrum2.lensMult_eq_card_ballSet
+#print axioms APEX.Cosmology.LensSpectrum2.lensMult_add_two
+#print axioms APEX.Cosmology.LensSpectrum2.normCount_decomp
+#print axioms APEX.Cosmology.LensSpectrum2.resSeries_mul
+#print axioms APEX.Cosmology.LensSpectrum2.theta_closed_form
+#print axioms APEX.Cosmology.LensSpectrum2.molien_closed_form
+#print axioms APEX.Cosmology.LensSpectrum2.numerator_eq
+#print axioms APEX.Cosmology.LensSpectrum2.numerator_palindromic
+#print axioms APEX.Cosmology.LensSpectrum2.numerator_coeff_eq_zero
+#print axioms APEX.Cosmology.LensSpectrum2.theta_eq_of_le
+#print axioms APEX.Cosmology.LensSpectrum2.lensMult_eq_of_le
+#print axioms APEX.Cosmology.LensSpectrum2.isospectral_iff_le
+#print axioms APEX.Cosmology.LensSpectrum2.lens_family_sharp
+#print axioms APEX.Cosmology.LensSpectrum2.lens_family_1000

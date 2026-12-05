@@ -1162,3 +1162,17 @@ APEX.Transfer.Universal.free_chain_exact
 APEX.Transfer.Universal.free_chain_exact_girth
 APEX.Transfer.Universal.Dpol_of_total
 APEX.Transfer.Universal.clock3_six_exact
+APEX.Cosmology.LensSpectrum2.lensMult_eq_card_ballSet
+APEX.Cosmology.LensSpectrum2.lensMult_add_two
+APEX.Cosmology.LensSpectrum2.normCount_decomp
+APEX.Cosmology.LensSpectrum2.resSeries_mul
+APEX.Cosmology.LensSpectrum2.theta_closed_form
+APEX.Cosmology.LensSpectrum2.molien_closed_form
+APEX.Cosmology.LensSpectrum2.numerator_eq
+APEX.Cosmology.LensSpectrum2.numerator_palindromic
+APEX.Cosmology.LensSpectrum2.numerator_coeff_eq_zero
+APEX.Cosmology.LensSpectrum2.theta_eq_of_le
+APEX.Cosmology.LensSpectrum2.lensMult_eq_of_le
+APEX.Cosmology.LensSpectrum2.isospectral_iff_le
+APEX.Cosmology.LensSpectrum2.lens_family_sharp
+APEX.Cosmology.LensSpectrum2.lens_family_1000

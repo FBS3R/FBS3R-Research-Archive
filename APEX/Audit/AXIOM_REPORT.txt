@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-05 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1164; lines: 1164; non-standard: 0
+Targets: 1178; lines: 1178; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1166,3 +1166,17 @@ Targets: 1164; lines: 1164; non-standard: 0
 'APEX.Transfer.Universal.free_chain_exact_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Transfer.Universal.Dpol_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Transfer.Universal.clock3_six_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.lensMult_eq_card_ballSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.lensMult_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.normCount_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.resSeries_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.theta_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.molien_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.numerator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.numerator_palindromic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.numerator_coeff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.theta_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.lensMult_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.isospectral_iff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.lens_family_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Cosmology.LensSpectrum2.lens_family_1000' depends on axioms: [propext, Classical.choice, Quot.sound]

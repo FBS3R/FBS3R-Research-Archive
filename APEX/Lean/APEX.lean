@@ -135,3 +135,4 @@ import APEX.Topology.DiagonalBieberbach
 import APEX.Transfer.UniversalLaw
 import APEX.Transfer.UniversalExactGirth
 import APEX.Transfer.UniversalExactFree
+import APEX.Cosmology.LensSpectrum2
