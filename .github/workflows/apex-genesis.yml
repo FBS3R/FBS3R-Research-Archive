@@ -1,0 +1,35 @@
+name: APEX Genesis combined replay
+on:
+  pull_request:
+    branches: [research/fbs3r-apex]
+    paths:
+      - 'APEX/Lean/APEX/Observability/**'
+      - 'APEX/Genesis/**'
+      - '.github/workflows/apex-genesis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  genesis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify frozen source
+        run: sha256sum -c APEX/Genesis/SHA256SUMS.txt
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        working-directory: APEX/Lean
+        run: lake exe cache get
+      - name: Build APEX
+        working-directory: APEX/Lean
+        run: lake build
+      - name: Existing gate negative tests
+        run: python3 -I APEX/tests/test_cert_check.py
+      - name: Replay all ten Genesis contracts and check axioms
+        run: bash APEX/Genesis/ci_check.sh

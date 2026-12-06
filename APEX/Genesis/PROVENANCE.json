@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "scope": "Ten Observable Reality contracts only",
+  "original_baseline_commit": "3f049b00fa3222e8cc911fc93974ec6795f3e76f",
+  "integration_parent": "a6b2a8f89d1456bd1f55d3f8967847b74ebaa0ed",
+  "identical_original_lean_tree": "a6f1fda099d40c8e5ff56d7193fb803bb5de201e",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_archive_sha256": "1982a0c261bbc1d0c929ab3daa81fb543260735e920158371ea82b98f811715a",
+  "archive_manifest_entries_verified": 1749,
+  "archived_final_status": "PASS_10_OF_10",
+  "original_contract_sha256": "21b044e7798678503165281eae5991c0226a0461a33b8d954bc1a70059eafd3b",
+  "original_source_manifest_sha256": "9f38ea4eab6ac6e22afb9cf8e05ba924640f03f3f62260e30131b140cdd0f157",
+  "combined_source_sha256": "cc353a6ff960cb29e0b71eae24371362441b8077783728acfb4c841592b5340f",
+  "combined_source_git_blob": "2ccc51728ded09b26662c392f0bd73445e246de4",
+  "combined_source_status": "REPLAY_REQUIRED",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "archived_proofs": {
+    "noise": {
+      "contract": "NoiseObstruction",
+      "proof_sha256": "970d5ac58050a7daedd6fcdce0dbf24ee123a1bf6076e0becbfa76a750c18799",
+      "archived_final_replay": "PASS"
+    },
+    "nearest": {
+      "contract": "NearestPrediction",
+      "proof_sha256": "1a9b34a4277a92895e84dc95701a8adc8dcb61dcb8d130bc22057ec65b98f99d",
+      "archived_final_replay": "PASS"
+    },
+    "prefix": {
+      "contract": "PrefixCertificate",
+      "proof_sha256": "3f30af715ba25ee5cec2d653c6d5728828ec1065f7b21868e4433abaf1c49001",
+      "archived_final_replay": "PASS"
+    },
+    "common_denominator": {
+      "contract": "CommonDenominator",
+      "proof_sha256": "040e60e11901c152725552a94cfd602a51ea9c2751caa71fb8f370d366bc7fdb",
+      "archived_final_replay": "PASS"
+    },
+    "heat_upper": {
+      "contract": "HeatUpper",
+      "proof_sha256": "7fed9f6193bfc4a80cd7cd566914f933fb2012aceee98334e250b8913c45db68",
+      "archived_final_replay": "PASS"
+    },
+    "heat_lower": {
+      "contract": "HeatLower",
+      "proof_sha256": "1fe8b94695aae6b1553d66d5e7eeb7a88b2f5aafbc127af86d22cdfae312d64e",
+      "archived_final_replay": "PASS"
+    },
+    "compression": {
+      "contract": "Compression",
+      "proof_sha256": "d6d194c145e5246b32f0486ebec0bb16a1fbd173985fdd13764a6323eff1a9fd",
+      "archived_final_replay": "PASS"
+    },
+    "hilbert_projection": {
+      "contract": "HilbertProjection",
+      "proof_sha256": "da2b84f3524123f04e28c4f61d680cd69fa65cc333cd3df65b6c2929c90d67f5",
+      "archived_final_replay": "PASS"
+    },
+    "lens_decay": {
+      "contract": "LensFamilyDecay",
+      "proof_sha256": "516e48f40dab5ae51336477ba7220d30e892ebaaacf6b34dd96a6f5e7d62c2d6",
+      "archived_final_replay": "PASS"
+    },
+    "lens_blindness": {
+      "contract": "LensFamilyBlindness",
+      "proof_sha256": "9ee06b7da6ece6f398f5393918003f60967e6b6018336d6828fca71180231f7a",
+      "archived_final_replay": "PASS"
+    }
+  },
+  "scientific_novelty": "UNRESOLVED",
+  "physical_bridge": "NOT_CERTIFIED"
+}
