@@ -4459,6 +4459,14 @@
           "schema:encodingFormat": "application/pdf",
           "fbs:gitBlobSha": "bd40cb9a3c096fdb93878203e91ed748931ee883",
           "fbs:sha256": "657a5e4465533285337884e11117f03628e94d502c3194615135a6b753232d31"
+        },
+        {
+          "@type": "schema:MediaObject",
+          "schema:name": "2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
+          "schema:url": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/All%20Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
+          "schema:encodingFormat": "application/pdf",
+          "fbs:gitBlobSha": "ec0cd19bef68b1aaeef6ff8a47235eb950a4f5e1",
+          "fbs:sha256": "b86b396f4e4afb8e9d07416375fa6e3d4636f717b229d410306dbbc382c9dbce"
         }
       ],
       "schema:author": [
@@ -4474,10 +4482,15 @@
       "fbs:manuscriptId": "APEX-2026-12-08-01",
       "fbs:version": "2",
       "fbs:verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
-      "fbs:pdfStatus": "REBUILD_REQUIRED_AUTHOR_METADATA_CHANGED",
+      "fbs:pdfStatus": "AVAILABLE_VERIFIED_V2",
       "fbs:proofIndex": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md",
       "fbs:citationFile": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/CITATION.cff",
-      "fbs:verificationScope": "Exact interval projection and optimal six-observation support are analytical; Lean checks elimination identities, rational deletion witnesses and strict-width conflicts. Complete global Helly/support theorem not formalized."
+      "fbs:verificationScope": "Exact interval projection and optimal six-observation support are analytical; Lean checks elimination identities, rational deletion witnesses and strict-width conflicts. Complete global Helly/support theorem not formalized.",
+      "schema:encoding": {
+        "@type": "schema:MediaObject",
+        "schema:contentUrl": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/All%20Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
+        "schema:encodingFormat": "application/pdf"
+      }
     },
     {
       "@id": "fbs:preprint-2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors",
@@ -4522,6 +4535,14 @@
           "schema:encodingFormat": "application/pdf",
           "fbs:gitBlobSha": "3b981a8a6707a487b873fdf2e0f13a8786c69857",
           "fbs:sha256": "deba53cb5c629304787b8d759c353bdb67e931f08484f48bbbd90fb853105db1"
+        },
+        {
+          "@type": "schema:MediaObject",
+          "schema:name": "2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
+          "schema:url": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/All%20Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
+          "schema:encodingFormat": "application/pdf",
+          "fbs:gitBlobSha": "923b77b9886638ae881218088d48ab7a36505f19",
+          "fbs:sha256": "acd7731b19bca413a90e4228862a5cb018b0240533ee81a1262bc96ae6bb8ec1"
         }
       ],
       "schema:author": [
@@ -4537,10 +4558,15 @@
       "fbs:manuscriptId": "APEX-2026-12-08-02",
       "fbs:version": "2",
       "fbs:verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
-      "fbs:pdfStatus": "REBUILD_REQUIRED_AUTHOR_METADATA_CHANGED",
+      "fbs:pdfStatus": "AVAILABLE_VERIFIED_V2",
       "fbs:proofIndex": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md",
       "fbs:citationFile": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/CITATION.cff",
-      "fbs:verificationScope": "R29–R32 rational identities, strict branch domination and generated lower-envelope exclusion checked; general real minimax and heterogeneous crossover theorem analytical."
+      "fbs:verificationScope": "R29–R32 rational identities, strict branch domination and generated lower-envelope exclusion checked; general real minimax and heterogeneous crossover theorem analytical.",
+      "schema:encoding": {
+        "@type": "schema:MediaObject",
+        "schema:contentUrl": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/All%20Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
+        "schema:encodingFormat": "application/pdf"
+      }
     },
     {
       "@id": "fbs:preprint-2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances",
@@ -4585,6 +4611,14 @@
           "schema:encodingFormat": "application/pdf",
           "fbs:gitBlobSha": "58b925ce5df25d43f5e22c0f8815f5e5b8b43aac",
           "fbs:sha256": "b6f4620a3d633b220c2aa326b8d304210b7a6fa24ef0fce180bf8c72d3ad54df"
+        },
+        {
+          "@type": "schema:MediaObject",
+          "schema:name": "2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
+          "schema:url": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/All%20Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
+          "schema:encodingFormat": "application/pdf",
+          "fbs:gitBlobSha": "9c6702916ea3492ae5de80593011db2239fb7fc3",
+          "fbs:sha256": "1fc66cd420379dee3df5edb447aab04dbc086e1e93cd97edb02d6beceb425abd"
         }
       ],
       "schema:author": [
@@ -4600,10 +4634,15 @@
       "fbs:manuscriptId": "APEX-2026-12-08-03",
       "fbs:version": "2",
       "fbs:verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
-      "fbs:pdfStatus": "REBUILD_REQUIRED_AUTHOR_METADATA_CHANGED",
+      "fbs:pdfStatus": "AVAILABLE_VERIFIED_V2",
       "fbs:proofIndex": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md",
       "fbs:citationFile": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/CITATION.cff",
-      "fbs:verificationScope": "R31 rational branch, monotonicity and leg-clamp; four further rational joint-box proofs (floor/equality, attainability, quantitative gap, below-line minimum) verified. Full real joint extrema and continuous image remain incomplete."
+      "fbs:verificationScope": "R31 rational branch, monotonicity and leg-clamp; four further rational joint-box proofs (floor/equality, attainability, quantitative gap, below-line minimum) verified. Full real joint extrema and continuous image remain incomplete.",
+      "schema:encoding": {
+        "@type": "schema:MediaObject",
+        "schema:contentUrl": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/All%20Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
+        "schema:encodingFormat": "application/pdf"
+      }
     }
   ]
 }

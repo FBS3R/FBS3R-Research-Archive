@@ -2,9 +2,9 @@
 
 **Andrei Preece and Boris Batenin** · 8 December 2026 · APEX working manuscript, version 2 (editorial metadata revision; not peer reviewed).
 
-[Current LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex) · [Previous PDF](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf) · [Matching previous LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.tex)
+[Current LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex) · [Current v2 PDF](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf) · [Previous PDF](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf) · [Matching previous LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.tex)
 
-The previous PDF predates the author update; the current author-corrected PDF must be rebuilt from the current source before being marked available. The mathematical body has not been changed in this editorial revision.
+The previous PDF predates the author update; the current author-corrected v2 PDF was rebuilt from the matching source and checked. The mathematical body has not been changed in this editorial revision.
 
 ## Verification
 

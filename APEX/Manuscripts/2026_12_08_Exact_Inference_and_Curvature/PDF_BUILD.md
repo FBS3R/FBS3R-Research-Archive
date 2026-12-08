@@ -1,3 +1,7 @@
 # PDF versions
 
-Original PDF builds at 9fc01e4c85e43a78bd3090f74591b5421fe7f006 were retained byte-for-byte in the dated All Preprints folders as *_v1.pdf, with matching *_v1.tex. Their SHA-256 manifest is PDF_SHA256SUMS.txt. The author-corrected v2 sources are ready; new PDFs must be rebuilt and verified before the catalog may mark them available. The earlier 6/5/4-page inspection applies only to v1.
+**v2 current.** Built with pdfLaTeX (two passes, shell escape disabled) from the exact author-corrected sources at 244f2db30657ee69a03ed90a2e1b00edd8447454. Both author names were checked on the actual first page and in the PDF author field. All 16 pages were rendered for visual inspection. Check hashes in [PDF_SHA256SUMS_V2.txt](PDF_SHA256SUMS_V2.txt). The All Preprints and APEX copies are byte-identical.
+
+**v1 previous.** The original matching LaTeX/PDF pairs are retained byte-for-byte in All Preprints, under the _v1 suffix. See [PDF_SHA256SUMS.txt](PDF_SHA256SUMS.txt).
+
+No mathematical text, proof status or publication status was changed by this binary build.
