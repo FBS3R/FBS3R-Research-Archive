@@ -32,10 +32,12 @@
         "sha256": "e86ce7cd19283f1c5d088f938a83a0571c0c2931080418536837cf3a43fd2804"
       },
       "pdf": {
-        "status": "LOCAL_RENDER_AVAILABLE_NOT_YET_STORED_IN_REPOSITORY",
-        "filename": "01_epoch_inverse.pdf",
-        "local_sha256": "316d3870b07b2b75bb2f04dca1e550d317d41d6f4b8f8feb7321ad870e7eb7a9",
-        "local_pages": 6
+        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/01_epoch_inverse.pdf",
+        "git_blob_sha": "bd40cb9a3c096fdb93878203e91ed748931ee883",
+        "sha256": "657a5e4465533285337884e11117f03628e94d502c3194615135a6b753232d31",
+        "pages": 6,
+        "build_status": "REGENERATED_FROM_COMMITTED_LATEX",
+        "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
       },
       "proof_evidence": [
         {
@@ -85,10 +87,12 @@
         "sha256": "93b0cc68e7f0142e5f27e323661f54c2fe3dd871bd7402a60135903a6fcede73"
       },
       "pdf": {
-        "status": "LOCAL_RENDER_AVAILABLE_NOT_YET_STORED_IN_REPOSITORY",
-        "filename": "02_epoch_design.pdf",
-        "local_sha256": "e55f7388c7dd70abed0f6c00785afa044cf33d610577dd66a41c19f3761a00c6",
-        "local_pages": 5
+        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/02_epoch_design.pdf",
+        "git_blob_sha": "3b981a8a6707a487b873fdf2e0f13a8786c69857",
+        "sha256": "deba53cb5c629304787b8d759c353bdb67e931f08484f48bbbd90fb853105db1",
+        "pages": 5,
+        "build_status": "REGENERATED_FROM_COMMITTED_LATEX",
+        "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
       },
       "proof_evidence": [
         {
@@ -145,10 +149,12 @@
         "sha256": "a006d36ac2100748f82507891fb98f2936dddab6b299589234ae9454133ae095"
       },
       "pdf": {
-        "status": "LOCAL_RENDER_AVAILABLE_NOT_YET_STORED_IN_REPOSITORY",
-        "filename": "03_flrw_curvature.pdf",
-        "local_sha256": "c258e84718e5462cebef35d53de60187fb94e357b2b28b632e68b6edb05d82c5",
-        "local_pages": 4
+        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/03_flrw_curvature.pdf",
+        "git_blob_sha": "58b925ce5df25d43f5e22c0f8815f5e5b8b43aac",
+        "sha256": "b6f4620a3d633b220c2aa326b8d304210b7a6fa24ef0fce180bf8c72d3ad54df",
+        "pages": 4,
+        "build_status": "REGENERATED_FROM_COMMITTED_LATEX",
+        "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
       },
       "proof_evidence": [
         {
