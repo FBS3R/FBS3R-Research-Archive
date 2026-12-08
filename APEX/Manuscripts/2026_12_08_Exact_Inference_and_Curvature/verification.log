@@ -1,0 +1,6 @@
+I: width 0 feasible interval (Fraction(1, 1), Fraction(2, 1)) support [1, 2, 3, 4, 5, 6] ; all six deletion witnesses PASS
+I: width 1/5000 feasible interval (Fraction(55765085149163266390000, 57318770483268400473361), Fraction(931794254542201692010000, 425478420581162214761701)) support [1, 2, 3, 4, 5, 6] ; all six deletion witnesses PASS
+I: all four strict-width pair conflicts PASS
+II: normalized optimum 5/3 equal-error optimum 775/446 weighted interval (Fraction(69293864025, 40624640371), Fraction(17325025311, 10156679861)) PASS
+III: joint example extrema (Fraction(-1, 4), Fraction(-7, 32)) ; witness (Fraction(2, 1), Fraction(2, 1)) PASS
+All exact arithmetic checks passed. No new Lean runs or simulations.

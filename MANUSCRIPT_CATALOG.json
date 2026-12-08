@@ -1,0 +1,1090 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-08",
+  "repository": "FBS3R/FBS3R-Research-Archive",
+  "branch": "research/fbs3r-apex",
+  "inventory_base_commit": "a6b2a8f89d1456bd1f55d3f8967847b74ebaa0ed",
+  "scope": "All immediate preprint directories and APEX manuscript versions; not a count of unique scientific results or publications. No legacy content re-audit.",
+  "counts": {
+    "legacy_preprint_directories": 101,
+    "existing_apex_manuscript_versions": 6,
+    "new_working_manuscripts": 3,
+    "total_inventory_records": 110
+  },
+  "policy": "Preserve original sources and versions; add a stable record per distinct manuscript/version; link exact Lean declaration, source, audit and receipt when available; distinguish analytic proof, exact arithmetic, partial or full Lean verification, and empirical status. Never equate an archive commit with peer review or priority; do not make private evidence public without authorization. Update records and artifacts atomically, read back and verify checksums.",
+  "entries": [
+    {
+      "id": "APEX-2026-12-08-01",
+      "title": "Sharp six-observation certificates for bounded-error inversion of a saturating response with uncertain inputs",
+      "date": "2026-12-08",
+      "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/01_epoch_inverse.tex",
+      "kind": "working_manuscript",
+      "version": "1",
+      "language": "en",
+      "publication_status": "WORKING_MANUSCRIPT_IN_PUBLIC_ARCHIVE_NOT_SUBMITTED",
+      "authorship": "APEX research program; author list and disclosure to be confirmed",
+      "verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
+      "verification_scope": "Exact interval projection and optimal six-observation support are analytical; Lean checks elimination identities, rational deletion witnesses and strict-width conflicts. Complete global Helly/support theorem not formalized.",
+      "novelty": "PRIORITY_NOT_ESTABLISHED",
+      "source": {
+        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/01_epoch_inverse.tex",
+        "git_blob_sha": "05b8a595b411445c76a9c48b64b15e50d8ec417d",
+        "sha256": "e86ce7cd19283f1c5d088f938a83a0571c0c2931080418536837cf3a43fd2804"
+      },
+      "pdf": {
+        "status": "LOCAL_RENDER_AVAILABLE_NOT_YET_STORED_IN_REPOSITORY",
+        "filename": "01_epoch_inverse.pdf",
+        "local_sha256": "316d3870b07b2b75bb2f04dca1e550d317d41d6f4b8f8feb7321ad870e7eb7a9",
+        "local_pages": 6
+      },
+      "proof_evidence": [
+        {
+          "commit": "5a49b17c629a21f13101990970583c16611c0b47",
+          "path": "APEX_DIRECTOR/Research/ExactEpochReconstruction/RESULT.md",
+          "scope": "Scalar elimination and cloud Lean evidence",
+          "repository": "4vmp5pkwz4-pixel/Lean",
+          "access": "PRIVATE_ACCESS_REQUIRED"
+        },
+        {
+          "commit": "4c7f178b9465e41df61114bb01af1818750dfa91",
+          "path": "APEX_DIRECTOR/Research/IndependentRatioLinearEpoch/RESULT.md",
+          "scope": "Analytic affine projection; cancellation lemmas",
+          "repository": "4vmp5pkwz4-pixel/Lean",
+          "access": "PRIVATE_ACCESS_REQUIRED"
+        },
+        {
+          "commit": "88ca5c889381ac582fce50115e275381f34ef87a",
+          "path": "APEX_DIRECTOR/Research/EpochSixLean/VPS_PROOFS.md",
+          "scope": "Exact witnesses, outer band and strict-width conflicts",
+          "repository": "4vmp5pkwz4-pixel/Lean",
+          "access": "PRIVATE_ACCESS_REQUIRED"
+        }
+      ],
+      "reproduction": {
+        "script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_exact.py",
+        "log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification.log",
+        "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN"
+      }
+    },
+    {
+      "id": "APEX-2026-12-08-02",
+      "title": "Exact minimax design for three calibrated saturating-response measurements under bounded heteroscedastic errors",
+      "date": "2026-12-08",
+      "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/02_epoch_design.tex",
+      "kind": "working_manuscript",
+      "version": "1",
+      "language": "en",
+      "publication_status": "WORKING_MANUSCRIPT_IN_PUBLIC_ARCHIVE_NOT_SUBMITTED",
+      "authorship": "APEX research program; author list and disclosure to be confirmed",
+      "verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
+      "verification_scope": "R29–R32 rational identities, strict branch domination and generated lower-envelope exclusion checked; general real minimax and heterogeneous crossover theorem analytical.",
+      "novelty": "PRIORITY_NOT_ESTABLISHED",
+      "source": {
+        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/02_epoch_design.tex",
+        "git_blob_sha": "68a48863b1279e5721a05aaf8ed6d27b1ea15857",
+        "sha256": "93b0cc68e7f0142e5f27e323661f54c2fe3dd871bd7402a60135903a6fcede73"
+      },
+      "pdf": {
+        "status": "LOCAL_RENDER_AVAILABLE_NOT_YET_STORED_IN_REPOSITORY",
+        "filename": "02_epoch_design.pdf",
+        "local_sha256": "e55f7388c7dd70abed0f6c00785afa044cf33d610577dd66a41c19f3761a00c6",
+        "local_pages": 5
+      },
+      "proof_evidence": [
+        {
+          "commit": "07316b05101b8e78902d702635a62fad60ab07f0",
+          "path": "APEX_DIRECTOR/Research/EpochOptimalDesign/README.md",
+          "scope": "R29 exact contrast optimization",
+          "repository": "4vmp5pkwz4-pixel/Lean",
+          "access": "PRIVATE_ACCESS_REQUIRED"
+        },
+        {
+          "commit": "08b409f58a30e199ed8c89c1ed26f33085f6e925",
+          "path": "APEX_DIRECTOR/Research/ContinuousAdmissionR30/README.md",
+          "scope": "R30 secant, gain and crossing checks",
+          "repository": "4vmp5pkwz4-pixel/Lean",
+          "access": "PRIVATE_ACCESS_REQUIRED"
+        },
+        {
+          "commit": "a19f5f74fe5a4b95e897662420ba951f03bff91d",
+          "path": "APEX_DIRECTOR/Research/GenerativeScienceR32/WeightedEpochOdds.lean",
+          "scope": "R32 generic rational branch domination",
+          "repository": "4vmp5pkwz4-pixel/Lean",
+          "access": "PRIVATE_ACCESS_REQUIRED"
+        },
+        {
+          "commit": "01ba1dbeb77e827b91c5d0824a5e9063e335739a",
+          "path": "APEX_DIRECTOR/Mailbox/research_results/R32Epoch7bed256daa130eec54b1.json",
+          "scope": "Dependent generated lower-envelope exclusion receipt",
+          "repository": "4vmp5pkwz4-pixel/Lean",
+          "access": "PRIVATE_ACCESS_REQUIRED"
+        }
+      ],
+      "reproduction": {
+        "script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_exact.py",
+        "log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification.log",
+        "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN"
+      }
+    },
+    {
+      "id": "APEX-2026-12-08-03",
+      "title": "Sharp curvature intervals for the principal-branch FLRW distance-sum rule with uncertain leg distances",
+      "date": "2026-12-08",
+      "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/03_flrw_curvature.tex",
+      "kind": "working_manuscript",
+      "version": "1",
+      "language": "en",
+      "publication_status": "WORKING_MANUSCRIPT_IN_PUBLIC_ARCHIVE_NOT_SUBMITTED",
+      "authorship": "APEX research program; author list and disclosure to be confirmed",
+      "verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
+      "verification_scope": "R31 rational branch equivalence, fixed-leg monotonicity and sharp one-leg inequalities checked; two-leg joint extremum theorem analytical, floor and joint-box Lean candidates pending.",
+      "novelty": "PRIORITY_NOT_ESTABLISHED",
+      "source": {
+        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/03_flrw_curvature.tex",
+        "git_blob_sha": "510b46e7ab52098dcec329fa6eac481135a7eb28",
+        "sha256": "a006d36ac2100748f82507891fb98f2936dddab6b299589234ae9454133ae095"
+      },
+      "pdf": {
+        "status": "LOCAL_RENDER_AVAILABLE_NOT_YET_STORED_IN_REPOSITORY",
+        "filename": "03_flrw_curvature.pdf",
+        "local_sha256": "c258e84718e5462cebef35d53de60187fb94e357b2b28b632e68b6edb05d82c5",
+        "local_pages": 4
+      },
+      "proof_evidence": [
+        {
+          "commit": "945602ada8f23f335e248fda2e3399092b2c9335",
+          "path": "APEX_DIRECTOR/Research/FLRWBranchR31/README.md",
+          "scope": "R31 verified rational statements",
+          "repository": "4vmp5pkwz4-pixel/Lean",
+          "access": "PRIVATE_ACCESS_REQUIRED"
+        },
+        {
+          "commit": "5790a6d5866c05ef236a1b050984714213226ef0",
+          "path": "APEX_DIRECTOR/Research/FLRWJointIntervalLadder/README.md",
+          "scope": "Analytical joint theorem and uncompiled candidates",
+          "repository": "4vmp5pkwz4-pixel/Lean",
+          "access": "PRIVATE_ACCESS_REQUIRED"
+        }
+      ],
+      "reproduction": {
+        "script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_exact.py",
+        "log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification.log",
+        "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN"
+      }
+    },
+    {
+      "id": "apex:APEX/Manuscripts/2026_11_27_Blockade_Moment_Hierarchies_Lean4.tex",
+      "title_from_filename": "2026 11 27 Blockade Moment Hierarchies Lean4",
+      "path": "APEX/Manuscripts/2026_11_27_Blockade_Moment_Hierarchies_Lean4.tex",
+      "kind": "legacy_apex_manuscript_version",
+      "verification": "EXISTING_ARCHIVE_AUDITS_NOT_REASSESSED",
+      "files": [
+        {
+          "path": "APEX/Manuscripts/2026_11_27_Blockade_Moment_Hierarchies_Lean4.tex",
+          "git_blob_sha": "2a36b6e430a3ba1bf622cae47013258e82bfc150"
+        },
+        {
+          "path": "APEX/Manuscripts/2026_11_27_Blockade_Moment_Hierarchies_Lean4.pdf",
+          "git_blob_sha": "30c7cb290618bb05297662faedfdeac2fc919b45"
+        }
+      ]
+    },
+    {
+      "id": "apex:APEX/Manuscripts/2026_11_27_Sharp_Rational_Hierarchy_PXP_Moments_Lean4.tex",
+      "title_from_filename": "2026 11 27 Sharp Rational Hierarchy PXP Moments Lean4",
+      "path": "APEX/Manuscripts/2026_11_27_Sharp_Rational_Hierarchy_PXP_Moments_Lean4.tex",
+      "kind": "legacy_apex_manuscript_version",
+      "verification": "EXISTING_ARCHIVE_AUDITS_NOT_REASSESSED",
+      "files": [
+        {
+          "path": "APEX/Manuscripts/2026_11_27_Sharp_Rational_Hierarchy_PXP_Moments_Lean4.tex",
+          "git_blob_sha": "88835342c3c0188912264a88e2c9f2a5a7b7a2de"
+        },
+        {
+          "path": "APEX/Manuscripts/2026_11_27_Sharp_Rational_Hierarchy_PXP_Moments_Lean4.pdf",
+          "git_blob_sha": "0a32efb5f4f640e96fba3ede702b72970fbc569e"
+        }
+      ]
+    },
+    {
+      "id": "apex:APEX/Manuscripts/2026_11_28_Blockade_Moment_Hierarchies_Lean4_v2.tex",
+      "title_from_filename": "2026 11 28 Blockade Moment Hierarchies Lean4 v2",
+      "path": "APEX/Manuscripts/2026_11_28_Blockade_Moment_Hierarchies_Lean4_v2.tex",
+      "kind": "legacy_apex_manuscript_version",
+      "verification": "EXISTING_ARCHIVE_AUDITS_NOT_REASSESSED",
+      "files": [
+        {
+          "path": "APEX/Manuscripts/2026_11_28_Blockade_Moment_Hierarchies_Lean4_v2.tex",
+          "git_blob_sha": "0b45face6aa19cee904a9037ae90f8ee6c58586a"
+        },
+        {
+          "path": "APEX/Manuscripts/2026_11_28_Blockade_Moment_Hierarchies_Lean4_v2.pdf",
+          "git_blob_sha": "73c5214909867f8880501e55bcc3010f4e8d76a5"
+        }
+      ]
+    },
+    {
+      "id": "apex:APEX/Manuscripts/2026_11_28_Frontier_II_Constructive_Closure_Lean4.tex",
+      "title_from_filename": "2026 11 28 Frontier II Constructive Closure Lean4",
+      "path": "APEX/Manuscripts/2026_11_28_Frontier_II_Constructive_Closure_Lean4.tex",
+      "kind": "legacy_apex_manuscript_version",
+      "verification": "EXISTING_ARCHIVE_AUDITS_NOT_REASSESSED",
+      "files": [
+        {
+          "path": "APEX/Manuscripts/2026_11_28_Frontier_II_Constructive_Closure_Lean4.tex",
+          "git_blob_sha": "c3b6a2b1b6363354814c54385e51d394bfa197fd"
+        },
+        {
+          "path": "APEX/Manuscripts/2026_11_28_Frontier_II_Constructive_Closure_Lean4.pdf",
+          "git_blob_sha": "e1171946104b60d7833159c1bb024ac896002e3e"
+        }
+      ]
+    },
+    {
+      "id": "apex:APEX/Manuscripts/2026_11_28_Fundamental_Frontier_Obstructions_Lean4.tex",
+      "title_from_filename": "2026 11 28 Fundamental Frontier Obstructions Lean4",
+      "path": "APEX/Manuscripts/2026_11_28_Fundamental_Frontier_Obstructions_Lean4.tex",
+      "kind": "legacy_apex_manuscript_version",
+      "verification": "EXISTING_ARCHIVE_AUDITS_NOT_REASSESSED",
+      "files": [
+        {
+          "path": "APEX/Manuscripts/2026_11_28_Fundamental_Frontier_Obstructions_Lean4.tex",
+          "git_blob_sha": "0f9ec08a8317d1343d9a4ddf8b8d28d02a03f485"
+        },
+        {
+          "path": "APEX/Manuscripts/2026_11_28_Fundamental_Frontier_Obstructions_Lean4.pdf",
+          "git_blob_sha": "64a1316ee71e6427d9ecf8d41272c9180e2cce1b"
+        }
+      ]
+    },
+    {
+      "id": "apex:review-2026-12-05",
+      "title_from_directory": "2026-12-05 APEX Review (REVTeX)",
+      "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX",
+      "kind": "legacy_apex_review",
+      "verification": "EXISTING_ARCHIVE_AUDITS_NOT_REASSESSED",
+      "files": [
+        {
+          "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/README.md",
+          "git_blob_sha": "f7f9bf3d7ac67a26e37ab200ee8a9cf310f6fb60"
+        },
+        {
+          "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review.bib",
+          "git_blob_sha": "39b3de71c0f301a67813b7690992764d34e40c92"
+        },
+        {
+          "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review.tex",
+          "git_blob_sha": "182eab87fd031b06e518ebd80c14d069afdf8c41"
+        }
+      ]
+    },
+    {
+      "id": "archive:All Preprints/2025_02_06_Being and Non-Being_Beyond Extremes",
+      "title_from_directory": "2025 02 06 Being and Non-Being Beyond Extremes",
+      "path": "All Preprints/2025_02_06_Being and Non-Being_Beyond Extremes",
+      "git_tree_sha": "1d2ce77a54f6544a7007286d4d47adec900b0f25",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_02_06_Beyond Duality_Truth_Falsehood_Emptiness of Being",
+      "title_from_directory": "2025 02 06 Beyond Duality Truth Falsehood Emptiness of Being",
+      "path": "All Preprints/2025_02_06_Beyond Duality_Truth_Falsehood_Emptiness of Being",
+      "git_tree_sha": "2a2f59ae61920889842dc8c1c7ed27e8474fa053",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_02_17_Orpheus Praxis_Fractal Artificial Intelligence",
+      "title_from_directory": "2025 02 17 Orpheus Praxis Fractal Artificial Intelligence",
+      "path": "All Preprints/2025_02_17_Orpheus Praxis_Fractal Artificial Intelligence",
+      "git_tree_sha": "fd5ab994b315dc4cda9263fd074f69f1fc99d04d",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_02_27_Fractal Structure 3D_Manifolds_Rigorous Proof_Poincare Conjecture",
+      "title_from_directory": "2025 02 27 Fractal Structure 3D Manifolds Rigorous Proof Poincare Conjecture",
+      "path": "All Preprints/2025_02_27_Fractal Structure 3D_Manifolds_Rigorous Proof_Poincare Conjecture",
+      "git_tree_sha": "1c75588b1f2052467ebce96191d221d8b7efb5d5",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_03_05_Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set",
+      "title_from_directory": "2025 03 05 Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set",
+      "path": "All Preprints/2025_03_05_Rigorous Mathematical Proof of the Local Connectivity of the Mandelbrot Set",
+      "git_tree_sha": "963dff8032a689e88689096c9ff2435ac053986e",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_03_29_FB(S3)R_A _Critique_of_the_Law_of_Excluded_Middle_and_Its_Integration_into_a_Unified_Model_of_Absolute_Analysis",
+      "title_from_directory": "2025 03 29 FB(S3)R A  Critique of the Law of Excluded Middle and Its Integration into a Unified Model of Absolute Analysis",
+      "path": "All Preprints/2025_03_29_FB(S3)R_A _Critique_of_the_Law_of_Excluded_Middle_and_Its_Integration_into_a_Unified_Model_of_Absolute_Analysis",
+      "git_tree_sha": "db9f08c24e09784a1b7927c1a2df0e27ec4b8de0",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_05_02_Godel_Theorems_Criterion_for_Verifying_the_Completeness_of_Information",
+      "title_from_directory": "2025 05 02 Godel Theorems Criterion for Verifying the Completeness of Information",
+      "path": "All Preprints/2025_05_02_Godel_Theorems_Criterion_for_Verifying_the_Completeness_of_Information",
+      "git_tree_sha": "4efc2134d03bd0be2ba725c37707374a8b34ae92",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_05_07_FBS3R_Local_Flatness_Quantum_Consistency,_and_the_ΛCDM_Limit",
+      "title_from_directory": "2025 05 07 FBS3R Local Flatness Quantum Consistency, and the ΛCDM Limit",
+      "path": "All Preprints/2025_05_07_FBS3R_Local_Flatness_Quantum_Consistency,_and_the_ΛCDM_Limit",
+      "git_tree_sha": "3c8199c13e1edf899a483b5778b1c267b20f9627",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_05_09_FBS3R_and_Biogenesis_Empirical_Validation_of_a_Novel_Theoretical_Framework",
+      "title_from_directory": "2025 05 09 FBS3R and Biogenesis Empirical Validation of a Novel Theoretical Framework",
+      "path": "All Preprints/2025_05_09_FBS3R_and_Biogenesis_Empirical_Validation_of_a_Novel_Theoretical_Framework",
+      "git_tree_sha": "b31fdd0747c79b26d396d0cba37228854fe89537",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_05_22_On_Reincarnation_Part_I",
+      "title_from_directory": "2025 05 22 On Reincarnation Part I",
+      "path": "All Preprints/2025_05_22_On_Reincarnation_Part_I",
+      "git_tree_sha": "2ffb1492c65087c9db34db643a946f1f1ad0a52e",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_05_25_On_Reincarnation_Part_II_The Axioms_of_Implicative_Reincarnation",
+      "title_from_directory": "2025 05 25 On Reincarnation Part II The Axioms of Implicative Reincarnation",
+      "path": "All Preprints/2025_05_25_On_Reincarnation_Part_II_The Axioms_of_Implicative_Reincarnation",
+      "git_tree_sha": "2f52086bd36b3c80355d2a927dd7beae98631917",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_05_29_On_Reincarnation_Part_III_Four_Bardo_of_Consciousness",
+      "title_from_directory": "2025 05 29 On Reincarnation Part III Four Bardo of Consciousness",
+      "path": "All Preprints/2025_05_29_On_Reincarnation_Part_III_Four_Bardo_of_Consciousness",
+      "git_tree_sha": "ce6b715033ad6ae09c5b9adbf2574113219f645b",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_06_05_Critical_Analysis_of_Schrodinger_Thought_Experiment",
+      "title_from_directory": "2025 06 05 Critical Analysis of Schrodinger Thought Experiment",
+      "path": "All Preprints/2025_06_05_Critical_Analysis_of_Schrodinger_Thought_Experiment",
+      "git_tree_sha": "326de413d85727182e641b18540c9ccf31999947",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_06_23_FBS3R_Fractal_Foliation_and_UV_Finite_Nonlocal_Gravity_Theoretical_Foundations_for_Galactic_Dynamics_and_Phenomenological_Tests",
+      "title_from_directory": "2025 06 23 FBS3R Fractal Foliation and UV Finite Nonlocal Gravity Theoretical Foundations for Galactic Dynamics and Phenomenological Tests",
+      "path": "All Preprints/2025_06_23_FBS3R_Fractal_Foliation_and_UV_Finite_Nonlocal_Gravity_Theoretical_Foundations_for_Galactic_Dynamics_and_Phenomenological_Tests",
+      "git_tree_sha": "51fb07156cefa42030af6aed6f21f2983593ad2b",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_06_23_FBS3R_Fractal_Gravity_on_Nested_S3_Shells_A_Minimal_Parameter_Falsifiable_Quantum_Gravity_Framework",
+      "title_from_directory": "2025 06 23 FBS3R Fractal Gravity on Nested S3 Shells A Minimal Parameter Falsifiable Quantum Gravity Framework",
+      "path": "All Preprints/2025_06_23_FBS3R_Fractal_Gravity_on_Nested_S3_Shells_A_Minimal_Parameter_Falsifiable_Quantum_Gravity_Framework",
+      "git_tree_sha": "5a2d940a49ad63d19fc81b97decb1e79ba16a8f4",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_06_24_Topology_Induced_Nonlocal_Gravity_on_a_Mass_Dependent_Fractal_Foliation_A_Rigorous_Framework_in_the_FBS3R_Cosmology_A Rigorous_Framework_for_the_Absence_of_Dark_Matter",
+      "title_from_directory": "2025 06 24 Topology Induced Nonlocal Gravity on a Mass Dependent Fractal Foliation A Rigorous Framework in the FBS3R Cosmology A Rigorous Framework for the Absence of Dark Matter",
+      "path": "All Preprints/2025_06_24_Topology_Induced_Nonlocal_Gravity_on_a_Mass_Dependent_Fractal_Foliation_A_Rigorous_Framework_in_the_FBS3R_Cosmology_A Rigorous_Framework_for_the_Absence_of_Dark_Matter",
+      "git_tree_sha": "194d980c3e6bd727eb0ff8ca7db0227217d87e03",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_06_25_Dual_Incompleteness_as_a_Path_to_Completeness_Goedel_Rosser_and_the_Fractal_S3_Framework",
+      "title_from_directory": "2025 06 25 Dual Incompleteness as a Path to Completeness Goedel Rosser and the Fractal S3 Framework",
+      "path": "All Preprints/2025_06_25_Dual_Incompleteness_as_a_Path_to_Completeness_Goedel_Rosser_and_the_Fractal_S3_Framework",
+      "git_tree_sha": "7a9dba1b6ec3dfedade0413bd5116413633c7099",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_06_27_FBS3R_Dependent_Origination_A_Mathematical_Formalization_of_Interdependence_in_Quantum_and_Cosmological_Systems",
+      "title_from_directory": "2025 06 27 FBS3R Dependent Origination A Mathematical Formalization of Interdependence in Quantum and Cosmological Systems",
+      "path": "All Preprints/2025_06_27_FBS3R_Dependent_Origination_A_Mathematical_Formalization_of_Interdependence_in_Quantum_and_Cosmological_Systems",
+      "git_tree_sha": "160a8b5e80fc17615f040c646eb7596e3d240041",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_07_19_Gauss_s_theorem_in_the_FBS3R_model_electric_flux_as_a_probe_of_curved_topology_and_self_similar_scaling",
+      "title_from_directory": "2025 07 19 Gauss s theorem in the FBS3R model electric flux as a probe of curved topology and self similar scaling",
+      "path": "All Preprints/2025_07_19_Gauss_s_theorem_in_the_FBS3R_model_electric_flux_as_a_probe_of_curved_topology_and_self_similar_scaling",
+      "git_tree_sha": "69b06b366d444f9d8d7a62318f4c42ed2654f331",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_07_23_Heisenberg_s_Uncertainty_Principle_The_Fractal_Nature_of_Uncertainty_Across_All_Scales",
+      "title_from_directory": "2025 07 23 Heisenberg s Uncertainty Principle The Fractal Nature of Uncertainty Across All Scales",
+      "path": "All Preprints/2025_07_23_Heisenberg_s_Uncertainty_Principle_The_Fractal_Nature_of_Uncertainty_Across_All_Scales",
+      "git_tree_sha": "fdb3b0120d325766b38d01339635a11607f6311b",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_07_25_FBS3R_A_Continuous_Cyclic_Model_of_the_Universe",
+      "title_from_directory": "2025 07 25 FBS3R A Continuous Cyclic Model of the Universe",
+      "path": "All Preprints/2025_07_25_FBS3R_A_Continuous_Cyclic_Model_of_the_Universe",
+      "git_tree_sha": "d254d7bad0559fd3ff6c90591b0e996b63829c90",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_08_08_Compact_Topology_φ_Ladder_Modular_Duality_and_a_PBH_Driven_High_z_UV_Background",
+      "title_from_directory": "2025 08 08 Compact Topology φ Ladder Modular Duality and a PBH Driven High z UV Background",
+      "path": "All Preprints/2025_08_08_Compact_Topology_φ_Ladder_Modular_Duality_and_a_PBH_Driven_High_z_UV_Background",
+      "git_tree_sha": "4ad6cb73507af176415ac78bc84d59a489cab894",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_09_01_Fractal_S3_Cosmology_A_Window_Anchored_Gradient_Account_of_the_Hubble_Tension",
+      "title_from_directory": "2025 09 01 Fractal S3 Cosmology A Window Anchored Gradient Account of the Hubble Tension",
+      "path": "All Preprints/2025_09_01_Fractal_S3_Cosmology_A_Window_Anchored_Gradient_Account_of_the_Hubble_Tension",
+      "git_tree_sha": "062449e44354f463dba6c60d463f7748c59954c1",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_09_28_Zeckendorf_φ_Bounds_for_the_Collatz_Map_Strict_Local_Theory_Two_Sufficient_Reductions_and_No_Go_Results",
+      "title_from_directory": "2025 09 28 Zeckendorf φ Bounds for the Collatz Map Strict Local Theory Two Sufficient Reductions and No Go Results",
+      "path": "All Preprints/2025_09_28_Zeckendorf_φ_Bounds_for_the_Collatz_Map_Strict_Local_Theory_Two_Sufficient_Reductions_and_No_Go_Results",
+      "git_tree_sha": "f0d9a6b562454aeb223644e5aff38e637bc9ad03",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_10_05_Dark_Energy_as_an_Epistemological_Artifact_A_Geometric_and_Wave_Functional_Alternative_on_the_Compact_3Sphere_S3_to_Dynamical_Dark_Energy",
+      "title_from_directory": "2025 10 05 Dark Energy as an Epistemological Artifact A Geometric and Wave Functional Alternative on the Compact 3Sphere S3 to Dynamical Dark Energy",
+      "path": "All Preprints/2025_10_05_Dark_Energy_as_an_Epistemological_Artifact_A_Geometric_and_Wave_Functional_Alternative_on_the_Compact_3Sphere_S3_to_Dynamical_Dark_Energy",
+      "git_tree_sha": "3a8fa46eb648daf41df25b45ebb9c2c01f9d7bb2",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_10_12_Canonical_Quantization_of_GR_on_R_S3_in_CMC_Gauge_and_a_Phase_Law_for_Cosmic_Acceleration_A_Λ_Free_Testable_Cosmology_with_Discrete_Curvature_Spectrum",
+      "title_from_directory": "2025 10 12 Canonical Quantization of GR on R S3 in CMC Gauge and a Phase Law for Cosmic Acceleration A Λ Free Testable Cosmology with Discrete Curvature Spectrum",
+      "path": "All Preprints/2025_10_12_Canonical_Quantization_of_GR_on_R_S3_in_CMC_Gauge_and_a_Phase_Law_for_Cosmic_Acceleration_A_Λ_Free_Testable_Cosmology_with_Discrete_Curvature_Spectrum",
+      "git_tree_sha": "4e23643010fb45e28c4f01cd590e3f4cafbe08d0",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_10_12_Geometric_Acceleration_on_Compact_S3_Without_a_Fundamental_Λ_A_Phase_Wavefunctional_Mechanism",
+      "title_from_directory": "2025 10 12 Geometric Acceleration on Compact S3 Without a Fundamental Λ A Phase Wavefunctional Mechanism",
+      "path": "All Preprints/2025_10_12_Geometric_Acceleration_on_Compact_S3_Without_a_Fundamental_Λ_A_Phase_Wavefunctional_Mechanism",
+      "git_tree_sha": "7e1c6934a422a472c91f614e252509d110946b15",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_12_08_Suspension_of_Spheres_and_the_Uniqueness_of_S3_as_an_Anisotropic_Bridge_of_Non_Duality",
+      "title_from_directory": "2025 12 08 Suspension of Spheres and the Uniqueness of S3 as an Anisotropic Bridge of Non Duality",
+      "path": "All Preprints/2025_12_08_Suspension_of_Spheres_and_the_Uniqueness_of_S3_as_an_Anisotropic_Bridge_of_Non_Duality",
+      "git_tree_sha": "4d000f048d332b127e0692b25ab2516475d0d8a2",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2025_12_30_The_Ontological_Crisis_of_Modern_Cosmology_From_Phenomenology_to_Structural_Physics",
+      "title_from_directory": "2025 12 30 The Ontological Crisis of Modern Cosmology From Phenomenology to Structural Physics",
+      "path": "All Preprints/2025_12_30_The_Ontological_Crisis_of_Modern_Cosmology_From_Phenomenology_to_Structural_Physics",
+      "git_tree_sha": "d32ef4bae323d1a642dc559ac0a316e75f6a3d2e",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_02_17_Noether_Identities_and_Discrete_φ_Embedding_in_Compact_S3_Quantum_Cosmology",
+      "title_from_directory": "2026 02 17 Noether Identities and Discrete φ Embedding in Compact S3 Quantum Cosmology",
+      "path": "All Preprints/2026_02_17_Noether_Identities_and_Discrete_φ_Embedding_in_Compact_S3_Quantum_Cosmology",
+      "git_tree_sha": "c4789b2e7e0eaf5443e1365fc773e1cb6d3075c9",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_02_18_Fractal_Quantum_Entanglement_Density_via_Fibonacci_Embedding",
+      "title_from_directory": "2026 02 18 Fractal Quantum Entanglement Density via Fibonacci Embedding",
+      "path": "All Preprints/2026_02_18_Fractal_Quantum_Entanglement_Density_via_Fibonacci_Embedding",
+      "git_tree_sha": "7b4571e7157af2370f1dfdbb701bedcfeee535e0",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_02_21_The_Vanishing_of_Diffeomorphism_Hamiltonians",
+      "title_from_directory": "2026 02 21 The Vanishing of Diffeomorphism Hamiltonians",
+      "path": "All Preprints/2026_02_21_The_Vanishing_of_Diffeomorphism_Hamiltonians",
+      "git_tree_sha": "b8a85a745253c566c0ab82a736d763c031690f96",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_02_24_Quasi_local_diffeomorphism_charges_in_a_closed_S3_Universe",
+      "title_from_directory": "2026 02 24 Quasi local diffeomorphism charges in a closed S3 Universe",
+      "path": "All Preprints/2026_02_24_Quasi_local_diffeomorphism_charges_in_a_closed_S3_Universe",
+      "git_tree_sha": "c8c1551e8f4dc22710a7b56f105d599e9f1a5c43",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_15_Compact_Simply_Connected_Cosmology_and_the_Geometric_Origin_of_Quantum_Nonlocality_Bell_Inequality_Violations_from_S3_Topology_and_Fibonacci_Geodesic_Stratification",
+      "title_from_directory": "2026 04 15 Compact Simply Connected Cosmology and the Geometric Origin of Quantum Nonlocality Bell Inequality Violations from S3 Topology and Fibonacci Geodesic Stratification",
+      "path": "All Preprints/2026_04_15_Compact_Simply_Connected_Cosmology_and_the_Geometric_Origin_of_Quantum_Nonlocality_Bell_Inequality_Violations_from_S3_Topology_and_Fibonacci_Geodesic_Stratification",
+      "git_tree_sha": "0771fc11eeadd4eca1df0288d7985f418509c75e",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_17_Wave_Function_of_the_Void_Dual_Sector_Quantum_Cosmology_on_S3_Emergent_Time_Entropy_and_Geometric_Expansion",
+      "title_from_directory": "2026 04 17 Wave Function of the Void Dual Sector Quantum Cosmology on S3 Emergent Time Entropy and Geometric Expansion",
+      "path": "All Preprints/2026_04_17_Wave_Function_of_the_Void_Dual_Sector_Quantum_Cosmology_on_S3_Emergent_Time_Entropy_and_Geometric_Expansion",
+      "git_tree_sha": "256e7a0fe531828c243ae8de60b4d96302d6d029",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_19_Geometric_Infrared_Scale_of_Yang_Mills_Theory_on_a_Compact_Three_Manifold_Discreteness_Spectral_Threshold_and_Fibonacci_Hierarchy",
+      "title_from_directory": "2026 04 19 Geometric Infrared Scale of Yang Mills Theory on a Compact Three Manifold Discreteness Spectral Threshold and Fibonacci Hierarchy",
+      "path": "All Preprints/2026_04_19_Geometric_Infrared_Scale_of_Yang_Mills_Theory_on_a_Compact_Three_Manifold_Discreteness_Spectral_Threshold_and_Fibonacci_Hierarchy",
+      "git_tree_sha": "0f93216478429515b712f7413bf34281e981bd5b",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_20_In_the_nonexistent_mind",
+      "title_from_directory": "2026 04 20 In the nonexistent mind",
+      "path": "All Preprints/2026_04_20_In_the_nonexistent_mind",
+      "git_tree_sha": "0f728291916f589643b26fbc3bc13a9c40821308",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_21_Hierarchical_Bethe_Type_States_on_Fibonacci_Graphs_over_S3",
+      "title_from_directory": "2026 04 21 Hierarchical Bethe Type States on Fibonacci Graphs over S3",
+      "path": "All Preprints/2026_04_21_Hierarchical_Bethe_Type_States_on_Fibonacci_Graphs_over_S3",
+      "git_tree_sha": "c541454845b974bfca2036cf5b853b98e94d82d5",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_24_Compact_S3_Spectral_Consistency_Analysis_of_Ring_like_Ultra_Large_Scale_Structure_at_z0_8_ex",
+      "title_from_directory": "2026 04 24 Compact S3 Spectral Consistency Analysis of Ring like Ultra Large Scale Structure at z0 8 ex",
+      "path": "All Preprints/2026_04_24_Compact_S3_Spectral_Consistency_Analysis_of_Ring_like_Ultra_Large_Scale_Structure_at_z0_8_ex",
+      "git_tree_sha": "8c318aaaa783059efa4fe1e078abf7974267901e",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_25_Compact_S3_Cosmology_Quasi_local_Diffeomorphism_Charges_and_Discrete_φ_Level_Embedding",
+      "title_from_directory": "2026 04 25 Compact S3 Cosmology Quasi local Diffeomorphism Charges and Discrete φ Level Embedding",
+      "path": "All Preprints/2026_04_25_Compact_S3_Cosmology_Quasi_local_Diffeomorphism_Charges_and_Discrete_φ_Level_Embedding",
+      "git_tree_sha": "1c32ba02c600cbc0ab72a98c64f9e4052523186d",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_29_Causal_Self_Consistency_of_the_Speed_of_Light_in_Fractal_S3_Geometry",
+      "title_from_directory": "2026 04 29 Causal Self Consistency of the Speed of Light in Fractal S3 Geometry",
+      "path": "All Preprints/2026_04_29_Causal_Self_Consistency_of_the_Speed_of_Light_in_Fractal_S3_Geometry",
+      "git_tree_sha": "daadd0a13c179c03654b8e9c6b039c8820bac21d",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_29_Geometric_Causal_Spectral_Cosmology_on_a_Compact_Three_Sphere_S3_Kernel_Causal_Light_Front_Density_Tracking_and_Redshift_as_a_Density_Gradient_Integral",
+      "title_from_directory": "2026 04 29 Geometric Causal Spectral Cosmology on a Compact Three Sphere S3 Kernel Causal Light Front Density Tracking and Redshift as a Density Gradient Integral",
+      "path": "All Preprints/2026_04_29_Geometric_Causal_Spectral_Cosmology_on_a_Compact_Three_Sphere_S3_Kernel_Causal_Light_Front_Density_Tracking_and_Redshift_as_a_Density_Gradient_Integral",
+      "git_tree_sha": "931b2964ef07d5f2886b34dd3ef14a944813758f",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_04_30_A_Hopf_Bundle_Holonomy_Representation_of_Spin_Singlet_Bell_Correlations_PRA",
+      "title_from_directory": "2026 04 30 A Hopf Bundle Holonomy Representation of Spin Singlet Bell Correlations PRA",
+      "path": "All Preprints/2026_04_30_A_Hopf_Bundle_Holonomy_Representation_of_Spin_Singlet_Bell_Correlations_PRA",
+      "git_tree_sha": "06e0fc465b2434ad929b04e82b2644424aef02d5",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_02_Local_Balancing_and_Branch_Decoherence_in_Projected_GHZ_Resources",
+      "title_from_directory": "2026 05 02 Local Balancing and Branch Decoherence in Projected GHZ Resources",
+      "path": "All Preprints/2026_05_02_Local_Balancing_and_Branch_Decoherence_in_Projected_GHZ_Resources",
+      "git_tree_sha": "79f25eda8ef6bbd5cc3ea2350a611c7b464d02f2",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_04_A_Curvature_Scale_Coincidence_on_Compact_S3_and_Two_Dynamical_Completion_Tests",
+      "title_from_directory": "2026 05 04 A Curvature Scale Coincidence on Compact S3 and Two Dynamical Completion Tests",
+      "path": "All Preprints/2026_05_04_A_Curvature_Scale_Coincidence_on_Compact_S3_and_Two_Dynamical_Completion_Tests",
+      "git_tree_sha": "9c8a9adb584054d82bba9376ad365fedd45874a7",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_05_Planck_Boundary_Geometry_of_Compact_S3_Cosmology",
+      "title_from_directory": "2026 05 05 Planck Boundary Geometry of Compact S3 Cosmology",
+      "path": "All Preprints/2026_05_05_Planck_Boundary_Geometry_of_Compact_S3_Cosmology",
+      "git_tree_sha": "f3d66a802e13fa8d8a4f9b1eda2434df70a073bc",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness",
+      "title_from_directory": "2026 05 07 Computable Multibranch Transfer Kernels for Endpoint Quantum Usefulness",
+      "path": "All Preprints/2026_05_07_Computable_Multibranch_Transfer_Kernels_for_Endpoint_Quantum_Usefulness",
+      "git_tree_sha": "40a6526ce92032add4d75767f9006206916da739",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_10_Dark_Sector_Residuals_in_Compact_S3_FLRW_Cosmology",
+      "title_from_directory": "2026 05 10 Dark Sector Residuals in Compact S3 FLRW Cosmology",
+      "path": "All Preprints/2026_05_10_Dark_Sector_Residuals_in_Compact_S3_FLRW_Cosmology",
+      "git_tree_sha": "0e38c44513eb7bf7ee9b8423362da48b3a6714e7",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_11_Benchmark_residual_invariants_in_compact_S3_cosmology",
+      "title_from_directory": "2026 05 11 Benchmark residual invariants in compact S3 cosmology",
+      "path": "All Preprints/2026_05_11_Benchmark_residual_invariants_in_compact_S3_cosmology",
+      "git_tree_sha": "5dca3bcd1e7e9c0990c38d2a9500e95b27bcf5d3",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_13_Compact_S3_Γ_Topological_Residual_Cosmology_Invariant_Closure_Protected_Sectors_and_Perturbative_Null_Tests",
+      "title_from_directory": "2026 05 13 Compact S3 Γ Topological Residual Cosmology Invariant Closure Protected Sectors and Perturbative Null Tests",
+      "path": "All Preprints/2026_05_13_Compact_S3_Γ_Topological_Residual_Cosmology_Invariant_Closure_Protected_Sectors_and_Perturbative_Null_Tests",
+      "git_tree_sha": "189c4bd5718b45ac0e08100da4b68fbbe15d3104",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_15_Compact_Spherical_FLRW_Residuals_Closure_Local_ΛCDM_Degeneracy_and_Amplitude_Selection_Boundaries",
+      "title_from_directory": "2026 05 15 Compact Spherical FLRW Residuals Closure Local ΛCDM Degeneracy and Amplitude Selection Boundaries",
+      "path": "All Preprints/2026_05_15_Compact_Spherical_FLRW_Residuals_Closure_Local_ΛCDM_Degeneracy_and_Amplitude_Selection_Boundaries",
+      "git_tree_sha": "1bc12dbc24a51dfd3b5a0a76df947e5c3dd5f087",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_16_Light_as_Causal_Coherence_Structure_in_Compact_S3_Geometry_Null_Relational_Propagation_and_Compact_Causal_Accessibility",
+      "title_from_directory": "2026 05 16 Light as Causal Coherence Structure in Compact S3 Geometry Null Relational Propagation and Compact Causal Accessibility",
+      "path": "All Preprints/2026_05_16_Light_as_Causal_Coherence_Structure_in_Compact_S3_Geometry_Null_Relational_Propagation_and_Compact_Causal_Accessibility",
+      "git_tree_sha": "132c6fa2e5cb6bf5bcf1da3ebd61f4e191a32345",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_17_Invariant_Residual_Transfer_Completion_A_Dynamical_Audit_Framework_for_Dark_Sector_and_Topology_Claims",
+      "title_from_directory": "2026 05 17 Invariant Residual Transfer Completion A Dynamical Audit Framework for Dark Sector and Topology Claims",
+      "path": "All Preprints/2026_05_17_Invariant_Residual_Transfer_Completion_A_Dynamical_Audit_Framework_for_Dark_Sector_and_Topology_Claims",
+      "git_tree_sha": "668a4458cefdf99bdee35e06ae3b9108af2e3223",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_19_A_Residual_First_Standard_for_Dark_Sector_Closure_and_Compact_Topology_Tests",
+      "title_from_directory": "2026 05 19 A Residual First Standard for Dark Sector Closure and Compact Topology Tests",
+      "path": "All Preprints/2026_05_19_A_Residual_First_Standard_for_Dark_Sector_Closure_and_Compact_Topology_Tests",
+      "git_tree_sha": "d9a5ee7e8bbc868ed6782edaceb741ee3cb6b19b",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_19_Einstein_Residual_Closure_Standard_Invariant_Dark_Sector_Audits_Normal_Forms_and_Topology_Likelihood_Boundaries",
+      "title_from_directory": "2026 05 19 Einstein Residual Closure Standard Invariant Dark Sector Audits Normal Forms and Topology Likelihood Boundaries",
+      "path": "All Preprints/2026_05_19_Einstein_Residual_Closure_Standard_Invariant_Dark_Sector_Audits_Normal_Forms_and_Topology_Likelihood_Boundaries",
+      "git_tree_sha": "87b38fb187520f59cd5d7ce57b55a33e4f5bff9a",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_05_24_The_Ontological_Structure_of_the_S3_Manifold",
+      "title_from_directory": "2026 05 24 The Ontological Structure of the S3 Manifold",
+      "path": "All Preprints/2026_05_24_The_Ontological_Structure_of_the_S3_Manifold",
+      "git_tree_sha": "1c9670bbbedb1f5d145cd228b2922d61b944a60f",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_06_10_Conditional_Reconstruction_of_a_Quasi_Local_Observable_Domain_within_Compact_S3_Geometry",
+      "title_from_directory": "2026 06 10 Conditional Reconstruction of a Quasi Local Observable Domain within Compact S3 Geometry",
+      "path": "All Preprints/2026_06_10_Conditional_Reconstruction_of_a_Quasi_Local_Observable_Domain_within_Compact_S3_Geometry",
+      "git_tree_sha": "3d3821fb67e43b2a45991b86472642be252ded91",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_06_26_Expanding_Hopf_Lifted_Ricci_Type_Flows_and_Planck_Boundary_Curvature_Control_in_Compact_S3_Sectors",
+      "title_from_directory": "2026 06 26 Expanding Hopf Lifted Ricci Type Flows and Planck Boundary Curvature Control in Compact S3 Sectors",
+      "path": "All Preprints/2026_06_26_Expanding_Hopf_Lifted_Ricci_Type_Flows_and_Planck_Boundary_Curvature_Control_in_Compact_S3_Sectors",
+      "git_tree_sha": "292c4bfe16671d9a6e03a4e05fd0a1bfa4561b9c",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_02_Hopf_Lifted_Ricci_Type_Flow_on_S3_A_No_Go_for_Bounded_and_Engineered_Forcing_and_a_Planck_Barrier_Invariant_Region",
+      "title_from_directory": "2026 07 02 Hopf Lifted Ricci Type Flow on S3 A No Go for Bounded and Engineered Forcing and a Planck Barrier Invariant Region",
+      "path": "All Preprints/2026_07_02_Hopf_Lifted_Ricci_Type_Flow_on_S3_A_No_Go_for_Bounded_and_Engineered_Forcing_and_a_Planck_Barrier_Invariant_Region",
+      "git_tree_sha": "68b3138fe8b7e60ec49f1335e3699615970e5b3f",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_02_Information_as_Dependently_Reconstructible_Distinguishability_Carriers_Invariance_Theorems_and_Operational_Capacity_on_Compact_S3_Geometry",
+      "title_from_directory": "2026 07 02 Information as Dependently Reconstructible Distinguishability Carriers Invariance Theorems and Operational Capacity on Compact S3 Geometry",
+      "path": "All Preprints/2026_07_02_Information_as_Dependently_Reconstructible_Distinguishability_Carriers_Invariance_Theorems_and_Operational_Capacity_on_Compact_S3_Geometry",
+      "git_tree_sha": "3cd452cc40a7490e13be6318cf1ca5b988b2a59a",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_02_Suspension_of_Spheres_and_the_Minimal_Role_of_S3_in_Spin_Hopf_Geometry_and_Irreversible_Hierarchy",
+      "title_from_directory": "2026 07 02 Suspension of Spheres and the Minimal Role of S3 in Spin Hopf Geometry and Irreversible Hierarchy",
+      "path": "All Preprints/2026_07_02_Suspension_of_Spheres_and_the_Minimal_Role_of_S3_in_Spin_Hopf_Geometry_and_Irreversible_Hierarchy",
+      "git_tree_sha": "4379ec8444f7dd41321ec1fd66f05ee6f52fd094",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_03_Causal_Co_Scaling_of_Distance_and_Time_in_a_Fractal_S3_Reconstruction_Model",
+      "title_from_directory": "2026 07 03 Causal Co Scaling of Distance and Time in a Fractal S3 Reconstruction Model",
+      "path": "All Preprints/2026_07_03_Causal_Co_Scaling_of_Distance_and_Time_in_a_Fractal_S3_Reconstruction_Model",
+      "git_tree_sha": "dd4f22920dc273e31dc98d9488b24b2917549f1b",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_03_Dependently_Reconstructible_Distinguishability_DRD_A_Functorial_Theory_of_Information_Carriers_Graded_Spectral_Capacities_and_Causal_Integration_on_Compact_S3_Geometry",
+      "title_from_directory": "2026 07 03 Dependently Reconstructible Distinguishability DRD A Functorial Theory of Information Carriers Graded Spectral Capacities and Causal Integration on Compact S3 Geometry",
+      "path": "All Preprints/2026_07_03_Dependently_Reconstructible_Distinguishability_DRD_A_Functorial_Theory_of_Information_Carriers_Graded_Spectral_Capacities_and_Causal_Integration_on_Compact_S3_Geometry",
+      "git_tree_sha": "1b75548be8353f09a85903642b8e48b229921824",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_05_Supercritical_variational_curvature_barriers_for_Ricci_type_flows_on_compact_S3",
+      "title_from_directory": "2026 07 05 Supercritical variational curvature barriers for Ricci type flows on compact S3",
+      "path": "All Preprints/2026_07_05_Supercritical_variational_curvature_barriers_for_Ricci_type_flows_on_compact_S3",
+      "git_tree_sha": "5376f646a8f878f2c7e09e16f95b8c3a931ef155",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_06_From_Geometric_Carrier_to_Physical_Carrier_Distinguishability_Holonomy_and_the_Actualisation_of_Information_in_Compact_S3_Geometry",
+      "title_from_directory": "2026 07 06 From Geometric Carrier to Physical Carrier Distinguishability Holonomy and the Actualisation of Information in Compact S3 Geometry",
+      "path": "All Preprints/2026_07_06_From_Geometric_Carrier_to_Physical_Carrier_Distinguishability_Holonomy_and_the_Actualisation_of_Information_in_Compact_S3_Geometry",
+      "git_tree_sha": "38dee50ddefd0385bfee2e313eb42ffc42bcf0e4",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_06_Gravity_as_a_Selector_of_Dependently_Reconstructible_Distinguishability_on_Compact_S3",
+      "title_from_directory": "2026 07 06 Gravity as a Selector of Dependently Reconstructible Distinguishability on Compact S3",
+      "path": "All Preprints/2026_07_06_Gravity_as_a_Selector_of_Dependently_Reconstructible_Distinguishability_on_Compact_S3",
+      "git_tree_sha": "cdfb099e2dcc5761ccaa239bdeac37a8d206bbef",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_06_Research_Framework_Physical_Distinguishability_in_HCC_S3",
+      "title_from_directory": "2026 07 06 Research Framework Physical Distinguishability in HCC S3",
+      "path": "All Preprints/2026_07_06_Research_Framework_Physical_Distinguishability_in_HCC_S3",
+      "git_tree_sha": "9f27b51cf22264b6a4211338d17b4bc45bd8081a",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_07_Causal_Spectral_Distinguishability_Selection_on_a_Conditional_Round_S3_Carrier",
+      "title_from_directory": "2026 07 07 Causal Spectral Distinguishability Selection on a Conditional Round S3 Carrier",
+      "path": "All Preprints/2026_07_07_Causal_Spectral_Distinguishability_Selection_on_a_Conditional_Round_S3_Carrier",
+      "git_tree_sha": "d3507c01f9568a1263ac275a7f09b806bc9dc4e0",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_08_Hopfion_Sectors_and_Topological_Physical_Information_in_HCC_S3_A_Mathematical_Investigation_of_Topologically_Protected_Distinguishability",
+      "title_from_directory": "2026 07 08 Hopfion Sectors and Topological Physical Information in HCC S3 A Mathematical Investigation of Topologically Protected Distinguishability",
+      "path": "All Preprints/2026_07_08_Hopfion_Sectors_and_Topological_Physical_Information_in_HCC_S3_A_Mathematical_Investigation_of_Topologically_Protected_Distinguishability",
+      "git_tree_sha": "fb088054553bbb3ca8144245c10aee63b8c00f1e",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_19_How_Does_a_Three_Dimensional_Manifold_Become_Alive",
+      "title_from_directory": "2026 07 19 How Does a Three Dimensional Manifold Become Alive",
+      "path": "All Preprints/2026_07_19_How_Does_a_Three_Dimensional_Manifold_Become_Alive",
+      "git_tree_sha": "b89599c6f7c9faa9fc54e09bc619b1edc9ec0cc3",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_07_21_Relational_Theory_of_Expression_Quasilocal_Manifestation_Reconstruction_and_Operational_Equivalence",
+      "title_from_directory": "2026 07 21 Relational Theory of Expression Quasilocal Manifestation Reconstruction and Operational Equivalence",
+      "path": "All Preprints/2026_07_21_Relational_Theory_of_Expression_Quasilocal_Manifestation_Reconstruction_and_Operational_Equivalence",
+      "git_tree_sha": "fb9bd2acb5f0765bbe56ef4363a446d4cd973311",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_08_09_Finite_Dilation_Operator_Algebra_of_Homothetic_B4_S3_Valuations_and_Homogeneous_Closure_Tests_for_Valuation_Dark_Energy",
+      "title_from_directory": "2026 08 09 Finite Dilation Operator Algebra of Homothetic B4 S3 Valuations and Homogeneous Closure Tests for Valuation Dark Energy",
+      "path": "All Preprints/2026_08_09_Finite_Dilation_Operator_Algebra_of_Homothetic_B4_S3_Valuations_and_Homogeneous_Closure_Tests_for_Valuation_Dark_Energy",
+      "git_tree_sha": "cc5bfda445e72b63d53c29bfcfcc2d76a2e4e32a",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_08_09_Homothetic_Valuation_Spectrum_of_a_Quasilocal_B4_Filling_and_an_Effective_Residual_Sector_on_Compact_S3",
+      "title_from_directory": "2026 08 09 Homothetic Valuation Spectrum of a Quasilocal B4 Filling and an Effective Residual Sector on Compact S3",
+      "path": "All Preprints/2026_08_09_Homothetic_Valuation_Spectrum_of_a_Quasilocal_B4_Filling_and_an_Effective_Residual_Sector_on_Compact_S3",
+      "git_tree_sha": "81d9968c09760f5bf188c592ac48a792b6593a5d",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_08_10_Capacity_Fixed_Trace_Free_Gravity_and_S3_Valuation_Closure_A_Unified_Invariant_Sieve_with_DESI_DR2_BAO_Diagnostics",
+      "title_from_directory": "2026 08 10 Capacity Fixed Trace Free Gravity and S3 Valuation Closure A Unified Invariant Sieve with DESI DR2 BAO Diagnostics",
+      "path": "All Preprints/2026_08_10_Capacity_Fixed_Trace_Free_Gravity_and_S3_Valuation_Closure_A_Unified_Invariant_Sieve_with_DESI_DR2_BAO_Diagnostics",
+      "git_tree_sha": "6381d46397ea3b3ad060ec7759f46ba1e887721c",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_and_Executed_Homogeneous_Null_Tests",
+      "title_from_directory": "2026 08 10 Finite Dilation Algebra of Round Euclidean B4 S3 Valuation Profiles Exact Invariants and Executed Homogeneous Null Tests",
+      "path": "All Preprints/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_and_Executed_Homogeneous_Null_Tests",
+      "git_tree_sha": "fd8de203d47ec834d47df5442ce434eff12aa35c",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_Homogeneous_Gravity_Closure_and_Executed_Null_Tests",
+      "title_from_directory": "2026 08 10 Finite Dilation Algebra of Round Euclidean B4 S3 Valuation Profiles Exact Invariants Homogeneous Gravity Closure and Executed Null Tests",
+      "path": "All Preprints/2026_08_10_Finite_Dilation_Algebra_of_Round_Euclidean_B4_S3_Valuation_Profiles_Exact_Invariants_Homogeneous_Gravity_Closure_and_Executed_Null_Tests",
+      "git_tree_sha": "1fc3de5ea940f832dd61d1f89af4139e745d1ef5",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_08_11_Capacity_Fixed_Trace_Free_Gravity_and_Non_Perturbative_Edge_Partition_Boundary_Selection",
+      "title_from_directory": "2026 08 11 Capacity Fixed Trace Free Gravity and Non Perturbative Edge Partition Boundary Selection",
+      "path": "All Preprints/2026_08_11_Capacity_Fixed_Trace_Free_Gravity_and_Non_Perturbative_Edge_Partition_Boundary_Selection",
+      "git_tree_sha": "93d0dc13e5b4233dcda7e17923628c5fb6cf1c34",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_08_12_Trace_Free_Gravity_and_Horizon_Capacity_Fibonacci_Shell_Closure_and_an_Autonomous_Edge_Hamiltonian_Candidate_for_the_Cosmological_Constant",
+      "title_from_directory": "2026 08 12 Trace Free Gravity and Horizon Capacity Fibonacci Shell Closure and an Autonomous Edge Hamiltonian Candidate for the Cosmological Constant",
+      "path": "All Preprints/2026_08_12_Trace_Free_Gravity_and_Horizon_Capacity_Fibonacci_Shell_Closure_and_an_Autonomous_Edge_Hamiltonian_Candidate_for_the_Cosmological_Constant",
+      "git_tree_sha": "229d0b1d70294232e33d430889da48221de6e83a",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_08_14_Statistical_Experiments_Observational_Indistinguishability_and_SETI_Null_Results",
+      "title_from_directory": "2026 08 14 Statistical Experiments Observational Indistinguishability and SETI Null Results",
+      "path": "All Preprints/2026_08_14_Statistical_Experiments_Observational_Indistinguishability_and_SETI_Null_Results",
+      "git_tree_sha": "41cbe2541d2934b504e8f94f54f288eb208e33ef",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_08_17_Acyclic_CIVP_Index_Locking_Molecular_Corner_Statistics_Entropy_Flux_Structure_and_Capacity_Selection_in_Trace_Free_de_Sitter_Gravity",
+      "title_from_directory": "2026 08 17 Acyclic CIVP Index Locking Molecular Corner Statistics Entropy Flux Structure and Capacity Selection in Trace Free de Sitter Gravity",
+      "path": "All Preprints/2026_08_17_Acyclic_CIVP_Index_Locking_Molecular_Corner_Statistics_Entropy_Flux_Structure_and_Capacity_Selection_in_Trace_Free_de_Sitter_Gravity",
+      "git_tree_sha": "468d99d172130ebf29ebbb2dffc7f6746863942e",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure",
+      "title_from_directory": "2026 09 05 Pregeometric Relational Dynamics and Universal Causal Structure",
+      "path": "All Preprints/2026_09_05_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure",
+      "git_tree_sha": "52f94d10a86867723b9d874f62bd0622f1f7f880",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_09_07_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure_Spectral_Constraints_Response_Limits_Universal_Null_Calibration_and_Functional_Consistency_of_Light",
+      "title_from_directory": "2026 09 07 Pregeometric Relational Dynamics and Universal Causal Structure Spectral Constraints Response Limits Universal Null Calibration and Functional Consistency of Light",
+      "path": "All Preprints/2026_09_07_Pregeometric_Relational_Dynamics_and_Universal_Causal_Structure_Spectral_Constraints_Response_Limits_Universal_Null_Calibration_and_Functional_Consistency_of_Light",
+      "git_tree_sha": "3e03f389c928f9a1935c2761024033d8972d7715",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry",
+      "title_from_directory": "2026 09 11 Field Reconstruction and Curvature Identifiability from Spherical Maps in a Closed Spatial Geometry",
+      "path": "All Preprints/2026_09_11_Field_Reconstruction_and_Curvature_Identifiability_from_Spherical_Maps_in_a_Closed_Spatial_Geometry",
+      "git_tree_sha": "d0993290aa777c081b048e720e1127da77c13f66",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_09_20_Finite_Dimensional_Spectral_Closure_and_a_Relative_Forced_Singular_Branch_for_Navier_Stokes_on_the_Round_Three_Sphere",
+      "title_from_directory": "2026 09 20 Finite Dimensional Spectral Closure and a Relative Forced Singular Branch for Navier Stokes on the Round Three Sphere",
+      "path": "All Preprints/2026_09_20_Finite_Dimensional_Spectral_Closure_and_a_Relative_Forced_Singular_Branch_for_Navier_Stokes_on_the_Round_Three_Sphere",
+      "git_tree_sha": "7f56ee848917e94f2dda9935b82fa019e1f00efb",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_09_22_Geometric_Reduction_Killing_Response_Reconstruction_and_Spectral_Tomography_for_Navier_Stokes_Flow_on_the_Round_Three_Sphere",
+      "title_from_directory": "2026 09 22 Geometric Reduction Killing Response Reconstruction and Spectral Tomography for Navier Stokes Flow on the Round Three Sphere",
+      "path": "All Preprints/2026_09_22_Geometric_Reduction_Killing_Response_Reconstruction_and_Spectral_Tomography_for_Navier_Stokes_Flow_on_the_Round_Three_Sphere",
+      "git_tree_sha": "935d57b05f6b417af81aed689ddc9d7834e7ef8c",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_09_23_Killing_Beltrami_algebra_and_exact_reductions_of_Navier_Stokes_flow_on_the_three_sphere",
+      "title_from_directory": "2026 09 23 Killing Beltrami algebra and exact reductions of Navier Stokes flow on the three sphere",
+      "path": "All Preprints/2026_09_23_Killing_Beltrami_algebra_and_exact_reductions_of_Navier_Stokes_flow_on_the_three_sphere",
+      "git_tree_sha": "807fb243b05f88a17e199fd64340bbd972282ca1",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_06_Holomorphic_Hopf_Beltrami_Maxwell_Modes_on_the_Round_Three_Sphere_Exact_Construction_Conformal_Transport_and_Penrose_Representation",
+      "title_from_directory": "2026 10 06 Holomorphic Hopf Beltrami Maxwell Modes on the Round Three Sphere Exact Construction Conformal Transport and Penrose Representation",
+      "path": "All Preprints/2026_10_06_Holomorphic_Hopf_Beltrami_Maxwell_Modes_on_the_Round_Three_Sphere_Exact_Construction_Conformal_Transport_and_Penrose_Representation",
+      "git_tree_sha": "79abc26ffff20f1af492a6dfc9ad5b0e948efa1b",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_06_S3_LIGHT_TRISPHERE_A_Technical_Atlas_of_an_Interactive_First_Principles_Scientific_Universe",
+      "title_from_directory": "2026 10 06 S3 LIGHT TRISPHERE A Technical Atlas of an Interactive First Principles Scientific Universe",
+      "path": "All Preprints/2026_10_06_S3_LIGHT_TRISPHERE_A_Technical_Atlas_of_an_Interactive_First_Principles_Scientific_Universe",
+      "git_tree_sha": "33c2bd7aaabc9f78dffbba37bdb47a4badb998a9",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_07_Null_Beltrami_Geometry_on_the_Round_Three_Sphere_Global_Hopf_Classification_Bateman_Links_and_an_Exact_Sextic_Twistor_Cohomology_Bridge",
+      "title_from_directory": "2026 10 07 Null Beltrami Geometry on the Round Three Sphere Global Hopf Classification Bateman Links and an Exact Sextic Twistor Cohomology Bridge",
+      "path": "All Preprints/2026_10_07_Null_Beltrami_Geometry_on_the_Round_Three_Sphere_Global_Hopf_Classification_Bateman_Links_and_an_Exact_Sextic_Twistor_Cohomology_Bridge",
+      "git_tree_sha": "ed26373c8134db6a0c688c22138937ee67f172ae",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_07_Null_Beltrami_Geometry_on_the_Round_Three_Sphere_Hopf_Classification_Bateman_Links_Twistor_Cohomology_and_Structural_Obstructions",
+      "title_from_directory": "2026 10 07 Null Beltrami Geometry on the Round Three Sphere Hopf Classification Bateman Links Twistor Cohomology and Structural Obstructions",
+      "path": "All Preprints/2026_10_07_Null_Beltrami_Geometry_on_the_Round_Three_Sphere_Hopf_Classification_Bateman_Links_Twistor_Cohomology_and_Structural_Obstructions",
+      "git_tree_sha": "e588ac63f301b4a954d713de37a7f5ccca525aae",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_13_Geometry_of_Light_on_the_Round_Three_Sphere_Hopf_Jacobi_Dynamics_Maxwell_Intensity_Dual_Tomography_and_Nonlinear_Spectral_Certificates",
+      "title_from_directory": "2026 10 13 Geometry of Light on the Round Three Sphere Hopf Jacobi Dynamics Maxwell Intensity Dual Tomography and Nonlinear Spectral Certificates",
+      "path": "All Preprints/2026_10_13_Geometry_of_Light_on_the_Round_Three_Sphere_Hopf_Jacobi_Dynamics_Maxwell_Intensity_Dual_Tomography_and_Nonlinear_Spectral_Certificates",
+      "git_tree_sha": "12e8f87c79519ca77fdf347c6ec95c1672b9c108",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_15_Exact_closed_cosmological_backgrounds_sourced_by_an_isotropic_Hopf_triad_conformal_direction_stability_bounds_and_observability",
+      "title_from_directory": "2026 10 15 Exact closed cosmological backgrounds sourced by an isotropic Hopf triad conformal direction stability bounds and observability",
+      "path": "All Preprints/2026_10_15_Exact_closed_cosmological_backgrounds_sourced_by_an_isotropic_Hopf_triad_conformal_direction_stability_bounds_and_observability",
+      "git_tree_sha": "21d7b0bddf1a62b153f0f9353b9a3e6f4586ac9c",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_15_Meta_Causal_The_Geometry_Of_Predictive_Memory_And_The_Limits_Of_Reconstructibility",
+      "title_from_directory": "2026 10 15 Meta Causal The Geometry Of Predictive Memory And The Limits Of Reconstructibility",
+      "path": "All Preprints/2026_10_15_Meta_Causal_The_Geometry_Of_Predictive_Memory_And_The_Limits_Of_Reconstructibility",
+      "git_tree_sha": "0d2b13aa48f30501164352c94b81fa24c65c6244",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_17_Pregeometric_Relational_Dynamics_And_Universal_Causal_Structure_A_Permutation_Invariant_Phase_Selection_Witness_Quasilocality_Cone_Locking_And_The_Boundary_Of_Temporal_Orientation",
+      "title_from_directory": "2026 10 17 Pregeometric Relational Dynamics And Universal Causal Structure A Permutation Invariant Phase Selection Witness Quasilocality Cone Locking And The Boundary Of Temporal Orientation",
+      "path": "All Preprints/2026_10_17_Pregeometric_Relational_Dynamics_And_Universal_Causal_Structure_A_Permutation_Invariant_Phase_Selection_Witness_Quasilocality_Cone_Locking_And_The_Boundary_Of_Temporal_Orientation",
+      "git_tree_sha": "c0eab1abaec883ecfbae6aa3b1f5a40430de44bf",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_17_Pregeometric_Relational_Dynamics_And_Universal_Causal_Structure_Spectral_Constraints_Response_Limits_Universal_Null_Calibration_Functional_Consistency_Of_Light_And_A_Quantitative_Reconstruction_Locality_Interface",
+      "title_from_directory": "2026 10 17 Pregeometric Relational Dynamics And Universal Causal Structure Spectral Constraints Response Limits Universal Null Calibration Functional Consistency Of Light And A Quantitative Reconstruction Locality Interface",
+      "path": "All Preprints/2026_10_17_Pregeometric_Relational_Dynamics_And_Universal_Causal_Structure_Spectral_Constraints_Response_Limits_Universal_Null_Calibration_Functional_Consistency_Of_Light_And_A_Quantitative_Reconstruction_Locality_Interface",
+      "git_tree_sha": "9c08d5ff0e07262bb05107ee69e44dbde13707a4",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_23_Certified_Hopf_Tomography_Exact_Invariants_Sharp_Stability_and_Minimax_Calibration",
+      "title_from_directory": "2026 10 23 Certified Hopf Tomography Exact Invariants Sharp Stability and Minimax Calibration",
+      "path": "All Preprints/2026_10_23_Certified_Hopf_Tomography_Exact_Invariants_Sharp_Stability_and_Minimax_Calibration",
+      "git_tree_sha": "09b19a687e852bcd425c92ed92ee4c5434b39a59",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_23_Rational_Spectral_Hierarchies_and_Matrix_Free_Gauge_Certificates",
+      "title_from_directory": "2026 10 23 Rational Spectral Hierarchies and Matrix Free Gauge Certificates",
+      "path": "All Preprints/2026_10_23_Rational_Spectral_Hierarchies_and_Matrix_Free_Gauge_Certificates",
+      "git_tree_sha": "831592b0e3236ff3e9ce18928c0954e472aad0a1",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_10_28_Measurement_Free_Encoded_Qubit_Control_and_a_Two_Local_Qutrit_Obstruction_in_a_Spin_2_AKLT_Plaquette",
+      "title_from_directory": "2026 10 28 Measurement Free Encoded Qubit Control and a Two Local Qutrit Obstruction in a Spin 2 AKLT Plaquette",
+      "path": "All Preprints/2026_10_28_Measurement_Free_Encoded_Qubit_Control_and_a_Two_Local_Qutrit_Obstruction_in_a_Spin_2_AKLT_Plaquette",
+      "git_tree_sha": "8e61f2ccfe5bbbf40fabad42e866e68e9fb17533",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_11_09_BINDU_VECTRA_Machine_Checked_Ancilla_Uniform_Mixing_Bounds_for_Independent_Generalized_Amplitude_Damping_Channels",
+      "title_from_directory": "2026 11 09 BINDU VECTRA Machine Checked Ancilla Uniform Mixing Bounds for Independent Generalized Amplitude Damping Channels",
+      "path": "All Preprints/2026_11_09_BINDU_VECTRA_Machine_Checked_Ancilla_Uniform_Mixing_Bounds_for_Independent_Generalized_Amplitude_Damping_Channels",
+      "git_tree_sha": "21be33b5613ae9858806a69213cf42ea0056b11a",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_11_09_Exact_Braid_Algebra_and_Diamond_Norm_Bounds_for_a_Phenomenological_Noisy_Fibonacci_Anyon_Qubit",
+      "title_from_directory": "2026 11 09 Exact Braid Algebra and Diamond Norm Bounds for a Phenomenological Noisy Fibonacci Anyon Qubit",
+      "path": "All Preprints/2026_11_09_Exact_Braid_Algebra_and_Diamond_Norm_Bounds_for_a_Phenomenological_Noisy_Fibonacci_Anyon_Qubit",
+      "git_tree_sha": "224b4850cad856f452699fdaff5d84b52e71f739",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    },
+    {
+      "id": "archive:All Preprints/2026_11_26_Machine_Checked_Audit_of_the_FBS3R_Archive_in_Lean4",
+      "title_from_directory": "2026 11 26 Machine Checked Audit of the FBS3R Archive in Lean4",
+      "path": "All Preprints/2026_11_26_Machine_Checked_Audit_of_the_FBS3R_Archive_in_Lean4",
+      "git_tree_sha": "bca4381ff61191a9598ace565fa4393e97d0428e",
+      "kind": "legacy_preprint_directory",
+      "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
+    }
+  ]
+}
