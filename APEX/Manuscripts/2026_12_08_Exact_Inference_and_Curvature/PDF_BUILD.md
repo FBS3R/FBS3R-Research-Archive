@@ -1,3 +1,3 @@
-# Regenerated PDFs
+# PDF versions
 
-Built from exact LaTeX source at commit `a21a1221d034bc633219b363c3fd2b88f2302631` after matching the source SHA-256 files. pdfLaTeX was run twice per manuscript with shell escape disabled. PDFKit rendered all 15 pages (6, 5 and 4). These are new builds, not the original local binaries. The scope, authorship and submission status of the source drafts are unchanged.
+Original PDF builds at 9fc01e4c85e43a78bd3090f74591b5421fe7f006 were retained byte-for-byte in the dated All Preprints folders as *_v1.pdf, with matching *_v1.tex. Their SHA-256 manifest is PDF_SHA256SUMS.txt. The author-corrected v2 sources are ready; new PDFs must be rebuilt and verified before the catalog may mark them available. The earlier 6/5/4-page inspection applies only to v1.

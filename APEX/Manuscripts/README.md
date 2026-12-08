@@ -1,5 +1,7 @@
 # APEX manuscripts
 
-The [unified FBS3R–APEX manuscript catalog](../../MANUSCRIPT_CATALOG.md) indexes the legacy preprints, APEX manuscript versions, new drafts, and proof status. Do not treat this inventory as a new scientific verification.
+[Unified FBS3R–APEX manuscript catalog](../../MANUSCRIPT_CATALOG.md) · [Dated manuscript package and reproducibility](2026_12_08_Exact_Inference_and_Curvature/README.md)
 
-[2026-12-08 exact inference, design and curvature manuscripts](2026_12_08_Exact_Inference_and_Curvature/README.md)
+- [Sharp six-observation certificates for bounded-error inversion of a saturating response with uncertain inputs](../../All%20Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/) — [APEX source](2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex)
+- [Exact minimax design for three calibrated saturating-response measurements under bounded heteroscedastic errors](../../All%20Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/) — [APEX source](2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.tex)
+- [Sharp curvature intervals for the principal-branch FLRW distance-sum rule with uncertain leg distances](../../All%20Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/) — [APEX source](2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.tex)

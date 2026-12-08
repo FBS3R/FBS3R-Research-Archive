@@ -109,6 +109,13 @@
 
 📁 · [2026/10/15 · Exact Closed Cosmological Backgrounds Sourced by an Isotropic Hopf Triad: Conformal-Direction Stability Bounds and Observability](../All%20Preprints/2026_10_15_Exact_closed_cosmological_backgrounds_sourced_by_an_isotropic_Hopf_triad_conformal_direction_stability_bounds_and_observability/)
 
+📁 · [2026/12/08 · Sharp six-observation certificates for bounded-error inversion of a saturating response with uncertain inputs](../All%20Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/)
+
+📁 · [2026/12/08 · Exact minimax design for three calibrated saturating-response measurements under bounded heteroscedastic errors](../All%20Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/)
+
+📁 · [2026/12/08 · Sharp curvature intervals for the principal-branch FLRW distance-sum rule with uncertain leg distances](../All%20Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/)
+
+
 ---
 
 ## Explore the research archive

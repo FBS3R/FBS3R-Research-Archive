@@ -109,6 +109,13 @@
 
 📁 · [2026/11/09 · Exact Braid Algebra and Diamond-Norm Bounds for a Phenomenological Noisy Fibonacci Anyon Qubit](../All%20Preprints/2026_11_09_Exact_Braid_Algebra_and_Diamond_Norm_Bounds_for_a_Phenomenological_Noisy_Fibonacci_Anyon_Qubit/)
 
+📁 · [2026/12/08 · Sharp six-observation certificates for bounded-error inversion of a saturating response with uncertain inputs](../All%20Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/)
+
+📁 · [2026/12/08 · Exact minimax design for three calibrated saturating-response measurements under bounded heteroscedastic errors](../All%20Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/)
+
+📁 · [2026/12/08 · Sharp curvature intervals for the principal-branch FLRW distance-sum rule with uncertain leg distances](../All%20Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/)
+
+
 ---
 
 ## Explore the research archive
