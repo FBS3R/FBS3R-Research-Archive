@@ -4,12 +4,13 @@
   "repository": "FBS3R/FBS3R-Research-Archive",
   "branch": "research/fbs3r-apex",
   "inventory_base_commit": "a6b2a8f89d1456bd1f55d3f8967847b74ebaa0ed",
-  "scope": "All immediate preprint directories and APEX manuscript versions; not a count of unique scientific results or publications. No legacy content re-audit.",
+  "scope": "101 previously indexed preprint directories, six earlier APEX versions/review, and three current APEX working manuscripts also filed under All Preprints; mirrors and retained prior versions of these three are not counted again.",
   "counts": {
     "legacy_preprint_directories": 101,
     "existing_apex_manuscript_versions": 6,
     "new_working_manuscripts": 3,
-    "total_inventory_records": 110
+    "total_inventory_records": 110,
+    "preprint_directories_total": 104
   },
   "policy": "Preserve original sources and versions; add a stable record per distinct manuscript/version; link exact Lean declaration, source, audit and receipt when available; distinguish analytic proof, exact arithmetic, partial or full Lean verification, and empirical status. Never equate an archive commit with peer review or priority; do not make private evidence public without authorization. Update records and artifacts atomically, read back and verify checksums.",
   "entries": [
@@ -17,27 +18,24 @@
       "id": "APEX-2026-12-08-01",
       "title": "Sharp six-observation certificates for bounded-error inversion of a saturating response with uncertain inputs",
       "date": "2026-12-08",
-      "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/01_epoch_inverse.tex",
+      "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex",
       "kind": "working_manuscript",
-      "version": "1",
+      "version": "2",
       "language": "en",
       "publication_status": "WORKING_MANUSCRIPT_IN_PUBLIC_ARCHIVE_NOT_SUBMITTED",
-      "authorship": "APEX research program; author list and disclosure to be confirmed",
+      "authorship": "Andrei Preece and Boris Batenin; AI-assisted working manuscript, final author approval and contribution disclosure pending external submission",
       "verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
       "verification_scope": "Exact interval projection and optimal six-observation support are analytical; Lean checks elimination identities, rational deletion witnesses and strict-width conflicts. Complete global Helly/support theorem not formalized.",
       "novelty": "PRIORITY_NOT_ESTABLISHED",
       "source": {
-        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/01_epoch_inverse.tex",
-        "git_blob_sha": "05b8a595b411445c76a9c48b64b15e50d8ec417d",
-        "sha256": "e86ce7cd19283f1c5d088f938a83a0571c0c2931080418536837cf3a43fd2804"
+        "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex",
+        "git_blob_sha": "7b3efa2dfe7cdd70a6c0318c4e84fa8194ffea71",
+        "sha256": "fe9087b699b900c5e5d3b05102bedc4a8cf684a978b3c8d141425ee139532600"
       },
       "pdf": {
-        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/01_epoch_inverse.pdf",
-        "git_blob_sha": "bd40cb9a3c096fdb93878203e91ed748931ee883",
-        "sha256": "657a5e4465533285337884e11117f03628e94d502c3194615135a6b753232d31",
-        "pages": 6,
-        "build_status": "REGENERATED_FROM_COMMITTED_LATEX",
-        "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
+        "status": "REBUILD_REQUIRED_AUTHOR_METADATA_CHANGED",
+        "expected_path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
+        "previous_version_path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf"
       },
       "proof_evidence": [
         {
@@ -66,33 +64,61 @@
         "script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_exact.py",
         "log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification.log",
         "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN"
-      }
+      },
+      "authors": [
+        "Andrei Preece",
+        "Boris Batenin"
+      ],
+      "apex_source_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex",
+      "preprint_directory": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs",
+      "thematic_sections": [
+        "I. Logic & Mathematics",
+        "IV. HCC-S³"
+      ],
+      "previous_versions": [
+        {
+          "version": "1",
+          "commit": "9fc01e4c85e43a78bd3090f74591b5421fe7f006",
+          "source": {
+            "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.tex",
+            "git_blob_sha": "05b8a595b411445c76a9c48b64b15e50d8ec417d",
+            "sha256": "e86ce7cd19283f1c5d088f938a83a0571c0c2931080418536837cf3a43fd2804"
+          },
+          "pdf": {
+            "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf",
+            "git_blob_sha": "bd40cb9a3c096fdb93878203e91ed748931ee883",
+            "sha256": "657a5e4465533285337884e11117f03628e94d502c3194615135a6b753232d31",
+            "pages": 6,
+            "build_status": "REGENERATED_FROM_COMMITTED_LATEX",
+            "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
+          },
+          "note": "Original author-placeholder draft and matching PDF, preserved unchanged."
+        }
+      ],
+      "version_note": "Editorial filename, author and AI-disclosure update; no mathematical-body edits."
     },
     {
       "id": "APEX-2026-12-08-02",
       "title": "Exact minimax design for three calibrated saturating-response measurements under bounded heteroscedastic errors",
       "date": "2026-12-08",
-      "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/02_epoch_design.tex",
+      "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.tex",
       "kind": "working_manuscript",
-      "version": "1",
+      "version": "2",
       "language": "en",
       "publication_status": "WORKING_MANUSCRIPT_IN_PUBLIC_ARCHIVE_NOT_SUBMITTED",
-      "authorship": "APEX research program; author list and disclosure to be confirmed",
+      "authorship": "Andrei Preece and Boris Batenin; AI-assisted working manuscript, final author approval and contribution disclosure pending external submission",
       "verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
       "verification_scope": "R29–R32 rational identities, strict branch domination and generated lower-envelope exclusion checked; general real minimax and heterogeneous crossover theorem analytical.",
       "novelty": "PRIORITY_NOT_ESTABLISHED",
       "source": {
-        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/02_epoch_design.tex",
-        "git_blob_sha": "68a48863b1279e5721a05aaf8ed6d27b1ea15857",
-        "sha256": "93b0cc68e7f0142e5f27e323661f54c2fe3dd871bd7402a60135903a6fcede73"
+        "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.tex",
+        "git_blob_sha": "8eefd3086233645c6884d12d3fb94dd178b13a61",
+        "sha256": "892cc061ba9acfc9721cea10e1c7a8b3c66937db1596b4c3f9812087b0927731"
       },
       "pdf": {
-        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/02_epoch_design.pdf",
-        "git_blob_sha": "3b981a8a6707a487b873fdf2e0f13a8786c69857",
-        "sha256": "deba53cb5c629304787b8d759c353bdb67e931f08484f48bbbd90fb853105db1",
-        "pages": 5,
-        "build_status": "REGENERATED_FROM_COMMITTED_LATEX",
-        "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
+        "status": "REBUILD_REQUIRED_AUTHOR_METADATA_CHANGED",
+        "expected_path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
+        "previous_version_path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v1.pdf"
       },
       "proof_evidence": [
         {
@@ -128,33 +154,61 @@
         "script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_exact.py",
         "log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification.log",
         "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN"
-      }
+      },
+      "authors": [
+        "Andrei Preece",
+        "Boris Batenin"
+      ],
+      "apex_source_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.tex",
+      "preprint_directory": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors",
+      "thematic_sections": [
+        "I. Logic & Mathematics",
+        "IV. HCC-S³"
+      ],
+      "previous_versions": [
+        {
+          "version": "1",
+          "commit": "9fc01e4c85e43a78bd3090f74591b5421fe7f006",
+          "source": {
+            "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v1.tex",
+            "git_blob_sha": "68a48863b1279e5721a05aaf8ed6d27b1ea15857",
+            "sha256": "93b0cc68e7f0142e5f27e323661f54c2fe3dd871bd7402a60135903a6fcede73"
+          },
+          "pdf": {
+            "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v1.pdf",
+            "git_blob_sha": "3b981a8a6707a487b873fdf2e0f13a8786c69857",
+            "sha256": "deba53cb5c629304787b8d759c353bdb67e931f08484f48bbbd90fb853105db1",
+            "pages": 5,
+            "build_status": "REGENERATED_FROM_COMMITTED_LATEX",
+            "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
+          },
+          "note": "Original author-placeholder draft and matching PDF, preserved unchanged."
+        }
+      ],
+      "version_note": "Editorial filename, author and AI-disclosure update; no mathematical-body edits."
     },
     {
       "id": "APEX-2026-12-08-03",
       "title": "Sharp curvature intervals for the principal-branch FLRW distance-sum rule with uncertain leg distances",
       "date": "2026-12-08",
-      "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/03_flrw_curvature.tex",
+      "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.tex",
       "kind": "working_manuscript",
-      "version": "1",
+      "version": "2",
       "language": "en",
       "publication_status": "WORKING_MANUSCRIPT_IN_PUBLIC_ARCHIVE_NOT_SUBMITTED",
-      "authorship": "APEX research program; author list and disclosure to be confirmed",
+      "authorship": "Andrei Preece and Boris Batenin; AI-assisted working manuscript, final author approval and contribution disclosure pending external submission",
       "verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
       "verification_scope": "R31 rational branch equivalence, fixed-leg monotonicity and sharp one-leg inequalities checked; two-leg joint extremum theorem analytical, floor and joint-box Lean candidates pending.",
       "novelty": "PRIORITY_NOT_ESTABLISHED",
       "source": {
-        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/03_flrw_curvature.tex",
-        "git_blob_sha": "510b46e7ab52098dcec329fa6eac481135a7eb28",
-        "sha256": "a006d36ac2100748f82507891fb98f2936dddab6b299589234ae9454133ae095"
+        "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.tex",
+        "git_blob_sha": "31aafdd36e16a11b5f3ec416b4d3a8a63b646fce",
+        "sha256": "902627267db2c2cceff12bf242ccfa25eec9211cf29dbb038cec250902ccfb93"
       },
       "pdf": {
-        "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/03_flrw_curvature.pdf",
-        "git_blob_sha": "58b925ce5df25d43f5e22c0f8815f5e5b8b43aac",
-        "sha256": "b6f4620a3d633b220c2aa326b8d304210b7a6fa24ef0fce180bf8c72d3ad54df",
-        "pages": 4,
-        "build_status": "REGENERATED_FROM_COMMITTED_LATEX",
-        "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
+        "status": "REBUILD_REQUIRED_AUTHOR_METADATA_CHANGED",
+        "expected_path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
+        "previous_version_path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v1.pdf"
       },
       "proof_evidence": [
         {
@@ -176,7 +230,38 @@
         "script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_exact.py",
         "log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification.log",
         "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN"
-      }
+      },
+      "authors": [
+        "Andrei Preece",
+        "Boris Batenin"
+      ],
+      "apex_source_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.tex",
+      "preprint_directory": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances",
+      "thematic_sections": [
+        "I. Logic & Mathematics",
+        "IV. HCC-S³"
+      ],
+      "previous_versions": [
+        {
+          "version": "1",
+          "commit": "9fc01e4c85e43a78bd3090f74591b5421fe7f006",
+          "source": {
+            "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v1.tex",
+            "git_blob_sha": "510b46e7ab52098dcec329fa6eac481135a7eb28",
+            "sha256": "a006d36ac2100748f82507891fb98f2936dddab6b299589234ae9454133ae095"
+          },
+          "pdf": {
+            "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v1.pdf",
+            "git_blob_sha": "58b925ce5df25d43f5e22c0f8815f5e5b8b43aac",
+            "sha256": "b6f4620a3d633b220c2aa326b8d304210b7a6fa24ef0fce180bf8c72d3ad54df",
+            "pages": 4,
+            "build_status": "REGENERATED_FROM_COMMITTED_LATEX",
+            "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
+          },
+          "note": "Original author-placeholder draft and matching PDF, preserved unchanged."
+        }
+      ],
+      "version_note": "Editorial filename, author and AI-disclosure update; no mathematical-body edits."
     },
     {
       "id": "apex:APEX/Manuscripts/2026_11_27_Blockade_Moment_Hierarchies_Lean4.tex",
@@ -1092,5 +1177,6 @@
       "kind": "legacy_preprint_directory",
       "verification": "NOT_REASSESSED_IN_THIS_CATALOG"
     }
-  ]
+  ],
+  "naming_standard": "YYYY_MM_DD_Full_Title with underscores, matching folder and file stems; previous drafts carry version suffixes. Canonical source and PDF in All Preprints; APEX mirrors refer to the same manuscript ID. Use established human authors as authorized; disclose AI assistance and do not invent affiliations or identifiers."
 }
