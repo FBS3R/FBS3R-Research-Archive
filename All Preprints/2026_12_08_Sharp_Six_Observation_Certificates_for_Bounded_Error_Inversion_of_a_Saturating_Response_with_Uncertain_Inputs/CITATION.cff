@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this exact working manuscript version and the associated proof record. Independent peer review and full formalization are pending."
+title: "Sharp six-observation certificates for bounded-error inversion of a saturating response with uncertain inputs"
+type: article
+authors:
+  - family-names: Preece
+    given-names: Andrei
+  - family-names: Batenin
+    given-names: Boris
+version: "2"
+url: "https://github.com/FBS3R/FBS3R-Research-Archive/tree/research/fbs3r-apex/All%20Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs"
+repository-code: "https://github.com/FBS3R/FBS3R-Research-Archive"
+abstract: "AI-assisted APEX working manuscript. See PROOF_INDEX and verification scope. No DOI assigned by this editorial action."

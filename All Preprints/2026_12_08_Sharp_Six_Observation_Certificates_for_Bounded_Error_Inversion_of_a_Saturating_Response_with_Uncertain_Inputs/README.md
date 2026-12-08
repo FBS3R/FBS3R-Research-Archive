@@ -11,3 +11,9 @@ The previous PDF predates the author update; the current author-corrected PDF mu
 Exact interval projection and optimal six-observation support are analytical; Lean checks elimination identities, rational deletion witnesses and strict-width conflicts. Complete global Helly/support theorem not formalized.
 
 [Shared APEX reproduction package](../../APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/README.md) · [Unified catalog](../../MANUSCRIPT_CATALOG.md)
+
+## Proof and citation record
+
+[Lean evidence and exact gaps](../../APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md) · [Citation metadata](CITATION.cff) · [Publication protocol](../../APEX/PUBLICATION_PROTOCOL.md).
+
+Finite-family real projection, Helly/support theorem, uncertain-input sharpness and model bridge remain to be fully formalized. See P01-01–06.

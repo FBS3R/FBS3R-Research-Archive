@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this exact working manuscript version and the associated proof record. Independent peer review and full formalization are pending."
+title: "Sharp curvature intervals for the principal-branch FLRW distance-sum rule with uncertain leg distances"
+type: article
+authors:
+  - family-names: Preece
+    given-names: Andrei
+  - family-names: Batenin
+    given-names: Boris
+version: "2"
+url: "https://github.com/FBS3R/FBS3R-Research-Archive/tree/research/fbs3r-apex/All%20Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances"
+repository-code: "https://github.com/FBS3R/FBS3R-Research-Archive"
+abstract: "AI-assisted APEX working manuscript. See PROOF_INDEX and verification scope. No DOI assigned by this editorial action."

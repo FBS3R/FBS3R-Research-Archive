@@ -11,3 +11,9 @@ The previous PDF predates the author update; the current author-corrected PDF mu
 R29–R32 rational identities, strict branch domination and generated lower-envelope exclusion checked; general real minimax and heterogeneous crossover theorem analytical.
 
 [Shared APEX reproduction package](../../APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/README.md) · [Unified catalog](../../MANUSCRIPT_CATALOG.md)
+
+## Proof and citation record
+
+[Lean evidence and exact gaps](../../APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md) · [Citation metadata](CITATION.cff) · [Publication protocol](../../APEX/PUBLICATION_PROTOCOL.md).
+
+Real minimax distance, existence/uniqueness and general crossover remain to be fully formalized. See P02-01–05.
