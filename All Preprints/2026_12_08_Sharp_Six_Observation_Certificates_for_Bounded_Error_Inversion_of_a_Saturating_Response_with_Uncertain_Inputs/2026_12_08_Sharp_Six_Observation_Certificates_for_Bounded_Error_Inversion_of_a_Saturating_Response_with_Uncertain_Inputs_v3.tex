@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdfauthor={Andrei Preece and Boris Batenin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\title{Sharp six-observation certificates for bounded-error inversion of a saturating response with uncertain inputs}
+\author{Andrei Preece and Boris Batenin\\[-1pt]\small AI-assisted mathematical research; independent peer review pending}
+\date{8 December 2026 --- revision 3, 9 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider a positive three-parameter saturating response with a known inverse-power prefactor, independently uncertain positive inputs, and closed output bands. The parameter of interest is the inverse saturation scale; two nuisance amplitudes obey a positivity wedge. We prove that its feasible set is a single relatively closed interval in the positive real axis, possibly empty or a singleton. For rational observations in the inverse-cubic model, every finite positive endpoint is rational. A direct elimination using planar Helly theory requires only $O(n^3)$ affine comparisons and yields a certificate of at most three observations per endpoint and at most six for the complete feasible set, including infeasibility. Six is optimal even for strictly positive input widths: an explicit rational construction makes every observation indispensable. The analytic proof is complemented by existing Lean-checked elimination identities and exact deletion and conflict certificates, and by a standalone rational-arithmetic reproduction. The result concerns structural inference in a specified response model, not an observational inference about the dark sector.
+\end{abstract}
+
+\section{Model and contribution}
+Bounded-error estimation describes all parameters consistent with a model and data, rather than a single best fit or a probabilistic confidence region \cite{walter,nonconnected,interval}. General nonlinear feasible sets can be disconnected. The response studied here arises in an APEX phenomenological reconstruction model with common gain $g>0$, scale $b>0$ and exchange fraction $0<e\leq1$. On writing $d=g/b^3$ and $q=de$, the model is
+\begin{equation}\label{model}
+ f(r;b,d,q)=r^{-3}\left(d-\frac{q}{1+rb}\right),\qquad r>0,\quad b>0,\quad d\geq q>0.
+\end{equation}
+The rescaled response $Y_r=r^3f(r)$ is a three-parameter Emax law: $Y_r=(d-q)+qr/(1/b+r)$. Optimal-design theory for Emax is established \cite{dette}; the question here is exact set-membership projection with independent errors in both input and output and with the physical amplitude wedge. Nothing in the analysis requires a cosmological interpretation of $r$ or $b$.
+
+For observations $i=1,\ldots,n$ let $[l_i,h_i]$ be a closed input interval with $0<l_i\leq h_i$, and $[v_i,u_i]$ a finite closed reading band. The input values are independent nuisance choices: they need not be distinct, ordered, or shared. The projected set is
+\begin{equation}\label{project}
+\mathcal B=\{b>0:\ \exists d\ge q>0,\ \forall i\ \exists r_i\in[l_i,h_i],\ v_i\le f(r_i;b,d,q)\le u_i\}.
+\end{equation}
+The theorem is about existential consistency, not simultaneous satisfaction for all possible inputs. Shared calibration or coupled input intervals require a different analysis.
+
+\section{Endpoint reduction and exact elimination}
+Let $z=rb$. Differentiation of (\ref{model}) gives a derivative with the sign of
+\[
+-3d(1+z)^2+q(3+4z)\le -d(2z+3z^2)<0.
+\]
+Thus each reading can be attained in its band precisely when the two inequalities $f(l_i)\ge v_i$ and $f(h_i)\le u_i$ hold. Sufficiency follows from continuity and independent input choices. Define $A_i=l_i^3v_i$, $B_i=h_i^3u_i$. The two endpoint constraints are the halfplanes
+\begin{equation}\label{halfplanes}
+ D_i:\ d\ge A_i+\frac{q}{1+l_ib},\qquad U_i:\ d\le B_i+\frac{q}{1+h_ib}.
+\end{equation}
+Let $W=\{(d,q):d\ge q>0\}$ and set $Q=bq$. For fixed $b>0$, comparing the lower and upper bounds on $d$ eliminates that variable exactly:
+\begin{align}
+(h_j-l_i)Q &\le (B_j-A_i)(1+l_ib)(1+h_jb),\label{pair}\\
+ Q &\le \frac{B_j}{h_j}(1+h_jb),\qquad Q>0.\label{cap}
+\end{align}
+Conversely, from any such $Q$ take $q=Q/b$ and
+\[
+ d=\max\left(q,\max_i\{A_i+q/(1+l_ib)\}\right).
+\]
+Then all upper bounds hold, so the endpoint reduction gives the required $r_i$.
+
+\section{An affine projection theorem}
+\begin{theorem}[Exact interval projection]\label{thm:interval}
+For any finite family of observations satisfying the preceding assumptions, $\mathcal B$ is an intersection of closed affine half-lines and the domain $b>0$. It is empty or a single interval (a singleton is allowed). Every finite positive endpoint is included. For rational input and reading bounds, these endpoints are rational, and one can compute them by $O(n^3)$ rational affine comparisons, counting arithmetic operations.
+\end{theorem}
+\begin{proof}
+First, any $B_j\le0$ makes the instance infeasible, since the predicted raw reading is strictly positive. For $h_j=l_i$, (\ref{pair}) is the constant test $B_j\ge A_i$. If $h_j\ne l_i$, put $c_{ij}=(B_j-A_i)/(h_j-l_i)$. A pair with $h_j>l_i$ imposes an upper bound on $Q$ and requires $c_{ij}>0$. A pair with $h_j<l_i$ gives a lower bound; only $c_{ij}>0$ needs comparison because $Q>0$. All these preliminary tests are independent of $b$. Every retained bound is of the form
+\[
+ c_{ij}(1+l_ib)(1+h_jb),\quad c_{ij}>0.
+\]
+In the $(d,q)$ plane, the finite family consisting of all $D_i,U_j$ and $W$ consists of convex sets, and finite planar Helly theory applies even though $W$ has a strict edge \cite{helly}. Therefore it suffices to intersect every subfamily of at most three of those sets. In checking subfamilies not containing $W$ we may impose $q>0$ as well: global feasibility implies these stronger tests, and their sufficiency follows from Helly.
+
+A subfamily without $W$ and with one-sided constraints admits any positive $q$ by choosing $d$ sufficiently far in the appropriate direction. For a mixed subfamily of at most three halfplanes, every comparison of a positive lower bound on $Q$ with an upper bound shares the same lower index or the same upper index. Cancelling the corresponding positive factor produces an affine inequality in $b$. Specifically, comparisons with common lower index $i$ become
+\begin{equation}\label{sharelower}
+ c_{ij}(1+h_jb)\le c_{im}(1+h_mb),
+\end{equation}
+and those with common upper index $j$ become
+\begin{equation}\label{shareupper}
+ c_{ij}(1+l_ib)\le c_{kj}(1+l_kb).
+\end{equation}
+The sign tests already ensure that upper bounds are strictly positive. Thus these comparisons suffice to select $Q>0$ in every mixed subfamily without $W$.
+
+A subfamily containing $W$ and at most two other sets is feasible with only lower sides, by choosing $d$ large enough; with only upper sides, choose $q>0$ sufficiently small and $d=q$. With one $D_i$ and one $U_j$, (\ref{cap}) adds the physical cap, and the only nontrivial extra comparison is with a positive lower bound from (\ref{pair}). Cancelling $1+h_jb$ gives
+\begin{equation}\label{physical}
+ c_{ij}(1+l_ib)\le B_j/h_j.
+\end{equation}
+If the pair instead gives an upper bound or a nonpositive lower bound, choose a sufficiently small positive $Q$. This also covers a pair with equal levers after its constant test. Consequently all local tests are exactly constant tests and the affine inequalities (\ref{sharelower})--(\ref{physical}). Helly now gives full feasibility at each $b>0$.
+
+There are $O(n^2)$ pairs. Comparing only pairs sharing the lower or upper index, by grouping them by index, uses $O(n^3)$ comparisons; physical caps use $O(n^2)$. Each surviving inequality is affine in $b$. Intersecting them with $b>0$ proves the interval claim and yields the rational endpoints by division of rational coefficients. No assertion about bit complexity is needed for this arithmetic-operation bound.
+\end{proof}
+
+\begin{proposition}[A wider class of responses]
+The proof of Theorem~\ref{thm:interval} applies to any model giving the same halfplanes (\ref{halfplanes}) with fixed real $A_i,B_i$ and positive endpoints. In particular replace $r^{-3}$ in (\ref{model}) by $r^{-\gamma}$ for fixed $\gamma\ge1$, and use $A_i=l_i^\gamma v_i$, $B_i=h_i^\gamma u_i$. Rational endpoints follow for integer $\gamma\ge1$ and rational data.
+\end{proposition}
+\begin{proof}
+After multiplying the derivative by positive factors its sign is that of $-\gamma d(1+z)^2+q[\gamma(1+z)+z]$. The wedge implies this is at most $dz(1-\gamma-\gamma z)<0$. The endpoint reduction and all subsequent arguments are unchanged. This analytic extension is not part of the cited Lean certificates.
+\end{proof}
+
+\section{A sharp support bound}
+\begin{theorem}[Six-observation certificate]\label{thm:six}
+There exists a subfamily of at most six original observations whose projected set is exactly $\mathcal B$. If a finite positive endpoint is not a domain boundary, it can be certified by at most three observations. Six is necessary in general even when every input interval has positive width.
+\end{theorem}
+\begin{proof}[Upper bound]
+Every constant or affine constraint above uses at most three observation labels. A finite collection of affine half-lines in one dimension is determined by its extremal lower and upper bounds, unless a constant test fails. For a nonempty interval keep a single attaining constraint at each end not imposed by the domain. For an empty interval use a failed constant, or two incompatible bounds, with the fixed domain $b>0$ if needed. Retain the union of the labels used. Reapplying the necessity of the selected constraints to that subfamily shows that its projection is no larger than the original. Deleting observations cannot shrink the original set, giving equality. The number of labels is at most six.
+\end{proof}
+
+\subsection{Sharpness with calibrated inputs}
+Take $r_i=i$ for $i=1,\ldots,6$, and let $[L_i,U_i]$ be the band for $Y_i=i^3 f(i)$ in Table~\ref{tab:witness}. The raw band is $[L_i/i^3,U_i/i^3]$. Both $(b,d,q)=(1,3,1)$ and $(2,229/77,120/77)$ fit all bands with $d>q>0$.
+For $x<y<z$, the response satisfies the interpolation relation
+\begin{equation}\label{interpolate}
+ Y_y=(1-w_y(b))Y_x+w_y(b)Y_z,\qquad
+ w_y(b)=\frac{(y-x)(1+zb)}{(z-x)(1+yb)}.
+\end{equation}
+The weight lies strictly between zero and one and increases strictly with $b>0$.
+The upper sides at $1,5$ and lower side at $3$ force
+\[
+11/4\le (1-w_3(b))\,5/2+w_3(b)\,17/6,
+\]
+where $x=1,z=5$. The right-hand side is increasing, and equals $11/4$ at $b=1$. Thus $b\ge1$. With $x=2,y=4,z=6$ the lower sides at $2,6$ and upper side at $4$ force
+\[
+(1-w_4(b))\,205/77+w_4(b)\,2857/1001\le647/231.
+\]
+The left-hand side is increasing and equals the upper bound at $b=2$, so $b\le2$. Theorem~\ref{thm:interval} and the two feasible endpoints yield $\mathcal B=[1,2]$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact bands and deletion witnesses. In row $i$, $(b_i,d_i,q_i)$ fits all the other five bands and fails band $i$. All epochs $b_i$ are outside $[1,2]$.}\label{tab:witness}
+\begin{tabular}{c cc ccc}
+\toprule
+$i$&$L_i$&$U_i$&$b_i$&$d_i$&$q_i$\\\midrule
+1&0&$5/2$&$1/2$&$73/24$&$35/48$\\
+2&$205/77$&$11/3$&$5/2$&$8923/3003$&$512/273$\\
+3&$11/4$&$2022/539$&$7/8$&$253/84$&$215/224$\\
+4&0&$647/231$&$5/2$&$193/65$&$9216/5005$\\
+5&0&$17/6$&$31/32$&$745/248$&$7875/7936$\\
+6&$2857/1001$&$27/7$&$5/2$&$3427/1155$&$64/35$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Each deletion witness is checked by rational substitution in (\ref{model}); the existing Lean theorem \nolinkurl{epochSixDeletionWitness} verifies the corresponding Boolean conjunction using kernel evaluation. Therefore no proper subfamily preserves the interval.
+
+\subsection{Sharpness with uncertain inputs}
+Keep the same raw bands, but now let $r_i\in[i-10^{-4},i+10^{-4}]$ independently. The endpoint and deletion witnesses still fit at the original central inputs. We must also exclude each deletion epoch from the \emph{full} six-observation set, because moving the inputs could otherwise restore feasibility. Define
+\[
+P_{ij}(b)=\frac{(B_j-A_i)(1+l_ib)(1+h_jb)}{h_j-l_i},\qquad h_j\ne l_i.
+\]
+Table~\ref{tab:conflict} gives the four exact conflicts needed for the distinct deletion epochs: the first pair has $h_j<l_i$ and imposes $Q\ge P_{ij}(b)$; the second imposes $Q\le P_{km}(b)$, with $P_{ij}(b)>P_{km}(b)$ in each case. The four strict comparisons have existing rational Lean certificates (\nolinkurl{epochStrictWidthConflicts}). They also hold over $\R$ by embedding rationals and are reproduced by the supplied script. All six deletions enlarge the projection even at this strictly positive width. This establishes sharpness in Theorem~\ref{thm:six}.
+\begin{table}[htbp]
+\centering\small
+\caption{Strict conflicting pair bounds at nonzero input width.}\label{tab:conflict}
+\begin{tabular}{c c c c}\toprule
+Deleted row(s)&$b$&Lower pair $(i,j)$&Upper pair $(k,m)$\\\midrule
+1&$1/2$&(2,1)&(3,5)\\
+2,4,6&$5/2$&(6,4)&(2,4)\\
+3&$7/8$&(3,1)&(3,5)\\
+5&$31/32$&(3,1)&(3,5)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Identification and limits}
+For known distinct input values and $q>0$, three compatible exact readings identify $b$ through the strictly monotone normalized contrast (\ref{interpolate}), then $q,d$ by two linear equations. One exact positive reading cannot identify $b$. For two increasing exact scaled readings $Y_x<Y_z$, their difference fixes $Q=(Y_z-Y_x)(1+xb)(1+zb)/(z-x)>0$; the two physical caps become affine upper bounds on $b$ after cancellation. Hence any feasible positive $b$ has smaller positive feasible values, and two readings cannot uniquely determine it. These assertions are about the model with positive exchange. At $q=0$, all scaled readings equal $d$; with known inputs the projection is all positive $b$ or empty. With uncertain inputs the same statement follows from $\cap_i[A_i,B_i]\cap(0,\infty)$. Independent unrestricted gains for each reading would remove the positive-data scale identification, and shared input uncertainty is not covered by the Helly reduction.
+
+For rational data a positive rational feasible $b$ admits rational $d,q$ through the exact elimination. Actual raw input witnesses may be irrational; their existence follows by continuity rather than a claim of rational reconstruction of the individual $r_i$. This distinguishes the rational projected interval from the nonlinear joint parameter set. The model's phenomenological origin does not establish a physical law or observational detection. Real data would require independently justified calibration, uncertainty bounds and a test of the response law itself.
+
+\section{Reproducibility and formal-verification status}
+The companion \texttt{verify\_exact.py} implements the affine projection, an independent fixed-$b$ full crossed-pair test, the calibrated and positive-width examples, and all four strict conflicts using Python's standard-library \texttt{Fraction}. This is exact arithmetic, not simulation. The script confirms all six indispensable observations at both widths. Existing private project evidence includes the following pinned sources:
+\begin{center}\small
+\begin{tabular}{p{0.35\linewidth}p{0.56\linewidth}}\toprule
+Evidence&Scope\\\midrule
+\href{https://github.com/4vmp5pkwz4-pixel/Lean/blob/5a49b17c629a21f13101990970583c16611c0b47/APEX_DIRECTOR/Research/ExactEpochReconstruction/RESULT.md}{Exact epoch reconstruction}&Scalar elimination, denominator clearing and band/strip identities; cloud Lean checks.\\
+\href{https://github.com/4vmp5pkwz4-pixel/Lean/blob/4c7f178b9465e41df61114bb01af1818750dfa91/APEX_DIRECTOR/Research/IndependentRatioLinearEpoch/RESULT.md}{Independent-ratio linear projection}&Analytic Helly reduction and Lean positive-factor cancellation; reported exact regression checks.\\
+\href{https://github.com/4vmp5pkwz4-pixel/Lean/blob/88ca5c889381ac582fce50115e275381f34ef87a/APEX_DIRECTOR/Research/EpochSixLean/VPS_PROOFS.md}{Six-observation VPS evidence}&Deletion witnesses, interpolation and outer band, nonzero-width conflict certificates. Native ProofLab evidence, not signed V3.5 production.\\
+\bottomrule\end{tabular}
+\end{center}
+The archived Lean version is 4.36.0 with Mathlib pinned to \texttt{fc4f59e5}\allowbreak\texttt{77feb1a4}\allowbreak\texttt{956671bc}\allowbreak\texttt{04ac18aa}\allowbreak\texttt{af8cd842}. The source record reports only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) on accepted audit declarations. The global real-valued Helly theorem application, projection algorithm correctness, support compression and inverse-power extension are analytic proofs in this manuscript, not a single fully formalized Lean theorem. The private evidence should be released in a reproducible anonymized or author-approved supplement before public submission. No new Lean run is asserted in the preparation of this manuscript.
+
+\subsection{Revision 3: exact uncertain-input interval and proof crosswalk}
+The full six-row example at independent half-width $10^{-4}$ has the exact projected endpoints
+\[
+ b_-=\frac{55765085149163266390000}{57318770483268400473361},\qquad
+ b_+=\frac{931794254542201692010000}{425478420581162214761701}.
+\]
+The affine-constraint algorithm of Theorem~\ref{thm:interval} and a separate fixed-scale full crossed-pair test confirm both endpoints. All six labels remain indispensable. In particular $b_-<1<2<b_+$, so widening the input bands strictly enlarges this example's calibrated interval without decreasing its minimal certificate size. More generally, widening input or reading bands cannot shrink the existential feasible set, directly by inclusion of the witness domains. These are deterministic set-membership statements, not statistical coverage claims.
+
+\paragraph{Exact formal scope.}
+The archived declarations \nolinkurl{darkPositiveBandElimination}, \texttt{darkClearEpochBand}, \nolinkurl{darkTwoEpochStripCompatibility}, and \texttt{darkEpochReciprocalGap} address real-valued elimination identities. The rational \nolinkurl{epochSixReadingInterpolates} and \nolinkurl{epochSixModelOuterBand} connect the concrete reading profile to the calibrated outer interval. \nolinkurl{epochSixDeletionWitness} checks the deletion models, and \nolinkurl{epochStrictWidthConflicts} checks the four exact conflicts at nonzero width. The resident outer-band, model-band and strict-width results are preliminary passes as recorded in their original audit; they are not signed production receipts. The rejected initial strict-width implementation is not counted. The finite-family Helly/support theorem and the complete real-valued uncertain-input bridge still require full Lean statements. See the \href{https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md}{public proof index} (obligations P01-01--06). The full proof package is currently access-controlled. The additional exact checks in \texttt{verify\_revision3.py} do not constitute a new Lean execution.
+
+\section{Conclusion}
+The restricted saturating response admits exact rational interval projection despite its nonlinear dependence on the scale and uncertainty in inputs. The sharp finite certificate separates the model's information content from the number of available observations: no more than six are needed to reproduce the scale interval, and there are instances for which every one of six is essential. The result is a concrete specialization of classical set-membership and convexity methods. Its priority relative to all related nonlinear identification literature remains to be established; a full formalization of Theorems~\ref{thm:interval} and \ref{thm:six} is a natural next step.
+\section*{AI assistance and manuscript status}
+AI tools assisted the mathematical investigation, formalization, and preparation of this working manuscript. The author names follow the archive's established convention at the owner's direction; author approval and the final contribution and AI-use disclosure remain to be confirmed before external submission. No independent peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{walter} E. Walter and H. Piet-Lahanier, ``Estimation of parameter bounds from bounded-error data: a survey,'' \emph{Mathematics and Computers in Simulation} \textbf{32}, 449--468 (1990). \href{https://doi.org/10.1016/0378-4754(90)90002-Z}{doi:10.1016/0378-4754(90)90002-Z}.
+\bibitem{nonconnected} H. Piet-Lahanier and E. Walter, ``Characterization of non-connected parameter uncertainty regions,'' \emph{Mathematics and Computers in Simulation} \textbf{32}, 553--560 (1990). \href{https://doi.org/10.1016/0378-4754(90)90011-7}{doi:10.1016/0378-4754(90)90011-7}.
+\bibitem{interval} L. Jaulin and E. Walter, ``Guaranteed nonlinear parameter estimation from bounded-error data via interval analysis,'' \emph{Mathematics and Computers in Simulation} \textbf{35}, 123--137 (1993). \href{https://doi.org/10.1016/0378-4754(93)90008-I}{doi:10.1016/0378-4754(93)90008-I}.
+\bibitem{dette} H. Dette, C. Kiss, M. Bevanda and F. Bretz, ``Optimal designs for the emax, log-linear and exponential models,'' \emph{Biometrika} \textbf{97}, 513--518 (2010). \href{https://doi.org/10.1093/biomet/asq020}{doi:10.1093/biomet/asq020}.
+\bibitem{helly} L. Danzer, B. Gr\"unbaum and V. Klee, ``Helly's theorem and its relatives,'' in \emph{Convexity}, Proc. Sympos. Pure Math. \textbf{7}, 101--180 (AMS, 1963).
+\end{thebibliography}
+\end{document}

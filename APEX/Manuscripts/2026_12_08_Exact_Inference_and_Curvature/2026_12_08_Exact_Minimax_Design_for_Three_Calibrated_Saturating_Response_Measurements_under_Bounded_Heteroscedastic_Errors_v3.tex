@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdfauthor={Andrei Preece and Boris Batenin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Exact minimax design for three calibrated saturating-response measurements under bounded heteroscedastic errors}
+\author{Andrei Preece and Boris Batenin\\[-1pt]\small AI-assisted mathematical research; independent peer review pending}
+\date{8 December 2026 --- revision 3, 9 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a three-parameter saturating response $Y_r=d-q/(1+rb)$, we distinguish three deterministic criteria for placing an interior measurement between fixed endpoints. The calibration-free normalized contrast admits a closed-form uniform-sensitivity maximizer; the optimal placement for a fixed pair of scales has a distinct square-root formula. Under independent bounded errors in the readings, we derive the exact distance to an unconstrained rival-scale plane and reduce the worst-case sensitivity on a scale interval to the lower envelope of two branches. For affine intermediate error radii and unequal endpoint radii, each branch has a unique positive-odds maximizer characterized by a quartic with a strictly decreasing scaled derivative. The envelope optimum is obtained from the two branch optima and their crossover. An explicit rational example distinguishes the normalized, equal-error and unequal-error optimal designs. Existing Lean checks establish the algebraic branch-domination inequalities and a generated rational certificate excluding all maximizers outside a prescribed bracket. These results concern deterministic design in a response model; they are not observational estimates or a claim of new statistical Emax design theory.
+\end{abstract}
+
+\section{Setting and distinct design criteria}
+The three-parameter Emax family has an established literature on locally optimal statistical designs \cite{dette}. Set-membership estimation and bounded-error experiment design instead use a specified error set \cite{walter}. Here we study fixed endpoints $0<x<z$ and the selection of a third lever $y\in(x,z)$ for the calibrated or rescaled readings
+\begin{equation}\label{model}
+Y_r(b)=d-\frac{q}{1+rb}=(d-q)+\frac{qr}{1/b+r},\qquad b>0.
+\end{equation}
+The parameters $d,q$ are nuisance amplitudes. We assume positive exchange $q>0$ (and $d\ge q$ when describing the motivating physical model). The scale $b$ is to be distinguished from an alternative. The response is the calibrated reading, not the inverse-cubic unscaled observation; a change of measurement units or error bounds changes the loss function. Three different objectives must not be conflated: sensitivity of a dimensionless contrast, separation of two specified scale hypotheses, and minimax separation in a bounded-error metric. We derive each before comparing them.
+
+\section{Calibration-free contrast}
+By direct subtraction, for $q\ne0$ the observable contrast is
+\begin{equation}\label{contrast}
+W_y(b)=\frac{Y_y(b)-Y_x(b)}{Y_z(b)-Y_x(b)}=\frac{(y-x)(1+zb)}{(z-x)(1+yb)}.
+\end{equation}
+It is invariant under a common nondegenerate affine calibration of the readings. Its exact divided difference is
+\begin{equation}\label{secant}
+\frac{W_y(b)-W_y(a)}{b-a}=\frac{(y-x)(z-y)}{(z-x)(1+ya)(1+yb)}.
+\end{equation}
+Hence the contrast is strictly increasing with $b$. On any interval $0<A<B$, its infimal secant sensitivity is
+\begin{equation}\label{normalized}
+\inf_{A\le a<b\le B}\frac{W_y(b)-W_y(a)}{b-a}=\frac{(y-x)(z-y)}{(z-x)(1+By)^2}.
+\end{equation}
+The infimum is obtained in the limit $a,b\to B$, not necessarily by distinct scales.
+\begin{theorem}[Uniform normalized sensitivity]
+The unique optimal $y$ for (\ref{normalized}) is
+\begin{equation}\label{normalizedopt}
+y_N=\frac{x+z+2Bxz}{2+B(x+z)},
+\end{equation}
+with sharp sensitivity $(z-x)/[4(1+Bx)(1+Bz)]$.
+\end{theorem}
+\begin{proof}
+Put $U=(y-x)(1+Bz)$ and $V=(z-y)(1+Bx)$. Their sum is $(z-x)(1+By)$. The inequality $4UV\le (U+V)^2$ gives the bound, with equality exactly at $U=V$. Solving the latter equation gives (\ref{normalizedopt}), which lies strictly between $x,z$.
+\end{proof}
+For a fixed pair $0<a<b$, the optimum of (\ref{secant}) is generally different. In odds coordinates $t=(y-x)/(z-y)$, the objective is proportional to
+\[
+\frac{t}{(P+Qt)(R+St)},\quad P=1+ax,\ Q=1+az,\ R=1+bx,\ S=1+bz.
+\]
+The optimum is $t_0=\sqrt{PR/(QS)}$, with $y=(x+zt_0)/(1+t_0)$. Indeed, the cross-multiplied difference between the value at $t_0$ and the value at any other positive $t$ has numerator $QS t_0(t-t_0)^2$. This gives a strict equality characterization even when the real optimizer is not rational.
+
+\section{Distance to a rival-scale response plane}
+For fixed alternative scale $b$, the family of three readings produced by free real nuisance amplitudes is the two-dimensional plane
+\[
+\Pi_b=\{(X_x,X_y,X_z):X_y-(1-W_y(b))X_x-W_y(b)X_z=0\}.
+\]
+Let endpoint error radii per unit error scale be $s_x,s_z>0$, and let the middle radius be $m(y)\ge0$. Define a centrally symmetric rectangular error set $E_y$ of these radii. Distance to the plane in its induced box gauge is the minimum $\epsilon\ge0$ for which $Y(a)+\epsilon E_y$ meets $\Pi_b$. This definition allows a zero middle radius without requiring a norm on all of $\mathbb R^3$. For fixed $y$ put
+\[
+H_b(y)=m(y)+(1-W_y(b))s_x+W_y(b)s_z>0.
+\]
+The support of $E_y$ in the normal direction of $\Pi_b$ equals $H_b(y)$: the three signs of the linear functional give attainable upper and lower residuals. Thus distance is absolute residual divided by $H_b(y)$. By (\ref{contrast})--(\ref{secant}), and using $Y_z(a)-Y_x(a)=qa(z-x)/[(1+xa)(1+za)]$, it equals
+\begin{equation}\label{distance}
+D(a,b;y)=\frac{|q|a(y-x)(z-y)|a-b|}{(1+xa)(1+ya)(1+za)(1+yb)H_b(y)}.
+\end{equation}
+Two readings whose centers belong to the true and rival models can be made indistinguishable by error boxes of radius $\epsilon$ precisely when $D\le2\epsilon$, with the rival plane unconstrained. The sum of two identical centrally symmetric boxes is $2E_y$. If the rival must also satisfy the physical wedge, its feasible response set is a subset of the plane and cannot decrease this distance; the plane criterion alone is then a lower bound on separation, not a sufficient ambiguity test.
+
+\section{Minimax reduction to two branches}
+We choose $y$ to maximize the worst scale sensitivity $D/|a-b|$ over $a,b\in[A,B]$, $a\ne b$, with $|q|\ge q_0>0$. The nuisance intercept cancels. Denote $C_u=u/[(1+xu)(1+zu)]$. The factor
+\begin{align*}
+(1+yb)H_b(y)={}&(1+yb)m(y)\\
+&+s_x\frac{z-y}{z-x}(1+xb)+s_z\frac{y-x}{z-x}(1+zb)
+\end{align*}
+is positive and strictly increasing in $b$. Its largest value on the closed interval occurs at $B$. For fixed $y$ the other scale factor $a/[(1+xa)(1+ya)(1+za)]$ is minimized at an endpoint: its reciprocal is
+\[
+a^{-1}+x+y+z+(xy+xz+yz)a+xyz a^2,
+\]
+a convex function on positive $a$. Taking a limit when necessary to maintain $a\ne b$, the worst-case objective is exactly the lower envelope
+\begin{equation}\label{envelope}
+M(y)=q_0\frac{(y-x)(z-y)}{(1+By)H_B(y)}\min\left(\frac{C_A}{1+Ay},\frac{C_B}{1+By}\right).
+\end{equation}
+This reduction does not use a distributional noise assumption.
+
+\subsection{Equal radii}
+If all three radii are one, $H_B=2$. Each branch of (\ref{envelope}) has its unique maximum by the fixed-pair odds formula above, using $(a,b)=(A,B)$ or $(B,B)$. Write their lever positions as $y_A,y_B$; then $y_B<y_A$. The ratio of the two branches is $C_A(1+By)/[C_B(1+Ay)]$, strictly increasing. If it crosses one at an interior $y_c$, the lower envelope is maximized at $y_c$ clamped to $[y_B,y_A]$. If it is everywhere above one, choose $y_B$; if everywhere below one, choose $y_A$. In the interior-crossing case the exact location is
+\begin{equation}\label{crossover}
+y_c=\frac{1-xzAB}{AB[x+z+xz(A+B)]}.
+\end{equation}
+In particular, $x=1,z=3,A=2/31,B=1$ gives $y_N=5/3$ for the normalized contrast, but equal-error minimax placement $775/446$. The latter lies strictly between the two equal-error peaks.
+
+\subsection{Affine heteroscedastic middle radius}
+Let $m(y)$ interpolate endpoint values $m_x,m_z\ge0$ linearly in $y$. In odds $t>0$, put $P=1+Bx$, $Q=1+Bz$ and
+\begin{align*}
+E&=P(m_x+s_x),\\
+F&=m_xQ+m_zP+s_xP+s_zQ,\\
+G&=Q(m_z+s_z).
+\end{align*}
+Here $E,G>0$ and $F>0$. Direct substitution into (\ref{envelope}) gives the branch for $u\in\{A,B\}$, up to the common factor $q_0(z-x)^2$,
+\begin{equation}\label{branch}
+F_u(t)=C_u\frac{t+t^2}{(P_u+Q_ut)(E+Ft+Gt^2)},\qquad P_u=1+ux,\quad Q_u=1+uz.
+\end{equation}
+The denominator is $p+qt+rt^2+st^3$ with
+\[
+(p,q,r,s)=(P_u E,\ P_u F+Q_u E,\ P_u G+Q_u F,\ Q_u G).
+\]
+Here the coefficient $q$ is only a polynomial coefficient, distinct from the response amplitude.
+\begin{theorem}[Unique branch peak and rational bracket]\label{thm:quartic}
+For $p,s>0$, $q,r\ge0$, the function $f(t)=(t+t^2)/(p+qt+rt^2+st^3)$ has exactly one maximizer on $t>0$. It is the unique positive zero of
+\begin{equation}\label{quartic}
+p+2pt+(q-r)t^2-2st^3-st^4=0.
+\end{equation}
+For rational coefficients, rational sign brackets for this zero yield exact exclusion inequalities for every $t$ outside the bracket.
+\end{theorem}
+\begin{proof}
+The numerator of the derivative is the polynomial in (\ref{quartic}). Dividing by $t^2>0$ gives
+\[
+S(t)=p(t^{-2}+2t^{-1})+(q-r)-s(2t+t^2),
+\]
+strictly decreasing from $+\infty$ to $-\infty$. Hence $f$ first strictly increases then strictly decreases. For an algebraic certificate not requiring calculus, write $D(t)=p+qt+rt^2+st^3$. For positive $t,u$,
+\begin{align*}
+&(u+u^2)D(t)-(t+t^2)D(u)\\
+&=(u-t)tu\{p[(tu)^{-1}+t^{-1}+u^{-1}]+q-r-s(t+u+tu)\}.
+\end{align*}
+The bracketed score is strictly decreasing in each argument. At rational $0<L\le U$ with $S(L)\ge0\ge S(U)$, this identity gives $f(t)<f(L)$ for $0<t<L$, and $f(t)<f(U)$ for $t>U$. These are exact ordered-field inequalities, matching the rational Lean theorem in the project archive.
+\end{proof}
+
+\begin{theorem}[Envelope maximizer]\label{thm:env}
+In (\ref{envelope}) with the affine middle radius, the two branch peaks satisfy $y_B<y_A$. If the branch ratio crosses one inside $(x,z)$, the unique minimax lever is $\max(y_B,\min(y_A,y_c))$ with $y_c$ from (\ref{crossover}). Otherwise it is the peak of the everywhere smaller branch.
+\end{theorem}
+\begin{proof}
+Both branches have unique interior peaks by Theorem~\ref{thm:quartic}. The ratio of the $A$ branch to the $B$ branch is strictly increasing, irrespective of radii. Were the $A$ peak below the $B$ peak, evaluating their peak inequalities and multiplying would contradict the ratio ordering. The two peaks cannot coincide: at an interior common peak the derivative of their ratio would vanish, whereas this derivative is strictly positive. Thus $y_B<y_A$. At an interior crossing the envelope equals the $A$ branch to the left and the $B$ branch to the right. Their strict unimodality shows that the maximum occurs at the crossover if it lies between the peaks; otherwise at the corresponding nearest peak. When there is no interior crossing, the envelope is one branch throughout. Continuity and strictness give uniqueness in every case.
+\end{proof}
+
+\section{Exact worked comparison}
+Keep $x=1,z=3,A=2/31,B=1$. Change the error radii from $(1,1,1)$ to $(s_x,m(y),s_z)=(1,1,2)$. The polynomial denominator coefficients for $A$ and $B$ are respectively
+\[
+(132,676,988,444)/31,\qquad (8,48,88,48).
+\]
+Exact rational bisection and the sign comparisons give the following enclosing odds bracket for the $A$ peak:
+\[
+L=\frac{14334611827}{26290028544},\qquad U=\frac{3584172725}{6572507136}.
+\]
+At both bracket ends, the $A$ branch is no larger than the $B$ branch. By Theorem~\ref{thm:quartic}, for $t<L$ the envelope is less than the envelope at $L$, and for $t>U$ less than the envelope at $U$. This argument does not require approximate evaluation of the other peak. The unique real optimum therefore lies in the exact lever bracket
+\begin{equation}\label{numbracket}
+\left[\frac{69293864025}{40624640371},\ \frac{17325025311}{10156679861}\right].
+\end{equation}
+The bracket is contained in $[1.705710,1.705777]$. In contrast, the exact normalized optimum is $5/3$ and the equal-error optimum is $775/446$. Table~\ref{tab:design} summarizes three different loss functions on one geometry.
+\begin{table}[htbp]
+\centering\caption{Design comparison for the same endpoints and scale interval.}\label{tab:design}
+\begin{tabular}{lll}\toprule
+Criterion&Optimal lever&Status\\\midrule
+Normalized contrast&$5/3$&Exact\\
+Equal bounded reading radii&$775/446$&Exact\\
+Unequal bounded reading radii&$[1.705710,1.705777]$&Certified enclosure\\\bottomrule
+\end{tabular}
+\end{table}
+These differences illustrate why optimizing a calibration-free contrast is not equivalent to optimizing robustness under a specified measurement-error metric.
+
+\section{Verification record and scope}
+\begin{center}\small
+\begin{tabular}{p{.35\linewidth}p{.56\linewidth}}\toprule
+Pinned private project evidence&Checked portion\\\midrule
+\href{https://github.com/4vmp5pkwz4-pixel/Lean/blob/07316b05101b8e78902d702635a62fad60ab07f0/APEX_DIRECTOR/Research/EpochOptimalDesign/README.md}{R29: contrast design}&Sharp polynomial inequality and equality, fixed-pair inequality and strict uniqueness conditional on a rational root.\\
+\href{https://github.com/4vmp5pkwz4-pixel/Lean/blob/08b409f58a30e199ed8c89c1ed26f33085f6e925/APEX_DIRECTOR/Research/ContinuousAdmissionR30/README.md}{R30: equal-error design}&Secant identity, endpoint reduction, gain and crossing steps; separate rational type/axiom audits.\\
+\href{https://github.com/4vmp5pkwz4-pixel/Lean/blob/a19f5f74fe5a4b95e897662420ba951f03bff91d/APEX_DIRECTOR/Research/GenerativeScienceR32/WeightedEpochOdds.lean}{R32: weighted odds}&Strict score inequality and interval domination over rational inputs.\\
+\href{https://github.com/4vmp5pkwz4-pixel/Lean/blob/01ba1dbeb77e827b91c5d0824a5e9063e335739a/APEX_DIRECTOR/Mailbox/research_results/R32Epoch7bed256daa130eec54b1.json}{R32: generated child receipt}&Imports the preceding generated branch theorem and proves lower-envelope exclusion for the explicit rational bracket.\\\bottomrule
+\end{tabular}
+\end{center}
+The archived Lean 4.36.0 audits use the frozen Mathlib revision \texttt{fc4f59e5}\allowbreak\texttt{77feb1a4}\allowbreak\texttt{956671bc}\allowbreak\texttt{04ac18aa}\allowbreak\texttt{af8cd842}; accepted receipts report only standard axioms. The full physical-distance derivation, real-parameter minimax theorem and general envelope selection are analytic arguments here, not a claim that one complete Lean theorem already covers all of them. A local ordering/crossing lemma is also archived as \texttt{WeightedEpochOrdering.lean}; its conditional statement alone does not establish the full minimax bridge. The companion \texttt{verify\_exact.py} reproduces the exact comparison, quartic signs and rational branch-order tests without simulation, and does not rerun Lean.
+
+\subsection{Revision 3: explicit dependent certificates and robust-design gain}
+The R32 exact audit also brackets the $B$-branch peak in odds coordinates:
+\[
+ [123928637/303562752,\ 61975031/151781376].
+\]
+The generated rational theorem \nolinkurl{claim35a6ffed5a76d43d4ad4} proves strict exclusion outside both branch brackets from the checked \nolinkurl{weightedEpochOddsInterval} inequality. Its dependent child \nolinkurl{claim7bed256daa130eec54b1} proves strict exclusion for the lower envelope outside the $A$-branch bracket. Both are archived with separate exact-type and standard-axiom receipts in the pinned R32 revision. This is a genuine proof dependency. The statements quantify over positive rational odds; the real-valued existence and uniqueness arguments in Theorems~\ref{thm:quartic} and \ref{thm:env} are analytical, not included in the rational certificate.
+
+For the unequal-radius example, put $y_0=85287/50000$ inside the certified lever interval. Write $m_*(y)=M(y)/(q_0(z-x)^2)$, removing the common positive factor. Exact substitution gives
+\[
+\begin{aligned}
+m_*(5/3)&=961/628815,\\
+m_*(775/446)&=185227/121123200,\\
+m_*(y_0)&=1797272771/1173940757904.
+\end{aligned}
+\]
+Cross multiplication shows that $m_*(y_0)>1.0017\,m_*(5/3)$ and $m_*(y_0)>1.0011\,m_*(775/446)$. Thus a rational design within the bracket improves the specified unequal-error worst-case sensitivity by more than $0.17\%$ and $0.11\%$, respectively, relative to using the two alternative criteria. The real optimum is at least as good as this rational design. These improvements are specific to the stated error metric; they are exact arithmetic consequences, not newly checked Lean declarations or empirical estimates. The companion \texttt{verify\_revision3.py} checks both brackets and the gain fractions. See the \href{https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md}{public proof index} (P02-01--05). Public replayable source-only proof release remains pending rights review.
+
+\section{Discussion}
+The underlying Emax response and classical optimal-design methods are not novel. The proposed contribution is a specific deterministic separation criterion, its exact minimax reduction, and the explicit rational certificates for the weighted case. Statistical estimation with distributions, experimental calibration, arbitrary error correlations, physical restrictions on rival nuisance parameters and a real cosmological interpretation are separate questions. Before submission, the remaining real-valued formalization and a focused priority search for this bounded-error minimax criterion should be completed. The results here are not a detection of dark matter, dark energy, or a particular cosmic scale.
+\section*{AI assistance and manuscript status}
+AI tools assisted the mathematical investigation, formalization, and preparation of this working manuscript. The author names follow the archive's established convention at the owner's direction; author approval and the final contribution and AI-use disclosure remain to be confirmed before external submission. No independent peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{dette} H. Dette, C. Kiss, M. Bevanda and F. Bretz, ``Optimal designs for the emax, log-linear and exponential models,'' \emph{Biometrika} \textbf{97}, 513--518 (2010). \href{https://doi.org/10.1093/biomet/asq020}{doi:10.1093/biomet/asq020}.
+\bibitem{walter} E. Walter and H. Piet-Lahanier, ``Estimation of parameter bounds from bounded-error data: a survey,'' \emph{Mathematics and Computers in Simulation} \textbf{32}, 449--468 (1990). \href{https://doi.org/10.1016/0378-4754(90)90002-Z}{doi:10.1016/0378-4754(90)90002-Z}.
+\end{thebibliography}
+\end{document}
