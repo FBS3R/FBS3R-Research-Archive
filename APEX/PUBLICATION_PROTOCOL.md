@@ -19,3 +19,18 @@ Reference models: [OpenAI mathematical manuscripts and Lean catalogue](https://g
 
 ## C. Release gate
 A public artifact is ready only when exact claim coverage, author/contribution metadata, third-party notices and rights, source verification, versioned checksums, and actual citation/deposit records have been checked. Until then retain access-controlled proofs and truthful public references. Do not publish private materials or submit to journals without the corresponding authority. Use the existing research and archive infrastructure; no new costs. Never interrupt substantive research solely to inflate publication counts.
+
+## D. Cross-repository release record
+
+The repository's [agent handoff](../AGENTS.md) applies to any transfer into the shared archive. Maintain a private review record until the handoff is approved; expose only the cleared fields in public release metadata.
+
+| Record | Fill in before transfer |
+| --- | --- |
+| Artifact and scope | Stable manuscript/artifact ID, version, source commit, selected paths. Identify what is deliberately excluded. |
+| Credit | Confirmed author order, actual contributions, ORCIDs if verified, third-party notices and material AI assistance. |
+| Rights and decision | Per-file license or known restrictions, rights holder(s), scope of permission and evidence reference. Use `HOLD_RIGHTS_REVIEW` or `HOLD_PUBLICATION_APPROVAL` if unresolved. Use `CLEARED_FOR_DESTINATION` only with evidence. |
+| Destination | Repository, branch, verified visibility/audience, and copy-only manifest of approved paths. |
+| Verification and integrity | SHA-256 per file; exact theorem IDs/declarations, Lean/Mathlib pins, proof status and audit reference where applicable. |
+| Receipt | Destination commit and read-back result; public release date and version DOI only if actually published. |
+
+Keep publication metadata and legal status separate from Lean proof status. Do not publish private provenance links, approvals, or archives as part of the transfer. If the result could relate to a patentable technical implementation or an existing publication agreement, hold public disclosure until the rights review resolves it. Resolve old ambiguous licenses by recording what is actually known, not by relabeling historical copies.
