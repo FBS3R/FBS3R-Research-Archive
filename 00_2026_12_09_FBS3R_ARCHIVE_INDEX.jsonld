@@ -30,6 +30,9 @@
         },
         {
           "@id": "fbs:section-4"
+        },
+        {
+          "@id": "fbs:apex-review-2026-12-05"
         }
       ],
       "fbs:indexCreatedOn": "2026-12-09",
@@ -4475,6 +4478,14 @@
           "schema:encodingFormat": "application/x-tex",
           "fbs:gitBlobSha": "8a860036ae474b06ef3e5d8e413606875c52f287",
           "fbs:sha256": "78a48b4ebf257e1ca5eb156f32038da2cf251d41e4cb6ba35136b91bc8def317"
+        },
+        {
+          "@type": "schema:MediaObject",
+          "schema:name": "2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.pdf",
+          "schema:url": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/All%20Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.pdf",
+          "schema:encodingFormat": "application/pdf",
+          "fbs:gitBlobSha": "4f0a1a3c81085629ab280bdbc2be9b272f2150e8",
+          "fbs:sha256": "5000e095662e6eb331c5d569d6396784df169a2d3105f0891ddc8c8664ce0276"
         }
       ],
       "schema:author": [
@@ -4490,7 +4501,7 @@
       "fbs:manuscriptId": "APEX-2026-12-08-01",
       "fbs:version": "3",
       "fbs:verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
-      "fbs:pdfStatus": "V3_SOURCE_READY_PDF_PENDING",
+      "fbs:pdfStatus": "AVAILABLE_VERIFIED_V3",
       "fbs:proofIndex": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md",
       "fbs:citationFile": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/CITATION.cff",
       "fbs:verificationScope": "Exact interval projection and optimal six-observation support are analytical; Lean checks elimination identities, rational deletion witnesses and strict-width conflicts. Complete global Helly/support theorem not formalized.",
@@ -4560,6 +4571,14 @@
           "schema:encodingFormat": "application/x-tex",
           "fbs:gitBlobSha": "89ae744ca5d86e2b95a3737b7f7518272eac763e",
           "fbs:sha256": "5d2365ad51b7865e8fa8dfc188240c66ffaa2c757f0f7bb1d95c24b37bf112e4"
+        },
+        {
+          "@type": "schema:MediaObject",
+          "schema:name": "2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.pdf",
+          "schema:url": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/All%20Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.pdf",
+          "schema:encodingFormat": "application/pdf",
+          "fbs:gitBlobSha": "83f88c8a5748a8ebf0f6995a4d7d752fc1b0f75f",
+          "fbs:sha256": "8b17ff972e02faa80c6f9353502bb71b3c4284a9ec4d6af0553f733b0a85db01"
         }
       ],
       "schema:author": [
@@ -4575,7 +4594,7 @@
       "fbs:manuscriptId": "APEX-2026-12-08-02",
       "fbs:version": "3",
       "fbs:verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
-      "fbs:pdfStatus": "V3_SOURCE_READY_PDF_PENDING",
+      "fbs:pdfStatus": "AVAILABLE_VERIFIED_V3",
       "fbs:proofIndex": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md",
       "fbs:citationFile": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/CITATION.cff",
       "fbs:verificationScope": "R29–R32 rational identities, strict branch domination and generated lower-envelope exclusion checked; general real minimax and heterogeneous crossover theorem analytical.",
@@ -4645,6 +4664,14 @@
           "schema:encodingFormat": "application/x-tex",
           "fbs:gitBlobSha": "2907a80f72af5bb5a1535965645120c53eb1cdcd",
           "fbs:sha256": "c68491c956715f91b196c7be6f85b437e7faf45d010259de47c60585cba43e5b"
+        },
+        {
+          "@type": "schema:MediaObject",
+          "schema:name": "2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.pdf",
+          "schema:url": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/All%20Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.pdf",
+          "schema:encodingFormat": "application/pdf",
+          "fbs:gitBlobSha": "21d4833b11f25671c669856dda8a6db55aebb5ff",
+          "fbs:sha256": "ab652c34be62bcbc01d8f910de9815f18add4bea90312204656e9bd6c55cd0bc"
         }
       ],
       "schema:author": [
@@ -4660,7 +4687,7 @@
       "fbs:manuscriptId": "APEX-2026-12-08-03",
       "fbs:version": "3",
       "fbs:verification": "PARTIAL_LEAN_PLUS_ANALYTIC_PROOF",
-      "fbs:pdfStatus": "V3_SOURCE_READY_PDF_PENDING",
+      "fbs:pdfStatus": "AVAILABLE_VERIFIED_V3",
       "fbs:proofIndex": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md",
       "fbs:citationFile": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/CITATION.cff",
       "fbs:verificationScope": "R31 rational branch, monotonicity and leg-clamp; four further rational joint-box proofs (floor/equality, attainability, quantitative gap, below-line minimum) verified. Full real joint extrema and continuous image remain incomplete.",
@@ -4670,6 +4697,31 @@
         "schema:encodingFormat": "application/pdf"
       },
       "fbs:revisionDate": "2026-12-09"
+    },
+    {
+      "@id": "fbs:apex-review-2026-12-05",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Machine-checked exact results for constrained spin chains, lens-space spectra, and flat space forms: a Lean 4 research programme",
+      "fbs:version": "2",
+      "fbs:pdfStatus": "AVAILABLE_VERIFIED_V2",
+      "fbs:fileInventory": [
+        {
+          "@type": "schema:MediaObject",
+          "schema:name": "apex_review_v2.tex",
+          "schema:url": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review_v2.tex",
+          "schema:encodingFormat": "application/x-tex",
+          "fbs:gitBlobSha": "ecead5eafbbf0a249f7008878765d0274fd685c0",
+          "fbs:sha256": "a644aaf0fdbc5e9354b3d9ddf550964fd6c15e7c8d9b3abc632819e5374c786e"
+        },
+        {
+          "@type": "schema:MediaObject",
+          "schema:name": "apex_review_v2.pdf",
+          "schema:url": "https://github.com/FBS3R/FBS3R-Research-Archive/blob/research/fbs3r-apex/APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review_v2.pdf",
+          "schema:encodingFormat": "application/pdf",
+          "fbs:gitBlobSha": "a65d32808b27eaaffc18e3dbeeec0cff5a9913fa",
+          "fbs:sha256": "316a1572b1539eddf615d2b3c268d1fc4bce292fc4a11ed6a85b6c98fbc49c09"
+        }
+      ]
     }
   ]
 }

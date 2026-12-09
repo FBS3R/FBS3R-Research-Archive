@@ -2,11 +2,11 @@
 
 **Andrei Preece and Boris Batenin** · 8 December 2026; scientific revision 3, 9 December 2026 · Working manuscript, not peer reviewed.
 
-[Revision 3 LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.tex) · [Last verified PDF (v2)](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf) · [Matching v2 LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex) · [Original v1 PDF](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf)
+[Revision 3 LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.tex) · [Revision 3 PDF](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.pdf) · [Previous PDF (v2)](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf) · [Matching v2 LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex) · [Original v1 PDF](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf)
 
 Exact uncertain-input projection endpoints at half-width 1/10000, indispensable six-label support, exact declaration crosswalk; the general real projection and Helly/support theorem are still analytical.
 
-Revision 3 PDF is awaiting a rebuild of the exact archived source. The v2 PDF remains available and is not labeled v3.
+The revision 3 PDF was built from the matching archived source. The v2 PDF remains available unchanged.
 
 ## Verification
 

@@ -33,11 +33,15 @@
         "git_blob_sha": "8a860036ae474b06ef3e5d8e413606875c52f287"
       },
       "pdf": {
-        "status": "V3_SOURCE_READY_PDF_PENDING",
-        "expected_path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.pdf",
-        "expected_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.pdf",
-        "previous_version_path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
-        "last_verified_version": "2"
+        "status": "AVAILABLE_VERIFIED_V3",
+        "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.pdf",
+        "mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.pdf",
+        "sha256": "5000e095662e6eb331c5d569d6396784df169a2d3105f0891ddc8c8664ce0276",
+        "git_blob_sha": "4f0a1a3c81085629ab280bdbc2be9b272f2150e8",
+        "pages": 6,
+        "source_sha256": "78a48b4ebf257e1ca5eb156f32038da2cf251d41e4cb6ba35136b91bc8def317",
+        "source_commit": "3a6fe0bf1754312c1fd7da855b3f05716e6fa3ee",
+        "previous_version_path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf"
       },
       "proof_evidence": [
         {
@@ -148,11 +152,15 @@
         "git_blob_sha": "89ae744ca5d86e2b95a3737b7f7518272eac763e"
       },
       "pdf": {
-        "status": "V3_SOURCE_READY_PDF_PENDING",
-        "expected_path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.pdf",
-        "expected_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.pdf",
-        "previous_version_path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
-        "last_verified_version": "2"
+        "status": "AVAILABLE_VERIFIED_V3",
+        "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.pdf",
+        "mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.pdf",
+        "sha256": "8b17ff972e02faa80c6f9353502bb71b3c4284a9ec4d6af0553f733b0a85db01",
+        "git_blob_sha": "83f88c8a5748a8ebf0f6995a4d7d752fc1b0f75f",
+        "pages": 6,
+        "source_sha256": "5d2365ad51b7865e8fa8dfc188240c66ffaa2c757f0f7bb1d95c24b37bf112e4",
+        "source_commit": "3a6fe0bf1754312c1fd7da855b3f05716e6fa3ee",
+        "previous_version_path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf"
       },
       "proof_evidence": [
         {
@@ -270,11 +278,15 @@
         "git_blob_sha": "2907a80f72af5bb5a1535965645120c53eb1cdcd"
       },
       "pdf": {
-        "status": "V3_SOURCE_READY_PDF_PENDING",
-        "expected_path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.pdf",
-        "expected_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.pdf",
-        "previous_version_path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
-        "last_verified_version": "2"
+        "status": "AVAILABLE_VERIFIED_V3",
+        "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.pdf",
+        "mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.pdf",
+        "sha256": "ab652c34be62bcbc01d8f910de9815f18add4bea90312204656e9bd6c55cd0bc",
+        "git_blob_sha": "21d4833b11f25671c669856dda8a6db55aebb5ff",
+        "pages": 5,
+        "source_sha256": "c68491c956715f91b196c7be6f85b437e7faf45d010259de47c60585cba43e5b",
+        "source_commit": "3a6fe0bf1754312c1fd7da855b3f05716e6fa3ee",
+        "previous_version_path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf"
       },
       "proof_evidence": [
         {
@@ -460,7 +472,7 @@
       "files": [
         {
           "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/README.md",
-          "git_blob_sha": "f7f9bf3d7ac67a26e37ab200ee8a9cf310f6fb60"
+          "git_blob_sha": "27eef5d1b35c65d96177b36dfdd806001e600be7"
         },
         {
           "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review.bib",
@@ -469,6 +481,14 @@
         {
           "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review.tex",
           "git_blob_sha": "182eab87fd031b06e518ebd80c14d069afdf8c41"
+        },
+        {
+          "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review_v2.tex",
+          "git_blob_sha": "ecead5eafbbf0a249f7008878765d0274fd685c0"
+        },
+        {
+          "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review_v2.pdf",
+          "git_blob_sha": "a65d32808b27eaaffc18e3dbeeec0cff5a9913fa"
         }
       ],
       "revision": {
@@ -480,20 +500,28 @@
         ],
         "source": {
           "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review_v2.tex",
-          "git_blob_sha": "25567244e8d0e4aead6025fe1282fcc0c39278c4"
+          "sha256": "a644aaf0fdbc5e9354b3d9ddf550964fd6c15e7c8d9b3abc632819e5374c786e",
+          "git_blob_sha": "ecead5eafbbf0a249f7008878765d0274fd685c0"
         },
         "previous_source": {
           "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review.tex",
           "git_blob_sha": "182eab87fd031b06e518ebd80c14d069afdf8c41"
         },
         "bibliography": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review.bib",
-        "pdf_status": "BUILD_PENDING",
+        "pdf_status": "AVAILABLE_VERIFIED_V2",
         "evidence": {
           "genesis_commit": "244f2db30657ee69a03ed90a2e1b00edd8447454",
           "workflow_run": 47668360459,
           "contracts": 10
         },
-        "verification": "Historical registry unchanged; exact subsequent Genesis replay confirmed; no fresh replay of all legacy results."
+        "verification": "Historical registry unchanged; exact subsequent Genesis replay confirmed; no fresh replay of all legacy results.",
+        "pdf": {
+          "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review_v2.pdf",
+          "sha256": "316a1572b1539eddf615d2b3c268d1fc4bce292fc4a11ed6a85b6c98fbc49c09",
+          "git_blob_sha": "a65d32808b27eaaffc18e3dbeeec0cff5a9913fa",
+          "pages": 9,
+          "source_sha256": "a644aaf0fdbc5e9354b3d9ddf550964fd6c15e7c8d9b3abc632819e5374c786e"
+        }
       }
     },
     {

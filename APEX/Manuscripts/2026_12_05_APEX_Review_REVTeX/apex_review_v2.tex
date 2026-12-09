@@ -19,6 +19,7 @@
 \usepackage{lmodern}
 \usepackage{xurl}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdfauthor={Andrei Preece and Boris Batenin},pdftitle={Machine-checked exact results for constrained spin chains, lens-space spectra, and flat space forms: a Lean 4 research programme}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -64,14 +65,14 @@ We review the archived Lean~4 results and their recorded standard-axiom audits a
 
 Interactive theorem provers have reached the point where research-level statements in combinatorics, spectral theory and mathematical physics can be proved with every inference checked by a small trusted kernel~\cite{Hales2008,deMoura2021,mathlib2020}. This paper collects the results of a ten-round programme (code name APEX) carried out on top of an archive of preprints, the FB(S$^3$)R archive~\cite{FBS3Rarchive}, that mixes rigorous mathematics with physical modelling. The programme had two aims. The first was to audit the archive, that is, to decide for each mathematical claim whether it can be proved, refuted, or neither. The second was to push the provable parts to sharp, general theorems.
 
-All proofs live in the Lean~4 package \lean{APEX/Lean} of the public repository~\cite{FBS3Rrepo} (Lean 4.36.0, Mathlib v4.36.0; 140 source files, about $5\times10^4$ lines). For every registered result we print the axioms used. Each of the 1198 accepted declarations depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. No \lean{sorry}, \lean{native\_decide}, \lean{implemented\_by} or custom axiom occurs. Finite tables are checked by \lean{decide} inside the kernel. Every result also went through an adversarial review. A separate reviewer re-ran the Lean files, checked that the formal statements say what the prose says, and re-derived the numbers in independent Python code. In the last two rounds 11 of 18 entries were accepted outright, 7 were accepted with caveats, and none was rejected. The caveats are reproduced below.
+All proofs live in the Lean~4 package \lean{APEX/Lean} of the public repository~\cite{FBS3Rrepo} (Lean 4.36.0, Mathlib v4.36.0; 140 source files, about $5\times10^4$ lines). For every registered result we print the axioms used. Each of the 1198 accepted declarations depends only on \lean{propext}, \lean{Classical.\allowbreak{}choice} and \lean{Quot.\allowbreak{}sound}. No \lean{sorry}, \lean{native\_\allowbreak{}decide}, \lean{implemented\_\allowbreak{}by} or custom axiom occurs. Finite tables are checked by \lean{decide} inside the kernel. Every result also went through an adversarial review. A separate reviewer re-ran the Lean files, checked that the formal statements say what the prose says, and re-derived the numbers in independent Python code. In the last two rounds 11 of 18 entries were accepted outright, 7 were accepted with caveats, and none was rejected. The caveats are reproduced below.
 
 \paragraph*{Tiers.} Because a machine-checked proof certifies correctness but not novelty, each result carries one of four labels:
 \tierN\ new as far as a non-exhaustive literature search shows (we claim no priority);
 \tierF\ a known theorem, machine-checked here for the first time as far as we know;
 \tierK\ a known theorem, formalized as a building block;
 \tierC\ a correction or counterexample to a claim in the archive.
-Lean names are given in the form \lean{Module.theorem}; the prefix \lean{APEX.} is omitted.
+Lean names are given in the form \lean{Module.\allowbreak{}theorem}; the prefix \lean{APEX.\allowbreak{}} is omitted.
 
 \paragraph*{Outline.} Section~\ref{sec:method} describes the verification protocol. Sections~\ref{sec:pxp}--\ref{sec:automata} contain the main new results, on moment hierarchies of constrained spin chains. Section~\ref{sec:aklt} treats the AKLT chain. Section~\ref{sec:lens} treats lens-space spectra, and Sec.~\ref{sec:flat} crystallographic groups and flat 3-manifolds. Section~\ref{sec:tqft} covers topological quantum field theory and anyons, and Sec.~\ref{sec:cosmo} two kinematical statements from cosmology. Section~\ref{sec:other} summarizes further formal layers, Sec.~\ref{sec:corrections} the corrections to the archive, and Sec.~\ref{sec:open} conjectures and open problems. Table~\ref{tab:summary} in the Appendix lists every headline result with its tier and Lean names.
 
@@ -81,7 +82,7 @@ Lean names are given in the form \lean{Module.theorem}; the prefix \lean{APEX.} 
 
 \paragraph*{Statements.} Every physical object is defined from scratch as a finite matrix, a formal power series or a set of maps. Examples are the PXP Hamiltonian as a $0/1$ matrix indexed by legal configurations, and the AKLT Hamiltonian as a sum of explicit $3^L\times3^L$ projectors. Mathlib supplies the ambient algebra and analysis. A theorem is called \emph{kernel-proved} only if the Lean statement matches the prose statement \emph{verbatim}, up to notation. When only an algebraic layer of a physical claim is formalized, the registry says so.
 
-\paragraph*{Axiom audit.} The script \lean{scripts/Axioms.lean} runs \lean{\#print axioms} on all 1198 accepted names; the output is stored in \lean{Audit/AXIOM\_REPORT.txt}. A continuous-integration gate (\lean{ci\_check.sh}) rejects forbidden tactics and unregistered names.
+\paragraph*{Axiom audit.} The script \lean{scripts/Axioms.\allowbreak{}lean} runs \lean{\#print axioms} on all 1198 accepted names; the output is stored in \lean{Audit/AXIOM\_\allowbreak{}REPORT.\allowbreak{}txt}. A continuous-integration gate (\lean{ci\_\allowbreak{}check.\allowbreak{}sh}) rejects forbidden tactics and unregistered names.
 
 \paragraph*{Independent checks.} Each closed formula was compared with brute-force exact integer arithmetic in Python. For example, Fibonacci-cube moments were checked for $n\le10$, lens-space multiplicities for $p\le24$ against a character computation, and AKLT kernels by exact diagonalization for $N\le7$. These checks guard against faithful proofs of unfaithful definitions. They are not part of the proofs.
 
@@ -106,17 +107,19 @@ Odd moments vanish because $\Gamma_n$ is bipartite. That transfer-matrix generat
 
 \subsection{Sharp rational hierarchy}
 
-\begin{theorem}[Rational hierarchy; \tierN\ for items (ii)--(iii)]\label{thm:pxp}
-For every $m\ge1$ there is $P_m\in\Z[z]$ with $G_m(z)\,D(z)^{m+1}=P_m(z)$ in $\Z[[z]]$, and:
+\begin{theorem}[Rational hierarchy]\label{thm:pxp}
+Items (ii)--(iii): \tierN.
+For every $m\ge1$ there is $P_m\in\Z[z]$ with $G_m(z)\,D(z)^{m+1}=P_m(z)$
+in $\Z[[z]]$, and:
 \begin{enumerate}
 \item[(i)] $\deg P_m\le 3m-2$;
 \item[(ii)] $P_m\equiv(2m)!\,z^{2m-1}\pmod{D}$; in particular $D\nmid P_m$, so the denominator $D^{m+1}$ is exact;
 \item[(iii)] $\deg P_m=3m-2$ exactly, and the leading coefficient has sign $(-1)^{m-1}$.
 \end{enumerate}
-Lean: \lean{PXP.pxp\_moment\_rational}, \lean{PXP.pxp\_moment\_residue}, \lean{PXP.pxp\_denominator\_sharp}, \lean{PXP.pxp\_numerator\_natDegree}.
+Lean: \lean{PXP.\allowbreak{}pxp\_\allowbreak{}moment\_\allowbreak{}rational}, \lean{PXP.\allowbreak{}pxp\_\allowbreak{}moment\_\allowbreak{}residue}, \lean{PXP.\allowbreak{}pxp\_\allowbreak{}denominator\_\allowbreak{}sharp}, \lean{PXP.\allowbreak{}pxp\_\allowbreak{}numerator\_\allowbreak{}natDegree}.
 \end{theorem}
 
-The earlier archive preprint gave the bound $\deg P_m\le3m+2$; item (i) sharpens it, and (iii) shows that the improvement is optimal. The proof does not use resolvents. It is a strong induction on the set of time labels already assigned to single-site flips, carrying a predicate that records the degree and the residue modulo $D$ at the same time. Explicit numerators were derived and kernel-checked for $m\le5$; for example $G_2=P_2/D^3$, $G_4=P_4/D^5$, and $G_5=P_5/D^6$ with leading coefficient $14560$ (\lean{PXP.fourth\_moment\_gf}, \lean{PXP.sixth\_moment\_gf}, \lean{PXP.eighth\_moment\_gf}, \lean{PXP.tenth\_moment\_gf}).
+The earlier archive preprint gave the bound $\deg P_m\le3m+2$; item (i) sharpens it, and (iii) shows that the improvement is optimal. The proof does not use resolvents. It is a strong induction on the set of time labels already assigned to single-site flips, carrying a predicate that records the degree and the residue modulo $D$ at the same time. Explicit numerators were derived and kernel-checked for $m\le5$; for example $G_2=P_2/D^3$, $G_4=P_4/D^5$, and $G_5=P_5/D^6$ with leading coefficient $14560$ (\lean{PXP.\allowbreak{}fourth\_\allowbreak{}moment\_\allowbreak{}gf}, \lean{PXP.\allowbreak{}sixth\_\allowbreak{}moment\_\allowbreak{}gf}, \lean{PXP.\allowbreak{}eighth\_\allowbreak{}moment\_\allowbreak{}gf}, \lean{PXP.\allowbreak{}tenth\_\allowbreak{}moment\_\allowbreak{}gf}).
 
 \subsection{Leading coefficient and its generating function}
 
@@ -129,7 +132,7 @@ For every $m\ge1$, $[z^{3m-2}]P_m=(-1)^{m-1}c_m$, and $c_{m}=2m\,u_{m}$, where $
   =\frac{2s\,\sinh(s/2)\cos(s/2)}{\cosh(s/2)\cos(s/2)-\sinh(s/2)\sin(s/2)} .
   \label{eq:egf}
 \end{equation}
-Lean: \lean{PXP.TopCoefficient.pxp\_top\_coeff}, \lean{PXP.ChainEGF.chainCount\_eq\_two\_mul\_u}, \lean{PXP.ChainEGF.recurrence\_all}, \lean{PXP.ChainEGF.corrected\_egf}.
+Lean: \lean{PXP.\allowbreak{}TopCoefficient.\allowbreak{}pxp\_\allowbreak{}top\_\allowbreak{}coeff}, \lean{PXP.\allowbreak{}ChainEGF.\allowbreak{}chainCount\_\allowbreak{}eq\_\allowbreak{}two\_\allowbreak{}mul\_\allowbreak{}u}, \lean{PXP.\allowbreak{}ChainEGF.\allowbreak{}recurrence\_\allowbreak{}all}, \lean{PXP.\allowbreak{}ChainEGF.\allowbreak{}corrected\_\allowbreak{}egf}.
 \end{theorem}
 
 The first values are $c_m=2,4,36,568,14560,546492,28289184,\dots$. Equation~\eqref{eq:egf} holds for \emph{all} $m$. Its proof rests on a reflected transport identity $L^2W=W^{\mathsf T}$ for the triangle $W$ and a uniqueness lemma; it is not a finite check. An earlier conjectured form of the generating function, with $s^m/m!$, was refuted in the same formal development (the coefficient of $s^1$ already fails).
@@ -140,7 +143,7 @@ Since $D(z)$ has the simple root $\varphi^{-1}$ ($\varphi$ the golden ratio), it
 \begin{equation}
   M_{m,n}\sim\frac{(2m)!}{m!}\,\varphi^{\,2-m}\,5^{-(m+1)/2}\,n^m\varphi^n\qquad(n\to\infty),
 \end{equation}
-which is the case $r=1$ of Theorem~\ref{thm:blk}(iii) below. For low orders we have exact closed forms valid for all $n$ (Lean \lean{Transfer.UniversalLaw.M2\_closed}, \lean{M4\_closed}, \lean{M6\_closed}):
+which is the case $r=1$ of Theorem~\ref{thm:blk}(iii) below. For low orders we have exact closed forms valid for all $n$ (Lean \lean{Transfer.\allowbreak{}UniversalLaw.\allowbreak{}M2\_\allowbreak{}closed}, \lean{M4\_\allowbreak{}closed}, \lean{M6\_\allowbreak{}closed}):
 \begin{align}
   5\Tr A_n^2&=(4n+4)F_n+2nF_{n+1},\\
   25\Tr A_n^4&=(60n^2+36n-24)F_n-22nF_{n+1},
@@ -149,7 +152,7 @@ and a similar cubic expression for $\Tr A_n^6$. The first identity is twice the 
 \begin{equation}
   a_2=1-\tfrac{1}{\sqrt5},\quad a_4=\tfrac{67\sqrt5-175}{25},\quad a_6=\tfrac{6025-2609\sqrt5}{25},
 \end{equation}
-proved as limits (\lean{Transfer.UniversalLaw.kappa2\_slope}, \lean{kappa4\_slope}, \lean{kappa6\_slope}). The value $a_2$ follows from the edge count. Only $a_4$, $a_6$ and the closed forms for $\Tr A^4$ and $\Tr A^6$ may be new \tierN, and even these are derivable from known Fibonacci-cube statistics.
+proved as limits (\lean{Transfer.\allowbreak{}UniversalLaw.\allowbreak{}kappa2\_\allowbreak{}slope}, \lean{kappa4\_\allowbreak{}slope}, \lean{kappa6\_\allowbreak{}slope}). The value $a_2$ follows from the edge count. Only $a_4$, $a_6$ and the closed forms for $\Tr A^4$ and $\Tr A^6$ may be new \tierN, and even these are derivable from known Fibonacci-cube statistics.
 
 \subsection{Longitudinal field}
 
@@ -157,7 +160,7 @@ Add a uniform detuning, $H_n(\mu)=A_n+\mu N_n$ with $N_n$ the number of excitati
 
 \begin{theorem}[Field hierarchy and parity; \tierN]\label{thm:field}
 For every commutative ring $R$, $\mu\in R$ and $k\ge1$, $\bigl(\sum_n\Tr H_n(\mu)^kz^n\bigr)(1-z-z^2)^{k+1}$ is a polynomial in $z$ of degree at most $d(k)$, where $d(1)=1$ and $d(k)=2k+\lfloor k/2\rfloor-2$ for $k\ge2$. Over $\Z[\mu]$ each coefficient has $\mu$-degree at most $k$. Moreover $SH_n(\mu)S=-H_n(-\mu)$ with $S=\mathrm{diag}\bigl((-1)^{N}\bigr)$, so only powers $\mu^j$ with $j\equiv k\pmod2$ occur.
-Lean: \lean{PXP.Field.pxp\_field\_rational\_universal}, \lean{PXP.Parity.parity\_rule}.
+Lean: \lean{PXP.\allowbreak{}Field.\allowbreak{}pxp\_\allowbreak{}field\_\allowbreak{}rational\_\allowbreak{}universal}, \lean{PXP.\allowbreak{}Parity.\allowbreak{}parity\_\allowbreak{}rule}.
 \end{theorem}
 
 Sharpness of $d(k)$ was checked numerically for $k\le7$ only.
@@ -166,7 +169,7 @@ Sharpness of $d(k)$ was checked numerically for $k\le7$ only.
 \section{Rydberg blockade of arbitrary radius}
 \label{sec:blockade}
 
-Replace the constraint $s_js_{j+1}=0$ by the radius-$r$ blockade $s_is_j=0$ for $0<|i-j|\le r$. Let $A_{n,r}$ be the corresponding adjacency matrix. Its dimension $a_n$ satisfies $a_n=a_{n-1}+a_{n-r-1}$, with generating function $(1+z+\dots+z^r)/D_r(z)$, where $D_r=1-z-z^{r+1}$ \tierK. Let $\rho_r$ be the unique root of $D_r$ of minimal modulus; it is real and simple (\lean{Blockade.exists\_unique\_root}). Put $K_r=\rho_r+(r+1)\rho_r^{r+1}$.
+Replace the constraint $s_js_{j+1}=0$ by the radius-$r$ blockade $s_is_j=0$ for $0<|i-j|\le r$. Let $A_{n,r}$ be the corresponding adjacency matrix. Its dimension $a_n$ satisfies $a_n=a_{n-1}+a_{n-r-1}$, with generating function $(1+z+\dots+z^r)/D_r(z)$, where $D_r=1-z-z^{r+1}$ \tierK. Let $\rho_r$ be the unique root of $D_r$ of minimal modulus; it is real and simple (\lean{Blockade.\allowbreak{}exists\_\allowbreak{}unique\_\allowbreak{}root}). Put $K_r=\rho_r+(r+1)\rho_r^{r+1}$.
 
 \begin{theorem}[Blockade hierarchy; \tierN]\label{thm:blk}
 For all $r,m\ge1$:
@@ -176,12 +179,12 @@ For all $r,m\ge1$:
 \item[(iii)] $\Tr A_{n,r}^{2m}\,\rho_r^n/n^m\to(2m)!\,\rho_r^{(r+1)m-r}/\bigl(m!\,K_r^{m+1}\bigr)$.
 \item[(iv)] The empirical spectral measures of $A_{n,r}/\sqrt n$ converge weakly to the centered Gaussian of variance $\sigma_r^2=2\rho_r^{r+1}/K_r$. For $r=1$, $\sigma_1^2=1-1/\sqrt5$.
 \end{enumerate}
-Lean: \lean{Blockade.General.conj\_general}, \lean{Blockade.General.moment\_residue}, \lean{Blockade.Asymptotics.tendsto\_moment}, \lean{Blockade.WeakLimit.weak\_limit}.
+Lean: \lean{Blockade.\allowbreak{}General.\allowbreak{}conj\_\allowbreak{}general}, \lean{Blockade.\allowbreak{}General.\allowbreak{}moment\_\allowbreak{}residue}, \lean{Blockade.\allowbreak{}Asymptotics.\allowbreak{}tendsto\_\allowbreak{}moment}, \lean{Blockade.\allowbreak{}WeakLimit.\allowbreak{}weak\_\allowbreak{}limit}.
 \end{theorem}
 
 For the fourth moment we have, for every $r$, the closed identity
 $\bigl(\sum_n\Tr A_{n,r}^4z^n\bigr)D_r^3=2zD_r+4z^2(1+z+\dots+z^{r-1})D_r+24z^{r+2}$
-(\lean{Blockade.fourth\_moment}). Theorem~\ref{thm:blk}(iv) is a law of large numbers for the density of states of blockaded Rydberg chains. It is the expected central-limit behavior for sums of weakly dependent local terms; the formal contribution is the exact variance and the complete proof of weak convergence.
+(\lean{Blockade.\allowbreak{}fourth\_\allowbreak{}moment}). Theorem~\ref{thm:blk}(iv) is a law of large numbers for the density of states of blockaded Rydberg chains. It is the expected central-limit behavior for sums of weakly dependent local terms; the formal contribution is the exact variance and the complete proof of weak convergence.
 
 %% =========================================================================
 \section{Universal constraint automata}
@@ -195,16 +198,16 @@ For every $(Q,R,H)$, every KCM rule and every $k\ge1$, on open chains and on rin
   \Bigl(\sum_{n\ge0}\Tr A_n^k\,z^n\Bigr)\det(1-zT_0)^{\lfloor k/2\rfloor+1}\in\Z[z],
 \end{equation}
 with numerator degree at most $(|Q|+2)\lfloor k/2\rfloor+|Q|+1$. If $R$ is total, the denominator is $(1-|Q|z)^{\lfloor k/2\rfloor+1}$. If the move graph is bipartite ($H(a,b)\Rightarrow c(a)\ne c(b)$ for some $c:Q\to\{0,1\}$), all odd moments vanish. Without bipartiteness odd moments need not vanish; a kernel-checked example is included.
-Lean: \lean{Transfer.Universal.chain\_rational}, \lean{ring\_rational}, \lean{kchain\_rational}, \lean{kring\_rational}, \lean{chain\_rational\_deg}, \lean{chain\_odd\_moment\_eq\_zero}, \lean{odd\_moment\_ne\_zero}.
+Lean: \lean{Transfer.\allowbreak{}Universal.\allowbreak{}chain\_\allowbreak{}rational}, \lean{ring\_\allowbreak{}rational}, \lean{kchain\_\allowbreak{}rational}, \lean{kring\_\allowbreak{}rational}, \lean{chain\_\allowbreak{}rational\_\allowbreak{}deg}, \lean{chain\_\allowbreak{}odd\_\allowbreak{}moment\_\allowbreak{}eq\_\allowbreak{}zero}, \lean{odd\_\allowbreak{}moment\_\allowbreak{}ne\_\allowbreak{}zero}.
 \end{theorem}
 
 Two refinements hold.
 
-\paragraph*{Flip girth.} If every non-constant admissible single-site trajectory of length $k$ contains at least $g$ flips, the exponent drops to $\lfloor k/g\rfloor+1$. If $H$ is $\Z/g$-graded ($H(a,b)\Rightarrow h(b)=h(a)+1$), then $\Tr A_n^k=0$ unless $g\mid k$ (\lean{Transfer.Universal.chain\_rational\_girth}, \lean{chain\_trace\_eq\_zero\_of\_graded}) \tierN. \emph{Caveat:} for symmetric (Hermitian) $H$ with at least one move, the trajectory $a,b,a,\dots$ has two flips, so $g\ge3$ never holds. The gain therefore applies only to directed, chiral automata such as clock models, not to PXP.
+\paragraph*{Flip girth.} If every non-constant admissible single-site trajectory of length $k$ contains at least $g$ flips, the exponent drops to $\lfloor k/g\rfloor+1$. If $H$ is $\Z/g$-graded ($H(a,b)\Rightarrow h(b)=h(a)+1$), then $\Tr A_n^k=0$ unless $g\mid k$ (\lean{Transfer.\allowbreak{}Universal.\allowbreak{}chain\_\allowbreak{}rational\_\allowbreak{}girth}, \lean{chain\_\allowbreak{}trace\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}graded}) \tierN. \emph{Caveat:} for symmetric (Hermitian) $H$ with at least one move, the trajectory $a,b,a,\dots$ has two flips, so $g\ge3$ never holds. The gain therefore applies only to directed, chiral automata such as clock models, not to PXP.
 
-\paragraph*{Exact exponent in the unconstrained case.} If $R$ is total, the denominator exponent is exactly $J+1$, where $J$ is the largest number of disjoint non-constant trajectories covering all times. For the free three-state clock at $k=6$ the exponent is $3$, below the generic $4$ (\lean{Transfer.Universal.free\_chain\_exact}, \lean{clock3\_six\_exact}). Since $A_n$ is then a Cartesian-product adjacency matrix, this is classical in substance \tierF.
+\paragraph*{Exact exponent in the unconstrained case.} If $R$ is total, the denominator exponent is exactly $J+1$, where $J$ is the largest number of disjoint non-constant trajectories covering all times. For the free three-state clock at $k=6$ the exponent is $3$, below the generic $4$ (\lean{Transfer.\allowbreak{}Universal.\allowbreak{}free\_\allowbreak{}chain\_\allowbreak{}exact}, \lean{clock3\_\allowbreak{}six\_\allowbreak{}exact}). Since $A_n$ is then a Cartesian-product adjacency matrix, this is classical in substance \tierF.
 
-\paragraph*{Low-moment convolution law.} For $1\le k\le3$ and any $(Q,R,H)$, $\Tr A_{n+1}^k$ is a convolution, over single-site move cycles, of left and right transfer vectors $\mathbf 1^{\mathsf T}T_0^i$ and $T_0^j\mathbf 1$. This gives the closed generating function $\bigl(\sum_n\Tr A_n^kz^n\bigr)\det(1-zT_0)^2=z\sum_\beta(D+z\,\ell_\beta)(D+z\,r_\beta)$ with explicit adjugate numerators $\ell_\beta,r_\beta$ (\lean{Transfer.UniversalLaw.trace\_low\_moment}, \lean{moment\_gf\_closed}). This is elementary edge and triangle bookkeeping. That it fails at $k=4$ (PXP, $n+1=2$: $8$ versus $4$) has been checked numerically, not in Lean.
+\paragraph*{Low-moment convolution law.} For $1\le k\le3$ and any $(Q,R,H)$, $\Tr A_{n+1}^k$ is a convolution, over single-site move cycles, of left and right transfer vectors $\mathbf 1^{\mathsf T}T_0^i$ and $T_0^j\mathbf 1$. This gives the closed generating function $\bigl(\sum_n\Tr A_n^kz^n\bigr)\det(1-zT_0)^2=z\sum_\beta(D+z\,\ell_\beta)(D+z\,r_\beta)$ with explicit adjugate numerators $\ell_\beta,r_\beta$ (\lean{Transfer.\allowbreak{}UniversalLaw.\allowbreak{}trace\_\allowbreak{}low\_\allowbreak{}moment}, \lean{moment\_\allowbreak{}gf\_\allowbreak{}closed}). This is elementary edge and triangle bookkeeping. That it fails at $k=4$ (PXP, $n+1=2$: $8$ versus $4$) has been checked numerically, not in Lean.
 
 %% =========================================================================
 \section{The spin-1 AKLT chain}
@@ -216,7 +219,7 @@ For spin-1 operators $\mathbf S_j$ let $P_2(x)=(2+3x+x^2)/6$ with $x=\mathbf S_j
 (i) For every open chain of length $L\ge2$, $\ker H_L$ equals the range of the valence-bond matrix-product map and $\dim\ker H_L=4$.
 (ii) For every ring of length $N\ge3$, $\ker H_N^{\rm ring}$ is spanned by the periodic valence-bond state, so $\dim\ker H^{\rm ring}_N=1$.
 (iii) For every $N\ge3$, every nonzero eigenvalue of $H_N^{\rm ring}$ is at least $1/10$; it is at least $1/5$ for $N\in\{3,4\}$ and for $N\ge7$.
-Lean: \lean{AKLT.GroundSpace.finrank\_ground}, \lean{AKLT.Gap.finrank\_ring\_ker}, \lean{AKLT.Gap.ring\_gap\_all}, \lean{AKLT.Gap.ring\_spectrum\_fifth}.
+Lean: \lean{AKLT.\allowbreak{}GroundSpace.\allowbreak{}finrank\_\allowbreak{}ground}, \lean{AKLT.\allowbreak{}Gap.\allowbreak{}finrank\_\allowbreak{}ring\_\allowbreak{}ker}, \lean{AKLT.\allowbreak{}Gap.\allowbreak{}ring\_\allowbreak{}gap\_\allowbreak{}all}, \lean{AKLT.\allowbreak{}Gap.\allowbreak{}ring\_\allowbreak{}spectrum\_\allowbreak{}fifth}.
 \end{theorem}
 
 The gap is proved with an abstract Knabe inequality~\cite{Knabe1988} (see also~\cite{Gosset2016}) for families of projectors. If the $n$-site block Hamiltonian satisfies $h_n^2\ge\gamma_nh_n$, then for sufficiently long rings ($N\ge5$ for $n=4$, $N\ge7$ for $n=5$; shorter rings are handled by separate certificates) the gap is at least $\frac{n-1}{n-2}\bigl(\gamma_n-\frac1{n-1}\bigr)$. The local inputs are exact rational sum-of-squares certificates, $h_4^2\ge\frac25h_4$ (giving $1/10$) and $h_5^2\ge\frac25h_5$ (a 239-square certificate split into 11 symmetry sectors, giving $1/5$). The constants are not sharp; the thermodynamic gap is about $0.350$. The results are classical~\cite{AKLT1988,Knabe1988,Fannes1992}. To our knowledge this is their first complete machine-checked proof.
@@ -227,14 +230,14 @@ The gap is proved with an abstract Knabe inequality~\cite{Knabe1988} (see also~\
 
 Lens spaces $L(p,q)=S^3/\Z_p$, with generator $(z_1,z_2)\mapsto(\zeta z_1,\zeta^qz_2)$, $\zeta=e^{2\pi i/p}$ and $\gcd(p,q)=1$, are among the spherical space forms considered as models of cosmic topology~\cite{LachiezeRey1995,Planck2016topology}. On the unit $S^3$ the Laplacian has eigenvalues $k(k+2)$. On $L(p,q)$ the multiplicity $m_k(p,q)$ is the dimension of the $\Z_p$-invariant harmonic polynomials of degree $k$. The only input taken from the literature is the splitting of homogeneous polynomials into harmonic pieces, which is stated explicitly in the formalization.
 
-\begin{theorem}[Multiplicity formula and generating function]\label{thm:lens}
+\begin{theorem}[Lens multiplicity]\label{thm:lens}
 For all $p\ge1$, $q\in\Z$ and $k\ge0$:
 \begin{enumerate}
-\item[(i)] \tierF\ $m_k(p,q)=\#\{(i,j)\in[0,k]^2 : p\mid(k-i-j)+q(j-i)\}$. This is invariant under $q\mapsto-q,\ q^{-1},\ -q^{-1}\pmod p$.
-\item[(ii)] \tierF\ $\displaystyle\Bigl(\sum_{k\ge0}m_k t^k\Bigr)(1-t^2)(1-t^p)^2=\sum_{b=0}^{p-1}\bigl(t^b+t^{p-b}\bigr)\bigl(t^{\langle qb\rangle}+t^{p-\langle qb\rangle}\bigr)$, where $\langle x\rangle$ denotes the residue mod $p$ in $[0,p)$; the numerator is palindromic of degree at most $2p$.
+\item[(i)] \tierF\ $m_k(p,q)=\#\{(i,j)\in[0,k]^2 :\allowbreak p\mid(k-i-j)+q(j-i)\}$. This is invariant under $q\mapsto-q,\ q^{-1},\ -q^{-1}\pmod p$.
+\item[(ii)] \tierF\ $\displaystyle\Bigl(\sum_{k\ge0}m_k t^k\Bigr)(1-t^2)(1-t^p)^2=\allowbreak\sum_{b=0}^{p-1}\bigl(t^b+t^{p-b}\bigr)\allowbreak\bigl(t^{\langle qb\rangle}+t^{p-\langle qb\rangle}\bigr)$, where $\langle x\rangle$ denotes the residue mod $p$ in $[0,p)$; the numerator is palindromic of degree at most $2p$.
 \item[(iii)] \tierN\ If $m_k(p,q)=m_k(p,q')$ for all $k\le p$, then $m_k(p,q)=m_k(p,q')$ for all $k$.
 \end{enumerate}
-Lean: \lean{Cosmology.LensSpectrum.harmDim\_eq\_lensMult}, \lean{Cosmology.LensSpectrum2.molien\_closed\_form}, \lean{numerator\_palindromic}, \lean{lensMult\_eq\_of\_le}.
+Lean: \lean{Cosmology.\allowbreak{}LensSpectrum.\allowbreak{}harmDim\_\allowbreak{}eq\_\allowbreak{}lensMult}, \lean{Cosmology.\allowbreak{}LensSpectrum2.\allowbreak{}molien\_\allowbreak{}closed\_\allowbreak{}form}, \lean{numerator\_\allowbreak{}palindromic}, \lean{lensMult\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}le}.
 \end{theorem}
 
 Item (i) is equivalent to the classical computation of Ikeda and Yamamoto~\cite{IkedaYamamoto1979}. Item (ii) is a rearrangement of Ikeda's generating function~\cite{Ikeda1980} combined with the one-norm reformulation of Lauret, Miatello and Rossetti~\cite{Lauret2016}. Item (iii) concerns the combinatorial multiplicities only. It is true but loose; the observed threshold is about $p/3$.
@@ -244,7 +247,7 @@ Ikeda and Yamamoto proved that isospectral three-dimensional lens spaces are iso
 \begin{theorem}[Finite spectral certificates; \tierF/\tierN]\label{thm:lenscert}
 (i) For $p\le12$ (resp.\ $p\le20$, $p\le30$) and units $q,q'$ mod $p$, $m_k(p,q)=m_k(p,q')$ for all $k\le3$ (resp.\ $8$, $10$) if and only if $L(p,q)$ and $L(p,q')$ are isometric ($q'\equiv\pm q^{\pm1}$). These windows are minimal, as witnessed by the pairs $L(11,2)/L(11,3)$, $L(20,3)/L(20,9)$ and $L(28,3)/L(28,13)$.
 (ii) For $p=4m$ with $m\ge4$ and $3\nmid m$, the spaces $L(p,3)$ and $L(p,2m-1)$ are not isometric. Their multiplicities agree for all $k<2\lfloor p/6\rfloor+2$ and differ at $k=2\lfloor p/6\rfloor+2$.
-Lean: \lean{Cosmology.LensSpectrum.spectral\_certificate\_30}, \lean{spectral\_certificate\_30\_sharp}, \lean{Cosmology.LensSpectrum2.lens\_family\_sharp}.
+Lean: \lean{Cosmology.\allowbreak{}LensSpectrum.\allowbreak{}spectral\_\allowbreak{}certificate\_\allowbreak{}30}, \lean{spectral\_\allowbreak{}certificate\_\allowbreak{}30\_\allowbreak{}sharp}, \lean{Cosmology.\allowbreak{}LensSpectrum2.\allowbreak{}lens\_\allowbreak{}family\_\allowbreak{}sharp}.
 \end{theorem}
 
 Part (ii) shows that the number of low-lying eigenvalue multiplicities needed to identify a lens space grows at least linearly in $p$. As far as we checked, this lower-bound family is new.
@@ -256,14 +259,14 @@ Part (ii) shows that the number of low-lying eigenvalue multiplicities needed to
 \begin{theorem}[Crystallographic restriction; \tierF]\label{thm:cryst}
 (i) If $A\in M_2(\Z)$ and $A^n=1$ for some $n\ge1$, then $A^4=1$ or $A^6=1$; all orders $1,2,3,4,6$ occur, and order $5$ does not.
 (ii) If $A\in M_n(\Q)$ and $A^N=1$, there is a set $S$ of divisors of $N$ with $\sum_{d\in S}\phi(d)\le n$ and $A^{\operatorname{lcm}S}=1$. Consequently, for $n\le3$ (over $\Q$, hence over $\Z$) every finite order lies in $\{1,2,3,4,6\}$.
-Lean: \lean{Topology.Crystallographic.crystallographic\_restriction}, \lean{Topology.CrystallographicGeneral.finite\_order\_cyclotomic}, \lean{crystallographic\_restriction\_three}.
+Lean: \lean{Topology.\allowbreak{}Crystallographic.\allowbreak{}crystallographic\_\allowbreak{}restriction}, \lean{Topology.\allowbreak{}CrystallographicGeneral.\allowbreak{}finite\_\allowbreak{}order\_\allowbreak{}cyclotomic}, \lean{crystallographic\_\allowbreak{}restriction\_\allowbreak{}three}.
 \end{theorem}
 
 The proof of (ii) factors the minimal polynomial into cyclotomic factors~\cite{Kuzmanovich2002}. As a building block for compact flat 3-manifolds~\cite{Wolf2011}, we construct explicit groups.
 
-\paragraph*{E1--E5.} For $n\in\{1,2,4,3,6\}$ and $R\in GL(2,\Z)$ with $R^n=1$ (square lattice for $n=1,2,4$, hexagonal for $n=3,6$), the maps $g_{k,v}(u,z)=(R^ku+v,\;z+k/n)$ with $v\in\Z^2$ and $k\in\Z$ act freely on $\R^3$. They are closed under composition and have the strict fundamental domain $[0,1)^2\times[0,1/n)$; the lattice Gram matrices are invariant (\lean{Topology.FlatSpaceForms.act\_free}, \lean{exists\_rep}, \lean{rep\_unique}, \lean{E\_hex\_isometry}).
+\paragraph*{E1--E5.} For $n\in\{1,2,4,3,6\}$ and $R\in GL(2,\Z)$ with $R^n=1$ (square lattice for $n=1,2,4$, hexagonal for $n=3,6$), the maps $g_{k,v}(u,z)=(R^ku+v,\;z+k/n)$ with $v\in\Z^2$ and $k\in\Z$ act freely on $\R^3$. They are closed under composition and have the strict fundamental domain $[0,1)^2\times[0,1/n)$; the lattice Gram matrices are invariant (\lean{Topology.\allowbreak{}FlatSpaceForms.\allowbreak{}act\_\allowbreak{}free}, \lean{exists\_\allowbreak{}rep}, \lean{rep\_\allowbreak{}unique}, \lean{E\_\allowbreak{}hex\_\allowbreak{}isometry}).
 
-\paragraph*{E6 (Hantzsche--Wendt).} The maps $x\mapsto\varepsilon x+s/2$ with diagonal $\varepsilon\in\{\pm1\}^3$ and integer vectors $s$ obey an additive mod-2 type calculus with an explicit freeness criterion. The Hantzsche--Wendt group~\cite{HantzscheWendt1935} is free and orientable with holonomy $\Z_2\times\Z_2$, which is not cyclic. The non-orientable glide space is included for comparison (\lean{Topology.DiagonalBieberbach.hw\_free}, \lean{hw\_orientable}, \lean{hw\_holonomy\_not\_cyclic}, \lean{G1\_nonorientable}).
+\paragraph*{E6 (Hantzsche--Wendt).} The maps $x\mapsto\varepsilon x+s/2$ with diagonal $\varepsilon\in\{\pm1\}^3$ and integer vectors $s$ obey an additive mod-2 type calculus with an explicit freeness criterion. The Hantzsche--Wendt group~\cite{HantzscheWendt1935} is free and orientable with holonomy $\Z_2\times\Z_2$, which is not cyclic. The non-orientable glide space is included for comparison (\lean{Topology.\allowbreak{}DiagonalBieberbach.\allowbreak{}hw\_\allowbreak{}free}, \lean{hw\_\allowbreak{}orientable}, \lean{hw\_\allowbreak{}holonomy\_\allowbreak{}not\_\allowbreak{}cyclic}, \lean{G1\_\allowbreak{}nonorientable}).
 
 All six orientable compact flat 3-manifolds therefore have explicit, kernel-checked models. Two things are \emph{not} formalized: compactness of the quotients as topological spaces, and completeness of the classification (that there are exactly six orientable classes).
 
@@ -275,10 +278,10 @@ All six orientable compact flat 3-manifolds therefore have explicit, kernel-chec
 With $\dim V(\Sigma_g)=\Tr\,\Omega^{g-1}$, where $\Omega=\sum_aN_aN_{\bar a}$ is built from the fusion matrices, we have:
 for the Ising category, $\dim V(\Sigma_g)=2^{g-1}(2^g+1)$ for all $g\ge1$, with $S^2=1$ and the Verlinde diagonalization of the $\sigma$ and $\psi$ fusion matrices;
 for the Fibonacci category, $\dim V(\Sigma_{g})=\lambda_+^{g-1}+\lambda_-^{g-1}$ with $\lambda_\pm=(5\pm\sqrt5)/2$, so $d_{g+2}=5d_{g+1}-5d_g$ and $d=2,5,15,50,\dots$.
-Lean: \lean{QG.TQFTSurfaces.ising\_dim\_genus}, \lean{QG.TQFTSurfaces.fib\_dim}.
+Lean: \lean{QG.\allowbreak{}TQFTSurfaces.\allowbreak{}ising\_\allowbreak{}dim\_\allowbreak{}genus}, \lean{QG.\allowbreak{}TQFTSurfaces.\allowbreak{}fib\_\allowbreak{}dim}.
 \end{theorem}
 
-The gluing formula is taken as the definition of $\dim V(\Sigma_g)$; the TQFT axioms themselves are not formalized~\cite{Verlinde1988}. For Fibonacci anyons~\cite{Kitaev2006,Bonderson2007,Rowell2009} we further check the $F$-matrix, the pentagon equation for all 512 label choices and both hexagon equations over $\C$. We also prove that the image of the three-strand braid group is infinite, since $\sigma_1\sigma_2^{-1}$ has determinant 1 and trace $2-\varphi$, so no power of it is scalar. This is an elementary proof of a fact in the context of Freedman, Larsen and Wang~\cite{Freedman2002} \tierF\ (\lean{Anyon.Fibonacci.Fmat\_mul\_self}, \lean{Anyon.Universality.trace\_g}).
+The gluing formula is taken as the definition of $\dim V(\Sigma_g)$; the TQFT axioms themselves are not formalized~\cite{Verlinde1988}. For Fibonacci anyons~\cite{Kitaev2006,Bonderson2007,Rowell2009} we further check the $F$-matrix, the pentagon equation for all 512 label choices and both hexagon equations over $\C$. We also prove that the image of the three-strand braid group is infinite, since $\sigma_1\sigma_2^{-1}$ has determinant 1 and trace $2-\varphi$, so no power of it is scalar. This is an elementary proof of a fact in the context of Freedman, Larsen and Wang~\cite{Freedman2002} \tierF\ (\lean{Anyon.\allowbreak{}Fibonacci.\allowbreak{}Fmat\_\allowbreak{}mul\_\allowbreak{}self}, \lean{Anyon.\allowbreak{}Universality.\allowbreak{}trace\_\allowbreak{}g}).
 
 %% =========================================================================
 \section{Two kinematical statements from cosmology}
@@ -286,14 +289,14 @@ The gluing formula is taken as the definition of $\dim V(\Sigma_g)$; the TQFT ax
 
 \begin{proposition}[Finite past; \tierK]\label{prop:age}
 Let $a$ be concave on $(-\infty,t_0]$ (the strong energy condition with $\Lambda\le0$ in FLRW form), with $a(t_0)>0$ and $\dot a(t_0)=H_0a(t_0)$, $H_0>0$. Then $a(t_0-1/H_0)\le0$. Hence the age since $a=0$ is at most $1/H_0$, and the bound is attained by the linear solution.
-Lean: \lean{Cosmology.FinitePast.age\_le\_hubble\_time}, \lean{age\_bound\_sharp}.
+Lean: \lean{Cosmology.\allowbreak{}FinitePast.\allowbreak{}age\_\allowbreak{}le\_\allowbreak{}hubble\_\allowbreak{}time}, \lean{age\_\allowbreak{}bound\_\allowbreak{}sharp}.
 \end{proposition}
 
 All physical content sits in the concavity hypothesis~\cite{HawkingEllis1973}. The conclusion says nothing about curvature singularities.
 
 \begin{proposition}[Matched circles; \tierK]\label{prop:circles}
 If $g$ is an isometry and $S$ a sphere of radius $R$ about the observer $o$, then $g$ maps $S\cap g^{-1}S$ onto $gS\cap S$. There are no matched circles if $d(o,go)>2R$. For a Euclidean translation by $v$ the intersection lies in the bisector plane and has squared radius $R^2-|v|^2/4$.
-Lean: \lean{Cosmology.MatchedCircles.matched\_pair}, \lean{no\_circles\_of\_far}, \lean{circle\_radius}.
+Lean: \lean{Cosmology.\allowbreak{}MatchedCircles.\allowbreak{}matched\_\allowbreak{}pair}, \lean{no\_\allowbreak{}circles\_\allowbreak{}of\_\allowbreak{}far}, \lean{circle\_\allowbreak{}radius}.
 \end{proposition}
 
 This is the elementary geometry behind the circles-in-the-sky test~\cite{Cornish1998}. The circle structure is proved only in the Euclidean translation case, not for $S^3$ or $H^3$.
@@ -316,18 +319,18 @@ The registry also contains a number of standard results, formalized as infrastru
 \begin{table*}[t]
 \caption{\label{tab:refuted}Archive claims refuted by kernel-checked counterexamples \tierC. The first seven come from the initial audit~\cite{FBS3Rarchive}; the last three were found during APEX.}
 \begin{ruledtabular}
-\begin{tabular}{llll}
-\# & Claim (source preprint) & Counterexample or obstruction & Correct statement \\ \hline
-A1 & refined odd Collatz step: height gain $\le2$ & $n=11$ gains 3 & gain $\le3$; no global convergence follows \\
-A2 & uniqueness of a Fibonacci stratification & hypotheses inconsistent ($F_2+F_5=6$) & statement vacuous \\
-A3 & $\Phi^+$ gives $E(\theta)=-\cos\theta$ & $\langle\sigma_x\otimes\sigma_x\rangle_{\Phi^+}=+1$ & $-\cos\theta$ holds for $\Psi^-$ \\
-A4 & Yang--Mills threshold $3/R^2$ on $S^3$ & $3/R^2$ not in the curl$^2$ or Stokes spectrum & unrelated to the Clay mass gap \\
-A5 & MLC step: subsets of connected discs are connected & $\{0,1\}\subset[0,1]$ & MLC remains open \\
-A6 & Bethe-graph Binet formula with $\varphi^{n+2}$ & $n=1$ gives 2, not 3 & $F_n=\mathrm{Fib}(n+3)$ \\
-A7 & exponential-family variance & too small by $e^{\beta}$ & $\sum(n+1)^2e^{-\beta n}=e^{2\beta}(e^\beta+1)/(e^\beta-1)^3$ \\
-W005 & $\pi_1=0\Rightarrow$ locally connected & harmonic fan & --- \\
-W014 & one-loop integrand integrable in $\R^4$ & $e^{-2s|p|^2}/|p|^4\notin L^1(B)$ for all $s$ & IR divergent \\
-W059 & no-go for fibre forcing (literal reading) & constant $\mu>12$ is coercive & exact forcing contributions proved \\
+\begin{tabular}{@{}llll@{}}
+\parbox[t]{0.065\textwidth}{\raggedright \#} & \parbox[t]{0.315\textwidth}{\raggedright Claim (source preprint)} & \parbox[t]{0.275\textwidth}{\raggedright Counterexample or obstruction} & \parbox[t]{0.285\textwidth}{\raggedright Correct statement} \\ \hline
+\parbox[t]{0.065\textwidth}{\raggedright A1} & \parbox[t]{0.315\textwidth}{\raggedright refined odd Collatz step: height gain $\le2$} & \parbox[t]{0.275\textwidth}{\raggedright $n=11$ gains 3} & \parbox[t]{0.285\textwidth}{\raggedright gain $\le3$; no global convergence follows} \\
+\parbox[t]{0.065\textwidth}{\raggedright A2} & \parbox[t]{0.315\textwidth}{\raggedright uniqueness of a Fibonacci stratification} & \parbox[t]{0.275\textwidth}{\raggedright hypotheses inconsistent ($F_2+F_5=6$)} & \parbox[t]{0.285\textwidth}{\raggedright statement vacuous} \\
+\parbox[t]{0.065\textwidth}{\raggedright A3} & \parbox[t]{0.315\textwidth}{\raggedright $\Phi^+$ gives $E(\theta)=-\cos\theta$} & \parbox[t]{0.275\textwidth}{\raggedright $\langle\sigma_x\otimes\sigma_x\rangle_{\Phi^+}=+1$} & \parbox[t]{0.285\textwidth}{\raggedright $-\cos\theta$ holds for $\Psi^-$} \\
+\parbox[t]{0.065\textwidth}{\raggedright A4} & \parbox[t]{0.315\textwidth}{\raggedright Yang--Mills threshold $3/R^2$ on $S^3$} & \parbox[t]{0.275\textwidth}{\raggedright $3/R^2$ not in the curl$^2$ or Stokes spectrum} & \parbox[t]{0.285\textwidth}{\raggedright unrelated to the Clay mass gap} \\
+\parbox[t]{0.065\textwidth}{\raggedright A5} & \parbox[t]{0.315\textwidth}{\raggedright MLC step: subsets of connected discs are connected} & \parbox[t]{0.275\textwidth}{\raggedright $\{0,1\}\subset[0,1]$} & \parbox[t]{0.285\textwidth}{\raggedright MLC remains open} \\
+\parbox[t]{0.065\textwidth}{\raggedright A6} & \parbox[t]{0.315\textwidth}{\raggedright Bethe-graph Binet formula with $\varphi^{n+2}$} & \parbox[t]{0.275\textwidth}{\raggedright $n=1$ gives 2, not 3} & \parbox[t]{0.285\textwidth}{\raggedright $F_n=\mathrm{Fib}(n+3)$} \\
+\parbox[t]{0.065\textwidth}{\raggedright A7} & \parbox[t]{0.315\textwidth}{\raggedright exponential-family variance} & \parbox[t]{0.275\textwidth}{\raggedright too small by $e^{\beta}$} & \parbox[t]{0.285\textwidth}{\raggedright $\sum(n+1)^2e^{-\beta n}=e^{2\beta}(e^\beta+1)/(e^\beta-1)^3$} \\
+\parbox[t]{0.065\textwidth}{\raggedright W005} & \parbox[t]{0.315\textwidth}{\raggedright $\pi_1=0\Rightarrow$ locally connected} & \parbox[t]{0.275\textwidth}{\raggedright harmonic fan} & \parbox[t]{0.285\textwidth}{\raggedright ---} \\
+\parbox[t]{0.065\textwidth}{\raggedright W014} & \parbox[t]{0.315\textwidth}{\raggedright one-loop integrand integrable in $\R^4$} & \parbox[t]{0.275\textwidth}{\raggedright $e^{-2s|p|^2}/|p|^4\notin L^1(B)$ for all $s$} & \parbox[t]{0.285\textwidth}{\raggedright IR divergent} \\
+\parbox[t]{0.065\textwidth}{\raggedright W059} & \parbox[t]{0.315\textwidth}{\raggedright no-go for fibre forcing (literal reading)} & \parbox[t]{0.275\textwidth}{\raggedright constant $\mu>12$ is coercive} & \parbox[t]{0.285\textwidth}{\raggedright exact forcing contributions proved} \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -361,15 +364,15 @@ We stress what this work does \emph{not} do. It does not solve or advance any Mi
 %% =========================================================================
 \section{Subsequent formal observability contracts}
 \label{sec:genesis}
-After the original ten-round registry snapshot, ten exact Observable Reality contracts were assembled in a single public Lean module, \lean{APEX.Observability.GenesisBase}. The independent combined-source replay and existing APEX certification gate both passed. The source was integrated at \lean{244f2db3}; the full provenance, source SHA-256, separate contract registry and replay instructions are available in the \href{https://github.com/FBS3R/FBS3R-Research-Archive/tree/244f2db30657ee69a03ed90a2e1b00edd8447454/APEX/Genesis}{Genesis supplement}. The successful \href{https://github.com/FBS3R/FBS3R-Research-Archive/actions/runs/47668360459}{combined replay} and \href{https://github.com/FBS3R/FBS3R-Research-Archive/actions/runs/47668360202}{existing APEX CI} apply to the exact source at the reviewed PR head. These results have a separate count of ten contracts and must not be conflated with ten independent discoveries or added mechanically to the original 1198 declarations.
+After the original ten-round registry snapshot, ten exact Observable Reality contracts were assembled in a single public Lean module, \lean{APEX.\allowbreak{}Observability.\allowbreak{}GenesisBase}. The independent combined-source replay and existing APEX certification gate both passed. The source was integrated at \lean{244f2db3}; the full provenance, source SHA-256, separate contract registry and replay instructions are available in the \href{https://github.com/FBS3R/FBS3R-Research-Archive/tree/244f2db30657ee69a03ed90a2e1b00edd8447454/APEX/Genesis}{Genesis supplement}. The successful \href{https://github.com/FBS3R/FBS3R-Research-Archive/actions/runs/47668360459}{combined replay} and \href{https://github.com/FBS3R/FBS3R-Research-Archive/actions/runs/47668360202}{existing APEX CI} apply to the exact source at the reviewed PR head. These results have a separate count of ten contracts and must not be conflated with ten independent discoveries or added mechanically to the original 1198 declarations.
 
 The verified declarations, in namespace \lean{APEXObservabilityProofs}, concern the following mathematical statements:
 \begin{description}
 \item[\lean{noise}, \lean{nearest}] Intersection of bounded-error balls in a real normed space at separation at most $2\epsilon$; strict nearest-prediction discrimination when the separation exceeds $2\epsilon$.
-\item[\lean{prefix}, \lean{common\_denominator}] Exact finite-prefix certificates for coefficient sequences satisfying finite-degree numerator and denominator convolution identities. These are formal power-series statements, not convergence assumptions.
-\item[\lean{heat\_upper}, \lean{heat\_lower}] Summability and explicit heat-series bounds for integer multiplicity differences satisfying $|d_k|\le(k+1)^2$, vanishing below a specified shell. The lower bound additionally requires a nonzero leading difference and the stated positive-time threshold.
-\item[\lean{compression}, \lean{hilbert\_projection}] Optimal residual norm for a bounded linear compression with an explicit right inverse and complementary contractivity; the corresponding contractivity statement for a real Hilbert-space coisometry.
-\item[\lean{lens\_decay}, \lean{lens\_blindness}] Uniform heat-trace suppression and existence of inequivalent members of a specified lens-space family with a long matching spectral prefix and arbitrarily small heat-trace difference for $t\ge t_0>0$.
+\item[\lean{prefix}, \lean{common\_\allowbreak{}denominator}] Exact finite-prefix certificates for coefficient sequences satisfying finite-degree numerator and denominator convolution identities. These are formal power-series statements, not convergence assumptions.
+\item[\lean{heat\_\allowbreak{}upper}, \lean{heat\_\allowbreak{}lower}] Summability and explicit heat-series bounds for integer multiplicity differences satisfying $|d_k|\le(k+1)^2$, vanishing below a specified shell. The lower bound additionally requires a nonzero leading difference and the stated positive-time threshold.
+\item[\lean{compression}, \lean{hilbert\_\allowbreak{}projection}] Optimal residual norm for a bounded linear compression with an explicit right inverse and complementary contractivity; the corresponding contractivity statement for a real Hilbert-space coisometry.
+\item[\lean{lens\_\allowbreak{}decay}, \lean{lens\_\allowbreak{}blindness}] Uniform heat-trace suppression and existence of inequivalent members of a specified lens-space family with a long matching spectral prefix and arbitrarily small heat-trace difference for $t\ge t_0>0$.
 \end{description}
 These statements concern specified algebraic, spectral and functional-analytic models. Their exact hypotheses remain essential. The formal replay does not establish a physical theory of the archive or scientific priority.
 
@@ -380,7 +383,7 @@ The formal proofs, numerical cross-checks, adversarial reviews and the drafting 
 \end{acknowledgments}
 
 \section*{Data availability}
-All Lean sources, the result registry (\lean{APEX/Audit/APEX\_RESULTS.json}), the axiom report, the red-team reports and the Python cross-check scripts are openly available in the repository~\cite{FBS3Rrepo}, branch \lean{research/fbs3r-apex}, commit \lean{3f049b0}. Reproduction: \lean{cd APEX/Lean \&\& lake build \&\& lake env lean scripts/Axioms.lean}.
+All Lean sources, the result registry (\lean{APEX/Audit/APEX\_\allowbreak{}RESULTS.\allowbreak{}json}), the axiom report, the red-team reports and the Python cross-check scripts are openly available in the repository~\cite{FBS3Rrepo}, branch \lean{research/fbs3r-apex}, commit \lean{3f049b0}. Reproduction: \lean{cd APEX/Lean \&\& lake build \&\& lake env lean scripts/Axioms.\allowbreak{}lean}.
 
 %% =========================================================================
 \appendix
@@ -388,29 +391,29 @@ All Lean sources, the result registry (\lean{APEX/Audit/APEX\_RESULTS.json}), th
 \label{app:table}
 
 \begin{table*}[t]
-\caption{\label{tab:summary}Headline results. Tiers: \tierN\ new as far as checked, \tierF\ first machine-checked proof of a known result as far as we know, \tierK\ known result formalized, \tierC\ correction. Registry IDs refer to \lean{APEX/Audit/APEX\_RESULTS.json}.}
+\caption{\label{tab:summary}Headline results. Tiers: \tierN\ new as far as checked, \tierF\ first machine-checked proof of a known result as far as we know, \tierK\ known result formalized, \tierC\ correction. Registry IDs refer to \lean{APEX/Audit/APEX\_\allowbreak{}RESULTS.\allowbreak{}json}.}
 \begin{ruledtabular}
-\begin{tabular}{lllp{0.36\textwidth}}
-Registry ID & Result & Tier & Main Lean declarations \\ \hline
-PXP-1,2,3 & PXP hierarchy: $D^{m+1}$ exact, $\deg P_m=3m-2$, residue $(2m)!z^{2m-1}$ & \tierN & \lean{PXP.pxp\_moment\_rational}, \lean{pxp\_moment\_residue}, \lean{pxp\_numerator\_natDegree} \\
-PXP-8,11,12 & Leading coefficient $=(-1)^{m-1}c_m$; EGF~\eqref{eq:egf} for all $m$ & \tierN & \lean{PXP.TopCoefficient.pxp\_top\_coeff}, \lean{PXP.ChainEGF.corrected\_egf} \\
-PXP-5,6,7 & Explicit $G_2,\dots,G_5$ & \tierF & \lean{PXP.fourth\_moment\_gf} \dots\ \lean{tenth\_moment\_gf} \\
-PXP-9,10 & Longitudinal field hierarchy, parity rule & \tierN & \lean{PXP.Field.pxp\_field\_rational\_universal}, \lean{PXP.Parity.parity\_rule} \\
-PXP-13 & $\Tr A^4,\Tr A^6$ closed forms; $a_4,a_6$ & \tierN\ ($a_2$: \tierK) & \lean{Transfer.UniversalLaw.M4\_closed}, \lean{kappa6\_slope} \\
-BLK-5--9 & Blockade radius $r$: hierarchy, residue, asymptotics, Gaussian limit & \tierN & \lean{Blockade.General.conj\_general}, \lean{Blockade.WeakLimit.weak\_limit} \\
-TRN-UNIV & Universal rationality (chain, ring, KCM), degree, parity & \tierN & \lean{Transfer.Universal.chain\_rational}, \lean{kchain\_rational} \\
-TRN-GIRTH & Flip-girth exponent, $\Z/g$ selection rule (chiral only) & \tierN & \lean{Transfer.Universal.chain\_rational\_girth} \\
-TRN-FREE & Exact exponent, unconstrained automata & \tierF & \lean{Transfer.Universal.free\_chain\_exact} \\
-TRN-LAW,LAW2 & Low-moment convolution law, $k\le3$ & \tierN\ (elementary) & \lean{Transfer.UniversalLaw.trace\_low\_moment} \\
-AKLT-4,5,6 & AKLT: $\dim\ker=4$ (open), $1$ (ring); gap $\ge1/10$ & \tierF & \lean{AKLT.GroundSpace.finrank\_ground}, \lean{AKLT.Gap.ring\_gap\_all} \\
-COS-6 & Lens multiplicities; certificates $p\le30$ & \tierF & \lean{Cosmology.LensSpectrum.spectral\_certificate\_30} \\
-COS-7 & Lens GF; $k\le p$ bound; linear lower-bound family & \tierN/\tierF & \lean{Cosmology.LensSpectrum2.lens\_family\_sharp} \\
-TOP-1,2 & Crystallographic restriction, all dimensions & \tierF & \lean{Topology.CrystallographicGeneral.finite\_order\_cyclotomic} \\
-TOP-3,4 & Models of E1--E6 (and glide space) & \tierF & \lean{Topology.FlatSpaceForms.act\_free}, \lean{Topology.DiagonalBieberbach.hw\_free} \\
-QG-2 & Ising/Fibonacci $\dim V(\Sigma_g)$, all $g$ & \tierF & \lean{QG.TQFTSurfaces.ising\_dim\_genus}, \lean{fib\_dim} \\
-ANY-2,3 & Fibonacci anyon data; infinite braid image & \tierF & \lean{Anyon.Universality.trace\_g} \\
-COS-4,5 & Age $\le1/H_0$; matched-circle geometry & \tierK & \lean{Cosmology.FinitePast.age\_le\_hubble\_time} \\
-A1--A7, ARC & Archive corrections (Table~\ref{tab:refuted}) & \tierC & \lean{Lean/FBS3R-Lean}, \lean{APEX.Archive.*} \\
+\begin{tabular}{@{}llll@{}}
+\parbox[t]{0.115\textwidth}{\raggedright Registry ID} & \parbox[t]{0.3\textwidth}{\raggedright Result} & \parbox[t]{0.15\textwidth}{\raggedright Tier} & \parbox[t]{0.375\textwidth}{\raggedright Main Lean declarations} \\ \hline
+\parbox[t]{0.115\textwidth}{\raggedright PXP-1,2,3} & \parbox[t]{0.3\textwidth}{\raggedright PXP hierarchy: $D^{m+1}$ exact, $\deg P_m=3m-2$, residue $(2m)!z^{2m-1}$} & \parbox[t]{0.15\textwidth}{\raggedright \tierN} & \parbox[t]{0.375\textwidth}{\raggedright \lean{PXP.\allowbreak{}pxp\_\allowbreak{}moment\_\allowbreak{}rational}, \lean{pxp\_\allowbreak{}moment\_\allowbreak{}residue}, \lean{pxp\_\allowbreak{}numerator\_\allowbreak{}natDegree}} \\
+\parbox[t]{0.115\textwidth}{\raggedright PXP-8,11,12} & \parbox[t]{0.3\textwidth}{\raggedright Leading coefficient $=(-1)^{m-1}c_m$; EGF~\eqref{eq:egf} for all $m$} & \parbox[t]{0.15\textwidth}{\raggedright \tierN} & \parbox[t]{0.375\textwidth}{\raggedright \lean{PXP.\allowbreak{}TopCoefficient.\allowbreak{}pxp\_\allowbreak{}top\_\allowbreak{}coeff}, \lean{PXP.\allowbreak{}ChainEGF.\allowbreak{}corrected\_\allowbreak{}egf}} \\
+\parbox[t]{0.115\textwidth}{\raggedright PXP-5,6,7} & \parbox[t]{0.3\textwidth}{\raggedright Explicit $G_2,\dots,G_5$} & \parbox[t]{0.15\textwidth}{\raggedright \tierF} & \parbox[t]{0.375\textwidth}{\raggedright \lean{PXP.\allowbreak{}fourth\_\allowbreak{}moment\_\allowbreak{}gf} \dots\ \lean{tenth\_\allowbreak{}moment\_\allowbreak{}gf}} \\
+\parbox[t]{0.115\textwidth}{\raggedright PXP-9,10} & \parbox[t]{0.3\textwidth}{\raggedright Longitudinal field hierarchy, parity rule} & \parbox[t]{0.15\textwidth}{\raggedright \tierN} & \parbox[t]{0.375\textwidth}{\raggedright \lean{PXP.\allowbreak{}Field.\allowbreak{}pxp\_\allowbreak{}field\_\allowbreak{}rational\_\allowbreak{}universal}, \lean{PXP.\allowbreak{}Parity.\allowbreak{}parity\_\allowbreak{}rule}} \\
+\parbox[t]{0.115\textwidth}{\raggedright PXP-13} & \parbox[t]{0.3\textwidth}{\raggedright $\Tr A^4,\Tr A^6$ closed forms; $a_4,a_6$} & \parbox[t]{0.15\textwidth}{\raggedright \tierN\ ($a_2$: \tierK)} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Transfer.\allowbreak{}UniversalLaw.\allowbreak{}M4\_\allowbreak{}closed}, \lean{kappa6\_\allowbreak{}slope}} \\
+\parbox[t]{0.115\textwidth}{\raggedright BLK-5--9} & \parbox[t]{0.3\textwidth}{\raggedright Blockade radius $r$: hierarchy, residue, asymptotics, Gaussian limit} & \parbox[t]{0.15\textwidth}{\raggedright \tierN} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Blockade.\allowbreak{}General.\allowbreak{}conj\_\allowbreak{}general}, \lean{Blockade.\allowbreak{}WeakLimit.\allowbreak{}weak\_\allowbreak{}limit}} \\
+\parbox[t]{0.115\textwidth}{\raggedright TRN-UNIV} & \parbox[t]{0.3\textwidth}{\raggedright Universal rationality (chain, ring, KCM), degree, parity} & \parbox[t]{0.15\textwidth}{\raggedright \tierN} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Transfer.\allowbreak{}Universal.\allowbreak{}chain\_\allowbreak{}rational}, \lean{kchain\_\allowbreak{}rational}} \\
+\parbox[t]{0.115\textwidth}{\raggedright TRN-GIRTH} & \parbox[t]{0.3\textwidth}{\raggedright Flip-girth exponent, $\Z/g$ selection rule (chiral only)} & \parbox[t]{0.15\textwidth}{\raggedright \tierN} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Transfer.\allowbreak{}Universal.\allowbreak{}chain\_\allowbreak{}rational\_\allowbreak{}girth}} \\
+\parbox[t]{0.115\textwidth}{\raggedright TRN-FREE} & \parbox[t]{0.3\textwidth}{\raggedright Exact exponent, unconstrained automata} & \parbox[t]{0.15\textwidth}{\raggedright \tierF} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Transfer.\allowbreak{}Universal.\allowbreak{}free\_\allowbreak{}chain\_\allowbreak{}exact}} \\
+\parbox[t]{0.115\textwidth}{\raggedright TRN-LAW,LAW2} & \parbox[t]{0.3\textwidth}{\raggedright Low-moment convolution law, $k\le3$} & \parbox[t]{0.15\textwidth}{\raggedright \tierN\ (elementary)} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Transfer.\allowbreak{}UniversalLaw.\allowbreak{}trace\_\allowbreak{}low\_\allowbreak{}moment}} \\
+\parbox[t]{0.115\textwidth}{\raggedright AKLT-4,5,6} & \parbox[t]{0.3\textwidth}{\raggedright AKLT: $\dim\ker=4$ (open), $1$ (ring); gap $\ge1/10$} & \parbox[t]{0.15\textwidth}{\raggedright \tierF} & \parbox[t]{0.375\textwidth}{\raggedright \lean{AKLT.\allowbreak{}GroundSpace.\allowbreak{}finrank\_\allowbreak{}ground}, \lean{AKLT.\allowbreak{}Gap.\allowbreak{}ring\_\allowbreak{}gap\_\allowbreak{}all}} \\
+\parbox[t]{0.115\textwidth}{\raggedright COS-6} & \parbox[t]{0.3\textwidth}{\raggedright Lens multiplicities; certificates $p\le30$} & \parbox[t]{0.15\textwidth}{\raggedright \tierF} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Cosmology.\allowbreak{}LensSpectrum.\allowbreak{}spectral\_\allowbreak{}certificate\_\allowbreak{}30}} \\
+\parbox[t]{0.115\textwidth}{\raggedright COS-7} & \parbox[t]{0.3\textwidth}{\raggedright Lens GF; $k\le p$ bound; linear lower-bound family} & \parbox[t]{0.15\textwidth}{\raggedright \tierN/\tierF} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Cosmology.\allowbreak{}LensSpectrum2.\allowbreak{}lens\_\allowbreak{}family\_\allowbreak{}sharp}} \\
+\parbox[t]{0.115\textwidth}{\raggedright TOP-1,2} & \parbox[t]{0.3\textwidth}{\raggedright Crystallographic restriction, all dimensions} & \parbox[t]{0.15\textwidth}{\raggedright \tierF} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Topology.\allowbreak{}CrystallographicGeneral.\allowbreak{}finite\_\allowbreak{}order\_\allowbreak{}cyclotomic}} \\
+\parbox[t]{0.115\textwidth}{\raggedright TOP-3,4} & \parbox[t]{0.3\textwidth}{\raggedright Models of E1--E6 (and glide space)} & \parbox[t]{0.15\textwidth}{\raggedright \tierF} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Topology.\allowbreak{}FlatSpaceForms.\allowbreak{}act\_\allowbreak{}free}, \lean{Topology.\allowbreak{}DiagonalBieberbach.\allowbreak{}hw\_\allowbreak{}free}} \\
+\parbox[t]{0.115\textwidth}{\raggedright QG-2} & \parbox[t]{0.3\textwidth}{\raggedright Ising/Fibonacci $\dim V(\Sigma_g)$, all $g$} & \parbox[t]{0.15\textwidth}{\raggedright \tierF} & \parbox[t]{0.375\textwidth}{\raggedright \lean{QG.\allowbreak{}TQFTSurfaces.\allowbreak{}ising\_\allowbreak{}dim\_\allowbreak{}genus}, \lean{fib\_\allowbreak{}dim}} \\
+\parbox[t]{0.115\textwidth}{\raggedright ANY-2,3} & \parbox[t]{0.3\textwidth}{\raggedright Fibonacci anyon data; infinite braid image} & \parbox[t]{0.15\textwidth}{\raggedright \tierF} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Anyon.\allowbreak{}Universality.\allowbreak{}trace\_\allowbreak{}g}} \\
+\parbox[t]{0.115\textwidth}{\raggedright COS-4,5} & \parbox[t]{0.3\textwidth}{\raggedright Age $\le1/H_0$; matched-circle geometry} & \parbox[t]{0.15\textwidth}{\raggedright \tierK} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Cosmology.\allowbreak{}FinitePast.\allowbreak{}age\_\allowbreak{}le\_\allowbreak{}hubble\_\allowbreak{}time}} \\
+\parbox[t]{0.115\textwidth}{\raggedright A1--A7, ARC} & \parbox[t]{0.3\textwidth}{\raggedright Archive corrections (Table~\ref{tab:refuted})} & \parbox[t]{0.15\textwidth}{\raggedright \tierC} & \parbox[t]{0.375\textwidth}{\raggedright \lean{Lean/FBS3R-Lean}, \lean{APEX.\allowbreak{}Archive.\allowbreak{}*}} \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite revision 3 LaTeX and its proof record; the last verified PDF is version 2 until the matching revision 3 build is available. Independent peer review and full formalization are pending."
+message: "Please cite revision 3 and its proof record; matching LaTeX and PDF are available. Independent peer review and full formalization are pending."
 title: "Sharp curvature intervals for the principal-branch FLRW distance-sum rule with uncertain leg distances"
 type: article
 authors:
