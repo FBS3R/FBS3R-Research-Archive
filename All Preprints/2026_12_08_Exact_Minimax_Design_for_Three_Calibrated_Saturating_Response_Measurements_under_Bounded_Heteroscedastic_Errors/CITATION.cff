@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this exact working manuscript version and the associated proof record. Independent peer review and full formalization are pending."
+message: "Please cite revision 3 LaTeX and its proof record; the last verified PDF is version 2 until the matching revision 3 build is available. Independent peer review and full formalization are pending."
 title: "Exact minimax design for three calibrated saturating-response measurements under bounded heteroscedastic errors"
 type: article
 authors:
@@ -7,7 +7,7 @@ authors:
     given-names: Andrei
   - family-names: Batenin
     given-names: Boris
-version: "2"
+version: "3"
 url: "https://github.com/FBS3R/FBS3R-Research-Archive/tree/research/fbs3r-apex/All%20Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors"
 repository-code: "https://github.com/FBS3R/FBS3R-Research-Archive"
 abstract: "AI-assisted APEX working manuscript. See PROOF_INDEX and verification scope. No DOI assigned by this editorial action."

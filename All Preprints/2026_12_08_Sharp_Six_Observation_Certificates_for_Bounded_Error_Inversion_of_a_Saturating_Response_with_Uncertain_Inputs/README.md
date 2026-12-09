@@ -1,19 +1,15 @@
 # Sharp six-observation certificates for bounded-error inversion of a saturating response with uncertain inputs
 
-**Andrei Preece and Boris Batenin** · 8 December 2026 · APEX working manuscript, version 2 (editorial metadata revision; not peer reviewed).
+**Andrei Preece and Boris Batenin** · 8 December 2026; scientific revision 3, 9 December 2026 · Working manuscript, not peer reviewed.
 
-[Current LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex) · [Current v2 PDF](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf) · [Previous PDF](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf) · [Matching previous LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.tex)
+[Revision 3 LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.tex) · [Last verified PDF (v2)](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf) · [Matching v2 LaTeX](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex) · [Original v1 PDF](2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf)
 
-The previous PDF predates the author update; the current author-corrected v2 PDF was rebuilt from the matching source and checked. The mathematical body has not been changed in this editorial revision.
+Exact uncertain-input projection endpoints at half-width 1/10000, indispensable six-label support, exact declaration crosswalk; the general real projection and Helly/support theorem are still analytical.
+
+Revision 3 PDF is awaiting a rebuild of the exact archived source. The v2 PDF remains available and is not labeled v3.
 
 ## Verification
 
 Exact interval projection and optimal six-observation support are analytical; Lean checks elimination identities, rational deletion witnesses and strict-width conflicts. Complete global Helly/support theorem not formalized.
 
-[Shared APEX reproduction package](../../APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/README.md) · [Unified catalog](../../MANUSCRIPT_CATALOG.md)
-
-## Proof and citation record
-
-[Lean evidence and exact gaps](../../APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md) · [Citation metadata](CITATION.cff) · [Publication protocol](../../APEX/PUBLICATION_PROTOCOL.md).
-
-Finite-family real projection, Helly/support theorem, uncertain-input sharpness and model bridge remain to be fully formalized. See P01-01–06.
+[Proof evidence and open obligations](../../APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md) · [Citation metadata](CITATION.cff) · [Reproduction package](../../APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/README.md) · [Unified catalog](../../MANUSCRIPT_CATALOG.md) · [Publication protocol](../../APEX/PUBLICATION_PROTOCOL.md).

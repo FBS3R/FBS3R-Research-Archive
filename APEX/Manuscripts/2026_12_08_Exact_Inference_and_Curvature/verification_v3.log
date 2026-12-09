@@ -1,0 +1,4 @@
+I: exact interval (Fraction(55765085149163266390000, 57318770483268400473361), Fraction(931794254542201692010000, 425478420581162214761701)) and all six deletion witnesses PASS
+II: both branch brackets and exact gain fractions PASS 961/628815 185227/121123200 1797272771/1173940757904
+III: sharp positive-gap example -2/9 PASS
+All revision-3 exact arithmetic checks passed; no new Lean run or simulation.

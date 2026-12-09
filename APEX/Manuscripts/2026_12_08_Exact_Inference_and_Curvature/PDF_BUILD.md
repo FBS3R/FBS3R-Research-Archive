@@ -5,3 +5,7 @@
 **v1 previous.** The original matching LaTeX/PDF pairs are retained byte-for-byte in All Preprints, under the _v1 suffix. See [PDF_SHA256SUMS.txt](PDF_SHA256SUMS.txt).
 
 No mathematical text, proof status or publication status was changed by this binary build.
+
+## Revision 3 — 2026-12-09
+
+New mathematical source revisions are recorded in [REVISION_3_BUILD.json](REVISION_3_BUILD.json). Build from exact sources, verify first-page author and dates, visual rendering and actual binary hashes; then update the PDF fields and mirror readback. Existing v2 PDF files are preserved as v2, not upgraded merely by editing metadata.

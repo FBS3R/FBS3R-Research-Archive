@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "repository": "FBS3R/FBS3R-Research-Archive",
   "branch": "research/fbs3r-apex",
   "inventory_base_commit": "a6b2a8f89d1456bd1f55d3f8967847b74ebaa0ed",
@@ -18,9 +18,9 @@
       "id": "APEX-2026-12-08-01",
       "title": "Sharp six-observation certificates for bounded-error inversion of a saturating response with uncertain inputs",
       "date": "2026-12-08",
-      "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex",
+      "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.tex",
       "kind": "working_manuscript",
-      "version": "2",
+      "version": "3",
       "language": "en",
       "publication_status": "WORKING_MANUSCRIPT_IN_PUBLIC_ARCHIVE_NOT_SUBMITTED",
       "authorship": "Andrei Preece and Boris Batenin; AI-assisted working manuscript, final author approval and contribution disclosure pending external submission",
@@ -28,20 +28,16 @@
       "verification_scope": "Exact interval projection and optimal six-observation support are analytical; Lean checks elimination identities, rational deletion witnesses and strict-width conflicts. Complete global Helly/support theorem not formalized.",
       "novelty": "PRIORITY_NOT_ESTABLISHED",
       "source": {
-        "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex",
-        "git_blob_sha": "7b3efa2dfe7cdd70a6c0318c4e84fa8194ffea71",
-        "sha256": "fe9087b699b900c5e5d3b05102bedc4a8cf684a978b3c8d141425ee139532600"
+        "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.tex",
+        "sha256": "78a48b4ebf257e1ca5eb156f32038da2cf251d41e4cb6ba35136b91bc8def317",
+        "git_blob_sha": "8a860036ae474b06ef3e5d8e413606875c52f287"
       },
       "pdf": {
-        "status": "AVAILABLE_VERIFIED_V2",
-        "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
-        "mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
-        "previous_version_path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf",
-        "git_blob_sha": "ec0cd19bef68b1aaeef6ff8a47235eb950a4f5e1",
-        "sha256": "b86b396f4e4afb8e9d07416375fa6e3d4636f717b229d410306dbbc382c9dbce",
-        "pages": 6,
-        "source_sha256": "fe9087b699b900c5e5d3b05102bedc4a8cf684a978b3c8d141425ee139532600",
-        "source_commit": "244f2db30657ee69a03ed90a2e1b00edd8447454"
+        "status": "V3_SOURCE_READY_PDF_PENDING",
+        "expected_path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.pdf",
+        "expected_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.pdf",
+        "previous_version_path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
+        "last_verified_version": "2"
       },
       "proof_evidence": [
         {
@@ -69,13 +65,15 @@
       "reproduction": {
         "script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_exact.py",
         "log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification.log",
-        "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN"
+        "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN",
+        "revision3_script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_revision3.py",
+        "revision3_log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification_v3.log"
       },
       "authors": [
         "Andrei Preece",
         "Boris Batenin"
       ],
-      "apex_source_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex",
+      "apex_source_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v3.tex",
       "preprint_directory": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs",
       "thematic_sections": [
         "I. Logic & Mathematics",
@@ -99,24 +97,45 @@
             "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
           },
           "note": "Original author-placeholder draft and matching PDF, preserved unchanged."
+        },
+        {
+          "version": "2",
+          "commit": "726cc65c42cd4afeaccb6a54092f74a7898fb037",
+          "source": {
+            "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.tex",
+            "git_blob_sha": "7b3efa2dfe7cdd70a6c0318c4e84fa8194ffea71",
+            "sha256": "fe9087b699b900c5e5d3b05102bedc4a8cf684a978b3c8d141425ee139532600"
+          },
+          "pdf": {
+            "status": "AVAILABLE_VERIFIED_V2",
+            "path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
+            "mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs.pdf",
+            "previous_version_path": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs_v1.pdf",
+            "git_blob_sha": "ec0cd19bef68b1aaeef6ff8a47235eb950a4f5e1",
+            "sha256": "b86b396f4e4afb8e9d07416375fa6e3d4636f717b229d410306dbbc382c9dbce",
+            "pages": 6,
+            "source_sha256": "fe9087b699b900c5e5d3b05102bedc4a8cf684a978b3c8d141425ee139532600",
+            "source_commit": "244f2db30657ee69a03ed90a2e1b00edd8447454"
+          }
         }
       ],
-      "version_note": "Editorial filename, author and AI-disclosure update; no mathematical-body edits.",
+      "version_note": "Exact uncertain-input projection endpoints at half-width 1/10000, indispensable six-label support, exact declaration crosswalk; the general real projection and Helly/support theorem are still analytical.",
       "proof_coverage": {
         "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md",
         "private_manifest": "https://github.com/4vmp5pkwz4-pixel/Lean/blob/d685bd2fa9e7592be468eb289174d38e3813c8a0/APEX_DIRECTOR/Research/PublicationProofCoverage20261208/PROOF_COVERAGE.json",
         "status": "PARTIAL_LEAN_PUBLIC_SUPPLEMENT_NOT_RELEASED"
       },
       "citation_file": "All Preprints/2026_12_08_Sharp_Six_Observation_Certificates_for_Bounded_Error_Inversion_of_a_Saturating_Response_with_Uncertain_Inputs/CITATION.cff",
-      "publication_protocol": "APEX/PUBLICATION_PROTOCOL.md"
+      "publication_protocol": "APEX/PUBLICATION_PROTOCOL.md",
+      "revision_date": "2026-12-09"
     },
     {
       "id": "APEX-2026-12-08-02",
       "title": "Exact minimax design for three calibrated saturating-response measurements under bounded heteroscedastic errors",
       "date": "2026-12-08",
-      "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.tex",
+      "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.tex",
       "kind": "working_manuscript",
-      "version": "2",
+      "version": "3",
       "language": "en",
       "publication_status": "WORKING_MANUSCRIPT_IN_PUBLIC_ARCHIVE_NOT_SUBMITTED",
       "authorship": "Andrei Preece and Boris Batenin; AI-assisted working manuscript, final author approval and contribution disclosure pending external submission",
@@ -124,20 +143,16 @@
       "verification_scope": "R29–R32 rational identities, strict branch domination and generated lower-envelope exclusion checked; general real minimax and heterogeneous crossover theorem analytical.",
       "novelty": "PRIORITY_NOT_ESTABLISHED",
       "source": {
-        "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.tex",
-        "git_blob_sha": "8eefd3086233645c6884d12d3fb94dd178b13a61",
-        "sha256": "892cc061ba9acfc9721cea10e1c7a8b3c66937db1596b4c3f9812087b0927731"
+        "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.tex",
+        "sha256": "5d2365ad51b7865e8fa8dfc188240c66ffaa2c757f0f7bb1d95c24b37bf112e4",
+        "git_blob_sha": "89ae744ca5d86e2b95a3737b7f7518272eac763e"
       },
       "pdf": {
-        "status": "AVAILABLE_VERIFIED_V2",
-        "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
-        "mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
-        "previous_version_path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v1.pdf",
-        "git_blob_sha": "923b77b9886638ae881218088d48ab7a36505f19",
-        "sha256": "acd7731b19bca413a90e4228862a5cb018b0240533ee81a1262bc96ae6bb8ec1",
-        "pages": 6,
-        "source_sha256": "892cc061ba9acfc9721cea10e1c7a8b3c66937db1596b4c3f9812087b0927731",
-        "source_commit": "244f2db30657ee69a03ed90a2e1b00edd8447454"
+        "status": "V3_SOURCE_READY_PDF_PENDING",
+        "expected_path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.pdf",
+        "expected_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.pdf",
+        "previous_version_path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
+        "last_verified_version": "2"
       },
       "proof_evidence": [
         {
@@ -172,13 +187,15 @@
       "reproduction": {
         "script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_exact.py",
         "log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification.log",
-        "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN"
+        "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN",
+        "revision3_script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_revision3.py",
+        "revision3_log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification_v3.log"
       },
       "authors": [
         "Andrei Preece",
         "Boris Batenin"
       ],
-      "apex_source_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.tex",
+      "apex_source_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v3.tex",
       "preprint_directory": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors",
       "thematic_sections": [
         "I. Logic & Mathematics",
@@ -202,24 +219,45 @@
             "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
           },
           "note": "Original author-placeholder draft and matching PDF, preserved unchanged."
+        },
+        {
+          "version": "2",
+          "commit": "726cc65c42cd4afeaccb6a54092f74a7898fb037",
+          "source": {
+            "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.tex",
+            "git_blob_sha": "8eefd3086233645c6884d12d3fb94dd178b13a61",
+            "sha256": "892cc061ba9acfc9721cea10e1c7a8b3c66937db1596b4c3f9812087b0927731"
+          },
+          "pdf": {
+            "status": "AVAILABLE_VERIFIED_V2",
+            "path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
+            "mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors.pdf",
+            "previous_version_path": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors_v1.pdf",
+            "git_blob_sha": "923b77b9886638ae881218088d48ab7a36505f19",
+            "sha256": "acd7731b19bca413a90e4228862a5cb018b0240533ee81a1262bc96ae6bb8ec1",
+            "pages": 6,
+            "source_sha256": "892cc061ba9acfc9721cea10e1c7a8b3c66937db1596b4c3f9812087b0927731",
+            "source_commit": "244f2db30657ee69a03ed90a2e1b00edd8447454"
+          }
         }
       ],
-      "version_note": "Editorial filename, author and AI-disclosure update; no mathematical-body edits.",
+      "version_note": "Both weighted odds-peak brackets, actual dependent R32 lower-envelope certificate and exact rational improvements over both alternative designs; general real minimax theorem remains analytical.",
       "proof_coverage": {
         "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md",
         "private_manifest": "https://github.com/4vmp5pkwz4-pixel/Lean/blob/d685bd2fa9e7592be468eb289174d38e3813c8a0/APEX_DIRECTOR/Research/PublicationProofCoverage20261208/PROOF_COVERAGE.json",
         "status": "PARTIAL_LEAN_PUBLIC_SUPPLEMENT_NOT_RELEASED"
       },
       "citation_file": "All Preprints/2026_12_08_Exact_Minimax_Design_for_Three_Calibrated_Saturating_Response_Measurements_under_Bounded_Heteroscedastic_Errors/CITATION.cff",
-      "publication_protocol": "APEX/PUBLICATION_PROTOCOL.md"
+      "publication_protocol": "APEX/PUBLICATION_PROTOCOL.md",
+      "revision_date": "2026-12-09"
     },
     {
       "id": "APEX-2026-12-08-03",
       "title": "Sharp curvature intervals for the principal-branch FLRW distance-sum rule with uncertain leg distances",
       "date": "2026-12-08",
-      "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.tex",
+      "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.tex",
       "kind": "working_manuscript",
-      "version": "2",
+      "version": "3",
       "language": "en",
       "publication_status": "WORKING_MANUSCRIPT_IN_PUBLIC_ARCHIVE_NOT_SUBMITTED",
       "authorship": "Andrei Preece and Boris Batenin; AI-assisted working manuscript, final author approval and contribution disclosure pending external submission",
@@ -227,20 +265,16 @@
       "verification_scope": "R31 rational branch, monotonicity and leg-clamp; four further rational joint-box proofs (floor/equality, attainability, quantitative gap, below-line minimum) verified. Full real joint extrema and continuous image remain incomplete.",
       "novelty": "PRIORITY_NOT_ESTABLISHED",
       "source": {
-        "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.tex",
-        "git_blob_sha": "31aafdd36e16a11b5f3ec416b4d3a8a63b646fce",
-        "sha256": "902627267db2c2cceff12bf242ccfa25eec9211cf29dbb038cec250902ccfb93"
+        "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.tex",
+        "sha256": "c68491c956715f91b196c7be6f85b437e7faf45d010259de47c60585cba43e5b",
+        "git_blob_sha": "2907a80f72af5bb5a1535965645120c53eb1cdcd"
       },
       "pdf": {
-        "status": "AVAILABLE_VERIFIED_V2",
-        "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
-        "mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
-        "previous_version_path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v1.pdf",
-        "git_blob_sha": "9c6702916ea3492ae5de80593011db2239fb7fc3",
-        "sha256": "1fc66cd420379dee3df5edb447aab04dbc086e1e93cd97edb02d6beceb425abd",
-        "pages": 4,
-        "source_sha256": "902627267db2c2cceff12bf242ccfa25eec9211cf29dbb038cec250902ccfb93",
-        "source_commit": "244f2db30657ee69a03ed90a2e1b00edd8447454"
+        "status": "V3_SOURCE_READY_PDF_PENDING",
+        "expected_path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.pdf",
+        "expected_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.pdf",
+        "previous_version_path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
+        "last_verified_version": "2"
       },
       "proof_evidence": [
         {
@@ -268,13 +302,15 @@
       "reproduction": {
         "script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_exact.py",
         "log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification.log",
-        "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN"
+        "status": "EXACT_RATIONAL_EXAMPLES_PASS_NOT_NEW_LEAN_RUN",
+        "revision3_script": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verify_revision3.py",
+        "revision3_log": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/verification_v3.log"
       },
       "authors": [
         "Andrei Preece",
         "Boris Batenin"
       ],
-      "apex_source_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.tex",
+      "apex_source_mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v3.tex",
       "preprint_directory": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances",
       "thematic_sections": [
         "I. Logic & Mathematics",
@@ -298,16 +334,37 @@
             "source_commit": "a21a1221d034bc633219b363c3fd2b88f2302631"
           },
           "note": "Original author-placeholder draft and matching PDF, preserved unchanged."
+        },
+        {
+          "version": "2",
+          "commit": "726cc65c42cd4afeaccb6a54092f74a7898fb037",
+          "source": {
+            "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.tex",
+            "git_blob_sha": "31aafdd36e16a11b5f3ec416b4d3a8a63b646fce",
+            "sha256": "902627267db2c2cceff12bf242ccfa25eec9211cf29dbb038cec250902ccfb93"
+          },
+          "pdf": {
+            "status": "AVAILABLE_VERIFIED_V2",
+            "path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
+            "mirror": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances.pdf",
+            "previous_version_path": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances_v1.pdf",
+            "git_blob_sha": "9c6702916ea3492ae5de80593011db2239fb7fc3",
+            "sha256": "1fc66cd420379dee3df5edb447aab04dbc086e1e93cd97edb02d6beceb425abd",
+            "pages": 4,
+            "source_sha256": "902627267db2c2cceff12bf242ccfa25eec9211cf29dbb038cec250902ccfb93",
+            "source_commit": "244f2db30657ee69a03ed90a2e1b00edd8447454"
+          }
         }
       ],
-      "version_note": "Editorial filename, author and AI-disclosure update; no mathematical-body edits.",
+      "version_note": "Four verified rational joint-box results, quantitative gap theorem, sharp below-line minimum and derivative-free ordered-path proof; full real clipped-box range remains analytically proved, not fully Lean-formalized.",
       "proof_coverage": {
         "path": "APEX/Manuscripts/2026_12_08_Exact_Inference_and_Curvature/PROOF_INDEX.md",
         "private_manifest": "https://github.com/4vmp5pkwz4-pixel/Lean/blob/d685bd2fa9e7592be468eb289174d38e3813c8a0/APEX_DIRECTOR/Research/PublicationProofCoverage20261208/PROOF_COVERAGE.json",
         "status": "PARTIAL_LEAN_PUBLIC_SUPPLEMENT_NOT_RELEASED"
       },
       "citation_file": "All Preprints/2026_12_08_Sharp_Curvature_Intervals_for_the_Principal_Branch_FLRW_Distance_Sum_Rule_with_Uncertain_Leg_Distances/CITATION.cff",
-      "publication_protocol": "APEX/PUBLICATION_PROTOCOL.md"
+      "publication_protocol": "APEX/PUBLICATION_PROTOCOL.md",
+      "revision_date": "2026-12-09"
     },
     {
       "id": "apex:APEX/Manuscripts/2026_11_27_Blockade_Moment_Hierarchies_Lean4.tex",
