@@ -13,7 +13,7 @@
   "original_source_manifest_sha256": "9f38ea4eab6ac6e22afb9cf8e05ba924640f03f3f62260e30131b140cdd0f157",
   "combined_source_sha256": "cc353a6ff960cb29e0b71eae24371362441b8077783728acfb4c841592b5340f",
   "combined_source_git_blob": "2ccc51728ded09b26662c392f0bd73445e246de4",
-  "combined_source_status": "REPLAY_REQUIRED",
+  "combined_source_status": "CI_PASS_10_OF_10",
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -72,5 +72,14 @@
     }
   },
   "scientific_novelty": "UNRESOLVED",
-  "physical_bridge": "NOT_CERTIFIED"
+  "physical_bridge": "NOT_CERTIFIED",
+  "combined_replay": {
+    "verified_head": "6b5d4f05e987c7236e57fc69835fc5199820750a",
+    "merge_commit": "244f2db30657ee69a03ed90a2e1b00edd8447454",
+    "workflow_run": 47668360459,
+    "existing_apex_ci_run": 47668360202,
+    "conclusion": "success",
+    "checked_contracts": 10,
+    "scope": "Exact combined source replay; physical interpretation and novelty not certified"
+  }
 }
