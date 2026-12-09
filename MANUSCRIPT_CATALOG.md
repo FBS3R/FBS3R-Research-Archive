@@ -20,6 +20,8 @@ The revision 3 mathematical additions use existing checked declarations and inde
 
 ## Existing APEX manuscripts and versions
 
+**Review revision 2 (9 December 2026):** [REVTeX source](APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review_v2.tex) adds the ten independently replayed Genesis observability contracts and links the companion manuscript portfolio. Original review and bibliography retained; PDF build pending.
+
 Existing public archive audits remain authoritative for their original scope; this catalog does not reassess them.
 
 - [2026 11 27 Blockade Moment Hierarchies Lean4](APEX/Manuscripts/2026_11_27_Blockade_Moment_Hierarchies_Lean4.tex) — [PDF](APEX/Manuscripts/2026_11_27_Blockade_Moment_Hierarchies_Lean4.pdf)

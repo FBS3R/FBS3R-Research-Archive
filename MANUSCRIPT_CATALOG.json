@@ -470,7 +470,31 @@
           "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review.tex",
           "git_blob_sha": "182eab87fd031b06e518ebd80c14d069afdf8c41"
         }
-      ]
+      ],
+      "revision": {
+        "version": "2",
+        "date": "2026-12-09",
+        "authors": [
+          "Andrei Preece",
+          "Boris Batenin"
+        ],
+        "source": {
+          "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review_v2.tex",
+          "git_blob_sha": "25567244e8d0e4aead6025fe1282fcc0c39278c4"
+        },
+        "previous_source": {
+          "path": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review.tex",
+          "git_blob_sha": "182eab87fd031b06e518ebd80c14d069afdf8c41"
+        },
+        "bibliography": "APEX/Manuscripts/2026_12_05_APEX_Review_REVTeX/apex_review.bib",
+        "pdf_status": "BUILD_PENDING",
+        "evidence": {
+          "genesis_commit": "244f2db30657ee69a03ed90a2e1b00edd8447454",
+          "workflow_run": 47668360459,
+          "contracts": 10
+        },
+        "verification": "Historical registry unchanged; exact subsequent Genesis replay confirmed; no fresh replay of all legacy results."
+      }
     },
     {
       "id": "archive:All Preprints/2025_02_06_Being and Non-Being_Beyond Extremes",
