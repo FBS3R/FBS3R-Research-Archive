@@ -1,0 +1,4 @@
+Executed locally on 12 December 2026 using Python fractions.Fraction.
+PASS: 1200 exact rational polynomial pairs (degrees 1–12), finite-window identity, bound and alternating-noise sharpness.
+PASS: 1200 exact rational scalar-defect fixtures; gap, isolation and all six controls.
+Lean executable unavailable; neither Lean file was compiled.
