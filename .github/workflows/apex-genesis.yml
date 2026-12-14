@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: apex-genesis-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   genesis:
     runs-on: ubuntu-latest
@@ -26,6 +29,14 @@ jobs:
       - name: Fetch Mathlib cache
         working-directory: APEX/Lean
         run: lake exe cache get
+      # Read-only reuse of the incremental APEX build cache written by apex-lean.yml (same key scheme);
+      # Lake recompiles any module whose source or imports differ, so the replay below is unaffected.
+      - name: Restore APEX build
+        uses: actions/cache/restore@v4
+        with:
+          path: APEX/Lean/.lake/build
+          key: apex-build-v1-${{ hashFiles('APEX/Lean/lean-toolchain', 'APEX/Lean/lake-manifest.json', 'APEX/Lean/lakefile.toml') }}-${{ hashFiles('APEX/Lean/APEX.lean', 'APEX/Lean/APEX/**/*.lean') }}
+          restore-keys: apex-build-v1-${{ hashFiles('APEX/Lean/lean-toolchain', 'APEX/Lean/lake-manifest.json', 'APEX/Lean/lakefile.toml') }}-
       - name: Build APEX
         working-directory: APEX/Lean
         run: lake build
