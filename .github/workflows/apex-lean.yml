@@ -30,7 +30,7 @@ defaults:
     shell: bash
 
 jobs:
-  # ~30 s, no Lean: rejects sorry/native_decide/axiom and registry drift before a 10-minute build starts.
+  # ~10 s, no Lean: rejects sorry/native_decide/axiom and registry drift before a 10-minute build starts.
   preflight:
     runs-on: ubuntu-latest
     timeout-minutes: 10
