@@ -1,5 +1,5 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-14",
  "lean": "4.36.0 (611c117b)",
  "mathlib": "fc4f59e5 (v4.36.0)",
  "accepted_axioms": [
@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1198,
- "registered_results": 116,
- "targets_in_registry": 1042,
+ "axiom_targets": 1248,
+ "registered_results": 121,
+ "targets_in_registry": 1092,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1907,7 +1907,7 @@
     "APEX.AKLT.Gap.ring_spectrum_all",
     "APEX.AKLT.Gap.ring_spectrum_fifth"
    ],
-   "file": "APEX/Lean/APEX/AKLT/GapSmall.lean",
+   "file": "APEX/Lean/APEX/AKLT/{GapPeriodic,GapSOS5a-d,GapLocal5,GapRing5,GapSmallSOS,GapSmall}.lean",
    "scope": "Constants not sharp (true gap ~0.350); 1/5 not proved for N = 5, 6; open-chain uniform gap not treated (open L=4 only)"
   },
   {
@@ -1964,7 +1964,7 @@
     "APEX.Cosmology.FinitePast.age_bound_sharp"
    ],
    "file": "APEX/Lean/APEX/Cosmology/FinitePast.lean",
-   "scope": "FRW classical core only; general Penrose-Hawking theorems need Lorentzian geometry"
+   "scope": "FRW classical core only; general Penrose-Hawking theorems need Lorentzian geometry; content is the tangent-line inequality for concave a; concavity is assumed on all of (-inf, t0]"
   },
   {
    "claim": "APEX-COS-5",
@@ -1980,7 +1980,7 @@
     "APEX.Cosmology.MatchedCircles.circle_radius"
    ],
    "file": "APEX/Lean/APEX/Cosmology/MatchedCircles.lean",
-   "scope": "Geometric core of the circles-in-the-sky test; no statement about observational data"
+   "scope": "Geometric core of the circles-in-the-sky test; no statement about observational data; red team: image_sphere_eq is a Mathlib alias and matched_pair holds for any bijection; content is the Euclidean bisector/radius lemmas"
   },
   {
    "claim": "APEX-COS-6",
@@ -2113,7 +2113,7 @@
     "APEX.Transfer.UniversalLaw.Rc_pair"
    ],
    "file": "APEX/Lean/APEX/Transfer/UniversalLaw.lean",
-   "scope": "New as far as checked. Numerical only (not in Lean): slope sigma^2 = l^T W r/(lambda^2 l^T r) (Parry-measure expectation of reversible moves; PXP 1-1/sqrt5), linear cumulant growth, Gaussian limit and residue law (1-lambda z)^{m+1} GF -> c (2m)!/2^m sigma^{2m}; PXP cumulant slopes a_4=(67 sqrt5-175)/25, a_6=(6025-2609 sqrt5)/25 identified by PSLQ only"
+   "scope": "New as far as checked. Numerical only (not in Lean): slope sigma^2 = l^T W r/(lambda^2 l^T r) (Parry-measure expectation of reversible moves; PXP 1-1/sqrt5), linear cumulant growth, Gaussian limit and residue law (1-lambda z)^{m+1} GF -> c (2m)!/2^m sigma^{2m}; PXP cumulant slopes a_4=(67 sqrt5-175)/25, a_6=(6025-2609 sqrt5)/25 identified by PSLQ only; \"k <= 3 sharp\" is numerical (PXP n=2: 8 vs 4), not a Lean theorem; the law is elementary edge/triangle bookkeeping"
   },
   {
    "claim": "APEX-TRN-GIRTH",
@@ -2130,13 +2130,13 @@
     "APEX.Transfer.Universal.ring_trace_eq_zero_of_graded"
    ],
    "file": "APEX/Lean/APEX/Transfer/UniversalExactGirth.lean",
-   "scope": "New as far as checked. No general lemma from short-cycle-free H to FlipGirth (graded case only)"
+   "scope": "New as far as checked. No general lemma from short-cycle-free H to FlipGirth (graded case only); red team: FlipGirth with g >= 3 never holds for symmetric H with a move (a,b,a,... has 2 flips), so the gain applies only to directed/chiral automata; the selection rule is elementary"
   },
   {
    "claim": "APEX-TRN-FREE",
    "area": "Transfer",
    "status": "KERNEL_PROVED",
-   "novelty": "new",
+   "novelty": "known-formalised",
    "lean": [
     "APEX.Transfer.Universal.E_formula",
     "APEX.Transfer.Universal.free_chain_exact",
@@ -2145,7 +2145,7 @@
     "APEX.Transfer.Universal.clock3_six_exact"
    ],
    "file": "APEX/Lean/APEX/Transfer/UniversalExactFree.lean",
-   "scope": "Free case essentially classical (Cartesian products); ring version not done. Laws A (Perron-factor exponent = max pole gaps) and B (numerator degree) numerical conjectures only"
+   "scope": "Free case essentially classical (Cartesian products); ring version not done. Laws A (Perron-factor exponent = max pole gaps) and B (numerator degree) numerical conjectures only; classical in substance (Cartesian products)"
   },
   {
    "claim": "APEX-COS-7",
@@ -2169,7 +2169,7 @@
     "APEX.Cosmology.LensSpectrum2.lens_family_1000"
    ],
    "file": "APEX/Lean/APEX/Cosmology/LensSpectrum2.lean",
-   "scope": "Ikeda-Yamamoto (isospectral => isometric) not formalised; l1-lattice reformulation known (Lauret-Miatello-Rossetti); effective bound k <= p possibly known; numerical law k*(p) <= 2 floor(p/6)+2 for p <= 1000 (equality iff p = 4,8 mod 12, p >= 16, extremal pair {3, p/2-1}) not proved. Lower-bound family new as far as checked."
+   "scope": "Ikeda-Yamamoto (isospectral => isometric) not formalised; l1-lattice reformulation known (Lauret-Miatello-Rossetti); effective bound k <= p possibly known; numerical law k*(p) <= 2 floor(p/6)+2 for p <= 1000 (equality iff p = 4,8 mod 12, p >= 16, extremal pair {3, p/2-1}) not proved. Lower-bound family new as far as checked.; red team: k <= p bound true but loose (observed ~p/3); \"new\" applies mainly to the lower-bound family"
   },
   {
    "claim": "APEX-TRN-LAW2",
@@ -2209,7 +2209,107 @@
     "APEX.Transfer.UniversalLaw.kappa6_slope"
    ],
    "file": "APEX/Lean/APEX/Transfer/UniversalLawPXP.lean",
-   "scope": "New as far as checked (no priority claimed). kappa_j defined via moment formulas valid since odd moments vanish (cited APEX result); a_8 not done"
+   "scope": "New as far as checked (no priority claimed). kappa_j defined via moment formulas valid since odd moments vanish (cited APEX result); a_8 not done; M2 closed form and a_2 = 1-1/sqrt5 are KNOWN (Fibonacci-cube edge count, Hsu 1993, OEIS A001629); only M4/M6 and a_4, a_6 possibly new"
+  },
+  {
+   "claim": "APEX-TOP-5",
+   "area": "Topology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Topology.SphericalForms.fixed_vector_of_det_one",
+    "APEX.Topology.SphericalForms.det_sq_of_orth",
+    "APEX.Topology.SphericalForms.det_eq_one_imp",
+    "APEX.Topology.SphericalForms.even_sphere_free_unique",
+    "APEX.Topology.SphericalForms.even_sphere_card_le_two",
+    "APEX.Topology.SphericalForms.antipodal_free",
+    "APEX.Topology.SphericalForms.lens_free_iff",
+    "APEX.Topology.SphericalForms.lens_periodic",
+    "APEX.Topology.SphericalForms.lens_complex"
+   ],
+   "file": "APEX/Lean/APEX/Topology/SphericalForms.lean",
+   "scope": "KNOWN_RESULT (Hopf 1926, Seifert-Threlfall, Wolf ch. 5-7); linear layer only; binary polyhedral groups, full spherical list and lens-space homeomorphism classification not covered"
+  },
+  {
+   "claim": "APEX-TOP-6",
+   "area": "Topology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Topology.NonorientableDiagonal.A1_valid",
+    "APEX.Topology.NonorientableDiagonal.A2_valid",
+    "APEX.Topology.NonorientableDiagonal.A1_free",
+    "APEX.Topology.NonorientableDiagonal.A2_free",
+    "APEX.Topology.NonorientableDiagonal.A1_nonorientable",
+    "APEX.Topology.NonorientableDiagonal.A2_nonorientable",
+    "APEX.Topology.NonorientableDiagonal.A1_holonomy",
+    "APEX.Topology.NonorientableDiagonal.A2_holonomy"
+   ],
+   "file": "APEX/Lean/APEX/Topology/NonorientableDiagonal.lean",
+   "scope": "KNOWN_RESULT (Wolf 3.5, Conway-Rossetti 2003); non-isomorphism of A1/A2, compactness and completeness of the list of ten not covered"
+  },
+  {
+   "claim": "APEX-QG-3",
+   "area": "QG",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.QG.ModularData.ising_sqrt_two",
+    "APEX.QG.ModularData.ising_S_sq",
+    "APEX.QG.ModularData.ising_modular",
+    "APEX.QG.ModularData.fib_phi",
+    "APEX.QG.ModularData.fib_D",
+    "APEX.QG.ModularData.fib_S_entries",
+    "APEX.QG.ModularData.fib_S_sq",
+    "APEX.QG.ModularData.fib_modular",
+    "APEX.QG.ModularData.ising_root_exists",
+    "APEX.QG.ModularData.fib_root_exists",
+    "APEX.QG.ModularData.ising_modular_complex",
+    "APEX.QG.ModularData.fib_modular_complex"
+   ],
+   "file": "APEX/Lean/APEX/QG/ModularData.lean",
+   "scope": "KNOWN_RESULT (Moore-Seiberg, Rowell-Stong-Wang, Kitaev 16-fold way); TQFT functor, unitarity and the 2+1 gravity identification not covered"
+  },
+  {
+   "claim": "APEX-COS-8",
+   "area": "Cosmology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Cosmology.Kasner.kasner_sigma_two",
+    "APEX.Cosmology.Kasner.kasner_bound_one",
+    "APEX.Cosmology.Kasner.kasner_bounds",
+    "APEX.Cosmology.Kasner.kasner_exists_nonpos",
+    "APEX.Cosmology.Kasner.den_pos",
+    "APEX.Cosmology.Kasner.kasnerU_on_circle",
+    "APEX.Cosmology.Kasner.kasnerU_order",
+    "APEX.Cosmology.Kasner.kasner_surj",
+    "APEX.Cosmology.Kasner.bounce_on_circle",
+    "APEX.Cosmology.Kasner.bounce_eq_shift"
+   ],
+   "file": "APEX/Lean/APEX/Cosmology/Kasner.lean",
+   "scope": "KNOWN_RESULT (Kasner 1921, Lifshitz-Khalatnikov 1963, BKL 1970); validity of the BKL picture for generic singularities is OPEN and not claimed"
+  },
+  {
+   "claim": "APEX-COS-9",
+   "area": "Cosmology",
+   "status": "KERNEL_PROVED",
+   "novelty": "known-formalised",
+   "lean": [
+    "APEX.Cosmology.TorusCircles.no_circles",
+    "APEX.Cosmology.TorusCircles.coord_small",
+    "APEX.Cosmology.TorusCircles.mem_box",
+    "APEX.Cosmology.TorusCircles.mem_shell",
+    "APEX.Cosmology.TorusCircles.count_le_one",
+    "APEX.Cosmology.TorusCircles.count_le_two",
+    "APEX.Cosmology.TorusCircles.count_le_three",
+    "APEX.Cosmology.TorusCircles.shell_one_eq",
+    "APEX.Cosmology.TorusCircles.produces_iff_shell",
+    "APEX.Cosmology.TorusCircles.three_pairs",
+    "APEX.Cosmology.TorusCircles.pairs_formula"
+   ],
+   "file": "APEX/Lean/APEX/Cosmology/TorusCircles.lean",
+   "scope": "KNOWN_RESULT (Cornish-Spergel-Starkman 1998); model counting only, no CMB data analysis; other flat forms not covered"
   }
  ]
 }
