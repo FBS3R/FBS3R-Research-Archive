@@ -21,5 +21,7 @@ cat >> "$tmp/Ax2.lean" <<'X'
 end FockBekenstein
 #print axioms FockBekenstein.fock_conformal_le
 #print axioms FockBekenstein.bits_le_twice_energy
+#print axioms FockBekenstein.fock_sharp
+#print axioms FockBekenstein.fock_four
 X
 "$LEAN" "$tmp/Ax2.lean"

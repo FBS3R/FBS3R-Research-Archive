@@ -63,13 +63,13 @@ gravitational entropy bounds.
 ## 3. Physical limits of computation on S³ (energy cost of a bit)
 
 `FockBekenstein.lean` (core Lean, same check script; SHA-256
-`82fa5568779e3bf8bde1a8efb4731e19e507b6f0c2c901e1d7e2450b00819407`).
+`c1918b54ca2b1ac1f26688b335c704d0cd06cd086ae622017b6b4e7b5b5b46bd`).
 
 Physical input (KNOWN, not formalised): the conformally coupled scalar on the Einstein static
 universe S³_R × ℝ has frequencies ω_k = k c/R with degeneracy k² (Birrell–Davies §5.2).
 `fock (modes N) n` counts Fock states (occupation vectors) with energy ≤ n ħc/R, cut-off k ≤ N.
-Its values 1, 2, 7, 21, 61, 162, 428, 1077 are partial sums of OEIS A023872, which checks
-that the definition counts the right thing.
+Its values 1, 2, 7, 21, 61, 162, 428, 1077 are the partial sums of OEIS A023871 (the Euler transform of
+the squares, Π(1−x^k)^{−k²}). This checks that the definition counts the right thing.
 
 | Lean theorem | Statement |
 |---|---|
@@ -79,12 +79,21 @@ that the definition counts the right thing.
 Consequences and comparison:
 - S = ln(#states) ≤ (ln 4)·ER/(ħc) ≈ 0.22 × 2πER/(ħc). Bekenstein's S ≤ 2πER/(ħc) holds here with a
   constant about 4.5 times smaller, uniformly in the cut-off (the grain).
-- Numerically the sharp constant is max_n ln F(n)/n = ln(61)/4 ≈ 1.028, reached at n = 4 (checked
-  to n = 60; the asymptotics ln F ~ 2.13 n^{3/4} from Meinardus' theorem make larger n smaller).
-  The sharp constant is **not** proved in Lean; only ln 4 is.
+- **Sharp constant (proved, Part II of the file):** `fock_sharp`: F(n)⁴ ≤ 61ⁿ for every n and every
+  cut-off N. `fock_four`: F(4) = 61 for every N ≥ 4. Hence, exactly,
+  sup_n ln F(n)/n = ln 61 / 4 ≈ 1.0277, i.e. S ≤ (ln 61/4)·ER/(ħc) ≈ 0.1636 · 2πER/(ħc), and the
+  constant cannot be improved. Proof:
+  (1) generating-function bound on the 2870 modes with k ≤ 20:
+      F_low(n) ≤ Π_{k≤20}(1−2^{−k})^{−k²}·2ⁿ ≤ 647.1·2ⁿ. The product is checked as exact integers by the kernel.
+  (2) all modes with k > 20 are peeled off with the last-quantum recursion, using the closed form
+      Σ_{k=21}^{n} k²2^{n−k} = 486·2^{n−20} − n² − 4n − 6. This gives F(n) ≤ 647.8·2ⁿ uniformly in N, and
+      therefore F⁴ ≤ 61ⁿ for n ≥ 20.
+  (3) n ≤ 19: exact values from a dynamic programme (`compRow`) that is proved equal to `fock`
+      (`compRow_correct`) and evaluated by the kernel (`decide +kernel`, about 20 s; no `native_decide`).
+- Axioms: `fock_sharp` uses `propext`, `Classical.choice`, `Quot.sound`; `fock_four` uses `propext`, `Quot.sound`.
 - Margolus–Levitin (physics input): with E = n ħc/R, at most 2E t/(πħ) orthogonal transitions occur
   in time t. Over W060's causal-integration time t_coh = πR/c this gives **≤ 2n operations**, while
-  the memory is **≤ 2n bits** (theorem above). Within one light-crossing time, an S³ field computer
+  the memory is **≤ 2n bits** (theorem above; the sharp form gives ≤ 1.48n bits). Within one light-crossing time, an S³ field computer
   can make no more orthogonal steps than it has bits. This is a Lloyd-type ("ultimate laptop")
   balance specialised to the S³ carrier.
 
@@ -92,8 +101,9 @@ Honest limits:
 - Bekenstein bounds for CFTs on S³ × ℝ are well studied: Verlinde, hep-th/0008140; Kutasov–Larsen;
   hep-th/0606186. Those works mostly use thermal or asymptotic partition functions, and "R" for a
   closed universe is a convention there.
-- What appears to be new is only the explicit, microcanonical, cut-off-uniform inequality 4ⁿ with a
-  kernel proof. The proof is elementary (each state has a last quantum, plus a closed-form sum
-  27·Σk²4^{n−k} = 20·4ⁿ − 9n² − 24n − 20).
+- What appears to be new is only the explicit, microcanonical, cut-off-uniform inequality and its
+  exact optimal constant ln 61/4 for this system, with kernel proofs. OEIS A023871 gives
+  asymptotics (Kotesovec) but no uniform exponential bound. The proofs are elementary (last-quantum
+  recursion, a truncated generating function, closed-form tail sums, finite exact computation).
 - Free conformal scalar only. Interactions, other fields, gravity backreaction and the
   "computronium" engineering question are not addressed.
