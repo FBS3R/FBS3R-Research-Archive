@@ -129,7 +129,8 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   frequencies, and that the extremal list dominates its class.
 - `sharp_generic` combined with `kappa_1` … `kappa_9` gives the exact optimal constant κ(D) for D ≤ 9:
   ln61/4; ½ln14, ½ln22, ½ln31, ½ln41, ½ln52; ln8, ln9, ln10.
-  Conjecture: κ(D) = ln(D+1) for every D ≥ 7.
+  For every D ≥ 7, κ(D) = ln(D+1) has an analytic proof (paper, Theorem "All D ≥ 7": induction p(n) ≤ D(D+1)^(n−1)
+  via n·p(n) = D Σ σ₃(j) p(n−j); threshold D = 7 comes from n = 2). Lean covers D ≤ 9 only.
 - `conformal_scalar_end_to_end` gives the full chain in one statement. `maxwell_bound` gives F² ≤ 14ⁿ.
   `dirac_bound` gives F⁴ ≤ 61ⁿ, with Pauli exclusion handled by `fockF_le_fock`.
 - Spectral input. dim H_k = (k+1)² and the L² density of spherical harmonics are proved in the Mathlib
