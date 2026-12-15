@@ -1,0 +1,120 @@
+{
+ "schema": "fbs3r-apex-theorem-registry/1",
+ "date": "2026-12-15",
+ "source_work": {
+  "id": "W060",
+  "doi": "10.5281/zenodo.21157317"
+ },
+ "lean": {
+  "version": "4.36.0",
+  "library": "core only (no Mathlib)",
+  "replay": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/check.sh",
+  "axioms_allowed": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "forbidden": [
+   "sorry",
+   "native_decide",
+   "custom axioms"
+  ]
+ },
+ "physics_input_not_formalized": [
+  "Berger sphere spectrum (Tanno 1979; Bettiol-Piccione 2013)",
+  "conformal scalar / Maxwell / Dirac spectra on S3",
+  "Margolus-Levitin theorem"
+ ],
+ "novelty_note": "Kernel check certifies statements, not novelty. 'PLAUSIBLY_NEW_ELEMENTARY' = not found in literature search (2026-12-15); no priority claim.",
+ "manuscript": "APEX/Manuscripts/2026_12_15_S3_Capacity_Sharp_Bekenstein_REVTeX/s3_capacity_bekenstein.tex",
+ "theorems": [
+  {
+   "id": "S3C-1",
+   "lean": "BergerCapacity.capK_stable",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/BergerCapacity.lean",
+   "statement": "Mode cut-off L+1 is exact for the Berger capacity count",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-2",
+   "lean": "BergerCapacity.cap_antitone",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/BergerCapacity.lean",
+   "statement": "Scalar capacity of Berger sphere S3_{R,t} is nondecreasing in t in (0,1]",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-3",
+   "lean": "BergerCapacity.cap_round",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/BergerCapacity.lean",
+   "statement": "Round S3: 6N = M(M+1)(2M+1) (W060 Thm 4.2)",
+   "status": "KERNEL_PROVED",
+   "novelty": "KNOWN_RESULT_FORMALIZED"
+  },
+  {
+   "id": "S3C-4",
+   "lean": "BergerCapacity.cap_collapse",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/BergerCapacity.lean",
+   "statement": "If t^-2-1 > R^2/eps^2 the Berger capacity equals the base S2(R/2) capacity P^2",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-5",
+   "lean": "BergerCapacity.cap_sandwich",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/BergerCapacity.lean",
+   "statement": "P^2 <= N_eps(S3_{R,t}) <= M(M+1)(2M+1)/6 for all t <= 1",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-6",
+   "lean": "FockBekenstein.fock_conformal_le",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Conformal scalar on S3_R x R: #Fock states with E <= n hbar c/R is <= 4^n, any cut-off",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-7",
+   "lean": "FockBekenstein.bits_le_twice_energy",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "2^b states under E = n hbar c/R implies b <= 2n",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-8",
+   "lean": "FockBekenstein.fock_sharp",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "F(n)^4 <= 61^n for all n and every cut-off",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-9",
+   "lean": "FockBekenstein.fock_four",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "F(4) = 61 for every cut-off N >= 4 (sharpness: sup ln F(n)/n = ln61/4)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-10",
+   "lean": "FockBekenstein.fock_universal",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Any bosonic mode list with <= D k^2 modes at integer frequency k has <= (4D)^n Fock states with E <= n",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-11",
+   "lean": "FockBekenstein.fock_lower",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Lowering frequencies (>= 1) never decreases the Fock count",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  }
+ ]
+}

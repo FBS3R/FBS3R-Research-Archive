@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Kernel check of BergerCapacity.lean with plain Lean 4.36.0 core (no Mathlib, no Lake).
+# Usage: LEAN=/path/to/lean ./check.sh
+set -euo pipefail
+LEAN=${LEAN:-lean}
+cd "$(dirname "$0")"
+! grep -nE '\b(sorry|admit|axiom|native_decide)\b' BergerCapacity.lean FockBekenstein.lean
+tmp=$(mktemp -d)
+sed 's/^end BergerCapacity$//' BergerCapacity.lean > "$tmp/AxCheck.lean"
+cat >> "$tmp/AxCheck.lean" <<'X'
+end BergerCapacity
+#print axioms BergerCapacity.capK_stable
+#print axioms BergerCapacity.cap_antitone
+#print axioms BergerCapacity.cap_round
+#print axioms BergerCapacity.cap_collapse
+#print axioms BergerCapacity.cap_sandwich
+X
+"$LEAN" "$tmp/AxCheck.lean"
+sed 's/^end FockBekenstein$//' FockBekenstein.lean > "$tmp/Ax2.lean"
+cat >> "$tmp/Ax2.lean" <<'X'
+end FockBekenstein
+#print axioms FockBekenstein.fock_conformal_le
+#print axioms FockBekenstein.bits_le_twice_energy
+#print axioms FockBekenstein.fock_sharp
+#print axioms FockBekenstein.fock_four
+#print axioms FockBekenstein.fock_universal
+#print axioms FockBekenstein.fock_lower
+X
+"$LEAN" "$tmp/Ax2.lean"
