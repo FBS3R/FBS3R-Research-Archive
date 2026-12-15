@@ -309,6 +309,38 @@
    "statement": "kappa(D) = ln(D+1) for all D >= 7 (bound plus attainment F(1) = D+1)",
    "status": "KERNEL_PROVED",
    "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-36",
+   "lean": "APEX.S3.SpectrumS3.scalar_spectrum_S3",
+   "file": "APEX/Lean/APEX/S3/SpectrumS3.lean",
+   "statement": "Scalar spectrum of S^3: dim H_k=(k+1)^2, eigenvalue -k(k+2), L^2 orthogonality, density",
+   "status": "KERNEL_PROVED",
+   "novelty": "KNOWN_FORMALIZED"
+  },
+  {
+   "id": "S3C-37",
+   "lean": "APEX.S3.Berger.berger_multiplicity",
+   "file": "APEX/Lean/APEX/S3/Berger.lean",
+   "statement": "Berger spectrum: H_{p,q} eigenspaces of Delta_S+(t^-2-1)V^2, multiplicities",
+   "status": "KERNEL_PROVED",
+   "novelty": "KNOWN_FORMALIZED"
+  },
+  {
+   "id": "S3C-38",
+   "lean": "APEX.S3.Dirac.dirac_degeneracy",
+   "file": "APEX/Lean/APEX/S3/DiracS3.lean",
+   "statement": "Dirac spectrum on S^3: +-(n+3/2), multiplicity (n+1)(n+2) each",
+   "status": "KERNEL_PROVED",
+   "novelty": "KNOWN_FORMALIZED"
+  },
+  {
+   "id": "S3C-39",
+   "lean": "APEX.S3.Maxwell.maxwell_degeneracy",
+   "file": "APEX/Lean/APEX/S3/MaxwellS3.lean",
+   "statement": "Maxwell spectrum on S^3: frequency n>=2 with 2(n^2-1) transverse modes",
+   "status": "KERNEL_PROVED",
+   "novelty": "KNOWN_FORMALIZED"
   }
  ],
  "formalized_spectral_input": [

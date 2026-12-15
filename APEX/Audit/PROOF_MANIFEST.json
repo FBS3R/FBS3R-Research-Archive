@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1265,
- "registered_results": 123,
- "targets_in_registry": 1109,
+ "axiom_targets": 1289,
+ "registered_results": 125,
+ "targets_in_registry": 1133,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2347,6 +2347,50 @@
    ],
    "file": "APEX/Lean/APEX/S3/Berger.lean",
    "scope": "Complex coordinates z, zbar as independent variables (any char-0 field). The formula Delta_t = Delta_S + (t^-2 - 1) V^2 for the canonical variation of the Hopf fibration is used as the definition bergerLap (no Riemannian geometry in Mathlib)."
+  },
+  {
+   "claim": "APEX-S3-6",
+   "area": "S3",
+   "status": "KERNEL_PROVED",
+   "novelty": "standard result formalized",
+   "lean": [
+    "APEX.S3.Dirac.frame_casimir",
+    "APEX.S3.Dirac.bracket_12",
+    "APEX.S3.Dirac.bracket_23",
+    "APEX.S3.Dirac.bracket_31",
+    "APEX.S3.Dirac.casimir_HH",
+    "APEX.S3.Dirac.two_roots",
+    "APEX.S3.Dirac.D0_sq",
+    "APEX.S3.Dirac.trace_D0",
+    "APEX.S3.Dirac.dirac_spectrum",
+    "APEX.S3.Dirac.dirac_degeneracy"
+   ],
+   "file": "APEX/Lean/APEX/S3/DiracS3.lean",
+   "scope": "Spinors trivialised by the left-invariant frame; the Dirac operator is taken as the frame formula D = i sum sigma_a E_a + 3/2 (Baer 1996). Its identification with the spin-geometric Dirac operator is not formalised (Mathlib has no spin geometry)."
+  },
+  {
+   "claim": "APEX-S3-7",
+   "area": "S3",
+   "status": "KERNEL_PROVED",
+   "novelty": "standard result formalized",
+   "lean": [
+    "APEX.S3.Maxwell.three_roots",
+    "APEX.S3.Maxwell.X_grad",
+    "APEX.S3.Maxwell.dv_X",
+    "APEX.S3.Maxwell.curl_grad",
+    "APEX.S3.Maxwell.div_curl",
+    "APEX.S3.Maxwell.X_sq",
+    "APEX.S3.Maxwell.X_cubic",
+    "APEX.S3.Maxwell.trace_X",
+    "APEX.S3.Maxwell.trace_X_sq",
+    "APEX.S3.Maxwell.grad_injective",
+    "APEX.S3.Maxwell.transverse",
+    "APEX.S3.Maxwell.maxwell_spectrum",
+    "APEX.S3.Maxwell.maxwell_level_zero",
+    "APEX.S3.Maxwell.maxwell_degeneracy"
+   ],
+   "file": "APEX/Lean/APEX/S3/MaxwellS3.lean",
+   "scope": "Vector fields in the left-invariant frame; curl is the frame expression of *d taken as definition (no differential forms on manifolds in Mathlib). Three-eigenvalue Lagrange-projector trace lemma proved in general."
   }
  ]
 }
