@@ -25,5 +25,26 @@ end FockBekenstein
 #print axioms FockBekenstein.fock_four
 #print axioms FockBekenstein.fock_universal
 #print axioms FockBekenstein.fock_lower
+#print axioms FockBekenstein.fock_gf
+#print axioms FockBekenstein.length_vecs
+#print axioms FockBekenstein.mem_vecs
+#print axioms FockBekenstein.nodup_vecs
+#print axioms FockBekenstein.fock_swap
+#print axioms FockBekenstein.fock_dominated
+#print axioms FockBekenstein.class_dominated
+#print axioms FockBekenstein.sharp_generic
+#print axioms FockBekenstein.conformal_scalar_end_to_end
+#print axioms FockBekenstein.maxwell_bound
+#print axioms FockBekenstein.dirac_bound
+#print axioms FockBekenstein.fockF_le_fock
+#print axioms FockBekenstein.kappa_1
+#print axioms FockBekenstein.kappa_2
+#print axioms FockBekenstein.kappa_3
+#print axioms FockBekenstein.kappa_4
+#print axioms FockBekenstein.kappa_5
+#print axioms FockBekenstein.kappa_6
+#print axioms FockBekenstein.kappa_7
+#print axioms FockBekenstein.kappa_8
+#print axioms FockBekenstein.kappa_9
 X
 "$LEAN" "$tmp/Ax2.lean"

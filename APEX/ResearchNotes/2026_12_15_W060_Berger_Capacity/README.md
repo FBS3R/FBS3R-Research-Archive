@@ -120,3 +120,20 @@ Maxwell field (degeneracy 2(k²−1), D = 2); a Weyl or Dirac fermion in units �
 degeneracy is ≤ m² at m = 2k+3, so D = 1 (Pauli exclusion only lowers the count). Field content
 adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
 #{modes with kω₀ ≤ ω < (k+1)ω₀} ≤ D k², the entropy obeys S ≤ ln(4D)·E/(ħω₀).
+
+## 5. End-to-end formalization and optimal constants (Parts IV–VIII of `FockBekenstein.lean`)
+
+- `mem_vecs`, `nodup_vecs` and `length_vecs` show that `fock` is literally the number of occupation vectors.
+  `fock_gf` is the generating-function identity.
+- `fock_swap`, `fock_dominated` and `class_dominated` show that the count depends only on the multiset of
+  frequencies, and that the extremal list dominates its class.
+- `sharp_generic` combined with `kappa_1` … `kappa_9` gives the exact optimal constant κ(D) for D ≤ 9:
+  ln61/4; ½ln14, ½ln22, ½ln31, ½ln41, ½ln52; ln8, ln9, ln10.
+  Conjecture: κ(D) = ln(D+1) for every D ≥ 7.
+- `conformal_scalar_end_to_end` gives the full chain in one statement. `maxwell_bound` gives F² ≤ 14ⁿ.
+  `dirac_bound` gives F⁴ ≤ 61ⁿ, with Pauli exclusion handled by `fockF_le_fock`.
+- Spectral input. dim H_k = (k+1)² and the L² density of spherical harmonics are proved in the Mathlib
+  APEX package (`APEX.S3.*`). The Laplace–Beltrami identification, the Berger spectrum and the Maxwell
+  and Dirac spectra remain named inputs; only their arithmetic is checked.
+- Full check: about 2.5 min (`check.sh`). All 32 printed theorems use only propext, Quot.sound and
+  Classical.choice.

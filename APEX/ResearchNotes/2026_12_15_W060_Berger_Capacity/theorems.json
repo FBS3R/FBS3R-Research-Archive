@@ -21,9 +21,11 @@
   ]
  },
  "physics_input_not_formalized": [
-  "Berger sphere spectrum (Tanno 1979; Bettiol-Piccione 2013)",
-  "conformal scalar / Maxwell / Dirac spectra on S3",
-  "Margolus-Levitin theorem"
+  "Identification of harmonic polynomials with Laplace–Beltrami eigenfunctions of the round metric and L2-orthogonality (no Laplace–Beltrami operator or sphere surface measure in Mathlib)",
+  "Berger sphere spectrum (Tanno 1979; Bettiol–Piccione 2013); only arithmetic checked",
+  "Maxwell and Dirac spectra on S3; only arithmetic checked",
+  "Margolus–Levitin theorem",
+  "epsilon = Planck length; information = these counts (physical hypotheses)"
  ],
  "novelty_note": "Kernel check certifies statements, not novelty. 'PLAUSIBLY_NEW_ELEMENTARY' = not found in literature search (2026-12-15); no priority claim.",
  "manuscript": "APEX/Manuscripts/2026_12_15_S3_Capacity_Sharp_Bekenstein_REVTeX/s3_capacity_bekenstein.tex",
@@ -115,6 +117,182 @@
    "statement": "Lowering frequencies (>= 1) never decreases the Fock count",
    "status": "KERNEL_PROVED",
    "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-12",
+   "lean": "FockBekenstein.fock_gf",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Generating-function identity F_{f::r}(n)=Σ_{j≤n/f} F_r(n−jf)",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-13",
+   "lean": "FockBekenstein.mem_vecs",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Explicit enumeration lists exactly the occupation vectors of energy ≤ n",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-14",
+   "lean": "FockBekenstein.nodup_vecs",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Enumeration has no duplicates",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-15",
+   "lean": "FockBekenstein.length_vecs",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "fock L n = number of occupation vectors",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-16",
+   "lean": "FockBekenstein.fock_swap",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Fock count is invariant under exchanging adjacent modes",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-17",
+   "lean": "FockBekenstein.fock_dominated",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Multiset domination of frequencies implies domination of Fock counts",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-18",
+   "lean": "FockBekenstein.class_dominated",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Every list in class D is dominated by the extremal list modesD D N",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-19",
+   "lean": "FockBekenstein.sharp_generic",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Certificate theorem: product, tail, threshold and finite DP certificates imply F^e ≤ T^n for all n, N",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-20",
+   "lean": "FockBekenstein.kappa_1",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Class D=1: F^4 ≤ 61^n; κ(1)=ln61/4",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-21",
+   "lean": "FockBekenstein.kappa_2",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Class D=2: optimal constant κ(2) (see paper Table in Thm. kappa)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-22",
+   "lean": "FockBekenstein.kappa_3",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Class D=3: optimal constant κ(3) (see paper Table in Thm. kappa)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-23",
+   "lean": "FockBekenstein.kappa_4",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Class D=4: optimal constant κ(4) (see paper Table in Thm. kappa)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-24",
+   "lean": "FockBekenstein.kappa_5",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Class D=5: optimal constant κ(5) (see paper Table in Thm. kappa)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-25",
+   "lean": "FockBekenstein.kappa_6",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Class D=6: optimal constant κ(6) (see paper Table in Thm. kappa)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-26",
+   "lean": "FockBekenstein.kappa_7",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Class D=7: optimal constant κ(7) (see paper Table in Thm. kappa)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-27",
+   "lean": "FockBekenstein.kappa_8",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Class D=8: optimal constant κ(8) (see paper Table in Thm. kappa)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-28",
+   "lean": "FockBekenstein.kappa_9",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Class D=9: optimal constant κ(9) (see paper Table in Thm. kappa)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-29",
+   "lean": "FockBekenstein.conformal_scalar_end_to_end",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Conformal scalar on S3: enumeration, uniqueness, count^4 ≤ 61^n, attainment at n=4",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-30",
+   "lean": "FockBekenstein.maxwell_bound",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Maxwell field on S3 (degeneracy 2(k²−1)): F^2 ≤ 14^n",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-31",
+   "lean": "FockBekenstein.dirac_bound",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Dirac field on S3 (units ħc/2R, fermionic): F^4 ≤ 61^n",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW_ELEMENTARY"
+  },
+  {
+   "id": "S3C-32",
+   "lean": "FockBekenstein.fockF_le_fock",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Pauli exclusion: fermionic count ≤ bosonic count",
+   "status": "KERNEL_PROVED",
+   "novelty": "TECHNICAL"
   }
+ ],
+ "formalized_spectral_input": [
+  "APEX.S3.Sphere.finrank_HH_real (dim H_k=(k+1)^2)",
+  "APEX.S3.Density.finrank_harm",
+  "APEX.S3.Density.Harm_dense_L2 (L^2 density of spherical harmonics)"
+ ],
+ "conjectures": [
+  "kappa(D) = ln(D+1) for all D >= 7 (proved for D <= 9)"
  ]
 }
