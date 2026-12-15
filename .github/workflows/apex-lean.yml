@@ -2,21 +2,57 @@ name: APEX Lean build and axiom check
 on:
   push:
     branches: [research/fbs3r-apex]
-    paths: ['APEX/**', '.github/workflows/apex-lean.yml']
+    paths: ['APEX/**', '.github/workflows/apex-lean.yml', '.github/scripts/apex_preflight.py']
   pull_request:
-    paths: ['APEX/**']
+    paths: ['APEX/**', '.github/workflows/apex-lean.yml', '.github/scripts/apex_preflight.py']
   workflow_dispatch:
     inputs:
       large:
         description: 'Run the large certificates (blockade n<=22, m<=3; PXP n<=18, m<=5)'
         type: boolean
         default: false
+      clean:
+        description: 'Ignore the cached APEX build and rebuild every module from scratch'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer push to the same PR supersedes the running check; runs on the research branch are never cancelled,
+# so every pushed commit keeps its own certification record.
+concurrency:
+  group: apex-lean-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  apex:
+  # ~10 s, no Lean: rejects sorry/native_decide/axiom and registry drift before a 10-minute build starts.
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Source scan and registry/Axioms.lean consistency
+        run: python3 -I .github/scripts/apex_preflight.py "$GITHUB_WORKSPACE"
+      - name: Negative tests of the certification gate
+        run: python3 -I APEX/tests/test_cert_check.py
+      - name: Exact-integer certificates (CI budget)
+        run: |
+          python3 -I APEX/Certificates/pxp_verify.py 15 4
+          python3 -I APEX/Certificates/blockade_verify.py 16 2
+
+  lean:
+    needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with: {persist-credentials: false}
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -24,19 +60,70 @@ jobs:
       - name: Fetch Mathlib cache
         working-directory: APEX/Lean
         run: lake exe cache get
-      - name: Build
-        working-directory: APEX/Lean
-        run: lake build
-      - name: Negative tests of the certification gate
-        run: python3 -I APEX/tests/test_cert_check.py
-      - name: Check axioms against the accepted-theorem registry
-        run: bash APEX/ci_check.sh
-      - name: Exact-integer certificates (CI budget)
+      # Incremental build: restore the APEX .olean files of the closest earlier build with the same toolchain
+      # and Mathlib. Lake compares content hashes of every module and its imports, so only changed modules
+      # and their dependents are rebuilt; anything stale is recompiled, never trusted.
+      # deps = toolchain + Mathlib pin (a change invalidates every cached .olean); src = all APEX sources.
+      - name: Cache keys
+        id: keys
         run: |
-          python3 -I APEX/Certificates/pxp_verify.py 15 4
-          python3 -I APEX/Certificates/blockade_verify.py 16 2
-      - name: Large certificates (manual)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.large }}
+          echo "prefix=apex-build-v1-${{ hashFiles('APEX/Lean/lean-toolchain', 'APEX/Lean/lake-manifest.json', 'APEX/Lean/lakefile.toml') }}-" >> "$GITHUB_OUTPUT"
+          echo "src=${{ hashFiles('APEX/Lean/APEX.lean', 'APEX/Lean/APEX/**/*.lean') }}" >> "$GITHUB_OUTPUT"
+      - name: Restore APEX build
+        id: restore
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.clean) }}
+        uses: actions/cache/restore@v4
+        with:
+          path: APEX/Lean/.lake/build
+          key: ${{ steps.keys.outputs.prefix }}${{ steps.keys.outputs.src }}
+          restore-keys: ${{ steps.keys.outputs.prefix }}
+      - name: Build
+        id: build
+        working-directory: APEX/Lean
+        run: |
+          start=$(date +%s)
+          set +e
+          lake build 2>&1 | tee build.log
+          code=${PIPESTATUS[0]}
+          set -e
+          echo "seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
+          exit "$code"
+      # Saved even when the build fails or the run is cancelled: every module that did compile is reused next time.
+      - name: Save APEX build
+        if: ${{ always() && steps.restore.outputs.cache-hit != 'true' && steps.build.outcome != 'skipped' }}
+        uses: actions/cache/save@v4
+        with:
+          path: APEX/Lean/.lake/build
+          key: ${{ steps.keys.outputs.prefix }}${{ steps.keys.outputs.src }}
+      - name: Check axioms against the accepted-theorem registry
+        run: bash APEX/ci_check.sh 2>&1 | tee axioms.log
+      - name: Report
+        if: always()
+        run: |
+          log=APEX/Lean/build.log
+          {
+            echo "### APEX Lean"
+            echo "| | |"; echo "|---|---|"
+            echo "| Cache | ${{ steps.restore.outputs.cache-matched-key && (steps.restore.outputs.cache-hit == 'true' && 'exact hit' || 'partial (incremental)') || 'cold' }} |"
+            if [ -f "$log" ]; then
+              echo "| Modules compiled in this run | $(grep -cE '\[[0-9]+/[0-9]+\] Built ' "$log" || true) |"
+            fi
+            echo "| Build time | ${{ steps.build.outputs.seconds || '–' }} s |"
+            echo "| Build | ${{ steps.build.outcome }} |"
+            [ -f axioms.log ] && echo "| Axiom gate | $(grep -E '^(OK|FAIL):' axioms.log | head -3 | tr '\n' ' ') |"
+            if [ -f "$log" ] && grep -qE '(^|: )error' "$log"; then
+              echo; echo "#### First Lean errors"; echo '```'; grep -E -A3 '(^|: )error' "$log" | head -60; echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  large-certificates:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.large }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Large certificates
         run: |
           python3 -I APEX/Certificates/blockade_verify.py 22 3
           python3 -I APEX/Certificates/pxp_verify.py 18 5
