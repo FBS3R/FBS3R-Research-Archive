@@ -108,8 +108,10 @@ Einstein static universe.
 
 All counting theorems are kernel-checked in Lean~4~\cite{Lean4} using only its core library,
 with no \lean{sorry}, no \lean{native\_decide} and no user axioms. The printed axiom lists contain
-only \lean{propext}, \lean{Quot.sound} and \lean{Classical.choice}. The spectra themselves
-(Sec.~\ref{sec:input}) are classical inputs and are \emph{not} formalized. A kernel check
+only \lean{propext}, \lean{Quot.sound} and \lean{Classical.choice}. The four spectra used
+(scalar, Berger, Dirac, Maxwell; Sec.~\ref{sec:input}) are also derived in Lean, on top of
+Mathlib, from explicit frame formulas for the operators; only the identification of these
+formulas with the Riemannian operators lies outside the formal proof. A kernel check
 certifies the encoded statement; it certifies neither novelty nor physical relevance. We
 discuss both in Sec.~\ref{sec:discussion}.
 
@@ -132,17 +134,44 @@ single-particle frequencies $\omega_k=kc/R$, $k=1,2,\dots$, with degeneracy
 $k^2$~\cite{BirrellDavies,Ford1975}. A Fock state assigns an occupation number to each mode. In
 units of $\hbar c/R$ its energy (measured from the vacuum) is a nonnegative integer.
 
-\paragraph{Status of the spectral input.}
-For the round $S^3$, the Mathlib-based APEX package of the same repository proves that the
-harmonic homogeneous polynomials of degree $k$ on $\R^4$ form a space of dimension $(k+1)^2$
-(\lean{APEX.S3.Sphere.finrank\_HH\_real}, \lean{APEX.S3.Density.finrank\_harm}), that they are
-eigenfunctions of the Euclidean Laplacian with eigenvalue $-k(k+2)$ on the sphere, and that
-their span is dense in $C(S^3)$ and in $L^2(S^3,\mu)$ for every finite Borel measure
-(\lean{Harm\_dense\_L2}). Two things are not formalized there: the identification with the
-Laplace--Beltrami operator of the round metric, and $L^2$-orthogonality. Mathlib currently
-offers neither a Laplace--Beltrami operator on manifolds nor surface measure on spheres. The
-Berger, Maxwell and Dirac spectra are used as named inputs; only their arithmetic is checked
-(\lean{berger\_bidegree\_arith}, \lean{dirac\_identity}). The physical statements
+\paragraph{Status of the spectral input: formal derivations.}
+All four spectra are derived in the Mathlib-based APEX package of the same repository
+(Lean~4.36, Mathlib~v4.36), with the standard axioms only. Write $H_k$ for the harmonic
+homogeneous polynomials of degree $k$ on $\R^4$ and $E_1,E_2,E_3$ for the left-invariant frame
+of $S^3=SU(2)$, $E_1=L_{01}+L_{32}$, $E_2=L_{02}+L_{13}$, $E_3=L_{03}+L_{21}$ with
+$L_{ab}=x_a\partial_b-x_b\partial_a$.
+\begin{itemize}
+\item \emph{Scalar} (\lean{APEX.S3.SpectrumS3.scalar\_spectrum\_S3}): $\dim H_k=(k+1)^2$; the
+spherical Laplacian acts on $H_k$ by $-k(k+2)$; $H_k\perp H_l$ in $L^2(S^3)$ for $k\ne l$ with
+respect to the surface measure (proved by Gaussian integration by parts and polar
+coordinates, \lean{APEX.S3.Orth.sphere\_orthogonal}); $\bigoplus_k H_k$ is dense in
+$L^2(S^3)$. Hence the conformal frequencies $k$ with degeneracy $k^2$
+(\lean{conformal\_frequency}).
+\item \emph{Berger} (\lean{APEX.S3.Berger.berger\_eigen}, \lean{berger\_multiplicity}): the
+bigraded spaces $H_{p,q}$ in $z,\bar z$ have dimension $p+q+1$ and are eigenspaces of
+$\Delta_S+(t^{-2}-1)V^2$ ($V$ the Hopf field) with eigenvalue
+$-(k(k+2)+(t^{-2}-1)(p-q)^2)$, which is Eq.~\eqref{eq:berger}.
+\item \emph{Dirac} (\lean{APEX.S3.Dirac.dirac\_spectrum}, \lean{dirac\_degeneracy}): the
+frame satisfies $[E_1,E_2]=2E_3$ (cyclic) and $E_1^2+E_2^2+E_3^2=\Delta_S$; on
+$H_k\otimes\mathbb C^2$ the operator $D_0=\sum_a\sigma_aE_a$ obeys $D_0^2=2iD_0-k(k+2)$ and
+$\operatorname{tr}D_0=0$, so $D=iD_0+\tfrac32$ has eigenvalues $k+\tfrac32$ (multiplicity
+$(k+1)(k+2)$) and $-(k+\tfrac12)$ (multiplicity $k(k+1)$); each $|D|=n+\tfrac32$ has multiplicity
+$2(n+1)(n+2)$.
+\item \emph{Maxwell} (\lean{APEX.S3.Maxwell.maxwell\_spectrum}, \lean{maxwell\_degeneracy}): on
+$H_k\otimes\mathbb C^3$ the frame curl $(\mathrm{curl}\,a)_i=\epsilon_{ijk}E_ja_k-2a_i$ satisfies
+$\mathrm{curl}\circ\mathrm{grad}=0$ and $\mathrm{div}\circ\mathrm{curl}=0$; for $k\ge1$ its
+eigenvalues are $0$ (multiplicity $(k+1)^2$, exactly the gradients), $k$ (multiplicity
+$(k-1)(k+1)$) and $-(k+2)$ (multiplicity $(k+1)(k+3)$), and the nonzero eigenspaces are
+divergence-free. The transverse modes with $|\mathrm{curl}|=n$, i.e.\ photon frequency $n$,
+therefore span $2(n^2-1)$ dimensions for every $n\ge2$.
+\end{itemize}
+What remains outside the formal proof is the dictionary between these operators and
+Riemannian geometry: that $\Delta_S$ restricted to the sphere is the Laplace--Beltrami
+operator, that $\Delta_S+(t^{-2}-1)V^2$ is the Berger Laplacian, that $i\sum_a\sigma_aE_a+\tfrac32$
+is the spin Dirac operator in the left-invariant trivialization~\cite{CamporesiHiguchi1996},
+and that the frame curl is $\ast d$ on coexact 1-forms. These are textbook identities;
+Mathlib does not yet contain Laplace--Beltrami operators, spin structures or differential
+forms on manifolds, so they cannot be stated there. The physical statements
 (Margolus--Levitin, $\varepsilon=\ell_P$, the identification of information with these counts)
 are hypotheses, not theorems.
 
@@ -502,7 +531,8 @@ kernel and adds no axiom. Nonlinear natural-number identities are discharged by 
 %% ===========================================================================
 \section{Novelty and limitations}\label{sec:discussion}
 
-\emph{Known input.} The Berger and conformal spectra; collapse of Berger spectra to the base
+\emph{Known input.} The Berger, conformal, Dirac and Maxwell spectra (formally re-derived
+here, Sec.~\ref{sec:input}, but classical); collapse of Berger spectra to the base
 spectrum; Bekenstein bounds for conformal fields on $S^3\times\R$ in the thermal and
 large-$N$ settings~\cite{Verlinde2000,KutasovLarsen2001,Casini2008}; and the asymptotics of
 A023871~\cite{OEIS,Kotesovec2015}.

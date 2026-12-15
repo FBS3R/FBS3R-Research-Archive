@@ -65,8 +65,9 @@ gravitational entropy bounds.
 `FockBekenstein.lean` (core Lean, same check script; SHA-256
 `c1918b54ca2b1ac1f26688b335c704d0cd06cd086ae622017b6b4e7b5b5b46bd`).
 
-Physical input (KNOWN, not formalised): the conformally coupled scalar on the Einstein static
-universe S³_R × ℝ has frequencies ω_k = k c/R with degeneracy k² (Birrell–Davies §5.2).
+Physical input (KNOWN; derived in the Mathlib package, see "Spectral input" below): the conformally
+coupled scalar on the Einstein static universe S³_R × ℝ has frequencies ω_k = k c/R with degeneracy k²
+(Birrell–Davies §5.2).
 `fock (modes N) n` counts Fock states (occupation vectors) with energy ≤ n ħc/R, cut-off k ≤ N.
 Its values 1, 2, 7, 21, 61, 162, 428, 1077 are the partial sums of OEIS A023871 (the Euler transform of
 the squares, Π(1−x^k)^{−k²}). This checks that the definition counts the right thing.
@@ -135,8 +136,13 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   The threshold D = 7 is forced at n = 2 (7D² ≤ D³).
 - `conformal_scalar_end_to_end` gives the full chain in one statement. `maxwell_bound` gives F² ≤ 14ⁿ.
   `dirac_bound` gives F⁴ ≤ 61ⁿ, with Pauli exclusion handled by `fockF_le_fock`.
-- Spectral input. dim H_k = (k+1)² and the L² density of spherical harmonics are proved in the Mathlib
-  APEX package (`APEX.S3.*`). The Laplace–Beltrami identification, the Berger spectrum and the Maxwell
-  and Dirac spectra remain named inputs; only their arithmetic is checked.
+- Spectral input, all four spectra derived in the Mathlib APEX package (standard axioms only):
+  scalar `APEX.S3.SpectrumS3.scalar_spectrum_S3` (dim (k+1)², eigenvalue −k(k+2), L²(S³)-orthogonality
+  for the surface measure, density); Berger `APEX.S3.Berger.berger_eigen` / `berger_multiplicity`;
+  Dirac `APEX.S3.Dirac.dirac_spectrum` / `dirac_degeneracy` (±(n+3/2), multiplicity (n+1)(n+2) each);
+  Maxwell `APEX.S3.Maxwell.maxwell_spectrum` / `maxwell_degeneracy` (frequency n ≥ 2, 2(n²−1) transverse
+  modes; curl∘grad = 0, div∘curl = 0). The operators are explicit formulas in the left-invariant SU(2)
+  frame; their identification with the Riemannian Laplace–Beltrami, spin-Dirac and ∗d operators is a
+  textbook fact that Mathlib cannot yet state (no manifold Laplacian, spin structures or forms).
 - Full check: about 2.5 min (`check.sh`). All 32 printed theorems use only propext, Quot.sound and
   Classical.choice.
