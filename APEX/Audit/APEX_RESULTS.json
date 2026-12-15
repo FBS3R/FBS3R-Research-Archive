@@ -2230,5 +2230,110 @@
    "APEX.Transfer.UniversalLaw.kappa6_slope"
   ],
   "file": "APEX/Lean/APEX/Transfer/UniversalLawPXP.lean"
+ },
+ {
+  "id": "APEX-TOP-5",
+  "area": "Topology",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.Topology.SphericalForms.fixed_vector_of_det_one",
+   "APEX.Topology.SphericalForms.det_sq_of_orth",
+   "APEX.Topology.SphericalForms.det_eq_one_imp",
+   "APEX.Topology.SphericalForms.even_sphere_free_unique",
+   "APEX.Topology.SphericalForms.even_sphere_card_le_two",
+   "APEX.Topology.SphericalForms.antipodal_free",
+   "APEX.Topology.SphericalForms.lens_free_iff",
+   "APEX.Topology.SphericalForms.lens_periodic",
+   "APEX.Topology.SphericalForms.lens_complex"
+  ],
+  "statement": "Spherical space forms: an orthogonal matrix of odd size with det 1 fixes a non-zero vector; hence a group of orthogonal matrices acting freely on S^{2k} has at most 2 elements (only S^{2k}, RP^{2k}); lens-space action (z,w) -> (zeta^k z, zeta^{kq} w) of Z/p is free iff gcd(p,q)=1, over any field, and over C with zeta = exp(2 pi i/p)",
+  "scope": "KNOWN_RESULT (Hopf 1926, Seifert-Threlfall, Wolf ch. 5-7); linear layer only; binary polyhedral groups, full spherical list and lens-space homeomorphism classification not covered",
+  "file": "APEX/Lean/APEX/Topology/SphericalForms.lean"
+ },
+ {
+  "id": "APEX-TOP-6",
+  "area": "Topology",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.Topology.NonorientableDiagonal.A1_valid",
+   "APEX.Topology.NonorientableDiagonal.A2_valid",
+   "APEX.Topology.NonorientableDiagonal.A1_free",
+   "APEX.Topology.NonorientableDiagonal.A2_free",
+   "APEX.Topology.NonorientableDiagonal.A1_nonorientable",
+   "APEX.Topology.NonorientableDiagonal.A2_nonorientable",
+   "APEX.Topology.NonorientableDiagonal.A1_holonomy",
+   "APEX.Topology.NonorientableDiagonal.A2_holonomy"
+  ],
+  "statement": "Two non-orientable diagonal-type crystallographic groups with holonomy Z2 x Z2 (tables A1, A2): closed, free on R^3 by the APEX-TOP-4 criterion, orientation-reversing, holonomy Klein four-group",
+  "scope": "KNOWN_RESULT (Wolf 3.5, Conway-Rossetti 2003); non-isomorphism of A1/A2, compactness and completeness of the list of ten not covered",
+  "file": "APEX/Lean/APEX/Topology/NonorientableDiagonal.lean"
+ },
+ {
+  "id": "APEX-QG-3",
+  "area": "QG",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.QG.ModularData.ising_sqrt_two",
+   "APEX.QG.ModularData.ising_S_sq",
+   "APEX.QG.ModularData.ising_modular",
+   "APEX.QG.ModularData.fib_phi",
+   "APEX.QG.ModularData.fib_D",
+   "APEX.QG.ModularData.fib_S_entries",
+   "APEX.QG.ModularData.fib_S_sq",
+   "APEX.QG.ModularData.fib_modular",
+   "APEX.QG.ModularData.ising_root_exists",
+   "APEX.QG.ModularData.fib_root_exists",
+   "APEX.QG.ModularData.ising_modular_complex",
+   "APEX.QG.ModularData.fib_modular_complex"
+  ],
+  "statement": "Modular SL(2,Z) data of the Ising and Fibonacci TQFTs for every root of zeta^8=-1 (resp. Phi_20) in any char-0 field: S^2=1 and (ST)^3 = zeta S^2 (Ising, c=1/2) and (ST)^3 = zeta^7 S^2 (Fibonacci, c=14/5); sqrt2, golden ratio, D^2=2+phi; complex roots exp(i pi/8), exp(i pi/10) satisfy the hypotheses",
+  "scope": "KNOWN_RESULT (Moore-Seiberg, Rowell-Stong-Wang, Kitaev 16-fold way); TQFT functor, unitarity and the 2+1 gravity identification not covered",
+  "file": "APEX/Lean/APEX/QG/ModularData.lean"
+ },
+ {
+  "id": "APEX-COS-8",
+  "area": "Cosmology",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.Cosmology.Kasner.kasner_sigma_two",
+   "APEX.Cosmology.Kasner.kasner_bound_one",
+   "APEX.Cosmology.Kasner.kasner_bounds",
+   "APEX.Cosmology.Kasner.kasner_exists_nonpos",
+   "APEX.Cosmology.Kasner.den_pos",
+   "APEX.Cosmology.Kasner.kasnerU_on_circle",
+   "APEX.Cosmology.Kasner.kasnerU_order",
+   "APEX.Cosmology.Kasner.kasner_surj",
+   "APEX.Cosmology.Kasner.bounce_on_circle",
+   "APEX.Cosmology.Kasner.bounce_eq_shift"
+  ],
+  "statement": "Kasner circle: exponents in [-1/3,1], sigma_2 = 0, some exponent <= 0; Lifshitz-Khalatnikov parametrization p(u) on the circle, ordered for u>=1 and surjective onto p1<0<=p2<=p3 with u=p3/p2; BKL bounce law preserves the circle and equals u -> u-1 with the two smallest exponents swapped",
+  "scope": "KNOWN_RESULT (Kasner 1921, Lifshitz-Khalatnikov 1963, BKL 1970); validity of the BKL picture for generic singularities is OPEN and not claimed",
+  "file": "APEX/Lean/APEX/Cosmology/Kasner.lean"
+ },
+ {
+  "id": "APEX-COS-9",
+  "area": "Cosmology",
+  "status": "KERNEL_PROVED",
+  "novelty": "known-formalised",
+  "lean": [
+   "APEX.Cosmology.TorusCircles.no_circles",
+   "APEX.Cosmology.TorusCircles.coord_small",
+   "APEX.Cosmology.TorusCircles.mem_box",
+   "APEX.Cosmology.TorusCircles.mem_shell",
+   "APEX.Cosmology.TorusCircles.count_le_one",
+   "APEX.Cosmology.TorusCircles.count_le_two",
+   "APEX.Cosmology.TorusCircles.count_le_three",
+   "APEX.Cosmology.TorusCircles.shell_one_eq",
+   "APEX.Cosmology.TorusCircles.produces_iff_shell",
+   "APEX.Cosmology.TorusCircles.three_pairs",
+   "APEX.Cosmology.TorusCircles.pairs_formula"
+  ],
+  "statement": "Matched circles in the cubic 3-torus of side L: none if L >= 2R; exactly the six vectors +-e_i (3 circle pairs) if L^2 < 4R^2 <= 2L^2; 6, 18, 26 circle-producing lattice vectors (3, 9, 13 pairs) in the windows m = 1, 2, 3",
+  "scope": "KNOWN_RESULT (Cornish-Spergel-Starkman 1998); model counting only, no CMB data analysis; other flat forms not covered",
+  "file": "APEX/Lean/APEX/Cosmology/TorusCircles.lean"
  }
 ]

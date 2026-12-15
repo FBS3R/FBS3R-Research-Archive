@@ -138,3 +138,8 @@ import APEX.Transfer.UniversalExactFree
 import APEX.Cosmology.LensSpectrum2
 import APEX.Transfer.UniversalLaw2
 import APEX.Transfer.UniversalLawPXP
+import APEX.Topology.SphericalForms
+import APEX.Topology.NonorientableDiagonal
+import APEX.QG.ModularData
+import APEX.Cosmology.Kasner
+import APEX.Cosmology.TorusCircles
