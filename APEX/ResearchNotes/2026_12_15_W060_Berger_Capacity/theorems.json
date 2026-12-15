@@ -285,14 +285,35 @@
    "statement": "Pauli exclusion: fermionic count ≤ bosonic count",
    "status": "KERNEL_PROVED",
    "novelty": "TECHNICAL"
+  },
+  {
+   "id": "S3C-33",
+   "lean": "FockBekenstein.fock_energy",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "energy identity n F(n) = sum_{m<n} F(m) + sum_{g in L} sum_{j>=1, jg<=n} g F(n-jg), every mode list",
+   "status": "KERNEL_PROVED",
+   "novelty": "KNOWN_IDENTITY_NEW_FORMALIZATION"
+  },
+  {
+   "id": "S3C-34",
+   "lean": "FockBekenstein.fock_class_le",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "for every D >= 7 and every list with <= D k^2 modes at frequency k: F(n) <= (D+1)^n",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-35",
+   "lean": "FockBekenstein.kappa_ge7",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "kappa(D) = ln(D+1) for all D >= 7 (bound plus attainment F(1) = D+1)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
   }
  ],
  "formalized_spectral_input": [
   "APEX.S3.Sphere.finrank_HH_real (dim H_k=(k+1)^2)",
   "APEX.S3.Density.finrank_harm",
   "APEX.S3.Density.Harm_dense_L2 (L^2 density of spherical harmonics)"
- ],
- "analytic_only": [
-  "kappa(D) = ln(D+1) for all D >= 7: pen-and-paper proof in the manuscript (p(n) <= D(D+1)^(n-1) via n p(n) = D sum sigma_3(j) p(n-j)); Lean-checked for D <= 9 only"
  ]
 }
