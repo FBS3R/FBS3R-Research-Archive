@@ -546,4 +546,146 @@ theorem fock_four (N : Nat) (hN : 4 ≤ N) : fock (modes N) 4 = 61 := by
   · rw [← h19, modes_split N 19 (by omega)]
     exact (fock_append_big _ _ _ (fun g hg => by have := hiFrom_gt N 19 g hg; omega)).symm
 
+
+
+/-! ## Part III. A universal law: any field with quadratically bounded spectral density -/
+
+/-- `cnt k L` = number of modes of frequency exactly k in L. -/
+def cnt (k : Nat) : List Nat → Nat
+  | [] => 0
+  | g :: r => (if g = k then 1 else 0) + cnt k r
+
+/-- `wsum h n c m = Σ_{k=1}^{m} c k · h (n - k)` -/
+def wsum (h : Nat → Nat) (n : Nat) (c : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | m + 1 => c (m + 1) * h (n - (m + 1)) + wsum h n c m
+
+theorem wsum_add (h : Nat → Nat) (n : Nat) (c c' : Nat → Nat) :
+    ∀ m, wsum h n (fun k => c k + c' k) m = wsum h n c m + wsum h n c' m
+  | 0 => rfl
+  | m + 1 => by simp only [wsum]; rw [wsum_add h n c c' m, Nat.add_mul]; omega
+
+theorem wsum_single (h : Nat → Nat) (n g : Nat) :
+    ∀ m, wsum h n (fun k => if g = k then 1 else 0) m = if 1 ≤ g ∧ g ≤ m then h (n - g) else 0
+  | 0 => by simp [wsum]; omega
+  | m + 1 => by
+    simp only [wsum]; rw [wsum_single h n g m]
+    by_cases hg : g = m + 1
+    · subst hg; simp; intro hh; omega
+    · simp only [hg, ite_false, Nat.zero_mul, Nat.zero_add]
+      by_cases h1 : 1 ≤ g ∧ g ≤ m
+      · have : 1 ≤ g ∧ g ≤ m + 1 := ⟨h1.1, by omega⟩
+        simp [h1, this]
+      · have : ¬ (1 ≤ g ∧ g ≤ m + 1) := by omega
+        simp [h1, this]
+
+/-- gsum regrouped by frequency. -/
+theorem gsum_eq_wsum (h : Nat → Nat) (n : Nat) :
+    ∀ L : List Nat, gsum h n L = wsum h n (fun k => cnt k L) n
+  | [] => by
+    simp only [gsum]
+    have : ∀ m, wsum h n (fun k => cnt k []) m = 0 := by
+      intro m; induction m with
+      | zero => rfl
+      | succ m ih => simp only [wsum, cnt, Nat.zero_mul, Nat.zero_add]; exact ih
+    rw [this]
+  | g :: r => by
+    simp only [gsum, cnt]
+    rw [wsum_add, wsum_single, gsum_eq_wsum h n r]
+
+theorem wsum_mono (h : Nat → Nat) (n : Nat) {c c' : Nat → Nat} (H : ∀ k, c k ≤ c' k) :
+    ∀ m, wsum h n c m ≤ wsum h n c' m
+  | 0 => Nat.le_refl _
+  | m + 1 => Nat.add_le_add (Nat.mul_le_mul_right _ (H _)) (wsum_mono h n H m)
+
+/-- Σ_{k=1}^{m} D k² (4D)^{n-k} ≤ Dⁿ · Σ_{k=1}^{m} k² 4^{n-k}  for m ≤ n, D ≥ 1. -/
+theorem wsum_scale (D n : Nat) (hD : 1 ≤ D) :
+    ∀ m, m ≤ n → wsum (fun j => (4 * D) ^ j) n (fun k => D * (k * k)) m ≤ D ^ n * V n m
+  | 0, _ => Nat.zero_le _
+  | m + 1, hm => by
+    simp only [wsum, V]
+    have ih := wsum_scale D n hD m (by omega)
+    have key : D * ((m + 1) * (m + 1)) * (4 * D) ^ (n - (m + 1))
+        ≤ D ^ n * ((m + 1) * (m + 1) * 4 ^ (n - (m + 1))) := by
+      have e : (4 * D) ^ (n - (m + 1)) = 4 ^ (n - (m + 1)) * D ^ (n - (m + 1)) := Nat.mul_pow 4 D _
+      have hp : D * D ^ (n - (m + 1)) ≤ D ^ n := by
+        have : D * D ^ (n - (m + 1)) = D ^ (n - (m + 1) + 1) := by rw [Nat.pow_succ, Nat.mul_comm]
+        rw [this]; exact Nat.pow_le_pow_right hD (by omega)
+      rw [e]
+      have := Nat.mul_le_mul_right ((m + 1) * (m + 1) * 4 ^ (n - (m + 1))) hp
+      calc D * ((m + 1) * (m + 1)) * (4 ^ (n - (m + 1)) * D ^ (n - (m + 1)))
+          = (D * D ^ (n - (m + 1))) * ((m + 1) * (m + 1) * 4 ^ (n - (m + 1))) := by grind
+        _ ≤ D ^ n * ((m + 1) * (m + 1) * 4 ^ (n - (m + 1))) := this
+    calc _ ≤ D ^ n * ((m + 1) * (m + 1) * 4 ^ (n - (m + 1))) + D ^ n * V n m :=
+          Nat.add_le_add key ih
+      _ = _ := (Nat.mul_add _ _ _).symm
+
+/-- **Universal law.** Let a free bosonic field have single-particle frequencies that are
+positive integer multiples of ω₀, with at most D·k² modes at frequency k·ω₀.  Then the number
+of its Fock states with energy ≤ n·ħω₀ is at most (4D)ⁿ, whatever the field content, the
+geometry or the cut-off. -/
+theorem fock_universal (L : List Nat) (D : Nat) (hD : 1 ≤ D)
+    (hdeg : ∀ k, cnt k L ≤ D * (k * k)) : ∀ n, fock L n ≤ (4 * D) ^ n := by
+  apply fock_le_pow
+  intro n
+  rw [gsum_eq_wsum]
+  have h1 := wsum_mono (fun j => (4 * D) ^ j) n hdeg n
+  have h2 := wsum_scale D n hD n (Nat.le_refl n)
+  have h3 := V_closed n
+  have h4 : 1 + V n n ≤ 4 ^ n := by
+    have : 1 ≤ 4 ^ n := Nat.pow_pos (by omega)
+    omega
+  have h5 : 1 ≤ D ^ n := Nat.pow_pos (by omega)
+  calc 1 + wsum (fun j => (4 * D) ^ j) n (fun k => cnt k L) n
+      ≤ D ^ n + D ^ n * V n n := Nat.add_le_add h5 (Nat.le_trans h1 h2)
+    _ = D ^ n * (1 + V n n) := by rw [Nat.mul_add, Nat.mul_one]
+    _ ≤ D ^ n * 4 ^ n := Nat.mul_le_mul_left _ h4
+    _ = (4 * D) ^ n := by rw [Nat.mul_pow, Nat.mul_comm]
+
+/-! ### lowering frequencies can only increase the count (justifies rounding real spectra down) -/
+
+theorem fock_mono_n : ∀ (L : List Nat) (m n : Nat), m ≤ n → fock L m ≤ fock L n
+  | [], _, _, _ => by simp [fock]
+  | f :: r, m, n, h => by
+    induction n using Nat.strongRecOn generalizing m with
+    | _ n ihn =>
+      rw [fock_cons f r m, fock_cons f r n]
+      have h1 := fock_mono_n r m n h
+      by_cases hf : 1 ≤ f ∧ f ≤ m
+      · have hf' : 1 ≤ f ∧ f ≤ n := ⟨hf.1, by omega⟩
+        simp only [hf, hf', and_self, ite_true]
+        have : fock (f :: r) (m - f) ≤ fock (f :: r) (n - f) := by
+          by_cases hmn : m = n
+          · subst hmn; exact Nat.le_refl _
+          · exact ihn (n - f) (by omega) (m - f) (by omega)
+        omega
+      · simp only [hf, ite_false, Nat.add_zero]
+        exact Nat.le_trans h1 (Nat.le_add_right _ _)
+
+/-- `Lower L' L`: same length, each frequency of L' is ≥ 1 and ≤ the matching one of L. -/
+def Lower : List Nat → List Nat → Prop
+  | [], [] => True
+  | f' :: r', f :: r => (1 ≤ f' ∧ f' ≤ f) ∧ Lower r' r
+  | _, _ => False
+
+/-- Pointwise lower frequencies (all ≥ 1) give at least as many states. -/
+theorem fock_lower : ∀ (L L' : List Nat), Lower L' L → ∀ n, fock L n ≤ fock L' n
+  | [], [], _, n => Nat.le_refl _
+  | [], _ :: _, h, _ => False.elim h
+  | _ :: _, [], h, _ => False.elim h
+  | f :: r, f' :: r', h, n => by
+    obtain ⟨hff, hrr⟩ := h
+    induction n using Nat.strongRecOn with
+    | _ n ihn =>
+        rw [fock_cons f r n, fock_cons f' r' n]
+        have h1 := fock_lower r r' hrr n
+        by_cases hf : 1 ≤ f ∧ f ≤ n
+        · have hf' : 1 ≤ f' ∧ f' ≤ n := ⟨hff.1, by omega⟩
+          simp only [hf, hf', and_self, ite_true]
+          have a := ihn (n - f) (by omega)
+          have b := fock_mono_n (f' :: r') (n - f) (n - f') (by omega)
+          omega
+        · simp only [hf, ite_false, Nat.add_zero]
+          exact Nat.le_trans h1 (Nat.le_add_right _ _)
+
 end FockBekenstein
