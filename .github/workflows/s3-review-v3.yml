@@ -1,0 +1,28 @@
+name: S3 complete review package v3
+on:
+  push:
+    branches: ['review/s3-complete-v3-2026-12-15']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Collect exact snapshot
+        run: |
+          mkdir -p review-artifact/manuscript review-artifact/proofs review-artifact/lean-project review-artifact/ci
+          cp -a APEX/Manuscripts/2026_12_15_S3_Capacity_Sharp_Bekenstein_REVTeX/. review-artifact/manuscript/
+          cp -a APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/. review-artifact/proofs/
+          cp -a APEX/Lean/. review-artifact/lean-project/
+          cp APEX/ci_check.sh .github/workflows/apex-lean.yml .github/workflows/core-lean-notes.yml review-artifact/ci/
+          printf '%s\n' '6f77275685f7e726bedb4c3795151861ade53b1c' > review-artifact/SOURCE_COMMIT.txt
+          (cd review-artifact/manuscript && sha256sum -c SHA256SUMS.txt)
+          (cd review-artifact/proofs && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: APEX-S3-v3-exact-sources
+          path: review-artifact/
+          if-no-files-found: error
