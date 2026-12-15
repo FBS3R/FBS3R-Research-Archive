@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use these results or the Lean proofs, please cite this manuscript. Kernel-checked statements; independent peer review pending; no DOI assigned yet."
+title: "Exact distinguishability capacities of squashed three-spheres, a sharp Bekenstein-type constant on the Einstein static universe, and a universal state-counting law, with machine-checked proofs"
+type: article
+authors:
+  - family-names: Preece
+    given-names: Andrei
+    orcid: "https://orcid.org/0009-0004-5978-795X"
+  - family-names: Batenin
+    given-names: Boris
+    orcid: "https://orcid.org/0009-0000-7027-8583"
+version: "1"
+date-released: "2026-12-15"
+keywords:
+  - "Bekenstein bound"
+  - "entropy bound"
+  - "Einstein static universe"
+  - "three-sphere"
+  - "Berger sphere"
+  - "Laplace spectrum"
+  - "mode counting"
+  - "Fock space"
+  - "partitions"
+  - "physical limits of computation"
+  - "Margolus-Levitin"
+  - "Lean 4"
+  - "formal verification"
+  - "FBS3R"
+url: "https://github.com/FBS3R/FBS3R-Research-Archive/tree/research/fbs3r-apex/APEX/Manuscripts/2026_12_15_S3_Capacity_Sharp_Bekenstein_REVTeX"
+repository-code: "https://github.com/FBS3R/FBS3R-Research-Archive"
+abstract: "We count field degrees of freedom and quantum states on compact three-sphere geometries exactly, with all counting theorems kernel-checked in Lean 4. (i) The band-limited scalar capacity of Berger spheres is monotone in the fibre squashing and collapses exactly to the capacity of the base S^2(R/2) once the fibre falls below the grain (volume-to-area transition). (ii) For the conformal scalar on the Einstein static universe the number of Fock states with energy at most n hbar c/R satisfies F(n)^4 <= 61^n for every cutoff, with equality at n=4, so the optimal Bekenstein-type constant is ln(61)/4. (iii) Any free bosonic field with at most D k^2 modes at frequency k omega_0 has at most (4D)^n Fock states with energy at most n hbar omega_0, giving S <= ln(4D) E/(hbar omega_0) for Maxwell and Dirac fields on S^3 and for gapped fields on closed three-manifolds."
+references:
+  - type: article
+    title: "Information as Dependently Reconstructible Distinguishability: Carriers, Invariance Theorems, and Operational Capacity on Compact S3 Geometry"
+    authors:
+      - family-names: Preece
+        given-names: Andrei
+      - family-names: Batenin
+        given-names: Boris
+    doi: "10.5281/zenodo.21157317"
