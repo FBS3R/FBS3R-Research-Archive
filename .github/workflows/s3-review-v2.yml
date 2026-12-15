@@ -23,6 +23,16 @@ jobs:
           set -o pipefail
           elan default leanprover/lean4:v4.36.0
           LEAN=lean bash check.sh 2>&1 | tee lean-kernel.log
+      - name: Check strengthened discrete certificates
+        if: always()
+        run: |
+          cd APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity
+          elan default leanprover/lean4:v4.36.0
+          set -o pipefail
+          cat BergerCapacity.lean BergerExactReview.lean > /tmp/BergerExactReview.lean
+          lean /tmp/BergerExactReview.lean 2>&1 | tee berger-exact-review.log
+          cat FockBekenstein.lean RecurrenceReview.lean > /tmp/RecurrenceReview.lean
+          lean /tmp/RecurrenceReview.lean 2>&1 | tee recurrence-review.log
       - name: Compile original paper
         if: always()
         run: |
