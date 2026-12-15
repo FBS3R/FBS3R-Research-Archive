@@ -75,8 +75,8 @@ to real spectra rounded down to the ladder. It covers Maxwell and Weyl/Dirac fie
 any closed three-manifold with a spectral gap and quadratically bounded spectral density:
 $S\le\ln(4D)\,E/\hbar\omega_0$.
 (iv)~The optimal constant of this class, $\kappa(D)=\sup_{L,n}n^{-1}\ln F_L(n)$, is determined
-exactly for $1\le D\le9$: $\kappa(1)=\tfrac14\ln61$, $\kappa(D)=\tfrac12\ln\bigl(1+5D+D(D+1)/2\bigr)$
-for $2\le D\le7$, and $\kappa(D)=\ln(D+1)$ for $7\le D\le9$. Consequences are $F^2\le14^n$ for
+exactly for every $D$, with machine-checked proofs for $1\le D\le9$: $\kappa(1)=\tfrac14\ln61$, $\kappa(D)=\tfrac12\ln\bigl(1+5D+D(D+1)/2\bigr)$
+for $2\le D\le7$, and $\kappa(D)=\ln(D+1)$ for all $D\ge7$ (analytic proof; Lean for $D\le9$). Consequences are $F^2\le14^n$ for
 the Maxwell field and $F^4\le61^n$ for the Dirac field (energy unit $\hbar c/2R$). The counting
 function is proved, end to end, to equal the number of occupation vectors and to obey the
 generating-function product. We state precisely which
@@ -412,8 +412,34 @@ Theorem~\ref{thm:sharp}. All certificates are checked by the kernel.
 
 For $2\le D\le7$ the maximum sits at $n=2$, where $F=1+5D+D(D+1)/2$ (vacuum, one quantum at
 $k=1$ or $k=2$, two quanta at $k=1$). For $D\ge7$ it sits at $n=1$, where $F=D+1$. The two
-coincide at $D=7$. We conjecture that $\kappa(D)=\ln(D+1)$ for all $D\ge7$; we have proved
-this for $D\le9$.
+coincide at $D=7$. The pattern continues for every $D\ge7$; the following argument is a
+complete pen-and-paper proof, machine-checked only for $D\le9$.
+
+\begin{theorem}[All $D\ge7$; analytic proof, Lean for $D\le9$]\label{thm:kappaall}
+For every $D\ge7$, every $L\in\mathcal C_D$ and every $n$, $F_L(n)\le(D+1)^n$. Hence
+$\kappa(D)=\ln(D+1)$, attained at $n=1$.
+\end{theorem}
+\begin{proof}
+By dominance it suffices to treat the extremal list without cutoff. Let $p(n)$ count states of
+energy exactly $n$, so $\sum_np(n)x^n=\prod_{k\ge1}(1-x^k)^{-Dk^2}$. Logarithmic
+differentiation gives the classical identity
+$np(n)=D\sum_{j=1}^n\sigma_3(j)\,p(n-j)$, with $\sigma_3(j)=\sum_{d\mid j}d^3$. We show
+$p(n)\le D(D+1)^{n-1}$ for $n\ge1$ by strong induction; summing then gives
+$F(n)=\sum_{m\le n}p(m)\le1+D\sum_{m=1}^n(D+1)^{m-1}=(D+1)^n$. Put $q=1/(D+1)\le1/8$, so
+$Dq^j=(1-q)q^{j-1}$. Inserting the hypothesis into the identity, the step needs
+\[
+S_n:=\sigma_3(n)q^{n-1}+(1-q)\sum_{j=1}^{n-1}\sigma_3(j)q^{j-1}\le n .
+\]
+For $n=1$, $S_1=1$. For $n=2$, $S_2=1+8q\le2$ exactly when $q\le1/8$, i.e.\ $D\ge7$; this is
+the origin of the threshold. For $n\ge3$, $S_n\le\sum_{j\ge1}\sigma_3(j)8^{1-j}$. The terms
+$j\le4$ give $1385/512<2.706$. For $j\ge5$, $\sigma_3(j)\le\zeta(3)j^3<1.21\,j^3$ and
+$\sum_{j\ge5}j^38^{1-j}<0.039$, so $S_n<2.76<3\le n$. The lower bound $F(1)=D+1$ is attained
+by the single list. Conversely, for $D\le6$, $F(2)=1+5D+D(D+1)/2>(D+1)^2$, so the threshold
+is sharp.
+\end{proof}
+For $D\le9$ the statement is also Lean-checked (Thm.~\ref{thm:kappa}). Formalizing the
+identity for $np(n)$, and with it Thm.~\ref{thm:kappaall} for symbolic $D$, is left for future
+work.
 
 \paragraph{Fields.}
 The Maxwell field ($2(k^2-1)\le2k^2$ modes at $kc/R$) lies in $\mathcal C_2$, so
@@ -479,7 +505,7 @@ versions, and we make no priority claim beyond the record of this manuscript.
 \emph{Not settled by mathematics.} Identifying $\varepsilon$ with the Planck length,
 identifying ``physical information'' with these counts, and any engineering conclusion about
 computing devices. The results concern free fields with the stated spectra. Interactions,
-gravitational backreaction, $\kappa(D)$ for $D\ge10$ (conjectured above) and the Berger regime $t>1$ are not covered. For a closed
+gravitational backreaction, a Lean proof of $\kappa(D)$ for $D\ge10$ (proved analytically above) and the Berger regime $t>1$ are not covered. For a closed
 universe, the ``$R$'' in Bekenstein's bound is a convention; we use the curvature radius.
 
 \begin{acknowledgments}

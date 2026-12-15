@@ -292,7 +292,7 @@
   "APEX.S3.Density.finrank_harm",
   "APEX.S3.Density.Harm_dense_L2 (L^2 density of spherical harmonics)"
  ],
- "conjectures": [
-  "kappa(D) = ln(D+1) for all D >= 7 (proved for D <= 9)"
+ "analytic_only": [
+  "kappa(D) = ln(D+1) for all D >= 7: pen-and-paper proof in the manuscript (p(n) <= D(D+1)^(n-1) via n p(n) = D sum sigma_3(j) p(n-j)); Lean-checked for D <= 9 only"
  ]
 }
