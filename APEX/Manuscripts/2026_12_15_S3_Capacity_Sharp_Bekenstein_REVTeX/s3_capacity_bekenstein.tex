@@ -73,7 +73,13 @@ Fock states with energy at most $n\hbar\omega_0$. This holds for every field con
 geometry and cutoff. Since lowering frequencies can only increase the count, the law extends
 to real spectra rounded down to the ladder. It covers Maxwell and Weyl/Dirac fields on $S^3$ and
 any closed three-manifold with a spectral gap and quadratically bounded spectral density:
-$S\le\ln(4D)\,E/\hbar\omega_0$. We state precisely which
+$S\le\ln(4D)\,E/\hbar\omega_0$.
+(iv)~The optimal constant of this class, $\kappa(D)=\sup_{L,n}n^{-1}\ln F_L(n)$, is determined
+exactly for $1\le D\le9$: $\kappa(1)=\tfrac14\ln61$, $\kappa(D)=\tfrac12\ln\bigl(1+5D+D(D+1)/2\bigr)$
+for $2\le D\le7$, and $\kappa(D)=\ln(D+1)$ for $7\le D\le9$. Consequences are $F^2\le14^n$ for
+the Maxwell field and $F^4\le61^n$ for the Dirac field (energy unit $\hbar c/2R$). The counting
+function is proved, end to end, to equal the number of occupation vectors and to obey the
+generating-function product. We state precisely which
 ingredients are classical input, which statements are new, and which are physical
 interpretation.
 \end{abstract}
@@ -125,6 +131,20 @@ On the Einstein static universe $S^3_R\times\R$, the conformally coupled massles
 single-particle frequencies $\omega_k=kc/R$, $k=1,2,\dots$, with degeneracy
 $k^2$~\cite{BirrellDavies,Ford1975}. A Fock state assigns an occupation number to each mode. In
 units of $\hbar c/R$ its energy (measured from the vacuum) is a nonnegative integer.
+
+\paragraph{Status of the spectral input.}
+For the round $S^3$, the Mathlib-based APEX package of the same repository proves that the
+harmonic homogeneous polynomials of degree $k$ on $\R^4$ form a space of dimension $(k+1)^2$
+(\lean{APEX.S3.Sphere.finrank\_HH\_real}, \lean{APEX.S3.Density.finrank\_harm}), that they are
+eigenfunctions of the Euclidean Laplacian with eigenvalue $-k(k+2)$ on the sphere, and that
+their span is dense in $C(S^3)$ and in $L^2(S^3,\mu)$ for every finite Borel measure
+(\lean{Harm\_dense\_L2}). Two things are not formalized there: the identification with the
+Laplace--Beltrami operator of the round metric, and $L^2$-orthogonality. Mathlib currently
+offers neither a Laplace--Beltrami operator on manifolds nor surface measure on spheres. The
+Berger, Maxwell and Dirac spectra are used as named inputs; only their arithmetic is checked
+(\lean{berger\_bidegree\_arith}, \lean{dirac\_identity}). The physical statements
+(Margolus--Levitin, $\varepsilon=\ell_P$, the identification of information with these counts)
+are hypotheses, not theorems.
 
 \paragraph{Capacity.}
 Following Ref.~\cite{W060}, the capacity at grain $\varepsilon$ of a closed manifold is the
@@ -337,6 +357,75 @@ Theorem~\ref{thm:sharp} shows that the factor $\ln4$ is not optimal for $D=1$; w
 determine the optimal constant for general $D$.
 
 %% ===========================================================================
+\section{End-to-end semantics and the optimal constant of each class}\label{sec:kappa}
+
+\paragraph{Semantics and generating function.}
+Let \lean{vecs}~$L\,n$ be the explicit list of occupation vectors produced by the recursion
+over modes, and let $E_L(v)=\sum_iv_if_i$.
+
+\begin{theorem}[Counting semantics \K]\label{thm:semantics}
+For every mode list $L$ with all frequencies $\ge1$ and every $n$: (a) $v$ is listed iff it has
+length $|L|$ and $E_L(v)\le n$; (b) no vector is listed twice; (c) the number of listed vectors
+is $F_L(n)$; and (d) $F_{f::r}(n)=\sum_{j=0}^{\lfloor n/f\rfloor}F_r(n-jf)$. Item (d) is the
+cumulative form of $\sum_nF_L(n)x^n=(1-x)^{-1}\prod_{f\in L}(1-x^f)^{-1}$.
+(\lean{mem\_vecs}, \lean{nodup\_vecs}, \lean{length\_vecs}, \lean{fock\_gf})
+\end{theorem}
+
+From (d), adjacent modes commute (\lean{fock\_swap}, by exchanging a double sum). So $F_L$
+depends only on the multiset of frequencies. If every frequency occurs in $L$ at most as often
+as in $L'$, then $F_L\le F_{L'}$ (\lean{fock\_dominated}). Every list of the class
+$\mathcal C_D$, in which all frequencies are $\ge1$ and at most $Dk^2$ equal $k$, is therefore
+dominated by the extremal list with exactly $Dk^2$ modes at each $k\le N$
+(\lean{class\_dominated}).
+
+\begin{theorem}[Optimal constants \K]\label{thm:kappa}
+Let $\kappa(D)=\sup\{n^{-1}\ln F_L(n):L\in\mathcal C_D,\ n\ge1\}$. Then
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$D$ & $\kappa(D)$ & attained at & $F$\\
+\midrule
+$1$ & $\tfrac14\ln61\approx1.0277$ & $n=4$ & $61$\\
+$2$ & $\tfrac12\ln14\approx1.3195$ & $n=2$ & $14$\\
+$3$ & $\tfrac12\ln22\approx1.5455$ & $n=2$ & $22$\\
+$4$ & $\tfrac12\ln31\approx1.7170$ & $n=2$ & $31$\\
+$5$ & $\tfrac12\ln41\approx1.8568$ & $n=2$ & $41$\\
+$6$ & $\tfrac12\ln52\approx1.9756$ & $n=2$ & $52$\\
+$7$ & $\ln8\approx2.0794$ & $n=1,2$ & $8,\,64$\\
+$8$ & $\ln9\approx2.1972$ & $n=1$ & $9$\\
+$9$ & $\ln10\approx2.3026$ & $n=1$ & $10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every $L\in\mathcal C_D$ and every $n$, $F_L(n)^{e}\le T^{n}$ with the listed
+$T=F$ and $e$ equal to the attaining $n$ ($e=4$, $T=61$ for $D=1$), and equality is attained by
+the extremal list. (\lean{kappa\_1}, \dots, \lean{kappa\_9})
+\end{theorem}
+\begin{proof}
+For $D\ge2$, a single generic theorem (\lean{sharp\_generic}) turns four certificates into
+the bound for all $n$ and all cutoffs. The certificates are: an exact integer bound on
+$\prod_{k\le13}(1-3^{-k})^{-Dk^2}$; the tail estimate $k^22^k\le3^k$ ($k\ge13$), which gives
+$2^{13}\sum_{k>13}k^23^{n-k}\le3^n$; one inequality at the threshold $n_0\in[11,15]$; and the
+exact values $F(n)$ for $n<n_0$. The exact values come from the verified dynamic programme of
+Theorem~\ref{thm:sharp}. All certificates are checked by the kernel.
+\end{proof}
+
+For $2\le D\le7$ the maximum sits at $n=2$, where $F=1+5D+D(D+1)/2$ (vacuum, one quantum at
+$k=1$ or $k=2$, two quanta at $k=1$). For $D\ge7$ it sits at $n=1$, where $F=D+1$. The two
+coincide at $D=7$. We conjecture that $\kappa(D)=\ln(D+1)$ for all $D\ge7$; we have proved
+this for $D\le9$.
+
+\paragraph{Fields.}
+The Maxwell field ($2(k^2-1)\le2k^2$ modes at $kc/R$) lies in $\mathcal C_2$, so
+$F_{\rm Maxwell}(n)^2\le14^n$ (\lean{maxwell\_bound}). Numerically its own supremum is
+smaller, $\approx1.082$ at $n=6$, so this bound is valid but not sharp for Maxwell. For the
+Dirac field in units $\hbar c/2R$, the $4(k+1)(k+2)=m^2-1$ single-particle states at $m=2k+3$
+place it in $\mathcal C_1$. Pauli exclusion only lowers the count (\lean{fockF\_le\_fock}), so
+$F_{\rm Dirac}(n)^4\le61^n$ (\lean{dirac\_bound}). For the conformal scalar, the whole chain
+(enumeration, uniqueness, count, sharp bound, attainment) is the single statement
+\lean{conformal\_scalar\_end\_to\_end}.
+
+%% ===========================================================================
 \section{Formalization}
 
 \begin{table}[t]
@@ -358,11 +447,15 @@ Thm.~\ref{thm:sharp} & \lean{FockBekenstein.fock\_sharp}, \lean{fock\_four}\\
 Cor.~\ref{cor:bits} (integer) & \lean{FockBekenstein.bits\_le\_twice\_energy}\\
 Thm.~\ref{thm:universal} & \lean{FockBekenstein.fock\_universal}\\
 Lemma~\ref{lem:lower} & \lean{FockBekenstein.fock\_lower}\\
+Thm.~\ref{thm:semantics} & \lean{mem\_vecs}, \lean{nodup\_vecs}, \lean{length\_vecs}, \lean{fock\_gf}\\
+Domination & \lean{fock\_swap}, \lean{fock\_dominated}, \lean{class\_dominated}\\
+Thm.~\ref{thm:kappa} & \lean{sharp\_generic}, \lean{kappa\_1}--\lean{kappa\_9}\\
+Fields & \lean{conformal\_scalar\_end\_to\_end}, \lean{maxwell\_bound}, \lean{dirac\_bound}\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
-The development uses about $950$ lines and builds in about $25$\,s on one core
+The development uses about $1900$ lines and builds in about $2.5$\,min on one core
 (Table~\ref{tab:lean}). Finite computations use \lean{decide +kernel}, which is checked by the
 kernel and adds no axiom. Nonlinear natural-number identities are discharged by \lean{grind}.
 
@@ -377,15 +470,16 @@ A023871~\cite{OEIS,Kotesovec2015}.
 \emph{New, as far as our search found.} The exact capacity statements for Berger spheres in
 the grain formulation (Theorems~\ref{thm:mono}--\ref{thm:collapse} and the sandwich), and the
 microcanonical, cutoff-uniform bound $F(n)^4\le61^n$ with its optimal constant $\tfrac14\ln61$,
-and the explicit law of Theorem~\ref{thm:universal}. Entropy bounds derived from a density of
+the explicit law of Theorem~\ref{thm:universal}, and the optimal constants $\kappa(D)$ of
+Theorem~\ref{thm:kappa}. Entropy bounds derived from a density of
 states are standard in spirit; what we add are explicit, non-asymptotic, cutoff-uniform
 constants with complete machine-checked proofs. All arguments are elementary. Our search does not exclude earlier unpublished or differently phrased
 versions, and we make no priority claim beyond the record of this manuscript.
 
 \emph{Not settled by mathematics.} Identifying $\varepsilon$ with the Planck length,
 identifying ``physical information'' with these counts, and any engineering conclusion about
-computing devices. The results hold for one free conformal scalar. Interactions, other
-fields, gravitational backreaction and the Berger regime $t>1$ are not covered. For a closed
+computing devices. The results concern free fields with the stated spectra. Interactions,
+gravitational backreaction, $\kappa(D)$ for $D\ge10$ (conjectured above) and the Berger regime $t>1$ are not covered. For a closed
 universe, the ``$R$'' in Bekenstein's bound is a convention; we use the curvature radius.
 
 \begin{acknowledgments}
