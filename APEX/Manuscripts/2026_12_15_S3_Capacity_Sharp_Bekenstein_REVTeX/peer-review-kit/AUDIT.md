@@ -1,5 +1,5 @@
 # Scientific pre-submission audit
-Status: source inspected; no fresh Lean execution or LaTeX compilation in preparation session. Independent arithmetic spot checks reproduced F(0..19), 33122 and numerical constants. The supplied script additionally implements exact product/tail assertions and sampled identities; run it independently.
+Status: source inspected; no fresh Lean execution or LaTeX compilation in preparation session. The exact supplied independent_check.py (Git blob e4a946f1da1a06655d2c5985526e5d5ddf814e46) was executed in a separate Python environment with PASS: all finite sharp inequalities, rational product/tail arithmetic, sampled Berger identities, F(0..19), 33122 and numerical constants. See ARITHMETIC_CHECK_LOG.txt. This is not a Lean replay.
 
 ## Corrected in manuscript
 1. Hard energy cutoff E_max, not an arbitrary smaller actual energy or unrestricted mean-energy ensemble. Set n=floor(E_max R/(hbar c)); S=log dimension. Distinguish bit-energy budget from erasure cost and from the sharp integer-bit constant.

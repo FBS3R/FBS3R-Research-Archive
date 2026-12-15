@@ -3,7 +3,7 @@
 %% "reprint" = two-column journal layout; "preprint" = referee layout.
 %% Peer-review candidate: build with build.sh; author metadata and replay are pending.
 %%
-%% Every theorem marked [K] is kernel-checked in Lean 4.36.0 (core library only):
+%% [K] maps to discrete Lean 4.36.0 theorems (source-reported kernel checks):
 %%   proofs/{BergerCapacity,FockBekenstein}.lean (unchanged source blobs).
 %% Source commit e4b403675f614c27584618a56acc6913efb856d7; replay: bash verify.sh.
 %% ---------------------------------------------------------------------------
@@ -53,8 +53,8 @@ equals \emph{exactly} the capacity $P^2$ of the base $S^2(R/2)$, and $P^2\le N_\
 M(M+1)(2M+1)/6$ for all $t\le1$. This sufficient condition yields an exact base-mode count and a transition from three-dimensional
 Weyl scaling to two-dimensional base scaling.
 (ii)~Let $F(n)$ be the number of Fock states of the conformally coupled massless scalar on
-$S^3_R\times\R$ with energy at most $n\hbar c/R$. For every ultraviolet cutoff and every $n$,
-$F(n)^4\le61^n$, with equality at $n=4$. Hence
+$S^3_R\times\R$ with energy at most $n\hbar c/R$. For every ultraviolet cutoff $N$ and every $n$,
+$F_N(n)^4\le61^n$, with equality at $n=4$ whenever $N\ge4$. Hence
 $\sup_n n^{-1}\ln F(n)=\tfrac14\ln61\approx1.0277$ exactly, so that
 $S\le0.1636\times2\pi ER/\hbar c$, and the constant cannot be improved. For orthogonal encodings in a hard energy-cutoff subspace, each bit requires at least
 $0.674\,\hbar c/R$ of energy budget. Combined with the Margolus--Levitin theorem,

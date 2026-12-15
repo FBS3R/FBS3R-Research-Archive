@@ -1,0 +1,8 @@
+Independent arithmetic run — 2026-12-15 (ChatGPT preparation environment)
+Script Git blob: e4a946f1da1a06655d2c5985526e5d5ddf814e46 (verified locally using git hash-object).
+Actual standard output:
+PASS: exact finite counts, universal-tail inequalities and sampled Berger identities
+F(0..19) = [1, 2, 7, 21, 61, 162, 428, 1077, 2670, 6435, 15248, 35416, 81065, 182656, 406310, 892356, 1937897, 4163064, 8855485, 18660219]
+ln(61)/4 = 1.0277184660433278 relative coefficient = 0.1635664739776158
+energy budget per bit = 0.6744523947580044 bits per energy unit = 1.4826843343907217
+This is an arithmetic cross-check, not an independent Lean kernel run.
