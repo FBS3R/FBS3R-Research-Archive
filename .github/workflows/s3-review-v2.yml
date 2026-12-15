@@ -21,7 +21,8 @@ jobs:
           sha256sum -c SHA256SUMS.txt
           elan run leanprover/lean4:v4.36.0 lean --version | tee lean-version.txt
           set -o pipefail
-          LEAN=$(elan which --toolchain leanprover/lean4:v4.36.0 lean) bash check.sh 2>&1 | tee lean-kernel.log
+          elan default leanprover/lean4:v4.36.0
+          LEAN=lean bash check.sh 2>&1 | tee lean-kernel.log
       - name: Compile original paper
         if: always()
         run: |
