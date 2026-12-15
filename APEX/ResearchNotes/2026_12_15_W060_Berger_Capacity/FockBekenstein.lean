@@ -1664,4 +1664,439 @@ theorem harmonic_dim_arith (k : Nat) :
 /-- Berger splitting: harmonic bidegree-(p,q) dimension (p+1)(q+1) − pq = p+q+1. -/
 theorem berger_bidegree_arith (p q : Nat) : (p + 1) * (q + 1) = p * q + (p + q + 1) := by grind
 
+/-! ## Part IX. κ(D) = ln(D+1) for every D ≥ 7 (symbolic D)
+
+The energy identity  n·F(n) = Σ_{m<n} F(m) + Σ_{g∈L} Σ_{j≥1, jg≤n} g·F(n−jg)  holds for every
+mode list (it is the cumulative form of n·p(n) = Σ_j s(j) p(n−j), s(j) = Σ_{g∣j} g).
+Combined with at most D·k² modes at frequency k it gives F(n) ≤ (D+1)ⁿ by strong induction
+for every D ≥ 7; the threshold D = 7 is forced at n = 2. -/
+
+/-- `tw g h n = Σ_{j≥1, j·g ≤ n} g · h (n − j g)` (zero when g = 0). -/
+def tw (g : Nat) (h : Nat → Nat) (n : Nat) : Nat :=
+  if _hg : 1 ≤ g ∧ g ≤ n then g * h (n - g) + tw g h (n - g) else 0
+termination_by n
+decreasing_by omega
+
+theorem tw_eq (g : Nat) (h : Nat → Nat) (n : Nat) :
+    tw g h n = if 1 ≤ g ∧ g ≤ n then g * h (n - g) + tw g h (n - g) else 0 := by
+  rw [tw]; simp
+
+/-- `tsum h n L = Σ_{g ∈ L} tw g h n` -/
+def tsum (h : Nat → Nat) (n : Nat) : List Nat → Nat
+  | [] => 0
+  | g :: r => tw g h n + tsum h n r
+
+theorem tw_add (g : Nat) (A C : Nat → Nat) :
+    ∀ n, tw g (fun m => A m + C m) n = tw g A n + tw g C n := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    rw [tw_eq, tw_eq g A, tw_eq g C]
+    by_cases hc : 1 ≤ g ∧ g ≤ n
+    · simp only [hc, and_self, ite_true]; rw [ih (n - g) (by omega), Nat.mul_add]; omega
+    · simp only [hc, ite_false]
+
+theorem tw_shift (g f : Nat) (B : Nat → Nat) :
+    ∀ n, tw g (fun m => if 1 ≤ f ∧ f ≤ m then B (m - f) else 0) n
+      = if 1 ≤ f ∧ f ≤ n then tw g B (n - f) else 0 := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    rw [tw_eq]
+    by_cases hc : 1 ≤ g ∧ g ≤ n
+    · simp only [hc, and_self, ite_true]
+      rw [ih (n - g) (by omega)]
+      by_cases hf : 1 ≤ f ∧ f ≤ n - g
+      · have hf' : 1 ≤ f ∧ f ≤ n := ⟨hf.1, by omega⟩
+        have hg' : 1 ≤ g ∧ g ≤ n - f := ⟨hc.1, by omega⟩
+        simp only [hf, hf', and_self, ite_true]
+        rw [tw_eq g B (n - f)]; simp only [hg', and_self, ite_true]
+        have e1 : n - g - f = n - f - g := by omega
+        rw [e1]
+      · simp only [hf, ite_false, Nat.mul_zero, Nat.zero_add]
+        by_cases hf2 : 1 ≤ f ∧ f ≤ n
+        · simp only [hf2, and_self, ite_true]
+          have hg' : ¬ (1 ≤ g ∧ g ≤ n - f) := by omega
+          rw [tw_eq g B (n - f)]; simp only [hg', ite_false]
+        · simp only [hf2, ite_false]
+    · simp only [hc, ite_false]
+      by_cases hf2 : 1 ≤ f ∧ f ≤ n
+      · simp only [hf2, and_self, ite_true]
+        have hg' : ¬ (1 ≤ g ∧ g ≤ n - f) := by omega
+        rw [tw_eq g B (n - f)]; simp only [hg', ite_false]
+      · simp only [hf2, ite_false]
+
+theorem tsum_add (A C : Nat → Nat) (n : Nat) :
+    ∀ L, tsum (fun m => A m + C m) n L = tsum A n L + tsum C n L
+  | [] => rfl
+  | g :: r => by simp only [tsum]; rw [tw_add, tsum_add A C n r]; omega
+
+theorem tsum_shift (f : Nat) (B : Nat → Nat) (n : Nat) :
+    ∀ L, tsum (fun m => if 1 ≤ f ∧ f ≤ m then B (m - f) else 0) n L
+      = if 1 ≤ f ∧ f ≤ n then tsum B (n - f) L else 0
+  | [] => by simp only [tsum]; split <;> rfl
+  | g :: r => by
+    simp only [tsum]; rw [tw_shift, tsum_shift f B n r]
+    split <;> simp
+
+theorem sumTo_shift_if (f : Nat) (B : Nat → Nat) :
+    ∀ n, sumTo (fun m => if 1 ≤ f ∧ f ≤ m then B (m - f) else 0) n
+      = if 1 ≤ f ∧ f ≤ n then sumTo B (n - f) else 0
+  | 0 => by simp only [sumTo]; split <;> first | rfl | omega
+  | n + 1 => by
+    simp only [sumTo]; rw [sumTo_shift_if f B n]
+    by_cases h1 : 1 ≤ f ∧ f ≤ n
+    · have h2 : 1 ≤ f ∧ f ≤ n + 1 := ⟨h1.1, by omega⟩
+      simp only [h1, h2, and_self, ite_true]
+      have : n + 1 - f = (n - f) + 1 := by omega
+      rw [this]; rfl
+    · simp only [h1, ite_false, Nat.zero_add]
+      by_cases h3 : 1 ≤ f ∧ f ≤ n + 1
+      · have : n + 1 - f = 0 := by omega
+        simp only [h3, and_self, ite_true, this]; rfl
+      · simp only [h3, ite_false]
+
+theorem fock_fun (f : Nat) (r : List Nat) :
+    fock (f :: r) = fun m => fock r m + if 1 ≤ f ∧ f ≤ m then fock (f :: r) (m - f) else 0 := by
+  funext m; exact fock_cons f r m
+
+/-- **Energy identity** (exact, every mode list):
+n·F_L(n) = Σ_{m<n} F_L(m) + Σ_{g∈L} Σ_{j≥1, jg≤n} g·F_L(n − jg). -/
+theorem fock_energy : ∀ (L : List Nat) (n : Nat),
+    n * fock L n = sumTo (fock L) n + tsum (fock L) n L
+  | [], n => by
+    simp only [tsum, Nat.add_zero]
+    have h1 : fock [] = fun _ => 1 := by funext m; simp [fock]
+    rw [h1]
+    induction n with
+    | zero => rfl
+    | succ n ih => simp only [sumTo]; rw [← ih]; simp
+  | f :: r, n => by
+    induction n using Nat.strongRecOn with
+    | _ n ih =>
+      have IH := fock_energy r n
+      have hX := fock_fun f r
+      -- unfold the left factor and the two sums on the right
+      have eS : sumTo (fock (f :: r)) n
+          = sumTo (fock r) n + if 1 ≤ f ∧ f ≤ n then sumTo (fock (f :: r)) (n - f) else 0 := by
+        conv => lhs; rw [hX]
+        rw [sumTo_add, sumTo_shift_if]
+      have eT : tsum (fock (f :: r)) n r
+          = tsum (fock r) n r + if 1 ≤ f ∧ f ≤ n then tsum (fock (f :: r)) (n - f) r else 0 := by
+        conv => lhs; rw [hX]
+        rw [tsum_add, tsum_shift]
+      have eW := tw_eq f (fock (f :: r)) n
+      have eF := fock_cons f r n
+      simp only [tsum]
+      rw [eS, eT, eW, eF]
+      by_cases hc : 1 ≤ f ∧ f ≤ n
+      · simp only [hc, and_self, ite_true]
+        have ihn := ih (n - f) (by omega)
+        simp only [tsum] at ihn
+        have hsplit : n * fock (f :: r) (n - f)
+            = (n - f) * fock (f :: r) (n - f) + f * fock (f :: r) (n - f) := by
+          rw [← Nat.add_mul]; congr 1; omega
+        rw [Nat.mul_add, hsplit, ihn, IH]; omega
+      · simp only [hc, ite_false, Nat.add_zero, Nat.zero_add]; exact IH
+
+/-! ### grouping by frequency and the class bound -/
+
+/-- `csum T c m = Σ_{k=1}^{m} c k · T k` -/
+def csum (T : Nat → Nat) (c : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | m + 1 => c (m + 1) * T (m + 1) + csum T c m
+
+theorem csum_add (T c c' : Nat → Nat) :
+    ∀ m, csum T (fun k => c k + c' k) m = csum T c m + csum T c' m
+  | 0 => rfl
+  | m + 1 => by simp only [csum]; rw [csum_add T c c' m, Nat.add_mul]; omega
+
+theorem csum_single (T : Nat → Nat) (g : Nat) :
+    ∀ m, csum T (fun k => if g = k then 1 else 0) m = if 1 ≤ g ∧ g ≤ m then T g else 0
+  | 0 => by simp [csum]; omega
+  | m + 1 => by
+    simp only [csum]; rw [csum_single T g m]
+    by_cases hg : g = m + 1
+    · subst hg; simp; intro hh; omega
+    · simp only [hg, ite_false, Nat.zero_mul, Nat.zero_add]
+      by_cases h1 : 1 ≤ g ∧ g ≤ m
+      · have : 1 ≤ g ∧ g ≤ m + 1 := ⟨h1.1, by omega⟩
+        simp [h1, this]
+      · have : ¬ (1 ≤ g ∧ g ≤ m + 1) := by omega
+        simp [h1, this]
+
+theorem csum_mono (T : Nat → Nat) {c c' : Nat → Nat} (H : ∀ k, c k ≤ c' k) :
+    ∀ m, csum T c m ≤ csum T c' m
+  | 0 => Nat.le_refl _
+  | m + 1 => Nat.add_le_add (Nat.mul_le_mul_right _ (H _)) (csum_mono T H m)
+
+theorem csum_monoT {T T' : Nat → Nat} (c : Nat → Nat) (H : ∀ k, T k ≤ T' k) :
+    ∀ m, csum T c m ≤ csum T' c m
+  | 0 => Nat.le_refl _
+  | m + 1 => Nat.add_le_add (Nat.mul_le_mul_left _ (H _)) (csum_monoT c H m)
+
+theorem tw_zero_of_gt (g : Nat) (h : Nat → Nat) (n : Nat) (hg : ¬ (1 ≤ g ∧ g ≤ n)) :
+    tw g h n = 0 := by rw [tw_eq]; simp [hg]
+
+theorem tsum_eq_csum (h : Nat → Nat) (n : Nat) :
+    ∀ L : List Nat, tsum h n L = csum (fun k => tw k h n) (fun k => cnt k L) n
+  | [] => by
+    simp only [tsum]
+    have : ∀ m, csum (fun k => tw k h n) (fun k => cnt k []) m = 0 := by
+      intro m; induction m with
+      | zero => rfl
+      | succ m ih => simp only [csum, cnt, Nat.zero_mul, Nat.zero_add]; exact ih
+    rw [this]
+  | g :: r => by
+    simp only [tsum, cnt]
+    rw [csum_add, csum_single, tsum_eq_csum h n r]
+    by_cases hg : 1 ≤ g ∧ g ≤ n
+    · simp [hg]
+    · simp only [hg, ite_false]; rw [tw_zero_of_gt g h n hg]
+
+theorem tw_mono (g : Nat) {h h' : Nat → Nat} :
+    ∀ n, (∀ m, m < n → h m ≤ h' m) → tw g h n ≤ tw g h' n := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    intro H
+    rw [tw_eq, tw_eq g h']
+    by_cases hc : 1 ≤ g ∧ g ≤ n
+    · simp only [hc, and_self, ite_true]
+      exact Nat.add_le_add (Nat.mul_le_mul_left _ (H _ (by omega)))
+        (ih (n - g) (by omega) (fun m hm => H m (by omega)))
+    · simp only [hc, ite_false]; exact Nat.le_refl _
+
+/-- geometric tail: D · Σ_{j≥1, jk≤n} (D+1)^{n−jk} + 1 ≤ (D+1)^{n−k+1}  (1 ≤ k ≤ n). -/
+theorem tw_pow (D k : Nat) (hk : 1 ≤ k) :
+    ∀ n, k ≤ n → D * tw k (fun m => (D + 1) ^ m) n + k ≤ k * (D + 1) ^ (n + 1 - k) := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    intro hkn
+    rw [tw_eq]
+    have hc : 1 ≤ k ∧ k ≤ n := ⟨hk, hkn⟩
+    simp only [hc, and_self, ite_true]
+    have hpow : 1 ≤ (D + 1) ^ (n - k) := Nat.pow_pos (by omega)
+    have e1 : (D + 1) ^ (n + 1 - k) = (D + 1) ^ (n - k) * (D + 1) := by
+      rw [show n + 1 - k = (n - k) + 1 by omega, Nat.pow_succ]
+    by_cases h2 : k ≤ n - k
+    · have ih2 := ih (n - k) (by omega) h2
+      have e2 : (D + 1) ^ (n - k + 1 - k) ≤ (D + 1) ^ (n - k) :=
+        Nat.pow_le_pow_right (by omega) (by omega)
+      have := Nat.mul_le_mul_left k e2
+      rw [e1, Nat.mul_add]
+      have : D * (k * (D + 1) ^ (n - k)) = k * (D + 1) ^ (n - k) * D := by grind
+      have : k * ((D + 1) ^ (n - k) * (D + 1)) = k * (D + 1) ^ (n - k) * D + k * (D + 1) ^ (n - k) := by
+        grind
+      omega
+    · rw [tw_zero_of_gt k _ (n - k) (by omega), e1]
+      have : D * (k * (D + 1) ^ (n - k) + 0) + k ≤ k * ((D + 1) ^ (n - k) * (D + 1)) := by
+        have := Nat.mul_le_mul_left k hpow
+        grind
+      exact this
+
+theorem geom_sum (D : Nat) : ∀ n, D * sumTo (fun m => (D + 1) ^ m) n + 1 = (D + 1) ^ n
+  | 0 => rfl
+  | n + 1 => by
+    simp only [sumTo]; rw [Nat.mul_add, Nat.pow_succ]
+    have := geom_sum D n
+    grind
+
+/-! ### the numerical inequality for symbolic D ≥ 7 -/
+
+/-- `Vc r n = Σ_{k=1}^{n} k³ r^{n−k}` -/
+def Vc (r : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => r * Vc r n + (n + 1) ^ 3
+
+theorem csum_cube (r n : Nat) :
+    ∀ m, m ≤ n → csum (fun k => k ^ 3 * r ^ (n + 1 - k)) (fun _ => 1) m * 1
+      = r ^ (n + 1 - m) * Vc r m := by
+  intro m
+  induction m with
+  | zero => intro _; simp [csum, Vc]
+  | succ m ih =>
+    intro hm
+    simp only [csum, Vc, Nat.mul_one] at *
+    rw [ih (by omega)]
+    have e : r ^ (n + 1 - m) = r ^ (n + 1 - (m + 1)) * r := by
+      rw [show n + 1 - m = (n + 1 - (m + 1)) + 1 by omega, Nat.pow_succ]
+    rw [e]; grind
+
+theorem four_pow_cube : ∀ j, 7 * (j + 6) ^ 3 ≤ 8 * 4 ^ (j + 4)
+  | 0 => by decide
+  | j + 1 => by
+    have ih := four_pow_cube j
+    have e : 4 ^ (j + 1 + 4) = 4 * 4 ^ (j + 4) := by
+      rw [show j + 1 + 4 = (j + 4) + 1 by omega, Nat.pow_succ, Nat.mul_comm]
+    have : 7 * (j + 1 + 6) ^ 3 ≤ 4 * (7 * (j + 6) ^ 3) := by grind
+    omega
+
+theorem Vc_tail (r : Nat) (hr : 8 ≤ r) : ∀ j, 7 * Vc r (j + 5) + 2 * 4 ^ (j + 4) ≤ 19 * r ^ (j + 4)
+  | 0 => by
+    simp only [Vc]
+    obtain ⟨t, rfl⟩ : ∃ t, r = t + 8 := ⟨r - 8, by omega⟩
+    grind
+  | j + 1 => by
+    have ih := Vc_tail r hr j
+    have e : Vc r (j + 1 + 5) = r * Vc r (j + 5) + (j + 6) ^ 3 := rfl
+    have e4 : 4 ^ (j + 1 + 4) = 4 * 4 ^ (j + 4) := by
+      rw [show j + 1 + 4 = (j + 4) + 1 by omega, Nat.pow_succ, Nat.mul_comm]
+    have er : r ^ (j + 1 + 4) = r * r ^ (j + 4) := by
+      rw [show j + 1 + 4 = (j + 4) + 1 by omega, Nat.pow_succ, Nat.mul_comm]
+    rw [e, e4, er]
+    have h4 := four_pow_cube j
+    generalize Vc r (j + 5) = a at *
+    generalize 4 ^ (j + 4) = b at *
+    generalize r ^ (j + 4) = c at *
+    generalize (j + 6) ^ 3 = d at *
+    have hmul := Nat.mul_le_mul_left r ih
+    have hr4 : 8 * (2 * b) ≤ r * (2 * b) := Nat.mul_le_mul_right _ hr
+    have x1 : r * (7 * a + 2 * b) = 7 * (r * a) + r * (2 * b) := by grind
+    have x2 : r * (19 * c) = 19 * (r * c) := by grind
+    have x3 : 7 * (r * a + d) = 7 * (r * a) + 7 * d := by grind
+    rw [x3]; omega
+
+theorem Vc_bound (r : Nat) (hr : 8 ≤ r) : ∀ n, 3 ≤ n → 7 * Vc r n ≤ 19 * r ^ (n - 1)
+  | 0, h => by omega
+  | 1, h => by omega
+  | 2, h => by omega
+  | 3, _ => by
+    simp only [Vc]
+    obtain ⟨t, rfl⟩ : ∃ t, r = t + 8 := ⟨r - 8, by omega⟩
+    grind
+  | 4, _ => by
+    simp only [Vc]
+    obtain ⟨t, rfl⟩ : ∃ t, r = t + 8 := ⟨r - 8, by omega⟩
+    grind
+  | j + 5, _ => by
+    have := Vc_tail r hr j
+    show 7 * Vc r (j + 5) ≤ 19 * r ^ (j + 4)
+    omega
+
+/-- The numerical step: if W + Σ_{k≤n} k³ ≤ Σ_{k≤n} k³ (D+1)^{n+1−k} then
+(D+1)ⁿ + D·W ≤ D·n·(D+1)ⁿ + 1, for every D ≥ 7 and n ≥ 1. -/
+theorem numeric_step (D n W : Nat) (hD : 7 ≤ D) (hn : 1 ≤ n)
+    (hW : W + csum (fun k => k ^ 3) (fun _ => 1) n
+        ≤ csum (fun k => k ^ 3 * (D + 1) ^ (n + 1 - k)) (fun _ => 1) n) :
+    (D + 1) ^ n + D * W ≤ D * n * (D + 1) ^ n + 1 := by
+  match n, hn with
+  | 1, _ =>
+    simp [csum] at hW
+    have : D * W ≤ D * D := Nat.mul_le_mul_left D (by omega)
+    grind
+  | 2, _ =>
+    simp [csum] at hW
+    have hW' : W ≤ D * D + 10 * D := by grind
+    have := Nat.mul_le_mul_left D hW'
+    have h7 : 7 * (D * D) ≤ D * (D * D) := Nat.mul_le_mul_right _ hD
+    grind
+  | m + 3, _ =>
+    have hU := csum_cube (D + 1) (m + 3) (m + 3) (Nat.le_refl _)
+    rw [show m + 3 + 1 - (m + 3) = 1 by omega, Nat.pow_one] at hU
+    have hV := Vc_bound (D + 1) (by omega) (m + 3) (by omega)
+    have eP : (D + 1) ^ (m + 3) = (D + 1) * (D + 1) ^ (m + 3 - 1) := by
+      rw [show m + 3 = (m + 3 - 1) + 1 by omega, Nat.pow_succ, Nat.mul_comm]; rfl
+    rw [eP]
+    generalize Vc (D + 1) (m + 3) = v at *
+    generalize (D + 1) ^ (m + 3 - 1) = c at *
+    generalize csum (fun k => k ^ 3) (fun _ => 1) (m + 3) = s at *
+    generalize csum (fun k => k ^ 3 * (D + 1) ^ (m + 3 + 1 - k)) (fun _ => 1) (m + 3) = u at *
+    rw [Nat.mul_one] at hU; subst hU
+    -- W ≤ (D+1) v,  7 v ≤ 19 c
+    have h1 : 7 * (D * W) ≤ D * ((D + 1) * 19 * c) := by
+      have : 7 * W ≤ (D + 1) * 19 * c := by
+        have := Nat.mul_le_mul_left (D + 1) hV
+        have : 7 * W ≤ 7 * ((D + 1) * v) := by omega
+        grind
+      have := Nat.mul_le_mul_left D this
+      grind
+    have h2 : 7 * ((D + 1) * c) ≤ D * ((D + 1) * c) := Nat.mul_le_mul_right _ hD
+    have h3 : 21 * (D * ((D + 1) * c)) ≤ 7 * (D * (m + 3) * ((D + 1) * c)) := by
+      have : 21 ≤ 7 * (m + 3) := by omega
+      have := Nat.mul_le_mul_right (D * ((D + 1) * c)) this
+      grind
+    have e3 : D * ((D + 1) * 19 * c) = 19 * (D * ((D + 1) * c)) := by grind
+    omega
+
+theorem sumTo_mono {g h : Nat → Nat} : ∀ m, (∀ i, i < m → g i ≤ h i) → sumTo g m ≤ sumTo h m
+  | 0, _ => Nat.le_refl _
+  | m + 1, H => Nat.add_le_add (sumTo_mono m (fun i hi => H i (by omega))) (H m (by omega))
+
+theorem fock_zero : ∀ L : List Nat, fock L 0 = 1
+  | [] => by simp [fock]
+  | f :: r => by
+    rw [fock_cons, fock_zero r]
+    have : ¬ (1 ≤ f ∧ f ≤ 0) := by omega
+    split <;> omega
+
+theorem class_tw_bound (D n : Nat) :
+    ∀ m, m ≤ n →
+      csum (fun k => tw k (fun j => (D + 1) ^ j) n) (fun k => D * (k * k)) m
+        + csum (fun k => k ^ 3) (fun _ => 1) m
+      ≤ csum (fun k => k ^ 3 * (D + 1) ^ (n + 1 - k)) (fun _ => 1) m
+  | 0, _ => Nat.le_refl _
+  | m + 1, hm => by
+    have ih := class_tw_bound D n m (by omega)
+    simp only [csum]
+    have ht := tw_pow D (m + 1) (by omega) n hm
+    generalize tw (m + 1) (fun j => (D + 1) ^ j) n = a at *
+    generalize (D + 1) ^ (n + 1 - (m + 1)) = b at *
+    have := Nat.mul_le_mul_left ((m + 1) * (m + 1)) ht
+    have e1 : (m + 1) * (m + 1) * (D * a + (m + 1)) = D * ((m + 1) * (m + 1)) * a + (m + 1) ^ 3 := by
+      grind
+    have e2 : (m + 1) * (m + 1) * ((m + 1) * b) = 1 * ((m + 1) ^ 3 * b) := by grind
+    rw [e1, e2] at this
+    omega
+
+/-- **κ(D) = ln(D+1) for every D ≥ 7.**  Every bosonic mode list with at most D·k² modes at
+frequency k (k ≥ 1; zero frequencies are ignored by `fock`) has at most (D+1)ⁿ Fock states
+of energy ≤ n, for every cut-off; the single-quantum count n = 1 attains it. -/
+theorem fock_class_le (D : Nat) (hD : 7 ≤ D) (L : List Nat)
+    (hdeg : ∀ k, cnt k L ≤ D * (k * k)) : ∀ n, fock L n ≤ (D + 1) ^ n := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    cases n with
+    | zero => rw [fock_zero]; simp
+    | succ n =>
+      have E := fock_energy L (n + 1)
+      have hS : sumTo (fock L) (n + 1) ≤ sumTo (fun j => (D + 1) ^ j) (n + 1) :=
+        sumTo_mono _ (fun i hi => ih i hi)
+      have hT : tsum (fock L) (n + 1) L
+          ≤ csum (fun k => tw k (fun j => (D + 1) ^ j) (n + 1)) (fun k => D * (k * k)) (n + 1) := by
+        rw [tsum_eq_csum]
+        exact Nat.le_trans
+          (csum_monoT _ (fun k => tw_mono k (n + 1) (fun m hm => ih m hm)) _)
+          (csum_mono _ hdeg _)
+      have hW := class_tw_bound D (n + 1) (n + 1) (Nat.le_refl _)
+      have hnum := numeric_step D (n + 1) _ hD (by omega) hW
+      have hg := geom_sum D (n + 1)
+      generalize csum (fun k => tw k (fun j => (D + 1) ^ j) (n + 1)) (fun k => D * (k * k)) (n + 1)
+        = W at *
+      generalize sumTo (fun j => (D + 1) ^ j) (n + 1) = S at *
+      generalize (D + 1) ^ (n + 1) = P at *
+      have h1 : D * ((n + 1) * fock L (n + 1)) ≤ D * S + D * W := by
+        rw [E, ← Nat.mul_add]; exact Nat.mul_le_mul_left D (Nat.add_le_add hS hT)
+      have h2 : D * (n + 1) * fock L (n + 1) ≤ D * (n + 1) * P := by
+        have : D * ((n + 1) * fock L (n + 1)) = D * (n + 1) * fock L (n + 1) := by grind
+        omega
+      exact Nat.le_of_mul_le_mul_left h2 (Nat.mul_pos (by omega) (by omega))
+
+theorem fock_rep_one : ∀ c, fock (List.replicate c 1) 1 = c + 1
+  | 0 => by simp [fock]
+  | c + 1 => by
+    rw [List.replicate_succ, fock_cons, fock_rep_one c]
+    simp [fock_zero]
+
+/-- **Optimal constant of the class D, all D ≥ 7:** F_L(n) ≤ (D+1)ⁿ for every L in the class
+and every n, with equality at n = 1 for the extremal list.  Hence κ(D) = ln(D+1). -/
+theorem kappa_ge7 (D : Nat) (hD : 7 ≤ D) :
+    (∀ (L : List Nat), (∀ k, cnt k L ≤ D * (k * k)) → ∀ n, fock L n ≤ (D + 1) ^ n) ∧
+    fock (modesD D 1) 1 = D + 1 := by
+  refine ⟨fun L hdeg n => fock_class_le D hD L hdeg n, ?_⟩
+  have : modesD D 1 = List.replicate D 1 := by simp [modesD]
+  rw [this]; exact fock_rep_one D
+
 end FockBekenstein
