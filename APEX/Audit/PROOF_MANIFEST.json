@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "lean": "4.36.0 (611c117b)",
  "mathlib": "fc4f59e5 (v4.36.0)",
  "accepted_axioms": [
@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1248,
- "registered_results": 121,
- "targets_in_registry": 1092,
+ "axiom_targets": 1265,
+ "registered_results": 123,
+ "targets_in_registry": 1109,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -1471,7 +1471,7 @@
     "APEX.S3.Density.Harm_dense_L2"
    ],
    "file": "APEX/Lean/APEX/S3/Density.lean",
-   "scope": "L^2 orthogonality of different degrees not proved (no surface measure in this Mathlib build)."
+   "scope": "L^2 orthogonality of different degrees: now proved in APEX-S3-4 (Orthogonality.lean, SpectrumS3.lean)."
   },
   {
    "claim": "APEX-AKLT-3",
@@ -2310,6 +2310,43 @@
    ],
    "file": "APEX/Lean/APEX/Cosmology/TorusCircles.lean",
    "scope": "KNOWN_RESULT (Cornish-Spergel-Starkman 1998); model counting only, no CMB data analysis; other flat forms not covered"
+  },
+  {
+   "claim": "APEX-S3-4",
+   "area": "S3",
+   "status": "KERNEL_PROVED",
+   "novelty": "standard result formalized",
+   "lean": [
+    "APEX.S3.Orth.integrable_poly_gauss",
+    "APEX.S3.Orth.G_pderiv",
+    "APEX.S3.Orth.G_harm_mul",
+    "APEX.S3.Orth.G_eq_sphere",
+    "APEX.S3.Orth.cst_pos",
+    "APEX.S3.Orth.sphere_orthogonal",
+    "APEX.S3.SpectrumS3.harm_orthogonal",
+    "APEX.S3.SpectrumS3.harm_orthogonal_L2",
+    "APEX.S3.SpectrumS3.scalar_spectrum_S3",
+    "APEX.S3.SpectrumS3.conformal_frequency"
+   ],
+   "file": "APEX/Lean/APEX/S3/SpectrumS3.lean",
+   "scope": "Proof via Gaussian integration by parts on R^4 and polar coordinates. Spherical Laplacian = Laplacian of the degree-0 extension (Sphere.lean, coordinate Laplacian lapF); identification of lapF with InnerProductSpace.laplacian and of the extension definition with the intrinsic Laplace-Beltrami operator not formalized (Mathlib has no Riemannian Laplacian)."
+  },
+  {
+   "claim": "APEX-S3-5",
+   "area": "S3",
+   "status": "KERNEL_PROVED",
+   "novelty": "standard result formalized",
+   "lean": [
+    "APEX.S3.Berger.finrank_PB",
+    "APEX.S3.Berger.dlapOn_surjective",
+    "APEX.S3.Berger.finrank_HB",
+    "APEX.S3.Berger.sphLapB_of_harmonic",
+    "APEX.S3.Berger.hopfSq_of_mem",
+    "APEX.S3.Berger.berger_eigen",
+    "APEX.S3.Berger.berger_multiplicity"
+   ],
+   "file": "APEX/Lean/APEX/S3/Berger.lean",
+   "scope": "Complex coordinates z, zbar as independent variables (any char-0 field). The formula Delta_t = Delta_S + (t^-2 - 1) V^2 for the canonical variation of the Hopf fibration is used as the definition bergerLap (no Riemannian geometry in Mathlib)."
   }
  ]
 }

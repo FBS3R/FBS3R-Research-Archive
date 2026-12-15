@@ -1454,7 +1454,7 @@
    "APEX.S3.Density.Harm_dense_L2"
   ],
   "statement": "Spherical harmonics on S^3: restricted polynomials are finite sums of harmonics; a homogeneous polynomial vanishing on S^3 is zero; dim harm n = (n+1)^2; span of harmonics dense in C(S^3) and in L^p(mu) for every finite Borel mu, 1 <= p < infinity.",
-  "scope": "L^2 orthogonality of different degrees not proved (no surface measure in this Mathlib build).",
+  "scope": "L^2 orthogonality of different degrees: now proved in APEX-S3-4 (Orthogonality.lean, SpectrumS3.lean).",
   "file": "APEX/Lean/APEX/S3/Density.lean"
  },
  {
@@ -2335,5 +2335,44 @@
   "statement": "Matched circles in the cubic 3-torus of side L: none if L >= 2R; exactly the six vectors +-e_i (3 circle pairs) if L^2 < 4R^2 <= 2L^2; 6, 18, 26 circle-producing lattice vectors (3, 9, 13 pairs) in the windows m = 1, 2, 3",
   "scope": "KNOWN_RESULT (Cornish-Spergel-Starkman 1998); model counting only, no CMB data analysis; other flat forms not covered",
   "file": "APEX/Lean/APEX/Cosmology/TorusCircles.lean"
+ },
+ {
+  "id": "APEX-S3-4",
+  "area": "S3",
+  "status": "KERNEL_PROVED",
+  "novelty": "standard result formalized",
+  "lean": [
+   "APEX.S3.Orth.integrable_poly_gauss",
+   "APEX.S3.Orth.G_pderiv",
+   "APEX.S3.Orth.G_harm_mul",
+   "APEX.S3.Orth.G_eq_sphere",
+   "APEX.S3.Orth.cst_pos",
+   "APEX.S3.Orth.sphere_orthogonal",
+   "APEX.S3.SpectrumS3.harm_orthogonal",
+   "APEX.S3.SpectrumS3.harm_orthogonal_L2",
+   "APEX.S3.SpectrumS3.scalar_spectrum_S3",
+   "APEX.S3.SpectrumS3.conformal_frequency"
+  ],
+  "statement": "Scalar spectrum of the round S^3: spherical harmonics of different degrees are orthogonal in L^2(S^3, sigma) (sigma = Mathlib volume.toSphere), dense, eigenfunctions of the spherical Laplacian with eigenvalue -k(k+2), multiplicity (k+1)^2; conformal scalar: k(k+2)+1=(k+1)^2 (frequency n=k+1, degeneracy n^2)",
+  "scope": "Proof via Gaussian integration by parts on R^4 and polar coordinates. Spherical Laplacian = Laplacian of the degree-0 extension (Sphere.lean, coordinate Laplacian lapF); identification of lapF with InnerProductSpace.laplacian and of the extension definition with the intrinsic Laplace-Beltrami operator not formalized (Mathlib has no Riemannian Laplacian).",
+  "file": "APEX/Lean/APEX/S3/SpectrumS3.lean"
+ },
+ {
+  "id": "APEX-S3-5",
+  "area": "S3",
+  "status": "KERNEL_PROVED",
+  "novelty": "standard result formalized",
+  "lean": [
+   "APEX.S3.Berger.finrank_PB",
+   "APEX.S3.Berger.dlapOn_surjective",
+   "APEX.S3.Berger.finrank_HB",
+   "APEX.S3.Berger.sphLapB_of_harmonic",
+   "APEX.S3.Berger.hopfSq_of_mem",
+   "APEX.S3.Berger.berger_eigen",
+   "APEX.S3.Berger.berger_multiplicity"
+  ],
+  "statement": "Berger spheres: bigraded harmonic polynomials H_{p,q} have dim p+q+1; the Berger Laplacian Delta_S + (t^-2 - 1) V^2 (V Hopf field) acts on H_{p,q} by -(k(k+2) + (t^-2-1)(p-q)^2), k=p+q; for each k the k+1 values j=q give multiplicity k+1 each, total (k+1)^2",
+  "scope": "Complex coordinates z, zbar as independent variables (any char-0 field). The formula Delta_t = Delta_S + (t^-2 - 1) V^2 for the canonical variation of the Hopf fibration is used as the definition bergerLap (no Riemannian geometry in Mathlib).",
+  "file": "APEX/Lean/APEX/S3/Berger.lean"
  }
 ]

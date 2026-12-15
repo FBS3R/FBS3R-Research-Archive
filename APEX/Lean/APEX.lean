@@ -85,6 +85,9 @@ import APEX.Archive.W059
 import APEX.Archive.W024
 import APEX.Archive.W087
 import APEX.S3.Density
+import APEX.S3.Orthogonality
+import APEX.S3.SpectrumS3
+import APEX.S3.Berger
 import APEX.AKLT.Chain
 import APEX.Archive.W059b
 import APEX.Archive.W098b
