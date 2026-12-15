@@ -1,0 +1,47 @@
+name: Core-Lean research notes (kernel check + axiom report)
+# Standalone Lean 4 core files (no Mathlib, no Lake) under APEX/ResearchNotes/*/check.sh.
+# Each check.sh rejects sorry/admit/axiom/native_decide and prints `#print axioms`;
+# this job additionally fails if any printed axiom list contains a non-standard axiom.
+on:
+  push:
+    branches: [research/fbs3r-apex]
+    paths: ['APEX/ResearchNotes/**', '.github/workflows/core-lean-notes.yml']
+  pull_request:
+    paths: ['APEX/ResearchNotes/**', '.github/workflows/core-lean-notes.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-lean-notes-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Install Lean 4.36.0 (core toolchain only)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Run every check.sh and audit the axiom lists
+        run: |
+          set -euo pipefail
+          lean --version
+          status=0
+          for s in APEX/ResearchNotes/*/check.sh; do
+            echo "::group::$s"
+            out=$(LEAN="$(command -v lean)" bash "$s" 2>&1) || { echo "$out"; echo "::error::$s failed"; status=1; echo "::endgroup::"; continue; }
+            echo "$out"
+            if echo "$out" | grep -E "depends on axioms" | grep -vE "\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$"; then
+              echo "::error::$s: non-standard axiom"; status=1
+            fi
+            if echo "$out" | grep -qE "(^|: )error"; then echo "::error::$s: Lean error"; status=1; fi
+            echo "$(echo "$out" | grep -c 'axioms') theorems audited in $s" >> "$GITHUB_STEP_SUMMARY"
+            echo "::endgroup::"
+          done
+          exit $status
