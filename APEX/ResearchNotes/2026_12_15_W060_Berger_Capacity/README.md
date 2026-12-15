@@ -107,3 +107,16 @@ Honest limits:
   recursion, a truncated generating function, closed-form tail sums, finite exact computation).
 - Free conformal scalar only. Interactions, other fields, gravity backreaction and the
   "computronium" engineering question are not addressed.
+
+## 4. Universal law (Part III of `FockBekenstein.lean`)
+
+| Lean theorem | Statement |
+|---|---|
+| `fock_universal` | Any mode list with at most D·k² modes at each integer frequency k ≥ 1 has at most (4D)ⁿ Fock states with energy ≤ n. This holds for any field content, geometry or cut-off. |
+| `fock_lower` | Lowering frequencies (keeping them ≥ 1) never decreases the count. A real spectrum can therefore be rounded down to integer multiples of ω₀. |
+
+Applications (the spectra are physics input): conformal scalar on S³ (D = 1, units ħc/R);
+Maxwell field (degeneracy 2(k²−1), D = 2); a Weyl or Dirac fermion in units ħc/(2R), where the
+degeneracy is ≤ m² at m = 2k+3, so D = 1 (Pauli exclusion only lowers the count). Field content
+adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
+#{modes with kω₀ ≤ ω < (k+1)ω₀} ≤ D k², the entropy obeys S ≤ ln(4D)·E/(ħω₀).

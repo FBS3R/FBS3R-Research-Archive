@@ -32,14 +32,21 @@
 
 \begin{document}
 
-\title{Exact distinguishability capacities of squashed three-spheres and a sharp
-Bekenstein-type constant for the conformal scalar on the Einstein static universe,
-with machine-checked proofs}
+\title{Exact distinguishability capacities of squashed three-spheres, a sharp
+Bekenstein-type constant on the Einstein static universe, and a universal
+state-counting law, with machine-checked proofs}
 
-%% Author list to be completed and approved by the human authors. APS policy:
-%% AI tools cannot be authors; their use is disclosed in the Acknowledgments.
-\author{[Author name]}
-\affiliation{FBS3R Research Archive, [institution, city, country]}
+%% Author order, e-mails and ORCID iDs as in the authors' previous works
+%% (e.g. Zenodo 10.5281/zenodo.21157317). APS policy: AI tools cannot be
+%% authors; their use is disclosed in the Acknowledgments.
+\author{Andrei Preece}
+\email{andre.preece@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-5978-795X}{0009-0004-5978-795X}}
+\affiliation{Independent Researcher, Berlin, Germany}
+\author{Boris Batenin}
+\email{batenin@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
+\affiliation{Independent Researcher, Berlin, Germany}
 
 \date{December 15, 2026}
 
@@ -59,7 +66,14 @@ $\sup_n n^{-1}\ln F(n)=\tfrac14\ln61\approx1.0277$ exactly, so that
 $S\le0.1636\times2\pi ER/\hbar c$, and the constant cannot be improved. Each bit stored in this
 field costs at least $0.674\,\hbar c/R$ of energy. Combined with the Margolus--Levitin theorem,
 during one light-crossing time $\pi R/c$ the number of orthogonal state changes is at most
-$2n$, while the number of storable bits is at most $1.483\,n$. We state precisely which
+$2n$, while the number of storable bits is at most $1.483\,n$.
+(iii)~More generally, any free bosonic field whose single-particle frequencies are positive
+multiples $k\omega_0$ with at most $Dk^2$ modes at frequency $k\omega_0$ has at most $(4D)^n$
+Fock states with energy at most $n\hbar\omega_0$. This holds for every field content,
+geometry and cutoff. Since lowering frequencies can only increase the count, the law extends
+to real spectra rounded down to the ladder. It covers Maxwell and Weyl/Dirac fields on $S^3$ and
+any closed three-manifold with a spectral gap and quadratically bounded spectral density:
+$S\le\ln(4D)\,E/\hbar\omega_0$. We state precisely which
 ingredients are classical input, which statements are new, and which are physical
 interpretation.
 \end{abstract}
@@ -277,6 +291,52 @@ occurs at the small energy $n=4$.
 \end{remark}
 
 %% ===========================================================================
+\section{A universal state-counting law}\label{sec:universal}
+
+Theorem~\ref{thm:four} uses only the size of the degeneracies, not their origin. Let $L$ be any
+finite list of positive integers (single-particle frequencies in units of $\omega_0$), and let
+$c_k(L)$ be the number of entries equal to $k$.
+
+\begin{theorem}[Universal law \K]\label{thm:universal}
+If $c_k(L)\le Dk^2$ for all $k\ge1$, with $D\ge1$, then $F_L(n)\le(4D)^n$ for all $n$.
+\end{theorem}
+\begin{proof}
+Regroup the last-quantum sum by frequency:
+$1+\sum_{k=1}^{n}c_k(4D)^{n-k}\le1+D^n\sum_{k=1}^{n}k^24^{n-k}\le D^n4^n$. The first step
+uses $D\cdot D^{n-k}\le D^n$; the second uses the closed form of Theorem~\ref{thm:four}.
+(\lean{fock\_universal})
+\end{proof}
+
+\begin{lemma}[Lowering frequencies \K]\label{lem:lower}
+If $L'$ is obtained from $L$ by lowering each frequency while keeping it $\ge1$, then
+$F_L(n)\le F_{L'}(n)$. (\lean{fock\_lower})
+\end{lemma}
+
+\paragraph{Consequences.} Each item below takes the spectrum as physical input.
+(a)~\emph{Field content adds}: the degeneracy bounds of independent fields add, so
+$D_{\rm tot}=\sum_iD_i$.
+(b)~\emph{Maxwell field on $S^3_R$}: frequencies $kc/R$, $k\ge2$, with degeneracy
+$2(k^2-1)$~\cite{BirrellDavies}. Hence $D=2$ and $F(n)\le8^n$.
+(c)~\emph{Weyl or Dirac fermion on $S^3_R$}: the Dirac eigenvalues are $\pm(k+\tfrac32)/R$
+with multiplicity $(k+1)(k+2)$~\cite{CamporesiHiguchi1996}. In units $\omega_0=c/2R$ the
+frequencies are $m=2k+3$, and the single-particle degeneracy (particles and antiparticles) is
+at most $m^2-1$. Pauli exclusion only removes states, so $D=1$ and
+$F(E\le N\hbar c/2R)\le4^N$.
+(d)~\emph{Any closed three-manifold}: suppose a field has spectral gap $\omega\ge\omega_0$ and
+at most $Dk^2$ modes in each window $k\omega_0\le\omega<(k+1)\omega_0$. Rounding the spectrum
+down to the ladder and applying Lemma~\ref{lem:lower} and Theorem~\ref{thm:universal} gives
+\begin{equation}
+S\le\ln(4D)\,\frac{E}{\hbar\omega_0}.
+\label{eq:universal}
+\end{equation}
+By Weyl's law the window counts grow like ${\rm Vol}\,\omega_0^3k^2/(2\pi^2c^3)$, so a finite
+$D$ exists whenever the low-lying spectrum is controlled. Equation~\eqref{eq:universal} is the
+invariant content of the bound: it depends only on the gap and on the quadratic growth of
+the spectral density, not on the geometry. The sharp constant of
+Theorem~\ref{thm:sharp} shows that the factor $\ln4$ is not optimal for $D=1$; we do not
+determine the optimal constant for general $D$.
+
+%% ===========================================================================
 \section{Formalization}
 
 \begin{table}[t]
@@ -296,11 +356,13 @@ Lemma~\ref{lem:gf} & \lean{FockBekenstein.fock\_prod\_bound}\\
 Thm.~\ref{thm:four} & \lean{FockBekenstein.fock\_conformal\_le}\\
 Thm.~\ref{thm:sharp} & \lean{FockBekenstein.fock\_sharp}, \lean{fock\_four}\\
 Cor.~\ref{cor:bits} (integer) & \lean{FockBekenstein.bits\_le\_twice\_energy}\\
+Thm.~\ref{thm:universal} & \lean{FockBekenstein.fock\_universal}\\
+Lemma~\ref{lem:lower} & \lean{FockBekenstein.fock\_lower}\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
-The development uses about $830$ lines and builds in about $25$\,s on one core
+The development uses about $950$ lines and builds in about $25$\,s on one core
 (Table~\ref{tab:lean}). Finite computations use \lean{decide +kernel}, which is checked by the
 kernel and adds no axiom. Nonlinear natural-number identities are discharged by \lean{grind}.
 
@@ -314,8 +376,10 @@ A023871~\cite{OEIS,Kotesovec2015}.
 
 \emph{New, as far as our search found.} The exact capacity statements for Berger spheres in
 the grain formulation (Theorems~\ref{thm:mono}--\ref{thm:collapse} and the sandwich), and the
-microcanonical, cutoff-uniform bound $F(n)^4\le61^n$ with its optimal constant $\tfrac14\ln61$.
-Both are elementary. Our search does not exclude earlier unpublished or differently phrased
+microcanonical, cutoff-uniform bound $F(n)^4\le61^n$ with its optimal constant $\tfrac14\ln61$,
+and the explicit law of Theorem~\ref{thm:universal}. Entropy bounds derived from a density of
+states are standard in spirit; what we add are explicit, non-asymptotic, cutoff-uniform
+constants with complete machine-checked proofs. All arguments are elementary. Our search does not exclude earlier unpublished or differently phrased
 versions, and we make no priority claim beyond the record of this manuscript.
 
 \emph{Not settled by mathematics.} Identifying $\varepsilon$ with the Planck length,
@@ -325,7 +389,8 @@ fields, gravitational backreaction and the Berger regime $t>1$ are not covered. 
 universe, the ``$R$'' in Bekenstein's bound is a convention; we use the curvature radius.
 
 \begin{acknowledgments}
-The formal proofs, the numerical cross-checks and the drafting of this manuscript were produced
+We thank the maintainers of Lean~4 and of the OEIS. The formal proofs, the numerical
+cross-checks and the drafting of this manuscript were produced
 with substantial assistance from a large language model (Claude, Anthropic) under human
 direction. In accordance with APS policy, the AI system is not listed as an author. The human
 authors take full responsibility for the content. The correctness of every statement marked
@@ -368,6 +433,10 @@ Yamabe problem on spheres, Calc.\ Var.\ Partial Differ.\ Equ.\ \textbf{47}, 789 
 \bibitem{BirrellDavies}
 N.~D.~Birrell and P.~C.~W.~Davies, \emph{Quantum Fields in Curved Space}
 (Cambridge University Press, Cambridge, 1982).
+
+\bibitem{CamporesiHiguchi1996}
+R.~Camporesi and A.~Higuchi, On the eigenfunctions of the Dirac operator on spheres and real
+hyperbolic spaces, J.\ Geom.\ Phys.\ \textbf{20}, 1 (1996).
 
 \bibitem{Ford1975}
 L.~H.~Ford, Quantum vacuum energy in general relativity, Phys.\ Rev.\ D \textbf{11}, 3370 (1975).

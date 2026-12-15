@@ -23,5 +23,7 @@ end FockBekenstein
 #print axioms FockBekenstein.bits_le_twice_energy
 #print axioms FockBekenstein.fock_sharp
 #print axioms FockBekenstein.fock_four
+#print axioms FockBekenstein.fock_universal
+#print axioms FockBekenstein.fock_lower
 X
 "$LEAN" "$tmp/Ax2.lean"
