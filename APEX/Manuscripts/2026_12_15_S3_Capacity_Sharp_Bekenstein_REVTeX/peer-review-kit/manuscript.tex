@@ -1,0 +1,444 @@
+%% ---------------------------------------------------------------------------
+%% REVTeX 4.2, Physical Review D style ("prd"; switch to "pra" for Phys. Rev. A).
+%% "reprint" = two-column journal layout; "preprint" = referee layout.
+%% Peer-review candidate: build with build.sh; author metadata and replay are pending.
+%%
+%% Every theorem marked [K] is kernel-checked in Lean 4.36.0 (core library only):
+%%   proofs/{BergerCapacity,FockBekenstein}.lean (unchanged source blobs).
+%% Source commit e4b403675f614c27584618a56acc6913efb856d7; replay: bash verify.sh.
+%% ---------------------------------------------------------------------------
+\documentclass[aps,prd,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}{Definition}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\hfill$\square$\par\smallskip}
+\newenvironment{remark}{\par\smallskip\noindent\textit{Remark.}\ }{\par\smallskip}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\K}{\textsf{[K]}}
+\newcommand{\Sthree}{S^{3}}
+
+\begin{document}
+
+\title{Exact distinguishability capacities of squashed three-spheres and a sharp
+Bekenstein-type constant for the conformal scalar on the Einstein static universe,
+with machine-checked proofs}
+
+%% Author list to be completed and approved by the human authors. APS policy:
+%% AI tools cannot be authors; their use is disclosed in the Acknowledgments.
+\author{[Author name]}
+\affiliation{FBS3R Research Archive, [institution, city, country]}
+
+\date{December 15, 2026}
+
+\begin{abstract}
+We count field degrees of freedom and quantum states on compact three-sphere geometries
+exactly, with discrete counting theorems formalized in the Lean~4 proof assistant.
+(i)~For the Berger family $S^{3}_{R,t}$, in which the Hopf fibres are squashed by a factor
+$t\le1$, the number $N_\varepsilon$ of scalar eigenmodes with $\sqrt{\lambda}\le1/\varepsilon$ is
+nondecreasing in $t$. It equals $M(M+1)(2M+1)/6$ at $t=1$. Once $t^{-2}-1>R^2/\varepsilon^2$ it
+equals \emph{exactly} the capacity $P^2$ of the base $S^2(R/2)$, and $P^2\le N_\varepsilon\le
+M(M+1)(2M+1)/6$ for all $t\le1$. This sufficient condition yields an exact base-mode count and a transition from three-dimensional
+Weyl scaling to two-dimensional base scaling.
+(ii)~Let $F(n)$ be the number of Fock states of the conformally coupled massless scalar on
+$S^3_R\times\R$ with energy at most $n\hbar c/R$. For every ultraviolet cutoff and every $n$,
+$F(n)^4\le61^n$, with equality at $n=4$. Hence
+$\sup_n n^{-1}\ln F(n)=\tfrac14\ln61\approx1.0277$ exactly, so that
+$S\le0.1636\times2\pi ER/\hbar c$, and the constant cannot be improved. For orthogonal encodings in a hard energy-cutoff subspace, each bit requires at least
+$0.674\,\hbar c/R$ of energy budget. Combined with the Margolus--Levitin theorem,
+during one light-crossing time $\pi R/c$ the number of orthogonal state changes is at most
+$2n$, while the number of storable bits is at most $1.483\,n$. We state precisely which
+ingredients are classical input, which statements are new, and which are physical
+interpretation.
+\end{abstract}
+
+\maketitle
+
+%% ===========================================================================
+\section{Introduction}
+
+Fundamental limits on information storage and processing combine three ingredients. The first
+is an entropy bound, such as Bekenstein's $S\le2\pi ER/\hbar c$~\cite{Bekenstein1981} or
+holographic bounds~\cite{Bousso1999}. The second is a speed limit for quantum evolution, the
+Margolus--Levitin theorem~\cite{MargolusLevitin1998}. The third is the thermodynamic cost of
+erasure~\cite{Landauer1961}. Together they lead to Lloyd's ``ultimate laptop''~\cite{Lloyd2000}.
+These bounds are usually stated with constants of order one and established by thermodynamic or
+asymptotic arguments.
+
+Here we look at a setting in which everything can be counted exactly: fields on a round or
+squashed three-sphere. The motivation is the capacity theorem of
+Ref.~\cite{W060}, which counts the band-limited scalar modes on the round $S^3_R$. Two of its
+open problems ask how this capacity behaves under deformations of the carrier (OP3) and how
+volume-type mode counts relate to area-type entropy bounds (OP4). We answer both questions
+exactly for the Berger family. We then pass from mode counts to quantum state counts and
+determine the optimal constant in a Bekenstein-type inequality for the conformal scalar on the
+Einstein static universe.
+
+The accompanying discrete counting formalizations use Lean~4~\cite{Lean4} and its core library
+only. The source record reports successful kernel checks, with no \lean{sorry}, no
+\lean{native\_decide} and no user axioms, and reports only \lean{propext}, \lean{Quot.sound}
+and \lean{Classical.choice} in the axiom lists. The supplied replay script permits independent
+verification; the present review-package preparation did not rerun Lean. The spectra themselves
+(Sec.~\ref{sec:input}) are classical inputs and are \emph{not} formalized. A kernel check
+certifies the encoded statement; it certifies neither novelty nor physical relevance. We
+discuss both in Sec.~\ref{sec:discussion}.
+
+%% ===========================================================================
+\section{Spectral input}\label{sec:input}
+
+\paragraph{Berger spheres.}
+Let $S^3_{R,t}$ be the three-sphere of radius $R$ whose metric is rescaled by $t^2$ along the
+Hopf fibres, with the base $S^2(R/2)$ fixed. The scalar Laplacian has eigenvalues
+\begin{equation}
+\lambda_{k,j}=\frac{k(k+2)+(t^{-2}-1)(k-2j)^2}{R^2},\qquad k\ge0,\ 0\le j\le k,
+\label{eq:berger}
+\end{equation}
+each with multiplicity $k+1$~\cite{Tanno1979,BettiolPiccione2013,Lauret2019}. At $t=1$ one recovers the
+round spectrum $k(k+2)/R^2$ with multiplicity $(k+1)^2$.
+
+\paragraph{Conformal scalar.}
+On the Einstein static universe $S^3_R\times\R$, the conformally coupled massless scalar has
+single-particle frequencies $\omega_k=kc/R$, $k=1,2,\dots$, with degeneracy
+$k^2$~\cite{BirrellDavies,Ford1975}. A Fock state assigns an occupation number to each mode. In
+units of $\hbar c/R$ its energy (measured from the vacuum) is a nonnegative integer.
+
+\paragraph{Capacity.}
+Following Ref.~\cite{W060}, the capacity at grain $\varepsilon$ of a closed manifold is the
+number of Laplace eigenmodes, counted with multiplicity, with $\sqrt\lambda\le1/\varepsilon$.
+
+%% ===========================================================================
+\section{Capacity of Berger spheres}
+
+First consider rational $\alpha=t^{-2}-1=a/d$ with $a,d\in\N$ and $d\ge1$.
+This is the discrete domain encoded in Lean. For arbitrary real $\alpha\ge0$, the same finite
+sum uses the indicator $k(k+2)+\alpha(k-2j)^2\le X$, where $X=R^2/\varepsilon^2$.
+The extension to all real parameters follows by direct comparison of these indicators and is
+not itself formalized. Assume $R,\varepsilon>0$ throughout. By Eq.~\eqref{eq:berger}
+the grain condition reads $d\,k(k+2)+a(k-2j)^2\le d R^2/\varepsilon^2$. The left-hand side is
+an integer, so the condition is equivalent to $d\,k(k+2)+a(k-2j)^2\le L$ with
+$L:=\lfloor dR^2/\varepsilon^2\rfloor$. Hence
+\begin{equation}
+N_\varepsilon(S^3_{R,t})=\sum_{k\ge0}\sum_{j=0}^{k}(k+1)\,
+\mathbf 1\!\left[d\,k(k+2)+a(k-2j)^2\le L\right].
+\label{eq:cap}
+\end{equation}
+The sum is finite: terms with $k>L$ vanish (\lean{capK\_stable}). Define $M$ by
+$k<M\Leftrightarrow d\,k(k+2)\le L$ (for $d=1$, $M=\lfloor\sqrt{1+R^2/\varepsilon^2}\rfloor$),
+and $P$ by $l<P\Leftrightarrow 4d\,l(l+1)\le L$.
+
+\begin{theorem}[Monotonicity \K]\label{thm:mono}
+For fixed $R,\varepsilon$, $N_\varepsilon(S^3_{R,t})$ is nondecreasing in $t\in(0,1]$.
+\end{theorem}
+\begin{proof}
+For fixed $d,L$, increasing $a$ can only switch indicators in Eq.~\eqref{eq:cap} from $1$ to $0$.
+The same reasoning applies directly to real $\alpha$ in the unscaled inequality.
+(\lean{cap\_antitone} for the integer encoding.)
+\end{proof}
+
+\begin{theorem}[Round sphere \K]\label{thm:round}
+At $t=1$, $6N_\varepsilon=M(M+1)(2M+1)$.
+\end{theorem}
+\begin{proof}
+For $a=0$ the inner sum is $(k+1)^2\mathbf 1[d\,k(k+2)\le L]$. The condition holds
+exactly for $k<M$, and $6\sum_{k<M}(k+1)^2=M(M+1)(2M+1)$. (\lean{cap\_round}) This reproduces
+Theorem~4.2 of Ref.~\cite{W060}.
+\end{proof}
+
+\begin{theorem}[Collapse below the grain \K]\label{thm:collapse}
+If $t^{-2}-1>R^2/\varepsilon^2$ (equivalently $a>L$ in the rational encoding), then $N_\varepsilon(S^3_{R,t})=P^2$. This is
+the scalar capacity of the base $S^2(R/2)$ at the same grain, whose eigenvalues are
+$4l(l+1)/R^2$ with multiplicity $2l+1$.
+\end{theorem}
+\begin{proof}
+If $k\ne2j$ then $a(k-2j)^2\ge a>L$, so only $k=2l$, $j=l$ survives. The surviving term
+contributes $2l+1$ iff $4d\,l(l+1)\le L$, i.e.\ iff $l<P$, and $\sum_{l<P}(2l+1)=P^2$.
+(\lean{cap\_collapse} for the integer encoding.)
+\end{proof}
+\begin{remark}[Exact onset from the assumed spectrum, not formalized]
+For any nonzero fibre quantum number, $k\ge1$ and $(k-2j)^2\ge1$, so the lowest
+nonzero-fibre eigenvalue in units of $R^{-2}$ is $3+\alpha$, attained by $k=1$, $j=0,1$.
+Consequently the base-only count holds if and only if $X<3+\alpha$ (the cutoff includes
+equality). The kernel theorem above gives the stronger sufficient hypothesis $X<\alpha$.
+This elementary refinement is a conventional deduction from the spectral input, not a
+claim of additional Lean verification.
+\end{remark}
+
+\begin{corollary}[Sandwich \K]\label{cor:sandwich}
+For every $t\le1$: $P^2\le N_\varepsilon(S^3_{R,t})\le M(M+1)(2M+1)/6$.
+\end{corollary}
+\begin{proof}
+The zero-fibre modes are present at every $\alpha\ge0$ and all modes admitted at $\alpha\ge0$
+are admitted at $\alpha=0$. (\lean{cap\_sandwich} for the integer encoding.)
+\end{proof}
+
+\begin{remark}
+While the fibre is resolved, Weyl's law gives
+$N_\varepsilon\simeq t\,(R/\varepsilon)^3/3$, since the volume is $2\pi^2R^3t$. An independent
+count at $R^2/\varepsilon^2=10^4$ gives $N=33\,122$ at $t=0.1$, against the Weyl value
+$33\,333$. Below the threshold of Theorem~\ref{thm:collapse}, $N=P^2\simeq(R/2\varepsilon)^2
+=A_{\rm base}/(4\pi\varepsilon^2)$. In this model volume scaling therefore turns into area
+scaling through Kaluza--Klein reduction of the fibre. The area is that of the base, and the
+constant is not the Bekenstein--Hawking $1/4\ell_P^2$. This answers OP3/OP4 of
+Ref.~\cite{W060} within the model; it does not reconcile mode counting with gravitational
+entropy.
+\end{remark}
+
+%% ===========================================================================
+\section{Fock-state counting on the Einstein static universe}
+
+Let $\mathcal L_N$ be the list of modes with $k\le N$, where frequency $k$ appears $k^2$
+times. Let $F_N(n)$ be the number of occupation vectors on $\mathcal L_N$ with energy at most
+$n$ (in units $\hbar c/R$). In Lean, $F$ is defined by the recursion
+$F_{f::r}(n)=F_r(n)+\mathbf 1[1\le f\le n]\,F_{f::r}(n-f)$: either the first mode is empty, or
+one quantum is removed from it. Modes with $k>n$ do not contribute, so $F(n):=F_N(n)$ is
+independent of $N\ge n$. Its values $1,2,7,21,61,162,428,1077,\dots$ are the partial sums of
+OEIS A023871~\cite{OEIS}, the Euler transform of the squares.
+
+\begin{lemma}[Last quantum \K]\label{lem:last}
+For any finite list $L$ of positive frequencies and any list $h$ of positive frequencies prepended to it,
+$F_{h\cdot L}(n)\le F_L(n)+\sum_{g\in h,\,g\le n}F_{h\cdot L}(n-g)$.
+\end{lemma}
+
+\begin{lemma}[Truncated generating function \K]\label{lem:gf}
+For any finite list $L$ of positive frequencies and all $n$,
+$F_L(n)\prod_{f\in L}(2^f-1)\le2^n\prod_{f\in L}2^f$. That is,
+$F_L(n)\le2^n\prod_{f\in L}(1-2^{-f})^{-1}$.
+\end{lemma}
+\begin{proof}
+Induct on $L$ and, inside, on $n$. Use the recursion for $F$ and
+$(2^f-1)+1=2^f$. (\lean{fock\_prod\_bound})
+\end{proof}
+
+\begin{theorem}[Uniform exponential bound \K]\label{thm:four}
+For every cutoff $N$ and every $n$: $F_N(n)\le4^n$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:last} with $h=\mathcal L_N$ and strong induction reduce the claim to
+$1+\sum_{k=1}^{n}k^24^{n-k}\le4^n$. This follows from the identity
+$27\sum_{k=1}^{n}k^24^{n-k}=20\cdot4^n-9n^2-24n-20$. (\lean{fock\_conformal\_le})
+\end{proof}
+
+\begin{theorem}[Sharp constant \K]\label{thm:sharp}
+For every cutoff $N$ and every $n\ge0$,
+\begin{equation}
+F_N(n)^4\le61^n,
+\end{equation}
+and $F_N(4)=61$ for every $N\ge4$. Consequently
+\begin{equation}
+\sup_{n\ge1}\frac{\ln F(n)}{n}=\frac{\ln61}{4}=1.02772\ldots,
+\end{equation}
+and the supremum is attained at $n=4$.
+\end{theorem}
+\begin{proof}
+\emph{Low modes.} Let $\mathcal L_{20}$ be the list of the $2870$ modes with $k\le20$.
+Lemma~\ref{lem:gf} gives $F_{\mathcal L_{20}}(n)\le C_{20}2^n$ with
+$C_{20}=\prod_{k\le20}(1-2^{-k})^{-k^2}$. The integer inequality
+$10\prod 2^f\le6471\prod(2^f-1)$ is checked exactly by the kernel, so $C_{20}\le647.1$.
+(\lean{low\_const}, \lean{fock\_low})
+
+\emph{High modes.} Apply Lemma~\ref{lem:last} with $h$ the modes $20<k\le N$ and induct on
+$n$. With the closed form
+\begin{equation}
+\sum_{k=21}^{n}k^22^{n-k}=486\cdot2^{n-20}-n^2-4n-6\qquad(n\ge20),
+\end{equation}
+the high-mode sum is at most $2^n/1000$. Hence $9990\,F_N(n)\le6471000\cdot2^n$ for $N\ge20$
+(\lean{fock\_two\_pow}); smaller cutoffs obey the same bound by adding modes up to $20$. Since $6471000^4\,16^{20}\le9990^4\,61^{20}$ and $16<61$, this
+gives $F_N(n)^4\le61^n$ for $n\ge20$.
+
+\emph{Small energies.} For $n\le19$ only modes with $k\le19$ contribute. A dynamic programme
+\lean{compRow} is proved equal to $F$ (\lean{compRow\_correct}) and evaluated by the kernel
+(\lean{decide +kernel}, about $20$\,s). It returns $F(0..19)=1,2,7,21,61,\dots,18660219$, and
+each value satisfies $F(n)^4\le61^n$, with equality at $n=4$. (\lean{fock\_sharp},
+\lean{fock\_four})
+\end{proof}
+
+\begin{corollary}[Entropy and cost per bit]\label{cor:bits}
+Let $E_{\max}\ge0$ be a hard excitation-energy budget measured above the vacuum,
+$n=\lfloor E_{\max}R/(\hbar c)\rfloor$, and $S=\ln F_N(n)$ the dimensionless
+cumulative microcanonical entropy. Then
+\begin{equation}
+S\le\frac{\ln61}{4}\,\frac{E_{\max}R}{\hbar c}
+\simeq0.1636\times\frac{2\pi E_{\max}R}{\hbar c}.
+\end{equation}
+This model-specific coefficient is about $6.1$ times smaller than $2\pi$ when $R$ denotes
+the curvature radius. For $2^b$ mutually orthogonal code states supported in the same
+cutoff subspace, $E_{\max}\ge(4\ln2/\ln61)\,b\,\hbar c/R\simeq0.674\,b\,\hbar c/R$.
+Sharpness concerns the entropy coefficient, not necessarily the optimal integer-bit encoding cost.
+The weaker integer form $b\le2n$ is formalized (\lean{bits\_le\_twice\_energy}).
+This argument is not a bound for unrestricted mean-energy ensembles or a Landauer erasure cost.
+\end{corollary}
+
+\begin{remark}[Speed--memory balance]
+By the Margolus--Levitin theorem~\cite{MargolusLevitin1998}, a system with mean energy $E$
+above its ground state needs at least $\pi\hbar/2E$ to evolve into an orthogonal state. With
+$E=n\hbar c/R$, the light-crossing (causal integration) time $\pi R/c$ of Ref.~\cite{W060}
+therefore allows at most $2n$ successive orthogonal transitions for autonomous dynamics
+at that conserved mean energy. Separately, a hard cutoff at $n\hbar c/R$ allows at most
+$1.483\,n$ bits. These are independent upper bounds in the spirit of Lloyd~\cite{Lloyd2000};
+they do not imply an upper bound on the ratio of actual transitions to actual storage.
+The Margolus--Levitin step is physical input and is not formalized.
+\end{remark}
+
+\begin{remark}[Asymptotics]
+Meinardus' theorem~\cite{Meinardus1954,Kotesovec2015} gives
+$\ln F(n)\sim\frac43(\pi^4/15)^{1/4}n^{3/4}\approx2.128\,n^{3/4}$. The ratio $\ln F/n$
+therefore tends to zero. Theorem~\ref{thm:sharp} is a statement about the worst case, which
+occurs at the small energy $n=4$.
+\end{remark}
+
+%% ===========================================================================
+\section{Formalization}
+
+\begin{table}[t]
+\caption{Lean~4.36.0 declarations (core library, no Mathlib). Replay: \texttt{check.sh}.}
+\label{tab:lean}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Statement & Declaration\\
+\hline
+Cutoff exactness & \lean{BergerCapacity.capK\_stable}\\
+Thm.~\ref{thm:mono} & \lean{BergerCapacity.cap\_antitone}\\
+Thm.~\ref{thm:round} & \lean{BergerCapacity.cap\_round}\\
+Thm.~\ref{thm:collapse} & \lean{BergerCapacity.cap\_collapse}\\
+Cor.~\ref{cor:sandwich} & \lean{BergerCapacity.cap\_sandwich}\\
+Lemma~\ref{lem:last} & \lean{FockBekenstein.fock\_le\_step\_high}\\
+Lemma~\ref{lem:gf} & \lean{FockBekenstein.fock\_prod\_bound}\\
+Thm.~\ref{thm:four} & \lean{FockBekenstein.fock\_conformal\_le}\\
+Thm.~\ref{thm:sharp} & \lean{FockBekenstein.fock\_sharp}, \lean{fock\_four}\\
+Cor.~\ref{cor:bits} (integer) & \lean{FockBekenstein.bits\_le\_twice\_energy}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The development uses about $830$ lines. The source record reports a build time of about
+$25$\,s on one core; actual replay time is environment dependent (Table~\ref{tab:lean}). Finite computations use \lean{decide +kernel}, which is checked by the
+kernel and adds no axiom. Nonlinear natural-number identities are discharged by \lean{grind}.
+The correspondence between the recursive count and the cardinality of occupation vectors is
+given by the empty-mode/one-quantum decomposition in the text, not by a formal Hilbert-space
+construction. The auxiliary independent integer-arithmetic check and the manuscript audit used
+ChatGPT (OpenAI); Claude (Anthropic) assisted the original formalization and drafting.
+Neither AI system is an author.
+
+%% ===========================================================================
+\section{Novelty and limitations}\label{sec:discussion}
+
+\emph{Known input.} The Berger and conformal spectra; collapse of Berger spectra to the base
+spectrum; Bekenstein bounds for conformal fields on $S^3\times\R$ in the thermal and
+large-$N$ settings~\cite{Verlinde2000,KutasovLarsen2001,Casini2008}; and the asymptotics of
+A023871~\cite{OEIS,Kotesovec2015}.
+
+\emph{New, as far as our search found.} The explicit capacity statements for Berger spheres in the grain formulation
+(Theorems~\ref{thm:mono}--\ref{thm:collapse} and the sandwich), as elementary consequences of
+the known full spectrum, and the microcanonical, cutoff-uniform bound $F(n)^4\le61^n$ with its optimal constant $\tfrac14\ln61$.
+Both are elementary. Our search does not exclude earlier unpublished or differently phrased
+versions, and we make no priority claim beyond the record of this manuscript.
+
+\emph{Not settled by mathematics.} Identifying $\varepsilon$ with the Planck length,
+identifying ``physical information'' with these counts, and any engineering conclusion about
+computing devices. The results hold for one free conformal scalar. Interactions, other
+fields, gravitational backreaction and the Berger regime $t>1$ are not covered. For a closed
+universe, the ``$R$'' in Bekenstein's bound is a convention; we use the curvature radius.
+
+\begin{acknowledgments}
+The formal proofs, the numerical cross-checks and the drafting of this manuscript were produced
+with substantial assistance from a large language model (Claude, Anthropic) under human
+direction. In accordance with APS policy, the AI system is not listed as an author. The human authors must approve the final manuscript and take responsibility for its content.
+The marker \K\ denotes a corresponding discrete Lean statement, not a formalization of the
+spectral or physical input. The supplied scripts permit independent replay.
+\end{acknowledgments}
+
+\section*{Data and code availability}
+The original Lean sources and manuscript are recorded at commit
+\href{https://github.com/FBS3R/FBS3R-Research-Archive/commit/e4b403675f614c27584618a56acc6913efb856d7}{e4b403675f614c27584618a56acc6913efb856d7}
+of the FBS3R Research Archive. The review supplement contains unchanged proof files, a
+pinned toolchain, replay instructions, and an independent arithmetic check. No experimental
+dataset was generated.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bekenstein1981}
+J.~D.~Bekenstein, Universal upper bound on the entropy-to-energy ratio for bounded systems,
+Phys.\ Rev.\ D \textbf{23}, 287 (1981).
+
+\bibitem{Bousso1999}
+R.~Bousso, A covariant entropy conjecture, J.\ High Energy Phys.\ \textbf{07} (1999) 004.
+
+\bibitem{MargolusLevitin1998}
+N.~Margolus and L.~B.~Levitin, The maximum speed of dynamical evolution,
+Physica D \textbf{120}, 188 (1998).
+
+\bibitem{Landauer1961}
+R.~Landauer, Irreversibility and heat generation in the computing process,
+IBM J.\ Res.\ Dev.\ \textbf{5}, 183 (1961).
+
+\bibitem{Lloyd2000}
+S.~Lloyd, Ultimate physical limits to computation, Nature (London) \textbf{406}, 1047 (2000).
+
+\bibitem{W060}
+A.~Preece and B.~Batenin, Information as dependently reconstructible distinguishability:
+carriers, invariance theorems, and operational capacity on compact $S^3$ geometry,
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.21157317}{doi:10.5281/zenodo.21157317}.
+
+\bibitem{Tanno1979}
+S.~Tanno, The first eigenvalue of the Laplacian on spheres,
+T\^ohoku Math.\ J.\ \textbf{31}, 179 (1979).
+
+\bibitem{BettiolPiccione2013}
+R.~G.~Bettiol and P.~Piccione, Bifurcation and local rigidity of homogeneous solutions to the
+Yamabe problem on spheres, Calc.\ Var.\ Partial Differ.\ Equ.\ \textbf{47}, 789 (2013).
+
+\bibitem{Lauret2019}
+E.~A.~Lauret, The smallest Laplace eigenvalue of homogeneous 3-spheres,
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{51}, 49--69 (2019),
+\href{https://doi.org/10.1112/blms.12213}{doi:10.1112/blms.12213}.
+
+\bibitem{BirrellDavies}
+N.~D.~Birrell and P.~C.~W.~Davies, \emph{Quantum Fields in Curved Space}
+(Cambridge University Press, Cambridge, 1982).
+
+\bibitem{Ford1975}
+L.~H.~Ford, Quantum vacuum energy in general relativity, Phys.\ Rev.\ D \textbf{11}, 3370 (1975).
+
+\bibitem{OEIS}
+OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A023871,
+\url{https://oeis.org/A023871}.
+
+\bibitem{Meinardus1954}
+G.~Meinardus, Asymptotische Aussagen \"uber Partitionen, Math.\ Z.\ \textbf{59}, 388 (1954).
+
+\bibitem{Kotesovec2015}
+V.~Kot\v{e}\v{s}ovec, A method of finding the asymptotics of $q$-series based on the
+convolution of generating functions, \href{https://arxiv.org/abs/1509.08708}{arXiv:1509.08708}.
+
+\bibitem{Verlinde2000}
+E.~Verlinde, On the holographic principle in a radiation dominated universe,
+\href{https://arxiv.org/abs/hep-th/0008140}{arXiv:hep-th/0008140}.
+
+\bibitem{KutasovLarsen2001}
+D.~Kutasov and F.~Larsen, Partition sums and entropy bounds in weakly coupled CFT,
+J.\ High Energy Phys.\ \textbf{01} (2001) 001.
+
+\bibitem{Casini2008}
+H.~Casini, Relative entropy and the Bekenstein bound,
+Classical Quantum Gravity \textbf{25}, 205021 (2008).
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming language,
+in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science Vol.~12699
+(Springer, Cham, 2021), p.~625.
+
+\end{thebibliography}
+
+\end{document}

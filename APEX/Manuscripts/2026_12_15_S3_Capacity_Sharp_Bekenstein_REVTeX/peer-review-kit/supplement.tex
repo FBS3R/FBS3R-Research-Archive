@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\title{Supplemental material: Exact distinguishability capacities of squashed three-spheres and a sharp Bekenstein-type constant}
+\author{[Human author list to be approved]}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\section{Scope of the certificate}
+The proof sources are unchanged copies of \texttt{BergerCapacity.lean} and
+\texttt{FockBekenstein.lean} at commit
+\href{https://github.com/FBS3R/FBS3R-Research-Archive/commit/e4b403675f614c27584618a56acc6913efb856d7}{e4b403675f614c27584618a56acc6913efb856d7}.
+Lean 4.36.0 core only is required; no Mathlib or external theorem library is used.
+The original source reports successful kernel checks. This package does not contain a newly
+obtained kernel transcript. The referee can generate one with \texttt{bash verify.sh}.
+\section{Statement-to-source map}
+\begin{longtable}{@{}p{0.35\linewidth}p{0.59\linewidth}@{}}
+\toprule
+Main-text statement & Lean declaration (namespace in the file)\\\midrule
+Finite cutoff exactness & \texttt{capK\_stable}\\
+Monotonicity & \texttt{cap\_antitone}\\
+Round count & \texttt{cap\_round}\\
+Sufficient collapse condition & \texttt{cap\_collapse}\\
+Sandwich & \texttt{cap\_sandwich}\\
+Last-quantum bound & \texttt{fock\_le\_step\_high}\\
+Product bound & \texttt{fock\_prod\_bound}\\
+Uniform coarse bound & \texttt{fock\_conformal\_le}\\
+Sharp integer inequality & \texttt{fock\_sharp}\\
+Attainment & \texttt{fock\_four}\\
+Integer bit bound & \texttt{bits\_le\_twice\_energy}\\
+Dynamic-program equivalence & \texttt{compRow\_correct}\\
+High frequencies irrelevant & \texttt{fock\_append\_big}\\
+\bottomrule
+\end{longtable}
+\section{Definitions and independent check}
+For natural numbers $d\ge1,a,L$, the encoded capacity is
+\[
+\sum_{k=0}^{L}\sum_{j=0}^k(k+1)
+{\bf1}\{d k(k+2)+a|k-2j|^2\le L\}.
+\]
+The real-parameter spectral interpretation is a conventional deduction, not an encoded
+Riemannian geometry theorem. For positive frequency lists the occupation recursion is
+$F_{f::r}(n)=F_r(n)+{\bf1}_{1\le f\le n}F_{f::r}(n-f)$, with $F_\varnothing(n)=1$.
+The correspondence with occupation vectors is a mathematical argument; the Lean file
+does not formalize the quantum field or Hilbert space.
+\texttt{independent\_check.py} checks exact finite values, the rational low-frequency product
+bound, the tail-majorant arithmetic and sample Berger counts independently of Lean.
+\section{Replay}
+Install the exact toolchain in \texttt{lean-toolchain} with elan, then run
+\texttt{bash verify.sh}. The script verifies Git blob hashes of both proofs, runs the
+arithmetic check, checks the Lean version, evaluates both sources and checks 13 axiom
+reports against \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}.
+The generated \texttt{lean-kernel.log} and \texttt{lean-version.txt} are replay evidence
+only when the script actually succeeds. No physical input, priority claim, mean-energy
+entropy bound, or gravitational entropy identification is certified by this replay.
+\end{document}
