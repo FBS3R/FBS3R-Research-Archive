@@ -59,3 +59,41 @@ gravitational entropy bounds.
   ingredients but not these statements. That is not proof that nobody has written them.
 - (c) Not decidable by mathematics: the physical identification ε = ℓ_P and the claim
   that physical information "is" this capacity.
+
+## 3. Physical limits of computation on S³ (energy cost of a bit)
+
+`FockBekenstein.lean` (core Lean, same check script; SHA-256
+`82fa5568779e3bf8bde1a8efb4731e19e507b6f0c2c901e1d7e2450b00819407`).
+
+Physical input (KNOWN, not formalised): the conformally coupled scalar on the Einstein static
+universe S³_R × ℝ has frequencies ω_k = k c/R with degeneracy k² (Birrell–Davies §5.2).
+`fock (modes N) n` counts Fock states (occupation vectors) with energy ≤ n ħc/R, cut-off k ≤ N.
+Its values 1, 2, 7, 21, 61, 162, 428, 1077 are partial sums of OEIS A023872, which checks
+that the definition counts the right thing.
+
+| Lean theorem | Statement |
+|---|---|
+| `fock_conformal_le` | For every cut-off N and every n: #{states with E ≤ n ħc/R} ≤ 4ⁿ. |
+| `bits_le_twice_energy` | If 2ᵇ distinct states fit under E = n ħc/R, then b ≤ 2n. Every stored bit costs at least ħc/(2R). |
+
+Consequences and comparison:
+- S = ln(#states) ≤ (ln 4)·ER/(ħc) ≈ 0.22 × 2πER/(ħc). Bekenstein's S ≤ 2πER/(ħc) holds here with a
+  constant about 4.5 times smaller, uniformly in the cut-off (the grain).
+- Numerically the sharp constant is max_n ln F(n)/n = ln(61)/4 ≈ 1.028, reached at n = 4 (checked
+  to n = 60; the asymptotics ln F ~ 2.13 n^{3/4} from Meinardus' theorem make larger n smaller).
+  The sharp constant is **not** proved in Lean; only ln 4 is.
+- Margolus–Levitin (physics input): with E = n ħc/R, at most 2E t/(πħ) orthogonal transitions occur
+  in time t. Over W060's causal-integration time t_coh = πR/c this gives **≤ 2n operations**, while
+  the memory is **≤ 2n bits** (theorem above). Within one light-crossing time, an S³ field computer
+  can make no more orthogonal steps than it has bits. This is a Lloyd-type ("ultimate laptop")
+  balance specialised to the S³ carrier.
+
+Honest limits:
+- Bekenstein bounds for CFTs on S³ × ℝ are well studied: Verlinde, hep-th/0008140; Kutasov–Larsen;
+  hep-th/0606186. Those works mostly use thermal or asymptotic partition functions, and "R" for a
+  closed universe is a convention there.
+- What appears to be new is only the explicit, microcanonical, cut-off-uniform inequality 4ⁿ with a
+  kernel proof. The proof is elementary (each state has a last quantum, plus a closed-form sum
+  27·Σk²4^{n−k} = 20·4ⁿ − 9n² − 24n − 20).
+- Free conformal scalar only. Interactions, other fields, gravity backreaction and the
+  "computronium" engineering question are not addressed.
