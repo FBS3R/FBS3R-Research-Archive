@@ -1,0 +1,42 @@
+name: S3 review build
+on:
+  push:
+    branches: ['review/s3-capacity-complete-2026-12-15']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-publishers texlive-fonts-recommended latexmk lmodern elan
+          elan toolchain install leanprover/lean4:v4.36.0
+      - name: Reproduce Lean
+        run: |
+          cd APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity
+          sha256sum -c SHA256SUMS.txt
+          elan run leanprover/lean4:v4.36.0 lean --version | tee lean-version.txt
+          set -o pipefail
+          LEAN=$(elan which --toolchain leanprover/lean4:v4.36.0 lean) bash check.sh 2>&1 | tee lean-kernel.log
+      - name: Compile original paper
+        if: always()
+        run: |
+          cd APEX/Manuscripts/2026_12_15_S3_Capacity_Sharp_Bekenstein_REVTeX
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error s3_capacity_bekenstein.tex
+      - name: Collect source evidence
+        if: always()
+        run: |
+          mkdir -p review-artifact/manuscript review-artifact/proofs
+          cp -a APEX/Manuscripts/2026_12_15_S3_Capacity_Sharp_Bekenstein_REVTeX/. review-artifact/manuscript/
+          cp -a APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/. review-artifact/proofs/
+          git rev-parse HEAD > review-artifact/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: APEX-S3-original-source-and-replay
+          path: review-artifact/
+          if-no-files-found: error
