@@ -45,8 +45,8 @@ lemma spectralC_mod (n : ℕ) : spectralC n ≡ 4 * spectralQ n [ZMOD 1000] := b
   obtain ⟨w, hw⟩ := hm
   change spectralC n = 4 * (n + 1) * z at hz
   rw [hz]
-  refine ⟨((n : ℤ)+1)*w, ?_⟩
-  simp only [spectralQ, Nat.cast_add, Nat.cast_one]
+  refine ⟨4*((n : ℤ)+1)*w, ?_⟩
+  simp only [spectralQ]
   linear_combination 4*((n : ℤ)+1)*hw
 
 lemma four_mod_iff (x y : ℤ) : 4*x ≡ 4*y [ZMOD 1000] ↔ x ≡ y [ZMOD 250] := by
