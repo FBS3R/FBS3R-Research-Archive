@@ -21,7 +21,10 @@ lemma bD_eq (n : ℕ) : bD n = 2 * D n := by
   · by_cases hm : n % 4 = 0
     · have hp : 0 < n/4 := by omega
       simp only [bD,D,if_neg hn,if_pos hm]
-      rw [show n/4 = n/4-1+1 by omega, pow_succ]
+      have he : (-4 : ℤ)^(n/4) = (-4 : ℤ)^(n/4-1) * (-4) := by
+        conv_lhs => rw [show n/4 = n/4-1+1 by omega]
+        rw [pow_succ]
+      rw [he]
       ring
     · simp [bD,D,hn,hm]
 
