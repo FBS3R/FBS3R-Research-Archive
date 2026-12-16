@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-16 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1384; lines: 1384; non-standard: 0
+Targets: 1410; lines: 1410; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1386,3 +1386,29 @@ Targets: 1384; lines: 1384; non-standard: 0
 'APEX.S3.SubExt.fock_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.S3.SubExt.fock_le_three_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.S3.SubExt.fock_le_planck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.W0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.W1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.W2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.filter4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.V_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.pc_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.term_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.e_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.e_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.e_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.e_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.U_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.coeff_udNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.rec_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.ud_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.rec_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.rec_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.bala_mod_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.bala_mod_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.bala_mod_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.egfLHS_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.chainCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.chainCount_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.TwoUpTwoDown.pxp_even_mod_1000' depends on axioms: [propext, Classical.choice, Quot.sound]

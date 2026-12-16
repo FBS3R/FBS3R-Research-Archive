@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1384,
- "registered_results": 133,
- "targets_in_registry": 1228,
+ "axiom_targets": 1410,
+ "registered_results": 134,
+ "targets_in_registry": 1254,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2566,6 +2566,42 @@
    ],
    "file": "APEX/Lean/APEX/S3/SubExtensive.lean",
    "scope": "Exact real-number inequalities. The constant (4/3)(pi^4/15)^(1/4) is the asymptotic value (sharpness from the saddle-point asymptotics, not formalized). The Einstein-static-universe energy bound in fock_le_planck is a hypothesis."
+  },
+  {
+   "claim": "APEX-PXP-15",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "answers an open question on OEIS A131454 (P. Bala, 2007, still open in the entry as of its 2021 edit): web search 2026-12-16 found no proof; the open catalogues checked (formal-conjectures, OEIS-Open benchmark, Erdos lists) do not contain it. PXP link c_m = 2m*A005981(m-1) not found in OEIS (c_m sequence absent). Combinatorial (permutation) meaning of the e.g.f. is the published theorem (Bala/Luck), not formalized.",
+   "lean": [
+    "APEX.PXP.TwoUpTwoDown.W0",
+    "APEX.PXP.TwoUpTwoDown.W1",
+    "APEX.PXP.TwoUpTwoDown.W2",
+    "APEX.PXP.TwoUpTwoDown.blocks",
+    "APEX.PXP.TwoUpTwoDown.filter4",
+    "APEX.PXP.TwoUpTwoDown.V_eq",
+    "APEX.PXP.TwoUpTwoDown.V_closed",
+    "APEX.PXP.TwoUpTwoDown.pc_rec",
+    "APEX.PXP.TwoUpTwoDown.term_rec",
+    "APEX.PXP.TwoUpTwoDown.e_closed",
+    "APEX.PXP.TwoUpTwoDown.e_rec",
+    "APEX.PXP.TwoUpTwoDown.e_init",
+    "APEX.PXP.TwoUpTwoDown.e_dvd",
+    "APEX.PXP.TwoUpTwoDown.U_modEq",
+    "APEX.PXP.TwoUpTwoDown.coeff_udNum",
+    "APEX.PXP.TwoUpTwoDown.rec_of",
+    "APEX.PXP.TwoUpTwoDown.ud_rec",
+    "APEX.PXP.TwoUpTwoDown.rec_unique",
+    "APEX.PXP.TwoUpTwoDown.rec_modEq",
+    "APEX.PXP.TwoUpTwoDown.bala_mod_1000",
+    "APEX.PXP.TwoUpTwoDown.bala_mod_100",
+    "APEX.PXP.TwoUpTwoDown.bala_mod_10",
+    "APEX.PXP.TwoUpTwoDown.egfLHS_eq",
+    "APEX.PXP.TwoUpTwoDown.chainCount_eq",
+    "APEX.PXP.TwoUpTwoDown.chainCount_even",
+    "APEX.PXP.TwoUpTwoDown.pxp_even_mod_1000"
+   ],
+   "file": "APEX/Lean/APEX/PXP/TwoUpTwoDown.lean",
+   "scope": "Modulus 1000 is the one asked; numerically (n<400) no quadratic works mod 10^4 or 625, while mod 16 / mod 64 the sequence is polynomial of degree 2 / 3 (not formalized). The identification of the e.g.f. with permutation counts is cited, not formalized."
   }
  ]
 }
