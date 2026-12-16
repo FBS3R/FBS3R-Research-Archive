@@ -389,6 +389,38 @@
    "statement": "Dirac field end to end: explicit 0/1 occupation vectors, no repetitions, count F, F^3 <= 9^n, F(3) = 9",
    "status": "KERNEL_PROVED",
    "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-46",
+   "lean": "FockBekenstein.fockQ_sum",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "composite count of bosonic modes over a base count equals the sum over bosonic occupation vectors of the base count at the remaining energy",
+   "status": "KERNEL_PROVED",
+   "novelty": "KNOWN_FORMALIZED"
+  },
+  {
+   "id": "S3C-47",
+   "lean": "FockBekenstein.qed_sharp",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "free QED on S^3 (photons + Dirac with Pauli exclusion), units hbar c/(2R): F(n)^8 <= 422^n for all cut-offs",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-48",
+   "lean": "FockBekenstein.qed_eight_all",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "free QED: F(8) = 422 for all cut-offs N >= 4, K >= 3 (constant ln422/8 attained)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-49",
+   "lean": "FockBekenstein.qed_end_to_end",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "free QED end to end: explicit pairs of occupation vectors, no repetitions, count F, F^8 <= 422^n, F(8) = 422",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
   }
  ],
  "formalized_spectral_input": [

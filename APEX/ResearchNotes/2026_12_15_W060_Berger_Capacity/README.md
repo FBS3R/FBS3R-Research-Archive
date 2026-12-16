@@ -144,6 +144,12 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   0.2331 × 2πER/ħc. Method: product bound at ratio 4/7 (`fockF_prod_bound`, certificate
   `dl_const`), geometric tail for levels k ≥ 13 (`dtail`), uniform bound `dirac_pow`, and a verified
   fermionic dynamic programme for n ≤ 27 (`rowF_correct`, `drow_1` … `drow_13`).
+- Free QED (photons + Dirac fermions together), sharp (2026-12-16): `qed_sharp` F(n)⁸ ≤ 422ⁿ for all
+  cut-offs (unit ħc/(2R)), `qed_eight_all` F(8) = 422, `qed_end_to_end` (pairs of photon and 0/1
+  fermion occupation vectors, no repetitions, count, bound). S ≤ (ln422/4)·ER/ħc ≈ 0.2405 × 2πER/ħc.
+  General composite-system tools: `fockQ` (bosonic modes over any base count), `fockQ_sum`
+  (composite count = Σ_v b(n − E(v))), `fockQ_prod_bound`, `fockQ_peelB`, `fockQ_peelF`,
+  `compRowFrom_correct`.
 - Spectral input, all four spectra derived in the Mathlib APEX package (standard axioms only):
   scalar `APEX.S3.SpectrumS3.scalar_spectrum_S3` (dim (k+1)², eigenvalue −k(k+2), L²(S³)-orthogonality
   for the surface measure, density); Berger `APEX.S3.Berger.berger_eigen` / `berger_multiplicity`;
@@ -152,7 +158,7 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   modes; curl∘grad = 0, div∘curl = 0). The operators are explicit formulas in the left-invariant SU(2)
   frame; their identification with the Riemannian Laplace–Beltrami, spin-Dirac and ∗d operators is a
   textbook fact that Mathlib cannot yet state (no manifold Laplacian, spin structures or forms).
-- Full check: about 4.5 min (`check.sh`). All 43 printed theorems use only propext, Quot.sound and
+- Full check: about 6.5 min (`check.sh`). All 48 printed theorems use only propext, Quot.sound and
   Classical.choice.
 
 - Exact collapse threshold (2026-12-16): `cap_collapse_iff` — cap = P² **iff** L < 3d + a, i.e. iff
