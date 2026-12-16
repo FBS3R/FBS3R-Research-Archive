@@ -341,6 +341,14 @@
    "statement": "Maxwell spectrum on S^3: frequency n>=2 with 2(n^2-1) transverse modes",
    "status": "KERNEL_PROVED",
    "novelty": "KNOWN_FORMALIZED"
+  },
+  {
+   "id": "S3C-40",
+   "lean": "FockBekenstein.maxwell_sharp",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Maxwell field on S^3: F(n)^6 <= 660^n for every cutoff, equality at n=6 (maxwell_six); optimal constant ln(660)/6",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
   }
  ],
  "formalized_spectral_input": [

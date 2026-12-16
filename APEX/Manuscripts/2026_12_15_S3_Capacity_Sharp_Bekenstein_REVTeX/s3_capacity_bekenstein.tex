@@ -1,11 +1,12 @@
 %% ---------------------------------------------------------------------------
 %% REVTeX 4.2, Physical Review D style ("prd"; switch to "pra" for Phys. Rev. A).
 %% "reprint" = two-column journal layout; "preprint" = referee layout.
-%% LaTeX source only; the PDF is intentionally not part of this deliverable.
+%% Journal source. A single-column preprint PDF with the same text is built by make_preprint.py.
 %%
 %% Every theorem marked [K] is kernel-checked in Lean 4.36.0 (core library only):
 %%   APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/{BergerCapacity,FockBekenstein}.lean
 %% branch research/fbs3r-apex of FBS3R/FBS3R-Research-Archive; replay: check.sh.
+%% The spectra (Sec. II) are derived in the Mathlib-based package APEX/Lean (APEX.S3.*).
 %% ---------------------------------------------------------------------------
 \documentclass[aps,prd,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
 
@@ -32,8 +33,8 @@
 
 \begin{document}
 
-\title{Exact distinguishability capacities of squashed three-spheres, a sharp
-Bekenstein-type constant on the Einstein static universe, and a universal
+\title{Exact distinguishability capacities of squashed three-spheres, sharp
+Bekenstein-type constants on the Einstein static universe, and a universal
 state-counting law, with machine-checked proofs}
 
 %% Author order, e-mails and ORCID iDs as in the authors' previous works
@@ -48,7 +49,7 @@ state-counting law, with machine-checked proofs}
 \thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
 \affiliation{Independent Researcher, Berlin, Germany}
 
-\date{December 15, 2026}
+\date{December 16, 2026}
 
 \begin{abstract}
 We count field degrees of freedom and quantum states on compact three-sphere geometries
@@ -76,8 +77,12 @@ any closed three-manifold with a spectral gap and quadratically bounded spectral
 $S\le\ln(4D)\,E/\hbar\omega_0$.
 (iv)~The optimal constant of this class, $\kappa(D)=\sup_{L,n}n^{-1}\ln F_L(n)$, is determined
 exactly for every $D$, with machine-checked proofs: $\kappa(1)=\tfrac14\ln61$, $\kappa(D)=\tfrac12\ln\bigl(1+5D+D(D+1)/2\bigr)$
-for $2\le D\le7$, and $\kappa(D)=\ln(D+1)$ for all $D\ge7$, the last via an exact energy identity for $F$. Consequences are $F^2\le14^n$ for
-the Maxwell field and $F^4\le61^n$ for the Dirac field (energy unit $\hbar c/2R$). The counting
+for $2\le D\le7$, and $\kappa(D)=\ln(D+1)$ for all $D\ge7$, the last via an exact energy identity for $F$.
+(v)~For the Maxwell field on $S^3_R\times\R$ the photon Fock states with energy at most
+$n\hbar c/R$ obey $F(n)^6\le660^n$ for every cutoff, with equality at $n=6$; the optimal
+constant is $\tfrac16\ln660\approx1.0820$. For the Dirac field we prove $F^4\le61^n$ (energy unit
+$\hbar c/2R$). The scalar, Berger, Dirac and Maxwell spectra used as input are themselves
+derived in Lean from explicit operator formulas in the left-invariant frame of $SU(2)$. The counting
 function is proved, end to end, to equal the number of occupation vectors and to obey the
 generating-function product. We state precisely which
 ingredients are classical input, which statements are new, and which are physical
@@ -361,11 +366,13 @@ If $L'$ is obtained from $L$ by lowering each frequency while keeping it $\ge1$,
 $F_L(n)\le F_{L'}(n)$. (\lean{fock\_lower})
 \end{lemma}
 
-\paragraph{Consequences.} Each item below takes the spectrum as physical input.
+\paragraph{Consequences.} The spectra in items (b) and (c) are derived in Lean
+(Sec.~\ref{sec:input}); item (d) takes the spectral hypotheses as input.
 (a)~\emph{Field content adds}: the degeneracy bounds of independent fields add, so
 $D_{\rm tot}=\sum_iD_i$.
 (b)~\emph{Maxwell field on $S^3_R$}: frequencies $kc/R$, $k\ge2$, with degeneracy
-$2(k^2-1)$~\cite{BirrellDavies}. Hence $D=2$ and $F(n)\le8^n$.
+$2(k^2-1)$~\cite{BirrellDavies} (\lean{APEX.S3.Maxwell.maxwell\_degeneracy}). Hence $D=2$ and
+$F(n)\le8^n$; the sharp constant is Theorem~\ref{thm:maxwell}.
 (c)~\emph{Weyl or Dirac fermion on $S^3_R$}: the Dirac eigenvalues are $\pm(k+\tfrac32)/R$
 with multiplicity $(k+1)(k+2)$~\cite{CamporesiHiguchi1996}. In units $\omega_0=c/2R$ the
 frequencies are $m=2k+3$, and the single-particle degeneracy (particles and antiparticles) is
@@ -382,8 +389,8 @@ By Weyl's law the window counts grow like ${\rm Vol}\,\omega_0^3k^2/(2\pi^2c^3)$
 $D$ exists whenever the low-lying spectrum is controlled. Equation~\eqref{eq:universal} is the
 invariant content of the bound: it depends only on the gap and on the quadratic growth of
 the spectral density, not on the geometry. The sharp constant of
-Theorem~\ref{thm:sharp} shows that the factor $\ln4$ is not optimal for $D=1$; we do not
-determine the optimal constant for general $D$.
+Theorem~\ref{thm:sharp} shows that the factor $\ln4$ is not optimal for $D=1$; the optimal
+constant for every $D$ is determined in Sec.~\ref{sec:kappa}.
 
 %% ===========================================================================
 \section{End-to-end semantics and the optimal constant of each class}\label{sec:kappa}
@@ -484,11 +491,32 @@ Thm.~\ref{thm:kappa}.
 
 \paragraph{Fields.}
 The Maxwell field ($2(k^2-1)\le2k^2$ modes at $kc/R$) lies in $\mathcal C_2$, so
-$F_{\rm Maxwell}(n)^2\le14^n$ (\lean{maxwell\_bound}). Numerically its own supremum is
-smaller, $\approx1.082$ at $n=6$, so this bound is valid but not sharp for Maxwell. For the
-Dirac field in units $\hbar c/2R$, the $4(k+1)(k+2)=m^2-1$ single-particle states at $m=2k+3$
+$F_{\rm Maxwell}(n)^2\le14^n$ (\lean{maxwell\_bound}). Its own optimal constant is smaller.
+
+\begin{theorem}[Maxwell field, sharp constant \K]\label{thm:maxwell}
+Let $F_N(n)$ count the photon Fock states on $S^3_R$ with frequencies $kc/R$,
+$2\le k\le N$, $2(k^2-1)$ modes each, and energy at most $n\hbar c/R$. For every cutoff $N$ and
+every $n$, $F_N(n)^6\le660^n$, and $F_N(6)=660$ for $N\ge6$. Hence
+$\sup_n n^{-1}\ln F(n)=\tfrac16\ln660=1.08204\ldots$, i.e.\ $S\le0.1722\times2\pi ER/\hbar c$.
+(\lean{maxwell\_sharp}, \lean{maxwell\_six}, \lean{maxwell\_end\_to\_end})
+\end{theorem}
+\begin{proof}
+As for Theorem~\ref{thm:sharp}, with three changes. The low-mode constant is
+$\prod_{2\le k\le20}(1-2^{-k})^{-2(k^2-1)}\le34\,882.739$ (exact integer certificate). The
+high modes are compared frequency by frequency with twice the scalar tail, which gives the
+factor $1/500$; hence $499\,000\,F_N(n)\le17\,441\,369\,500\cdot2^n$ for all $N\ge20$, and
+$F^6\le660^n$ follows for $n\ge27$ because $64<660$. For $n\le26$ the verified dynamic
+programme is evaluated by the kernel in $26$ stages, one frequency at a time
+(\lean{compRow\_append}); it gives $F(0..6)=1,1,7,23,74,218,660$ and
+$F(26)=39\,917\,000\,671$, and each value satisfies $F(n)^6\le660^n$.
+\end{proof}
+
+For the Dirac field in units $\hbar c/2R$, the $4(k+1)(k+2)=m^2-1$ single-particle states at $m=2k+3$
 place it in $\mathcal C_1$. Pauli exclusion only lowers the count (\lean{fockF\_le\_fock}), so
-$F_{\rm Dirac}(n)^4\le61^n$ (\lean{dirac\_bound}). For the conformal scalar, the whole chain
+$F_{\rm Dirac}(n)^4\le61^n$ (\lean{dirac\_bound}). This bound ignores Pauli exclusion and is not
+sharp: a direct count of fermionic states gives $\sup_nn^{-1}\ln F=\tfrac13\ln9\approx0.732$
+(attained at $n=3$, unit $\hbar c/2R$); the same method as above would need exact values up to
+$n\approx60$, and we do not formalize this. For the conformal scalar, the whole chain
 (enumeration, uniqueness, count, sharp bound, attainment) is the single statement
 \lean{conformal\_scalar\_end\_to\_end}.
 
@@ -496,7 +524,8 @@ $F_{\rm Dirac}(n)^4\le61^n$ (\lean{dirac\_bound}). For the conformal scalar, the
 \section{Formalization}
 
 \begin{table}[t]
-\caption{Lean~4.36.0 declarations (core library, no Mathlib). Replay: \texttt{check.sh}.}
+\caption{Lean~4.36.0 declarations. Counting theorems: core library only, replay
+\texttt{check.sh}. Spectral input: Mathlib, replay \texttt{lake build APEX}.}
 \label{tab:lean}
 \begin{ruledtabular}
 \begin{tabular}{ll}
@@ -520,12 +549,21 @@ Thm.~\ref{thm:kappa} & \lean{sharp\_generic}, \lean{kappa\_1}--\lean{kappa\_9}\\
 Lemma~\ref{lem:energy} & \lean{fock\_energy}\\
 Thm.~\ref{thm:kappaall} & \lean{fock\_class\_le}, \lean{kappa\_ge7}\\
 Fields & \lean{conformal\_scalar\_end\_to\_end}, \lean{maxwell\_bound}, \lean{dirac\_bound}\\
+Thm.~\ref{thm:maxwell} & \lean{maxwell\_sharp}, \lean{maxwell\_six}, \lean{maxwell\_end\_to\_end}\\
+\hline
+\multicolumn{2}{l}{Spectral input (Lean~4.36 + Mathlib, package \texttt{APEX/Lean})}\\
+Scalar & \lean{APEX.S3.SpectrumS3.scalar\_spectrum\_S3}\\
+Berger & \lean{APEX.S3.Berger.berger\_eigen}, \lean{berger\_multiplicity}\\
+Dirac & \lean{APEX.S3.Dirac.dirac\_spectrum}, \lean{dirac\_degeneracy}\\
+Maxwell & \lean{APEX.S3.Maxwell.maxwell\_spectrum}, \lean{maxwell\_degeneracy}\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
-The development uses about $2100$ lines and builds in about $2.5$\,min on one core
-(Table~\ref{tab:lean}). Finite computations use \lean{decide +kernel}, which is checked by the
+The counting development uses about $2700$ lines and builds in about $4.5$\,min on one core
+(Table~\ref{tab:lean}); the spectral files add about $1700$ lines on top of Mathlib. Both are
+rebuilt by continuous integration on every change, which also rejects any axiom beyond the
+three standard ones. Finite computations use \lean{decide +kernel}, which is checked by the
 kernel and adds no axiom. Nonlinear natural-number identities are discharged by \lean{grind}.
 
 %% ===========================================================================
@@ -537,10 +575,18 @@ spectrum; Bekenstein bounds for conformal fields on $S^3\times\R$ in the thermal
 large-$N$ settings~\cite{Verlinde2000,KutasovLarsen2001,Casini2008}; and the asymptotics of
 A023871~\cite{OEIS,Kotesovec2015}.
 
+\emph{Closest prior work.} Myers~\cite{Myers2012} tests $S\le2\pi ER$ for weakly coupled gauge
+theories on $S^3$ in the canonical ensemble, from partition functions, and finds it satisfied
+for free massless matter. Rigorous versions of the bound in algebraic quantum field theory use
+relative entropy or modular theory~\cite{Casini2008,HollandsLongoMorsella2026}. None of these
+determines the worst-case ratio $\ln F/n$ over all energies in the microcanonical count.
+
 \emph{New, as far as our search found.} The exact capacity statements for Berger spheres in
-the grain formulation (Theorems~\ref{thm:mono}--\ref{thm:collapse} and the sandwich), and the
-microcanonical, cutoff-uniform bound $F(n)^4\le61^n$ with its optimal constant $\tfrac14\ln61$,
-the explicit law of Theorem~\ref{thm:universal}, and the optimal constants $\kappa(D)$ of
+the grain formulation (Theorems~\ref{thm:mono}--\ref{thm:collapse} and the sandwich; these are
+elementary consequences of the known spectrum); the microcanonical, cutoff-uniform bounds
+$F(n)^4\le61^n$ for the conformal scalar and $F(n)^6\le660^n$ for the Maxwell field, with
+their optimal constants $\tfrac14\ln61$ and $\tfrac16\ln660$; the explicit law of
+Theorem~\ref{thm:universal}; and the optimal constants $\kappa(D)$ of
 Theorems~\ref{thm:kappa} and~\ref{thm:kappaall}. Entropy bounds derived from a density of
 states are standard in spirit; what we add are explicit, non-asymptotic, cutoff-uniform
 constants with complete machine-checked proofs. All arguments are elementary. Our search does not exclude earlier unpublished or differently phrased
@@ -627,6 +673,15 @@ J.\ High Energy Phys.\ \textbf{01} (2001) 001.
 \bibitem{Casini2008}
 H.~Casini, Relative entropy and the Bekenstein bound,
 Classical Quantum Gravity \textbf{25}, 205021 (2008).
+
+\bibitem{Myers2012}
+J.~C.~Myers, Bekenstein entropy bound for weakly-coupled field theories on a 3-sphere,
+J.\ High Energy Phys.\ \textbf{06} (2012) 047,
+\href{https://arxiv.org/abs/1203.1171}{arXiv:1203.1171}.
+
+\bibitem{HollandsLongoMorsella2026}
+S.~Hollands, R.~Longo and G.~Morsella, Bekenstein's bound for wave packets,
+\href{https://arxiv.org/abs/2602.03606}{arXiv:2602.03606}.
 
 \bibitem{Lean4}
 L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming language,

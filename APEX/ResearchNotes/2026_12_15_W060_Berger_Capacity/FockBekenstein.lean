@@ -2099,4 +2099,326 @@ theorem kappa_ge7 (D : Nat) (hD : 7 ≤ D) :
   have : modesD D 1 = List.replicate D 1 := by simp [modesD]
   rw [this]; exact fock_rep_one D
 
+
+/-! ## Part X. The sharp constant of the Maxwell field: F⁶ ≤ 660ⁿ, attained at n = 6
+
+`maxwellModes N` lists the photon modes on S³_R (frequency k c/R, 2(k² − 1) modes, 2 ≤ k ≤ N;
+the degeneracy is derived in the Mathlib package, `APEX.S3.Maxwell.maxwell_degeneracy`).
+Method as for the scalar: a product bound for k ≤ 20, a tail bound for k > 20 by comparison
+with twice the scalar tail, and exact values for n < 27 from the verified dynamic programme,
+evaluated in stages (one frequency at a time) so that each kernel check stays small. -/
+
+/-- the dynamic programme started from a given row -/
+def compRowFrom (row : List Nat) : List Nat → List Nat
+  | [] => row
+  | f :: r => go f (compRowFrom row r).reverse []
+
+theorem compRow_append (m : Nat) : ∀ (A B : List Nat), compRow (A ++ B) m = compRowFrom (compRow B m) A
+  | [], _ => rfl
+  | f :: A, B => by
+    simp only [List.cons_append, compRow, compRowFrom]; rw [compRow_append m A B]
+
+/-- the photon modes with frequency in (M, N] -/
+def mhi (M : Nat) : Nat → List Nat
+  | 0 => []
+  | N + 1 => if M < N + 1 then List.replicate (2 * ((N + 1) * (N + 1) - 1)) (N + 1) ++ mhi M N else []
+
+theorem maxwell_split (M : Nat) : ∀ N, M ≤ N → maxwellModes N = mhi M N ++ maxwellModes M
+  | 0, h => by have : M = 0 := by omega
+               subst this; rfl
+  | N + 1, h => by
+    by_cases hM : M = N + 1
+    · subst hM; simp [mhi]
+    · have : M < N + 1 := by omega
+      simp only [maxwellModes, mhi, this, ite_true, List.append_assoc]
+      rw [maxwell_split M N (by omega)]
+
+theorem mhi_gt (M : Nat) : ∀ N, ∀ g ∈ mhi M N, M < g
+  | 0 => by simp [mhi]
+  | N + 1 => by
+    intro g hg
+    unfold mhi at hg
+    by_cases h : M < N + 1
+    · simp only [h, ite_true, List.mem_append] at hg
+      rcases hg with hg | hg
+      · rw [List.eq_of_mem_replicate hg]; exact h
+      · exact mhi_gt M N g hg
+    · simp [h] at hg
+
+theorem mhi_cnt (M k : Nat) : ∀ N, cnt k (mhi M N) ≤ 2 * cnt k (hiFrom M N)
+  | 0 => by simp [mhi, hiFrom, cnt]
+  | N + 1 => by
+    have ih := mhi_cnt M k N
+    unfold mhi hiFrom
+    by_cases h : M < N + 1
+    · simp only [h, ite_true, cnt_append, cnt_replicate]
+      generalize (N + 1) * (N + 1) = s
+      split <;> omega
+    · simp [h, cnt]
+
+/-- photon tail: 500 · Σ_{k>20} 2(k²−1) 2^{n−k} ≤ 2ⁿ -/
+theorem tail_mx (N n : Nat) : 500 * gsum (fun m => 2 ^ m) n (mhi 20 N) ≤ 2 ^ n := by
+  have t := tail_small N n
+  rw [gsum_eq_wsum] at t ⊢
+  have hw := wsum_mono (fun m => 2 ^ m) n (c := fun k => cnt k (mhi 20 N))
+    (c' := fun k => cnt k (hiFrom 20 N) + cnt k (hiFrom 20 N))
+    (fun k => by have := mhi_cnt 20 k N; omega) n
+  rw [wsum_add] at hw
+  omega
+
+set_option maxRecDepth 100000 in
+/-- Π_{2 ≤ k ≤ 20} (1 − 2^{-k})^{-2(k²−1)} ≤ 34882.739 -/
+theorem mx_low_const : 1000 * prodP (maxwellModes 20) ≤ 34882739 * prodD (maxwellModes 20) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mx_low_pos : 0 < prodD (maxwellModes 20) := by decide +kernel
+
+theorem mx_low (n : Nat) : 1000 * fock (maxwellModes 20) n ≤ 34882739 * 2 ^ n := by
+  have h := fock_prod_bound (maxwellModes 20) n
+  have hc := mx_low_const
+  have hD := mx_low_pos
+  have : (1000 * fock (maxwellModes 20) n) * prodD (maxwellModes 20)
+      ≤ (34882739 * 2 ^ n) * prodD (maxwellModes 20) := by
+    calc (1000 * fock (maxwellModes 20) n) * prodD (maxwellModes 20)
+        = 1000 * (fock (maxwellModes 20) n * prodD (maxwellModes 20)) := by rw [Nat.mul_assoc]
+      _ ≤ 1000 * (prodP (maxwellModes 20) * 2 ^ n) := Nat.mul_le_mul_left _ h
+      _ = (1000 * prodP (maxwellModes 20)) * 2 ^ n := by rw [Nat.mul_assoc]
+      _ ≤ (34882739 * prodD (maxwellModes 20)) * 2 ^ n := Nat.mul_le_mul_right _ hc
+      _ = (34882739 * 2 ^ n) * prodD (maxwellModes 20) := by grind
+  exact Nat.le_of_mul_le_mul_right this hD
+
+/-- **Uniform constant (Maxwell).** For every cut-off N ≥ 20: 499000·F(n) ≤ 17441369500·2ⁿ. -/
+theorem mx_two_pow (N : Nat) (hN : 20 ≤ N) (n : Nat) :
+    499000 * fock (maxwellModes N) n ≤ 17441369500 * 2 ^ n := by
+  rw [maxwell_split 20 N hN]
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    have h1 := fock_le_step_high (mhi 20 N) (maxwellModes 20) n
+    have h2 : gsum (fock (mhi 20 N ++ maxwellModes 20)) n (mhi 20 N)
+        ≤ gsum (fun m => 17441369500 * 2 ^ m / 499000) n (mhi 20 N) :=
+      gsum_mono (fun m hm => (Nat.le_div_iff_mul_le (by decide)).2
+        (by rw [Nat.mul_comm]; exact ih m hm)) _
+    have h3 : ∀ L : List Nat, 499000 * gsum (fun m => 17441369500 * 2 ^ m / 499000) n L
+        ≤ 17441369500 * gsum (fun m => 2 ^ m) n L := by
+      intro L
+      induction L with
+      | nil => simp [gsum]
+      | cons g r ihL =>
+        simp only [gsum]
+        rw [Nat.mul_add, Nat.mul_add]
+        apply Nat.add_le_add _ ihL
+        by_cases hg : 1 ≤ g ∧ g ≤ n
+        · simp only [hg, and_self, ite_true]
+          exact Nat.mul_div_le _ _
+        · simp [hg]
+    have h4 := tail_mx N n
+    have h5 := mx_low n
+    have h6 := h3 (mhi 20 N)
+    have h7 : 499000 * gsum (fock (mhi 20 N ++ maxwellModes 20)) n (mhi 20 N)
+        ≤ 499000 * gsum (fun m => 17441369500 * 2 ^ m / 499000) n (mhi 20 N) :=
+      Nat.mul_le_mul_left _ h2
+    have h8 : 34882739 * (500 * gsum (fun m => 2 ^ m) n (mhi 20 N)) ≤ 34882739 * 2 ^ n :=
+      Nat.mul_le_mul_left _ h4
+    omega
+
+theorem mx_big : ∀ j, 17441369500 ^ 6 * 64 ^ (27 + j) ≤ 499000 ^ 6 * 660 ^ (27 + j)
+  | 0 => by decide +kernel
+  | j + 1 => by
+    have ih := mx_big j
+    have e : 27 + (j + 1) = (27 + j) + 1 := by omega
+    rw [e, Nat.pow_succ, Nat.pow_succ]
+    have := Nat.mul_le_mul ih (show 64 ≤ 660 by decide)
+    rw [Nat.mul_assoc, Nat.mul_assoc] at this; exact this
+
+set_option maxRecDepth 100000 in
+theorem mxrow_0 : compRow (maxwellModes 0) 27 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_1 : compRow (maxwellModes 1) 27 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] := by
+  show compRow (List.replicate (2 * (1 * 1 - 1)) 1 ++ maxwellModes 0) 27 = _
+  rw [compRow_append, mxrow_0]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_2 : compRow (maxwellModes 2) 27 = [27132, 18564, 18564, 12376, 12376, 8008, 8008, 5005, 5005, 3003, 3003, 1716, 1716, 924, 924, 462, 462, 210, 210, 84, 84, 28, 28, 7, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (2 * 2 - 1)) 2 ++ maxwellModes 1) 27 = _
+  rw [compRow_append, mxrow_1]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_3 : compRow (maxwellModes 3) 27 = [37181618, 23915702, 15307190, 9708920, 6037832, 3742136, 2294344, 1369669, 817861, 481707, 273195, 156240, 87648, 46464, 25296, 13342, 6430, 3322, 1610, 668, 332, 140, 44, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (3 * 3 - 1)) 3 ++ maxwellModes 2) 27 = _
+  rw [compRow_append, mxrow_2]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_4 : compRow (maxwellModes 4) 27 = [1400214735, 767150217, 416388969, 223361358, 118756014, 62283282, 32317170, 16515339, 8370411, 4155677, 2039885, 981200, 469648, 216184, 99016, 44077, 19645, 7987, 3395, 1358, 542, 170, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (4 * 4 - 1)) 4 ++ maxwellModes 3) 27 = _
+  rw [compRow_append, mxrow_3]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_5 : compRow (maxwellModes 5) 27 = [7790670991, 3902389537, 1936469089, 951663170, 463037426, 222905414, 106099190, 49901555, 23190563, 10642653, 4812573, 2143680, 940048, 406192, 172432, 71269, 28981, 11539, 4499, 1694, 590, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (5 * 5 - 1)) 5 ++ maxwellModes 4) 27 = _
+  rw [compRow_append, mxrow_4]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_6 : compRow (maxwellModes 6) 27 = [17829572941, 8507004097, 4024578049, 1886753865, 876348681, 403009149, 183500045, 82604225, 36786593, 16173213, 7025133, 3008565, 1272373, 527257, 216217, 86529, 34161, 13149, 4989, 1764, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (6 * 6 - 1)) 6 ++ maxwellModes 5) 27 = _
+  rw [compRow_append, mxrow_5]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_7 : compRow (maxwellModes 7) 27 = [26799441821, 12452651153, 5739758321, 2623453049, 1188551801, 533522237, 237189677, 104376065, 45437921, 19559757, 8320029, 3492165, 1446373, 590617, 237145, 93633, 36369, 13821, 5085, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (7 * 7 - 1)) 7 ++ maxwellModes 6) 27 = _
+  rw [compRow_append, mxrow_6]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_8 : compRow (maxwellModes 8) 27 = [32817997868, 15028103732, 6829108436, 3078347699, 1376075459, 609684197, 267662021, 116357846, 50076422, 21309204, 8968740, 3726525, 1529533, 618085, 246469, 96531, 37251, 13947, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (8 * 8 - 1)) 8 ++ maxwellModes 7) 27 = _
+  rw [compRow_append, mxrow_7]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_9 : compRow (maxwellModes 9) 27 = [36294588188, 16487058932, 7433853236, 3325880819, 1475922179, 649415477, 283197141, 122330886, 52320822, 22142964, 9266340, 3832125, 1564413, 629925, 250149, 97651, 37411, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (9 * 9 - 1)) 9 ++ maxwellModes 8) 27 = _
+  rw [compRow_append, mxrow_8]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_10 : compRow (maxwellModes 10) 27 = [38142326168, 17250114500, 7745064884, 3451059092, 1525589588, 668770076, 290624220, 125124072, 53352600, 22511244, 9397020, 3875289, 1579065, 634479, 251535, 97849, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (10 * 10 - 1)) 10 ++ maxwellModes 9) 27 = _
+  rw [compRow_append, mxrow_9]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_11 : compRow (maxwellModes 11) 27 = [39074535608, 17629755260, 7897542284, 3511456412, 1549102268, 677796236, 294009900, 126374712, 53799000, 22669644, 9449340, 3893049, 1584585, 636159, 251775, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (11 * 11 - 1)) 11 ++ maxwellModes 10) 27 = _
+  rw [compRow_append, mxrow_10]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_12 : compRow (maxwellModes 12) 27 = [39528014205, 17811737775, 7969590975, 3539509866, 1559858442, 681830838, 295500246, 126906672, 53987760, 22731992, 9470504, 3899627, 1586587, 636445, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (12 * 12 - 1)) 12 ++ maxwellModes 11) 27 = _
+  rw [compRow_append, mxrow_11]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_13 : compRow (maxwellModes 13) 27 = [39741916341, 17896430271, 8002548879, 3552146490, 1564598394, 683581734, 296125206, 127128432, 54061008, 22756856, 9478232, 3901979, 1586923, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (13 * 13 - 1)) 13 ++ maxwellModes 12) 27 = _
+  rw [compRow_append, mxrow_12]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_14 : compRow (maxwellModes 14) 27 = [39840220131, 17934684981, 8017216389, 3557648220, 1566630684, 684307134, 296382606, 127213452, 54089868, 22765826, 9480962, 3902369, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (14 * 14 - 1)) 14 ++ maxwellModes 13) 27 = _
+  rw [compRow_append, mxrow_13]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_15 : compRow (maxwellModes 15) 27 = [39884164003, 17951533813, 8023536325, 3559982748, 1567463964, 684602814, 296480270, 127246604, 54100172, 22768962, 9481410, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (15 * 15 - 1)) 15 ++ maxwellModes 14) 27 = _
+  rw [compRow_append, mxrow_14]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_16 : compRow (maxwellModes 16) 27 = [39903344593, 17958728383, 8026193935, 3560931348, 1567800564, 684713994, 296518010, 127258334, 54103742, 22769472, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (16 * 16 - 1)) 16 ++ maxwellModes 15) 27 = _
+  rw [compRow_append, mxrow_15]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_17 : compRow (maxwellModes 17) 27 = [39911470225, 17961729919, 8027265295, 3561311508, 1567926132, 684756618, 296531258, 127262366, 54104318, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (17 * 17 - 1)) 17 ++ maxwellModes 16) 27 = _
+  rw [compRow_append, mxrow_16]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_18 : compRow (maxwellModes 18) 27 = [39914836531, 17962931479, 8027691655, 3561452336, 1567973936, 684771476, 296535780, 127263012, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (18 * 18 - 1)) 18 ++ maxwellModes 17) 27 = _
+  rw [compRow_append, mxrow_17]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_19 : compRow (maxwellModes 19) 27 = [39916175731, 17963406679, 8027848615, 3561505616, 1567990496, 684776516, 296536500, 127263732, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (19 * 19 - 1)) 19 ++ maxwellModes 18) 27 = _
+  rw [compRow_append, mxrow_18]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_20 : compRow (maxwellModes 20) 27 = [39916702411, 17963580643, 8027907667, 3561523970, 1567996082, 684777314, 296537298, 127263732, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (20 * 20 - 1)) 20 ++ maxwellModes 19) 27 = _
+  rw [compRow_append, mxrow_19]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_21 : compRow (maxwellModes 21) 27 = [39916894251, 17963645763, 8027927907, 3561530130, 1567996962, 684778194, 296537298, 127263732, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (21 * 21 - 1)) 21 ++ maxwellModes 20) 27 = _
+  rw [compRow_append, mxrow_20]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_22 : compRow (maxwellModes 22) 27 = [39916965735, 17963667981, 8027934669, 3561531096, 1567997928, 684778194, 296537298, 127263732, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (22 * 22 - 1)) 22 ++ maxwellModes 21) 27 = _
+  rw [compRow_append, mxrow_21]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_23 : compRow (maxwellModes 23) 27 = [39916990023, 17963675373, 8027935725, 3561532152, 1567997928, 684778194, 296537298, 127263732, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (23 * 23 - 1)) 23 ++ maxwellModes 22) 27 = _
+  rw [compRow_append, mxrow_22]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_24 : compRow (maxwellModes 24) 27 = [39916998073, 17963676523, 8027936875, 3561532152, 1567997928, 684778194, 296537298, 127263732, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (24 * 24 - 1)) 24 ++ maxwellModes 23) 27 = _
+  rw [compRow_append, mxrow_23]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_25 : compRow (maxwellModes 25) 27 = [39916999321, 17963677771, 8027936875, 3561532152, 1567997928, 684778194, 296537298, 127263732, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (25 * 25 - 1)) 25 ++ maxwellModes 24) 27 = _
+  rw [compRow_append, mxrow_24]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_26 : compRow (maxwellModes 26) 27 = [39917000671, 17963677771, 8027936875, 3561532152, 1567997928, 684778194, 296537298, 127263732, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] := by
+  show compRow (List.replicate (2 * (26 * 26 - 1)) 26 ++ maxwellModes 25) 27 = _
+  rw [compRow_append, mxrow_25]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem mxrow_ok : ∀ n, n < 27 → ([39917000671, 17963677771, 8027936875, 3561532152, 1567997928, 684778194, 296537298, 127263732, 54104964, 22770048, 9481920, 3902817, 1587313, 636781, 252061, 98089, 37609, 14107, 5211, 1860, 660, 218, 74, 23, 7, 1, 1] : List Nat).getD (26 - n) 0 ^ 6 ≤ 660 ^ n := by
+  decide +kernel
+
+theorem mx26_small (n : Nat) (hn : n < 27) : fock (maxwellModes 26) n ^ 6 ≤ 660 ^ n := by
+  rw [fock_eq_row (maxwellModes 26) 27 n hn, mxrow_26]
+  have e : 27 - 1 - n = 26 - n := by omega
+  rw [e]; exact mxrow_ok n hn
+
+theorem mx26_six : fock (maxwellModes 26) 6 = 660 := by
+  rw [fock_eq_row (maxwellModes 26) 27 6 (by omega), mxrow_26]; rfl
+
+/-- **Sharp Bekenstein-type bound for the Maxwell field on S³_R.**  For every cut-off N and
+every energy budget n·ħc/R, the number F of photon Fock states satisfies F⁶ ≤ 660ⁿ,
+i.e. ln F ≤ (ln 660 / 6)·E R/(ħc) ≈ 1.0820·E R/(ħc). -/
+theorem maxwell_sharp (N n : Nat) : fock (maxwellModes N) n ^ 6 ≤ 660 ^ n := by
+  by_cases hn : n < 27
+  · by_cases hN : 26 ≤ N
+    · have : fock (maxwellModes N) n = fock (maxwellModes 26) n := by
+        rw [maxwell_split 26 N hN]
+        exact fock_append_big _ _ _ (fun g hg => by have := mhi_gt 26 N g hg; omega)
+      rw [this]; exact mx26_small n hn
+    · have h1 : fock (maxwellModes N) n ≤ fock (maxwellModes 26) n := by
+        rw [maxwell_split N 26 (by omega)]; exact fock_le_append _ _ _
+      exact Nat.le_trans (Nat.pow_le_pow_left h1 6) (mx26_small n hn)
+  · obtain ⟨j, rfl⟩ : ∃ j, n = 27 + j := ⟨n - 27, by omega⟩
+    have hF : fock (maxwellModes N) (27 + j) ≤ fock (maxwellModes (max N 20)) (27 + j) := by
+      rw [maxwell_split N (max N 20) (by omega)]; exact fock_le_append _ _ _
+    have h1 := mx_two_pow (max N 20) (by omega) (27 + j)
+    have h2 : (499000 * fock (maxwellModes N) (27 + j)) ^ 6 ≤ (17441369500 * 2 ^ (27 + j)) ^ 6 :=
+      Nat.pow_le_pow_left (Nat.le_trans (Nat.mul_le_mul_left _ hF) h1) 6
+    rw [Nat.mul_pow, Nat.mul_pow, ← Nat.pow_mul, Nat.mul_comm (27 + j) 6, Nat.pow_mul] at h2
+    have h3 := mx_big j
+    have h4 : 499000 ^ 6 * fock (maxwellModes N) (27 + j) ^ 6 ≤ 499000 ^ 6 * 660 ^ (27 + j) :=
+      Nat.le_trans h2 (by simpa using h3)
+    exact Nat.le_of_mul_le_mul_left h4 (by decide)
+
+/-- The constant is attained: F(6) = 660 for every cut-off N ≥ 6. -/
+theorem maxwell_six (N : Nat) (hN : 6 ≤ N) : fock (maxwellModes N) 6 = 660 := by
+  by_cases h : 26 ≤ N
+  · rw [maxwell_split 26 N h, fock_append_big _ _ _ (fun g hg => by have := mhi_gt 26 N g hg; omega)]
+    exact mx26_six
+  · rw [← mx26_six, maxwell_split N 26 (by omega)]
+    exact (fock_append_big _ _ _ (fun g hg => by have := mhi_gt N 26 g hg; omega)).symm
+
+/-- Maxwell field, end to end: the photon Fock states with energy ≤ n ħc/R are exactly the
+listed occupation vectors, and their number F obeys F⁶ ≤ 660ⁿ with equality at n = 6. -/
+theorem maxwell_end_to_end (N n : Nat) :
+    (vecs (maxwellModes N) n).Nodup ∧
+    (∀ v, v ∈ vecs (maxwellModes N) n ↔
+      v.length = (maxwellModes N).length ∧ energy (maxwellModes N) v ≤ n) ∧
+    (vecs (maxwellModes N) n).length ^ 6 ≤ 660 ^ n ∧
+    (6 ≤ N → (vecs (maxwellModes N) 6).length = 660) := by
+  refine ⟨nodup_vecs _ _, mem_vecs _ (maxwell_pos N) n, ?_, fun h => ?_⟩
+  · rw [length_vecs _ (maxwell_pos N)]; exact maxwell_sharp N n
+  · rw [length_vecs _ (maxwell_pos N)]; exact maxwell_six N h
+
 end FockBekenstein
