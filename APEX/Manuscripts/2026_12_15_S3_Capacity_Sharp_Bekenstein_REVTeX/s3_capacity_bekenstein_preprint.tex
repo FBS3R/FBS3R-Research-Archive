@@ -59,10 +59,12 @@ We count field degrees of freedom and quantum states on compact three-sphere geo
 exactly, and we verify every counting theorem in the Lean~4 proof assistant.
 (i)~For the Berger family $S^{3}_{R,t}$, in which the Hopf fibres are squashed by a factor
 $t\le1$, the number $N_\varepsilon$ of scalar eigenmodes with $\sqrt{\lambda}\le1/\varepsilon$ is
-nondecreasing in $t$. It equals $M(M+1)(2M+1)/6$ at $t=1$. Once $t^{-2}-1>R^2/\varepsilon^2$ it
-equals \emph{exactly} the capacity $P^2$ of the base $S^2(R/2)$, and $P^2\le N_\varepsilon\le
-M(M+1)(2M+1)/6$ for all $t\le1$. The capacity therefore passes from volume scaling
-$(R/\varepsilon)^3$ to area scaling $(R/2\varepsilon)^2$ exactly when the fibre drops below the grain.
+nondecreasing in $t$. It equals $M(M+1)(2M+1)/6$ at $t=1$. It equals \emph{exactly} the
+capacity $P^2$ of the base $S^2(R/2)$ if and only if $t^{-2}+2>R^2/\varepsilon^2$, i.e.\ iff the
+lowest fibre-excited eigenvalue $(2+t^{-2})/R^2$ lies above the grain; otherwise
+$N_\varepsilon\ge P^2+4$. In all cases $P^2\le N_\varepsilon\le M(M+1)(2M+1)/6$. The capacity
+therefore passes from volume scaling $(R/\varepsilon)^3$ to area scaling $(R/2\varepsilon)^2$
+exactly when the first fibre excitation drops below the grain.
 (ii)~Let $F(n)$ be the number of Fock states of the conformally coupled massless scalar on
 $S^3_R\times\R$ with energy at most $n\hbar c/R$. For every ultraviolet cutoff and every $n$,
 $F(n)^4\le61^n$, with equality at $n=4$. Hence
@@ -171,13 +173,34 @@ $(k-1)(k+1)$) and $-(k+2)$ (multiplicity $(k+1)(k+3)$), and the nonzero eigenspa
 divergence-free. The transverse modes with $|\mathrm{curl}|=n$, i.e.\ photon frequency $n$,
 therefore span $2(n^2-1)$ dimensions for every $n\ge2$.
 \end{itemize}
-What remains outside the formal proof is the dictionary between these operators and
-Riemannian geometry: that $\Delta_S$ restricted to the sphere is the Laplace--Beltrami
-operator, that $\Delta_S+(t^{-2}-1)V^2$ is the Berger Laplacian, that $i\sum_a\sigma_aE_a+\tfrac32$
-is the spin Dirac operator in the left-invariant trivialization~\cite{CamporesiHiguchi1996},
-and that the frame curl is $\ast d$ on coexact 1-forms. These are textbook identities;
+\paragraph{Frame geometry (formal).}
+The link between these operators and the round metric is also proved, as polynomial
+identities on $\R^4$ with $q=\sum_ix_i^2$ (\lean{APEX.S3.Frame.*}). Let
+$F_1=L_{01}+L_{23}$, $F_2=L_{02}+L_{31}$, $F_3=L_{03}+L_{12}$ be the second $SU(2)$ family.
+For both families: the fields are tangent to every sphere ($E_aq=0$, \lean{E\_tangent});
+their components satisfy $\sum_cE_a(x_c)E_b(x_c)=\delta_{ab}\,q$ (\lean{E\_gram}), so on $S^3$
+they form an orthonormal frame; the component matrix is antisymmetric (\lean{E\_killing}), so
+each field is a Killing field of $S^3$, and both its ambient divergence and the normal term
+vanish (\lean{E\_div}, \lean{E\_normal}), so its divergence on $S^3$ is zero. Moreover
+$\sum_aF_a^2=\Delta_S$, $[F_1,F_2]=-2F_3$ (cyclic), $[E_a,F_b]=0$ (\lean{F\_casimir},
+\lean{EF\_comm}), and $F_2^2+F_3^2+t^{-2}F_1^2=\Delta_S+(t^{-2}-1)F_1^2$ (\lean{berger\_frame}).
+
+\paragraph{What remains outside the formal proof.}
 Mathlib does not yet contain Laplace--Beltrami operators, spin structures or differential
-forms on manifolds, so they cannot be stated there. The physical statements
+forms on manifolds, so the following textbook identities cannot be stated there.
+(1)~For any orthonormal frame $(e_a)$ of a Riemannian manifold,
+$\Delta f=\operatorname{div}\operatorname{grad}f=\sum_a\bigl(e_ae_af+(\operatorname{div}e_a)\,e_af\bigr)$.
+With the frame facts above this gives $\Delta_{S^3}=\sum_aE_a^2=\Delta_S$, and, for the Berger
+metric with orthonormal frame $(F_2,F_3,t^{-1}F_1)$, $\Delta_t=\Delta_S+(t^{-2}-1)F_1^2$ (its
+volume form is $t$ times the round one, so divergences do not change).
+(2)~In the complex coordinates of \lean{Berger.lean}, $z_1=x_0+ix_1$, $z_2=x_2+ix_3$, the Hopf
+field is $V=i(z\partial_z-\bar z\partial_{\bar z})$; since
+$z_1\partial_{z_1}-\bar z_1\partial_{\bar z_1}=-iL_{01}$ and likewise for $z_2$, one has
+$V=L_{01}+L_{23}=F_1$. This change of variables is not formalized.
+(3)~In the left-invariant trivialization the spin Dirac operator of the round $S^3$ is
+$i\sum_a\sigma_aE_a+\tfrac32$~\cite{CamporesiHiguchi1996}, and $\ast d$ on 1-forms is the frame
+curl. The formal results \lean{curl\_grad}, \lean{div\_curl} and the frame identities above are
+the algebraic content of these statements. The physical statements
 (Margolus--Levitin, $\varepsilon=\ell_P$, the identification of information with these counts)
 are hypotheses, not theorems.
 
@@ -229,6 +252,28 @@ contributes $2l+1$ iff $4d\,l(l+1)\le L$, i.e.\ iff $l<P$, and $\sum_{l<P}(2l+1)
 (\lean{cap\_collapse})
 \end{proof}
 
+Theorem~\ref{thm:collapse} gives a sufficient condition. The exact threshold is lower by
+three grain units.
+
+\begin{theorem}[Exact collapse threshold \K]\label{thm:threshold}
+$N_\varepsilon(S^3_{R,t})=P^2$ if and only if $L<3d+a$, i.e.\ iff
+\begin{equation}
+t^{-2}+2>\frac{R^2}{\varepsilon^2}.
+\label{eq:threshold}
+\end{equation}
+If the condition fails, $N_\varepsilon(S^3_{R,t})\ge P^2+4$.
+\end{theorem}
+\begin{proof}
+Since $3d+a$ is an integer, $\lfloor dR^2/\varepsilon^2\rfloor<3d+a$ iff
+$dR^2/\varepsilon^2<3d+a$, which is Eq.~\eqref{eq:threshold}. A mode with $k\ne2j$ has $k\ge1$,
+hence $k(k+2)\ge3$ and $(k-2j)^2\ge1$, so $d\,k(k+2)+a(k-2j)^2\ge3d+a$; if $L<3d+a$ every such
+mode is excluded and the proof of Theorem~\ref{thm:collapse} applies. Conversely, if
+$3d+a\le L$, the two modes $(k,j)=(1,0),(1,1)$, each of multiplicity $2$, are admitted. They are
+absent from the base count, and by monotonicity in $a$ no other term decreases, so
+$N_\varepsilon\ge P^2+4$. (\lean{cap\_collapse\_iff}; checks: $d=1$, $L=100$ gives $N=25$ at
+$a=98$ and $N=29$ at $a=97$.)
+\end{proof}
+
 \begin{corollary}[Sandwich \K]\label{cor:sandwich}
 For every $t\le1$: $P^2\le N_\varepsilon(S^3_{R,t})\le M(M+1)(2M+1)/6$.
 \end{corollary}
@@ -240,7 +285,7 @@ Combine Theorems~\ref{thm:mono}--\ref{thm:collapse}. (\lean{cap\_sandwich})
 While the fibre is resolved, Weyl's law gives
 $N_\varepsilon\simeq t\,(R/\varepsilon)^3/3$, since the volume is $2\pi^2R^3t$. An independent
 count at $R^2/\varepsilon^2=10^4$ gives $N=33\,122$ at $t=0.1$, against the Weyl value
-$33\,333$. Below the threshold of Theorem~\ref{thm:collapse}, $N=P^2\simeq(R/2\varepsilon)^2
+$33\,333$. Past the threshold of Theorem~\ref{thm:threshold}, $N=P^2\simeq(R/2\varepsilon)^2
 =A_{\rm base}/(4\pi\varepsilon^2)$. In this model volume scaling therefore turns into area
 scaling through Kaluza--Klein reduction of the fibre. The area is that of the base, and the
 constant is not the Bekenstein--Hawking $1/4\ell_P^2$. This answers OP3/OP4 of
@@ -332,10 +377,11 @@ By the Margolus--Levitin theorem~\cite{MargolusLevitin1998}, a system with mean 
 above its ground state needs at least $\pi\hbar/2E$ to evolve into an orthogonal state. With
 $E=n\hbar c/R$, the light-crossing (causal integration) time $\pi R/c$ of Ref.~\cite{W060}
 therefore allows at most $2n$ orthogonal steps, while Corollary~\ref{cor:bits} allows at most
-$1.483\,n$ bits. This is a Lloyd-type balance~\cite{Lloyd2000} on the $S^3$ carrier: during
-one causal integration time the field cannot change its state orthogonally more often than
-$1.35$ times its bit capacity. The Margolus--Levitin step is physical input and is not
-formalized.
+$1.483\,n$ bits. These are two separate ceilings at the same energy, in the spirit of
+Lloyd~\cite{Lloyd2000}. Their quotient $2/1.483\approx1.35$ compares the ceilings; it is
+\emph{not} a bound on the ratio of steps to bits for a given state, which can take any value
+(a stationary state makes no orthogonal step at all). The Margolus--Levitin step is physical
+input and is not formalized.
 \end{remark}
 
 \begin{remark}[Asymptotics]
@@ -537,6 +583,7 @@ Thm.~\ref{thm:mono} & \lean{BergerCapacity.cap\_antitone}\\
 Thm.~\ref{thm:round} & \lean{BergerCapacity.cap\_round}\\
 Thm.~\ref{thm:collapse} & \lean{BergerCapacity.cap\_collapse}\\
 Cor.~\ref{cor:sandwich} & \lean{BergerCapacity.cap\_sandwich}\\
+Thm.~\ref{thm:threshold} & \lean{BergerCapacity.cap\_collapse\_iff}\\
 Lemma~\ref{lem:last} & \lean{FockBekenstein.fock\_le\_step\_high}\\
 Lemma~\ref{lem:gf} & \lean{FockBekenstein.fock\_prod\_bound}\\
 Thm.~\ref{thm:four} & \lean{FockBekenstein.fock\_conformal\_le}\\
@@ -557,12 +604,13 @@ Scalar & \lean{APEX.S3.SpectrumS3.scalar\_spectrum\_S3}\\
 Berger & \lean{APEX.S3.Berger.berger\_eigen}, \lean{berger\_multiplicity}\\
 Dirac & \lean{APEX.S3.Dirac.dirac\_spectrum}, \lean{dirac\_degeneracy}\\
 Maxwell & \lean{APEX.S3.Maxwell.maxwell\_spectrum}, \lean{maxwell\_degeneracy}\\
+Frames & \lean{APEX.S3.Frame.E\_gram}, \lean{E\_killing}, \lean{EF\_comm}, \lean{berger\_frame}\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
 The counting development uses about $2700$ lines and builds in about $4.5$\,min on one core
-(Table~\ref{tab:lean}); the spectral files add about $1700$ lines on top of Mathlib. Both are
+(Table~\ref{tab:lean}); the spectral and frame files add about $1900$ lines on top of Mathlib. Both are
 rebuilt by continuous integration on every change, which also rejects any axiom beyond the
 three standard ones. Finite computations use \lean{decide +kernel}, which is checked by the
 kernel and adds no axiom. Nonlinear natural-number identities are discharged by \lean{grind}.

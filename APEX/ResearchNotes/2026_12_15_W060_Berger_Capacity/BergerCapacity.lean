@@ -280,4 +280,122 @@ theorem cap_sandwich {d a L M P : Nat} (hd : 1 ≤ d)
 example : cap 1 0 100 = 385 := by decide
 example : cap 1 101 100 = 25 := by decide
 
+/-! ### Theorem 3′: the exact collapse threshold
+
+The capacity equals the base capacity P² **if and only if** L < 3d + a, i.e. iff the lowest
+fibre-excited eigenvalue (k = 1, |k − 2j| = 1), namely (2 + t⁻²)/R², lies above the grain 1/ε².
+In terms of t: collapse ⟺ t⁻² > R²/ε² − 2. (`cap_collapse` above is the special case a > L.) -/
+
+theorem three_le_of_hopf {k j : Nat} (hj : j < k + 1) (hq : hopfQ k j ≠ 0) : 3 ≤ k * (k + 2) := by
+  have hk : 1 ≤ k := by unfold hopfQ at hq; omega
+  have := Nat.mul_le_mul hk (show 3 ≤ k + 2 by omega)
+  simpa using this
+
+theorem level_collapse3 {d a L k : Nat} (ha : L < 3 * d + a) :
+    level d a L k = if k % 2 = 0 ∧ d * (k * (k + 2)) ≤ L then k + 1 else 0 := by
+  unfold level
+  rw [sumBelow_congr (g := fun j => if j = k / 2 then
+        (if k % 2 = 0 ∧ d * (k * (k + 2)) ≤ L then k + 1 else 0) else 0) (k + 1)
+    (fun j hjk => by
+      unfold modeW
+      by_cases hq : hopfQ k j = 0
+      · have hk := (hopfQ_zero_iff k j).1 hq
+        have hj : j = k / 2 := by omega
+        have he : k % 2 = 0 := by omega
+        have hq' : hopfQ k (k / 2) = 0 := by rw [← hj]; exact hq
+        simp [hj, he, hq']
+      · have hq1 : 1 ≤ hopfQ k j * hopfQ k j := Nat.mul_pos (by omega) (by omega)
+        have h1 : a ≤ a * (hopfQ k j * hopfQ k j) := by
+          have := Nat.mul_le_mul_left a hq1; simpa using this
+        have h3 : d * 3 ≤ d * (k * (k + 2)) := Nat.mul_le_mul_left d (three_le_of_hopf hjk hq)
+        have hn : ¬ (d * (k * (k + 2)) + a * (hopfQ k j * hopfQ k j) ≤ L) := by omega
+        have hr : (if j = k / 2 then
+            (if k % 2 = 0 ∧ d * (k * (k + 2)) ≤ L then k + 1 else 0) else 0) = 0 := by
+          by_cases hj : j = k / 2
+          · have he : ¬ (k % 2 = 0 ∧ d * (k * (k + 2)) ≤ L) := by
+              intro ⟨he, _⟩; apply hq; rw [hopfQ_zero_iff]; omega
+            simp [hj, he]
+          · simp [hj]
+        rw [hr]; simp [hn])]
+  rw [sumBelow_single]
+  have : k / 2 < k + 1 := by omega
+  simp [this]
+
+theorem cap_collapse3 {d a L P : Nat} (hd : 1 ≤ d) (ha : L < 3 * d + a)
+    (hP : ∀ l, l < P ↔ d * ((2 * l) * (2 * l + 2)) ≤ L) :
+    cap d a L = P * P := by
+  have hPL : P ≤ L + 1 := by
+    rcases Nat.eq_zero_or_pos P with h0 | hpos
+    · omega
+    · have := (hP (P - 1)).1 (by omega)
+      have h1 := le_mul_succ_succ (2 * (P - 1))
+      have h2 : (2 * (P - 1)) * (2 * (P - 1) + 2) ≤ d * ((2 * (P - 1)) * (2 * (P - 1) + 2)) := by
+        have := Nat.mul_le_mul_right ((2 * (P - 1)) * (2 * (P - 1) + 2)) hd; simpa using this
+      omega
+  rw [← capK_stable (K := 2 * (L + 1)) hd (by omega)]
+  unfold capK
+  rw [sumBelow_pairs]
+  rw [sumBelow_congr (g := fun l => if l < P then 2 * l + 1 else 0) (L + 1) (fun l _ => by
+    rw [level_collapse3 ha, level_collapse3 ha]
+    have hodd : ¬ ((2 * l + 1) % 2 = 0 ∧ d * ((2 * l + 1) * (2 * l + 1 + 2)) ≤ L) := by omega
+    by_cases h : l < P
+    · have : (2 * l) % 2 = 0 ∧ d * ((2 * l) * (2 * l + 2)) ≤ L := ⟨by omega, (hP l).1 h⟩
+      simp [this, h]
+    · have : ¬ ((2 * l) % 2 = 0 ∧ d * ((2 * l) * (2 * l + 2)) ≤ L) :=
+        fun h' => h ((hP l).2 h'.2)
+      have hn : L < d * ((2 * l) * (2 * l + 2)) :=
+        Nat.lt_of_not_le (fun h' => h ((hP l).2 h'))
+      simp [h, hn])]
+  rw [sumBelow_trunc _ P (L + 1) hPL, sum_odds]
+
+theorem sumBelow_strict {f g : Nat → Nat} (h : ∀ k, g k ≤ f k) {i c : Nat} (hi : g i + c ≤ f i) :
+    ∀ n, i < n → sumBelow g n + c ≤ sumBelow f n
+  | 0, h0 => absurd h0 (Nat.not_lt_zero _)
+  | n + 1, hn => by
+    simp only [sumBelow]
+    by_cases hin : i = n
+    · subst hin
+      have := sumBelow_mono h i
+      omega
+    · have := sumBelow_strict h hi n (by omega)
+      have := h n
+      omega
+
+theorem level_mono {d a a' L : Nat} (h : a ≤ a') (k : Nat) : level d a' L k ≤ level d a L k := by
+  unfold level; apply sumBelow_mono; intro j
+  unfold modeW
+  have hm : a * (hopfQ k j * hopfQ k j) ≤ a' * (hopfQ k j * hopfQ k j) :=
+    Nat.mul_le_mul_right _ h
+  by_cases h' : d * (k * (k + 2)) + a' * (hopfQ k j * hopfQ k j) ≤ L
+  · have : d * (k * (k + 2)) + a * (hopfQ k j * hopfQ k j) ≤ L := by omega
+    simp [h', this]
+  · simp [h']
+
+/-- **Exact collapse threshold.** For every grain level L and squashing a/d:
+the capacity equals the base capacity P² if and only if L < 3d + a.  Below the threshold
+the capacity exceeds P² by at least 4 (the four k = 1 modes). -/
+theorem cap_collapse_iff {d a L P : Nat} (hd : 1 ≤ d)
+    (hP : ∀ l, l < P ↔ d * ((2 * l) * (2 * l + 2)) ≤ L) :
+    cap d a L = P * P ↔ L < 3 * d + a := by
+  constructor
+  · intro hc
+    apply Nat.lt_of_not_le
+    intro hL
+    have hbig : cap d (a + L + 1) L = P * P := cap_collapse3 hd (by omega) hP
+    have hl1 : level d (a + L + 1) L 1 + 4 ≤ level d a L 1 := by
+      rw [level_collapse3 (by omega)]
+      have hq0 : hopfQ 1 0 = 1 := by decide
+      have hq1 : hopfQ 1 1 = 1 := by decide
+      have e3 : d * 3 + a ≤ L := by omega
+      simp [level, sumBelow, modeW, hq0, hq1, e3]
+    have hs := sumBelow_strict (f := level d a L) (g := level d (a + L + 1) L)
+      (level_mono (by omega)) hl1 (L + 1) (by omega)
+    unfold cap capK at hc hbig
+    omega
+  · intro h; exact cap_collapse3 hd h hP
+
+/-- Numerical check of the threshold (d = 1, L = 100): collapse iff a ≥ 98. -/
+example : cap 1 98 100 = 25 := by decide
+example : cap 1 97 100 = 29 := by decide
+
 end BergerCapacity
