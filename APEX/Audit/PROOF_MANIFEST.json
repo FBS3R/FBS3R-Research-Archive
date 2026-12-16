@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1321,
- "registered_results": 128,
- "targets_in_registry": 1165,
+ "axiom_targets": 1337,
+ "registered_results": 129,
+ "targets_in_registry": 1181,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2391,6 +2391,32 @@
    ],
    "file": "APEX/Lean/APEX/S3/MaxwellS3.lean",
    "scope": "Vector fields in the left-invariant frame; curl is the frame expression of *d taken as definition (no differential forms on manifolds in Mathlib). Three-eigenvalue Lagrange-projector trace lemma proved in general."
+  },
+  {
+   "claim": "APEX-S3-8",
+   "area": "S3",
+   "status": "KERNEL_PROVED",
+   "novelty": "standard result formalized",
+   "lean": [
+    "APEX.S3.Frame.E_tangent",
+    "APEX.S3.Frame.F_tangent",
+    "APEX.S3.Frame.E_gram",
+    "APEX.S3.Frame.F_gram",
+    "APEX.S3.Frame.E_killing",
+    "APEX.S3.Frame.F_killing",
+    "APEX.S3.Frame.E_div",
+    "APEX.S3.Frame.E_normal",
+    "APEX.S3.Frame.F_div",
+    "APEX.S3.Frame.F_normal",
+    "APEX.S3.Frame.F_casimir",
+    "APEX.S3.Frame.F_bracket_12",
+    "APEX.S3.Frame.F_bracket_23",
+    "APEX.S3.Frame.F_bracket_31",
+    "APEX.S3.Frame.EF_comm",
+    "APEX.S3.Frame.berger_frame"
+   ],
+   "file": "APEX/Lean/APEX/S3/FrameGeometry.lean",
+   "scope": "Polynomial identities on R^4 (any char-0 field). The frame formula Delta = sum(e_a e_a + div(e_a) e_a) for an orthonormal frame and the coordinate identification V = F1 are textbook steps not stated in Mathlib."
   },
   {
    "claim": "APEX-CLA-1",

@@ -146,5 +146,11 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   modes; curl∘grad = 0, div∘curl = 0). The operators are explicit formulas in the left-invariant SU(2)
   frame; their identification with the Riemannian Laplace–Beltrami, spin-Dirac and ∗d operators is a
   textbook fact that Mathlib cannot yet state (no manifold Laplacian, spin structures or forms).
-- Full check: about 4.5 min (`check.sh`). All 38 printed theorems use only propext, Quot.sound and
+- Full check: about 4.5 min (`check.sh`). All 39 printed theorems use only propext, Quot.sound and
   Classical.choice.
+
+- Exact collapse threshold (2026-12-16): `cap_collapse_iff` — cap = P² **iff** L < 3d + a, i.e. iff
+  t⁻² + 2 > R²/ε² (the lowest fibre-excited eigenvalue (2 + t⁻²)/R² lies above the grain); otherwise
+  cap ≥ P² + 4. `cap_collapse` (a > L) is the sufficient special case.
+- Frame geometry (Mathlib, `APEX.S3.Frame.*`): both SU(2) frames are orthonormal Killing frames of S³,
+  commute, and give the Berger frame identity.

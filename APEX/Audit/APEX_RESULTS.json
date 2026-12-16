@@ -2422,6 +2422,33 @@
   "file": "APEX/Lean/APEX/S3/MaxwellS3.lean"
  },
  {
+  "id": "APEX-S3-8",
+  "area": "S3",
+  "status": "KERNEL_PROVED",
+  "novelty": "standard result formalized",
+  "lean": [
+   "APEX.S3.Frame.E_tangent",
+   "APEX.S3.Frame.F_tangent",
+   "APEX.S3.Frame.E_gram",
+   "APEX.S3.Frame.F_gram",
+   "APEX.S3.Frame.E_killing",
+   "APEX.S3.Frame.F_killing",
+   "APEX.S3.Frame.E_div",
+   "APEX.S3.Frame.E_normal",
+   "APEX.S3.Frame.F_div",
+   "APEX.S3.Frame.F_normal",
+   "APEX.S3.Frame.F_casimir",
+   "APEX.S3.Frame.F_bracket_12",
+   "APEX.S3.Frame.F_bracket_23",
+   "APEX.S3.Frame.F_bracket_31",
+   "APEX.S3.Frame.EF_comm",
+   "APEX.S3.Frame.berger_frame"
+  ],
+  "statement": "Both SU(2) frames on S^3 (E_a and F_a = L01+L23, L02+L31, L03+L12) are tangent to the spheres, orthonormal on S^3 (Gram = delta q), Killing (antisymmetric component matrix; ambient divergence and normal term vanish), commute with each other; sum F_a^2 = spherical Laplacian, [F1,F2] = -2F3 cyclic; Berger frame identity F2^2+F3^2+s F1^2 = Delta_S + (s-1) F1^2.",
+  "scope": "Polynomial identities on R^4 (any char-0 field). The frame formula Delta = sum(e_a e_a + div(e_a) e_a) for an orthonormal frame and the coordinate identification V = F1 are textbook steps not stated in Mathlib.",
+  "file": "APEX/Lean/APEX/S3/FrameGeometry.lean"
+ },
+ {
   "id": "APEX-CLA-1",
   "area": "NT",
   "status": "DISPROVED",

@@ -90,6 +90,7 @@ import APEX.S3.SpectrumS3
 import APEX.S3.Berger
 import APEX.S3.DiracS3
 import APEX.S3.MaxwellS3
+import APEX.S3.FrameGeometry
 import APEX.AKLT.Chain
 import APEX.Archive.W059b
 import APEX.Archive.W098b

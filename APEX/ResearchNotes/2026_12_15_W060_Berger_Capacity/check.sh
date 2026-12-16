@@ -14,6 +14,7 @@ end BergerCapacity
 #print axioms BergerCapacity.cap_round
 #print axioms BergerCapacity.cap_collapse
 #print axioms BergerCapacity.cap_sandwich
+#print axioms BergerCapacity.cap_collapse_iff
 X
 "$LEAN" "$tmp/AxCheck.lean"
 sed 's/^end FockBekenstein$//' FockBekenstein.lean > "$tmp/Ax2.lean"

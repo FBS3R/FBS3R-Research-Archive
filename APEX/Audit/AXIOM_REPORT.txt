@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-16 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1321; lines: 1321; non-standard: 0
+Targets: 1337; lines: 1337; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1291,6 +1291,22 @@ Targets: 1321; lines: 1321; non-standard: 0
 'APEX.S3.Maxwell.maxwell_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.S3.Maxwell.maxwell_level_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.S3.Maxwell.maxwell_degeneracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.E_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.F_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.E_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.F_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.E_killing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.F_killing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.E_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.E_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.F_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.F_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.F_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.F_bracket_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.F_bracket_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.F_bracket_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.EF_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.Frame.berger_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.ClassicAudit.Riemann.paperEigen_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.ClassicAudit.Riemann.zeta_conj_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.ClassicAudit.Riemann.critical_zero_neg' depends on axioms: [propext, Classical.choice, Quot.sound]

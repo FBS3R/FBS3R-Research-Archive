@@ -349,6 +349,22 @@
    "statement": "Maxwell field on S^3: F(n)^6 <= 660^n for every cutoff, equality at n=6 (maxwell_six); optimal constant ln(660)/6",
    "status": "KERNEL_PROVED",
    "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-41",
+   "lean": "BergerCapacity.cap_collapse_iff",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/BergerCapacity.lean",
+   "statement": "Exact collapse threshold: N = P^2 iff L < 3d + a (t^-2 + 2 > R^2/eps^2); otherwise N >= P^2 + 4",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-42",
+   "lean": "APEX.S3.Frame.E_gram",
+   "file": "APEX/Lean/APEX/S3/FrameGeometry.lean",
+   "statement": "SU(2) frames are orthonormal Killing frames of S^3; Berger frame identity",
+   "status": "KERNEL_PROVED",
+   "novelty": "KNOWN_FORMALIZED"
   }
  ],
  "formalized_spectral_input": [
