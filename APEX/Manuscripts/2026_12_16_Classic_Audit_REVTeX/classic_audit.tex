@@ -1,0 +1,362 @@
+%% ---------------------------------------------------------------------------
+%% REVTeX 4.2 ("pra"; switch to "prd" if preferred). Journal-style source.
+%% Every statement marked [K] is kernel-checked in Lean 4.36.0 + Mathlib v4.36.0:
+%%   APEX/Lean/APEX/ClassicAudit/{Riemann,Fermat,CollatzReductions,SophieGermain}.lean
+%%   branch research/fbs3r-apex of FBS3R/FBS3R-Research-Archive (registry APEX-CLA-1..4).
+%% Replay: cd APEX/Lean && lake build && lake env lean scripts/Axioms.lean
+%% ---------------------------------------------------------------------------
+\documentclass[aps,pra,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\hfill$\square$\par\smallskip}
+\newenvironment{remark}{\par\smallskip\noindent\textit{Remark.}\ }{\par\smallskip}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\K}{\textsf{[K]}}
+
+\begin{document}
+
+\title{A machine-checked self-audit of claimed proofs of the Riemann hypothesis and
+Fermat's last theorem and of a Collatz reduction, with a Lean formalization of
+Sophie Germain's theorem}
+
+%% Author order, e-mails and ORCID iDs as in the authors' previous works.
+%% APS policy: AI tools cannot be authors; their use is disclosed in the Acknowledgments.
+\author{Andrei Preece}
+\email{andre.preece@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-5978-795X}{0009-0004-5978-795X}}
+\affiliation{Independent Researcher, Berlin, Germany}
+\author{Boris Batenin}
+\email{batenin@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
+\affiliation{Independent Researcher, Berlin, Germany}
+
+\date{December 16, 2026}
+
+\begin{abstract}
+Between February and September 2025 we posted four preprints on three classical problems:
+a claimed proof of the Riemann hypothesis by a self-adjoint ``fractal'' operator, two claimed
+elementary proofs of Fermat's last theorem based on Fibonacci numbers and the golden ratio,
+and a Zeckendorf-height approach to the Collatz map that reduces the conjecture to two
+hypotheses. We re-examine all four with the Lean~4 proof assistant and its mathematics
+library Mathlib. In each claimed proof we locate the first step that fails and give a
+kernel-checked refutation of it. The central spectral equivalence of the Riemann paper is
+false: it contradicts the conjugation symmetry $\zeta(\bar s)=\overline{\zeta(s)}$. The
+Fermat papers assert that powers of Binet expressions keep an irrational part, whereas
+$\bigl((\varphi^k-\psi^k)/\sqrt5\bigr)^m=F_k^m\in\N$, and they replace the logarithm of a sum by
+the sum of the logarithms. For the Collatz paper we prove that its finite-state Lyapunov
+reduction can never be satisfied. Every correct ingredient is formalized, and we add a
+complete Lean proof of Sophie Germain's theorem: if $p$ and $2p+1$ are odd primes, then
+$x^p+y^p+z^p=0$ in integers forces $p\mid xyz$. The Riemann hypothesis and the Collatz
+conjecture remain open, and none of our papers contributes to Fermat's last theorem beyond
+results known since 1823. The audit consists of 54 Lean declarations, none using
+\lean{sorry} or axioms beyond the standard three.
+\end{abstract}
+
+\maketitle
+
+%% ===========================================================================
+\section{Introduction}
+
+Proof assistants make it possible to settle disagreements about the correctness of a proof
+without relying on any referee: a statement either passes the kernel check or it does not.
+We use this to re-examine our own earlier preprints on three famous problems
+(Table~\ref{tab:works}). Three of them claimed complete proofs. The fourth claimed only
+local bounds and conditional reductions.
+
+Our aims are (i)~to identify, for each claimed proof, the first step that is false and to
+refute it formally; (ii)~to formalize every ingredient that is correct; and (iii)~to state
+exactly what is and is not proved. Statements marked \K\ are kernel-checked in Lean~4.36.0~\cite{Lean4}
+with Mathlib~v4.36.0~\cite{Mathlib} and use only the axioms \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. Lean names are given in typewriter font, relative to the namespace
+\lean{APEX.ClassicAudit}.
+
+\begin{table}[t]
+\caption{Audited preprints.}
+\label{tab:works}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Date & Topic & Zenodo DOI \\
+\midrule
+2025-02-01 & Fermat, Fibonacci/Binet & 10.5281/zenodo.14787672 \\
+2025-03-07 & Riemann, ``fractal'' operator & 10.5281/zenodo.14993745 \\
+2025-05-05 & Fermat, ``fractal levels'' & 10.5281/zenodo.15343050 \\
+2025-09-28 & Collatz, Zeckendorf height & archive work W024 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+%% ===========================================================================
+\section{The Riemann preprint}
+
+\subsection{Claim}
+The preprint defines $Lf(n)=an^b+c$ with $a=\pi/\varphi$, $b=\tfrac12$, $c=0$, asserts that
+$L$ is compact with a self-adjoint (Friedrichs) extension, and asserts
+\begin{equation}\label{eq:rhclaim}
+\zeta\bigl(\tfrac12+it\bigr)=0 \iff t\in\Bigl\{\tfrac{\pi}{\varphi}\sqrt n:\ n\ge1\Bigr\}.
+\end{equation}
+From self-adjointness it concludes that all nontrivial zeros lie on the critical line.
+
+\subsection{The central equivalence is false}
+
+\begin{theorem}[\K\ \lean{Riemann.positive\_spectrum\_forces\_no\_critical\_zeros}]
+Let $S\subset(0,\infty)$ and suppose $\zeta(\tfrac12+it)=0\iff t\in S$ for all real $t$.
+Then $S=\emptyset$ and $\zeta$ has no zero on the critical line.
+\end{theorem}
+\begin{proof}
+If $t\in S$, then $\zeta(\tfrac12+it)=0$. Since $\zeta(\bar s)=\overline{\zeta(s)}$
+(Mathlib \lean{riemannZeta\_conj}), also $\zeta(\tfrac12-it)=0$, so $-t\in S$. Both $t$ and
+$-t$ are positive, which is impossible.
+\end{proof}
+
+\begin{corollary}[\K\ \lean{Riemann.paper\_spectral\_claim\_false}]
+Equivalence~\eqref{eq:rhclaim} is false.
+\end{corollary}
+The value $\pi/\varphi\approx1.94$ is itself an element of the right-hand side of
+\eqref{eq:rhclaim}, which is therefore nonempty. No numerical knowledge of the zeros is
+needed.
+
+\subsection{The operator}
+Read literally, $f\mapsto Lf$ does not depend on $f$ and is not linear
+(\K\ \lean{paper\_map\_not\_linear}). Read as the multiplication operator
+$f(n)\mapsto a\sqrt n\,f(n)$, it has eigenvalues $a\sqrt n\to\infty$. Every eigenvalue of a
+bounded operator is bounded by its norm, so no bounded operator has this spectrum
+(\K\ \lean{not\_bounded\_of\_eigen\_sqrt}). Hence $L$ is not compact. The principle ``compact with
+discrete spectrum implies self-adjoint'' used in the preprint is false already for the
+rotation matrix $J=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ on $\C^2$, which
+has eigenvalue $i$ and is not Hermitian (\K\ \lean{compact\_not\_selfadjoint}).
+
+\subsection{The logical gap and the correct conditional}
+Even a true equivalence of the form \eqref{eq:rhclaim} concerns only points
+$\tfrac12+it$ and cannot exclude zeros off the line
+(\K\ \lean{critical\_line\_iff\_does\_not\_give\_RH}). What the Hilbert--P\'olya idea actually
+gives is the following implication, stated with Mathlib's \lean{RiemannHypothesis}.
+
+\begin{proposition}[\K\ \lean{hilbertPolya\_conditional}]
+If every nontrivial zero $s$ can be written $s=\tfrac12+i\gamma$ with $\gamma\in\C$ lying in a
+set of real numbers, then the Riemann hypothesis holds.
+\end{proposition}
+The hypothesis is the open part, and the preprint does not establish it.
+
+\subsection{What is true}
+We also formalize the classical facts that the zeros are symmetric under $s\mapsto\bar s$
+and, in the strip, under $s\mapsto1-s$, and that every nontrivial zero satisfies
+$0<\operatorname{Re}s<1$ (\K\ \lean{nontrivial\_zero\_in\_strip}). The last statement follows from
+Mathlib's nonvanishing on $\operatorname{Re}s\ge1$ and the functional equation.
+
+%% ===========================================================================
+\section{The Fermat preprints}
+
+Fermat's last theorem is a theorem~\cite{Wiles1995,TaylorWiles1995}. Mathlib proves the
+exponents $3$ and $4$; a complete formalization of the modularity proof is an ongoing
+community project~\cite{BuzzardFLT}. From Mathlib we obtain:
+
+\begin{proposition}[\K\ \lean{Fermat.flt\_of\_three\_or\_four\_dvd}, \lean{flt\_iff\_primes\_ge\_five}]
+FLT holds for every exponent divisible by $3$ or $4$, and FLT is equivalent to FLT for all
+primes $p\ge5$.
+\end{proposition}
+
+\subsection{Preprint of 2025-02-01}
+The argument writes $x$, $y$, $z$ as Zeckendorf sums of Fibonacci numbers, expands each
+Fibonacci number by Binet's formula $F_k=(\varphi^k-\psi^k)/\sqrt5$, $\psi=1-\varphi$, and asserts
+(Sec.~3 of the preprint) that in $F_k^n$ ``an irrational component appears and persists
+under any transformations, making it impossible to express the result as a rational
+number.'' This is the failing step:
+
+\begin{proposition}[\K\ \lean{binet\_power\_is\_natural}, \lean{binet\_cancellation}]
+For all $k,m$, $\bigl((\varphi^k-(1-\varphi)^k)/\sqrt5\bigr)^m=F_k^m\in\N$. For $k\ge1$ both
+$\varphi^k$ and $\psi^k$ are irrational, yet $(\varphi^k-\psi^k)/\sqrt5=F_k$.
+\end{proposition}
+
+The underlying reason is that integers have zero ``$\varphi$-coordinate'': if $a+b\varphi=c$ with
+$a,b,c\in\Z$ then $b=0$ (\K\ \lean{integer\_phi\_coordinate}). Both sides of $x^n+y^n=z^n$
+therefore have zero irrational part, and the criterion cannot distinguish solutions from
+non-solutions. The same data exist for $n=2$, where $3^2+4^2=5^2$ with $3=F_4$, $4=F_4+F_2$,
+$5=F_5$ (\K\ \lean{fibonacci\_argument\_proves\_too\_much}).
+
+\subsection{Preprint of 2025-05-05}
+With the ``fractal level'' $N(X)=\log X/\log\varphi$, the preprint takes $\log_\varphi$ of both
+sides of $x^n+y^n=z^n$ and obtains $N(x)+N(y)=N(z)$ (its Sec.~2.1). This treats the logarithm
+of a sum as the sum of the logarithms.
+
+\begin{proposition}[\K\ \lean{fractalLevel\_add\_iff}, \lean{fractal\_level\_step\_fails}]
+For positive reals, $N(x)+N(y)=N(z)$ holds iff $xy=z$. The preprint's own example
+$3^2+4^2=5^2$ violates it.
+\end{proposition}
+
+The supplementary claim that the factors $x+\zeta_n^jy$ in $\Z[\zeta_n]$ are ``non-integer'' is
+also false: they are algebraic integers (\K\ \lean{cyclotomic\_factor\_integral}). The
+difficulty in Kummer's approach is the failure of unique factorization, not integrality.
+The remaining ``methods'' of the preprint (Frey curve, Ribet, Wiles) restate the known proof.
+
+%% ===========================================================================
+\section{Sophie Germain's theorem}
+
+To give the Fermat line a correct, machine-checked component, we formalize the classical
+result of Sophie Germain, published by Legendre in 1823~\cite{Legendre1823,Laubenbacher2010}.
+
+\begin{theorem}[Sophie Germain; \K\ \lean{SophieGermain.sophieGermain}]\label{thm:sg}
+Let $p$ be an odd prime such that $q=2p+1$ is prime. If $x,y,z\in\Z$ satisfy
+$x^p+y^p+z^p=0$, then $p\mid xyz$.
+\end{theorem}
+
+\begin{proof}[Outline of the formal proof]
+\emph{Step 1} (\lean{pow\_mod\_trichotomy}). By Fermat's little theorem in $\Z/q$,
+$(a^p)^2=a^{q-1}=1$ for $a\not\equiv0$, so $a^p\equiv0,\pm1\pmod q$. Three elements of
+$\{0,\pm1\}$ summing to $0$ modulo $q\ge7$ include $0$, hence $q$ divides one of $x,y,z$
+(\lean{q\_dvd\_one}).
+
+\emph{Step 2} (\lean{key}). Put $\Phi(y,z)=\sum_{i<p}y^i(-z)^{p-1-i}$, so that
+$(y+z)\Phi(y,z)=y^p+z^p=(-x)^p$. Since $\Phi\equiv py^{p-1}\pmod{y+z}$, a prime dividing both
+factors divides $p$ or $y$; the first contradicts $p\nmid x$, the second $\gcd(y,z)=1$. By
+unique factorization and oddness of $p$, $y+z=a^p$, $\Phi=\alpha^p$ and $x=-a\alpha$.
+
+\emph{Step 3} (\lean{core}). Assume pairwise coprimality, $p\nmid xyz$ and, by symmetry,
+$q\mid x$. Applying Step~2 three times gives $z+x=b^p$, $x+y=c^p$, and
+$b^p+c^p+(-a)^p=2x\equiv0\pmod q$, so $q$ divides $a$, $b$ or $c$. If $q\mid b$ then
+$q\mid z$, contradicting $\gcd(x,z)=1$; likewise for $c$. If $q\mid a$ then $z\equiv-y$, hence
+$\alpha^p=\Phi\equiv py^{p-1}$; moreover $y\equiv c^p\equiv\pm1$, so $y^{p-1}\equiv1$ and
+$p\equiv\alpha^p\in\{0,\pm1\}\pmod q$, which is impossible for $1<p<q-1$.
+
+\emph{Step 4} (\lean{sophieGermain}). A general solution is reduced to a pairwise coprime
+one by dividing by $d=\gcd(x,y)$, which also divides $z$.
+\end{proof}
+
+\begin{corollary}[\K\ \lean{flt\_caseI\_of\_sophieGermain}, \lean{flt\_caseI\_five}, \ldots,
+\lean{flt\_caseI\_89}]
+For $p\in\{5,11,23,29,41,53,83,89\}$ there are no positive integers with $a^p+b^p=c^p$ and
+$p\nmid abc$ (the first case of Fermat's last theorem).
+\end{corollary}
+
+\begin{remark}
+This is not new mathematics. Sophie Germain's theorem has been formalized in
+Isabelle/HOL~\cite{AFPSophieGermain}, and the Lean project flt-regular proves Fermat's last
+theorem for regular primes~\cite{FLTRegular}. The contribution here is a self-contained proof
+inside the same Lean package as the audit, so that the whole archive is checked together.
+\end{remark}
+
+%% ===========================================================================
+\section{The Collatz preprint}
+
+The Collatz preprint does not claim a proof. It proves local bounds for the Zeckendorf
+height $h(n)$ (the index of the largest Fibonacci number in the Zeckendorf sum of $n$) and
+reduces the conjecture to two hypotheses, A$'$ and B$'$. The local bounds were verified in
+earlier work: $h(3n+1)-h(n)\in\{2,3\}$ and the superstep drift bound
+$h(T n)-h(n)\le3-\nu_2(3n+1)$ for the Syracuse map $T(n)=(3n+1)/2^{\nu_2(3n+1)}$. Its
+``refined odd step'' proposition fails at $n=11$. Convergence has been kernel-checked for all
+$n\le2^{20}$.
+
+Reduction A$'$ asks for a finite state map $S$ and potential $\xi$ such that
+$h+\xi\circ S$ strictly decreases along $T$ at every odd $n$.
+
+\begin{theorem}[\K\ \lean{CollatzReductions.reductionA\_impossible}]
+For every finite set $\sigma$, every $S:\N\to\sigma$ and every $\xi:\sigma\to\Z$ there is an odd
+$n>1$ with $h(Tn)+\xi(S(Tn))>h(n)+\xi(S(n))$.
+\end{theorem}
+\begin{proof}
+A finite-valued $\xi$ is bounded. Along the Mersenne orbit
+$T^{j}(2^{L+1}-1)=3^j2^{L+1-j}-1$ ($j\le L$) the height grows by $\approx L\log_\varphi(3/2)$,
+which no bounded correction can compensate (\lean{APEX.Collatz.no\_bounded\_height\_correction}).
+\end{proof}
+
+With a margin $\varepsilon>0$, the literal statement ``for every odd $n$'' already fails at
+the fixed point $n=1$ (\K\ \lean{reductionA\_vacuous\_at\_one}). The correct conditional form is
+elementary: a strictly decreasing $\N$-valued potential at all odd $n>1$ forces every odd
+orbit to reach $1$ (\K\ \lean{descent\_implies\_reaches\_one}). Reduction B$'$, on invariant
+measures of the $2$-adic Syracuse map, is not formalized; the preprint itself notes that it
+is essentially equivalent to the conjecture. For the strongest known unconditional result on
+Collatz orbits see Ref.~\cite{Tao2022}.
+
+%% ===========================================================================
+\section{Conclusion}
+
+All three claimed proofs contain a false step. Each step has been identified and refuted
+with a kernel-checked proof (Table~\ref{tab:summary}). The Riemann hypothesis and the Collatz
+conjecture remain open. Fermat's last theorem is true for reasons unrelated to our
+preprints, and the parts we can prove in Lean are classical: exponents divisible by $3$ or
+$4$ and the first case for Sophie Germain primes. We regard this audit as a correction of
+the record for the four preprints.
+
+\begin{table}[t]
+\caption{Summary of the audit.}
+\label{tab:summary}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Preprint & Failing step & Lean \\
+\midrule
+RH 2025-03-07 & spectral equivalence & \lean{paper\_spectral\_claim\_false} \\
+FLT 2025-02-01 & Binet powers irrational & \lean{binet\_power\_is\_natural} \\
+FLT 2025-05-05 & $\log$ of sum & \lean{fractal\_level\_step\_fails} \\
+Collatz 2025-09-28 & reduction A$'$ & \lean{reductionA\_impossible} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{acknowledgments}
+We thank the maintainers of Lean~4 and Mathlib. The formal proofs, the analysis of the
+preprints and the drafting of this manuscript were produced with substantial assistance
+from a large language model (Claude, Anthropic) under human direction. In accordance with
+APS policy, the AI system is not listed as an author. The human authors take full
+responsibility for the content. The correctness of every statement marked \K\ rests on the
+Lean~4 kernel check, which anyone can replay.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+
+\bibitem{Wiles1995}
+A.~Wiles, Modular elliptic curves and Fermat's Last Theorem,
+Ann.\ Math.\ \textbf{141}, 443 (1995).
+
+\bibitem{TaylorWiles1995}
+R.~Taylor and A.~Wiles, Ring-theoretic properties of certain Hecke algebras,
+Ann.\ Math.\ \textbf{141}, 553 (1995).
+
+\bibitem{BuzzardFLT}
+K.~Buzzard \emph{et al.}, A Lean formalisation of Fermat's Last Theorem,
+\url{https://github.com/ImperialCollegeLondon/FLT}.
+
+\bibitem{Legendre1823}
+A.-M.~Legendre, Recherches sur quelques objets d'analyse ind\'etermin\'ee et
+particuli\`erement sur le th\'eor\`eme de Fermat,
+M\'em.\ Acad.\ Roy.\ Sci.\ Inst.\ France \textbf{6}, 1 (1827; read 1823).
+
+\bibitem{Laubenbacher2010}
+R.~Laubenbacher and D.~Pengelley, ``Voici ce que j'ai trouv\'e'': Sophie Germain's grand plan
+to prove Fermat's Last Theorem, Hist.\ Math.\ \textbf{37}, 641 (2010).
+
+\bibitem{AFPSophieGermain}
+B.~Ballenghien, Sophie Germain's theorem, Archive of Formal Proofs (2025),
+\url{https://www.isa-afp.org/entries/Sophie_Germain.html}.
+
+\bibitem{FLTRegular}
+A.~J.~Best, C.~Birkbeck, R.~Brasca and E.~Rodriguez~Boidi,
+Fermat's Last Theorem for regular primes, arXiv:2305.08955.
+
+\bibitem{Mathlib}
+The mathlib Community, The Lean mathematical library, in \emph{CPP 2020} (ACM, 2020), p.~367.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language,
+in \emph{CADE-28}, LNCS \textbf{12699} (Springer, 2021), p.~625.
+
+\bibitem{Tao2022}
+T.~Tao, Almost all orbits of the Collatz map attain almost bounded values,
+Forum Math.\ Pi \textbf{10}, e12 (2022).
+
+\end{thebibliography}
+
+\end{document}
