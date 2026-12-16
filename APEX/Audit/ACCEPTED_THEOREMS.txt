@@ -1375,3 +1375,10 @@ APEX.PXP.Cantilever.coeff_beamNum
 APEX.PXP.Cantilever.bN_odd
 APEX.PXP.Cantilever.beam_convolution
 APEX.PXP.Cantilever.beam_recurrence
+APEX.S3.SubExt.rankin
+APEX.S3.SubExt.sq_geom_le
+APEX.S3.SubExt.lazarevic
+APEX.S3.SubExt.geom_le_cube
+APEX.S3.SubExt.fock_le_exp
+APEX.S3.SubExt.fock_le_three_quarter
+APEX.S3.SubExt.fock_le_planck

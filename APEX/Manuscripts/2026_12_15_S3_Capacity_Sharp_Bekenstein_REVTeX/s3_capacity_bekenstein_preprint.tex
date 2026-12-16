@@ -92,7 +92,10 @@ the constant cannot be improved.
 (vi)~For free QED on $S^3_R\times\R$, photons and Dirac fermions together, the number of Fock
 states with energy at most $n\hbar c/2R$ obeys $F(n)^8\le422^n$ for every pair of cutoffs, with
 equality at $n=8$: $S\le\tfrac14\ln422\,ER/\hbar c\approx0.2405\times2\pi ER/\hbar c$, and storing one
-bit costs at least $0.4587\,\hbar c/R$. The scalar, Berger, Dirac and Maxwell spectra used as input are themselves
+bit costs at least $0.4587\,\hbar c/R$.
+(vii)~At large energy the count is sub-extensive: $\ln F\le\tfrac43(\pi^4/15)^{1/4}(ER/\hbar c)^{3/4}$
+for every energy and cutoff (conformal scalar). Under the energy bound of the Einstein static
+universe this gives $S\le4.05\,(R/\ell_P)^{3/2}$, far below the area in Planck units. The scalar, Berger, Dirac and Maxwell spectra used as input are themselves
 derived in Lean from explicit operator formulas in the left-invariant frame of $SU(2)$. The counting
 function is proved, end to end, to equal the number of occupation vectors and to obey the
 generating-function product. We state precisely which
@@ -688,6 +691,62 @@ not a thermodynamic limit. Each optimal constant is therefore a property of the 
 spectrum, which is why it can be determined exactly.
 
 %% ===========================================================================
+\section{Sub-extensive law and the gravitational bound}\label{sec:gravity}
+
+The linear bounds above are attained at a few quanta. At large energy the count grows more
+slowly, as for black-body radiation. We prove this as an exact inequality, uniform in the cutoff.
+
+\begin{theorem}[Stefan--Boltzmann law as an inequality \K]\label{thm:subext}
+For the conformal scalar on $S^3_R\times\R$, every cutoff $N$, every $n$ and every $s>0$,
+\begin{equation}
+F_N(n)\le\exp\!\Bigl(ns+\frac{\pi^4}{45\,s^3}\Bigr),\qquad\text{hence}\qquad
+\ln F_N(n)\le C\,n^{3/4},\quad C=\tfrac43\bigl(\tfrac{\pi^4}{15}\bigr)^{1/4}=2.1285\ldots
+\label{eq:subext}
+\end{equation}
+In terms of energy, $S\le C\,(ER/\hbar c)^{3/4}$.
+(\lean{APEX.S3.SubExt.fock\_le\_exp}, \lean{fock\_le\_three\_quarter})
+\end{theorem}
+\begin{proof}
+Rankin's trick gives $F_N(n)q^n\le\prod_k(1-q^k)^{-k^2}$ for $0<q<1$ (\lean{rankin}). With
+$q=e^{-s}$ and $-\ln(1-y)=\sum_{j\ge1}y^j/j$, the logarithm of the product is
+$\sum_{j\ge1}j^{-1}\sum_{k\le N}k^2e^{-jsk}$. The finite sum obeys
+$\sum_{k\le N}k^2r^k\le r(1+r)/(1-r)^3$, from the identity
+$(1-r)^3\sum_{k\le N}k^2r^k=r(1+r)-r^{N+1}\bigl[(N+1-Nr)^2+r\bigr]$ (\lean{sq\_geom\_le}). For
+$r=e^{-u}$ one has $r(1+r)/(1-r)^3=\cosh(u/2)/4\sinh^3(u/2)\le2/u^3$, which is Lazarevi\'c's
+inequality $x^3\cosh x\le\sinh^3x$ ($x\ge0$). We prove the latter by comparing the power series
+of $4x^3\cosh x$ and $4\sinh^3x=\sinh3x-3\sinh x$ term by term; the coefficient inequality is
+$4(2m+1)(2m+2)(2m+3)+3\le3^{2m+3}$, with equality for $m=0,1$ (\lean{lazarevic}). Hence the
+logarithm is at most $\sum_j2/(j^4s^3)=2\zeta(4)/s^3=\pi^4/45s^3$, using $\zeta(4)=\pi^4/90$ from
+Mathlib. Choosing $s=(\pi^4/15n)^{1/4}$ gives the second form.
+\end{proof}
+
+The constant $C$ cannot be lowered for large $n$: the saddle-point asymptotics of the
+generating function give $\ln F(n)/n^{3/4}\to C$. Numerically the ratio increases
+monotonically, to $2.104$ at $n=1000$ and $2.121$ at $n=6000$. This limit statement is not
+formalized.
+
+\paragraph{Gravitational corollary.}
+For a closed static universe, general relativity bounds the energy that matter of radius $R$
+can carry. In the Einstein static universe the Friedmann equations with $\dot a=\ddot a=0$ give
+$1/R^2=8\pi G\rho/3c^4+\Lambda/3$ and $\Lambda=4\pi G(\rho+3p)/c^4$. For $\Lambda\ge0$ this
+implies $\rho\le3c^4/8\pi GR^2$, hence $E=2\pi^2R^3\rho\le\tfrac{3\pi}{4}Rc^4/G$ and
+$n=ER/\hbar c\le\tfrac{3\pi}{4}(R/\ell_P)^2$. With this hypothesis,
+Theorem~\ref{thm:subext} gives
+\begin{equation}
+S\le C\Bigl(\frac{3\pi}{4}\Bigr)^{3/4}\Bigl(\frac{R}{\ell_P}\Bigr)^{3/2}
+=4.048\ldots\Bigl(\frac{R}{\ell_P}\Bigr)^{3/2}
+\label{eq:planck}
+\end{equation}
+(\lean{fock\_le\_planck}; the energy bound enters as an explicit hypothesis). This is below
+the area $\pi R^2/\ell_P^2$ of a great two-sphere in Planck units as soon as $R>1.67\,\ell_P$.
+For $R\sim10^{61}\ell_P$ it gives about $10^{92}$, against $10^{122}$ for the area. The
+scaling $S\lesssim A^{3/4}$ for ordinary field theory under a gravitational energy limit is the
+heuristic argument of 't~Hooft~\cite{tHooft1993} and of Cohen, Kaplan and
+Nelson~\cite{CohenKaplanNelson1999}. Here it holds as an inequality with an explicit constant,
+for every cutoff, with a kernel-checked proof; only the Einstein-equation energy bound is
+assumed. No quantization of gravity is involved.
+
+%% ===========================================================================
 \section{Formalization}
 
 \begin{table}[t]
@@ -727,13 +786,14 @@ Scalar & \lean{APEX.S3.SpectrumS3.scalar\_spectrum\_S3}\\
 Berger & \lean{APEX.S3.Berger.berger\_eigen}, \lean{berger\_multiplicity}\\
 Dirac & \lean{APEX.S3.Dirac.dirac\_spectrum}, \lean{dirac\_degeneracy}\\
 Maxwell & \lean{APEX.S3.Maxwell.maxwell\_spectrum}, \lean{maxwell\_degeneracy}\\
+Thm.~\ref{thm:subext}, Eq.~\eqref{eq:planck} & \lean{APEX.S3.SubExt.fock\_le\_three\_quarter}, \lean{fock\_le\_planck}\\
 Frames & \lean{APEX.S3.Frame.E\_gram}, \lean{E\_killing}, \lean{EF\_comm}, \lean{berger\_frame}\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
 The counting development uses about $3700$ lines and builds in about $6.5$\,min on one core
-(Table~\ref{tab:lean}); the spectral and frame files add about $1900$ lines on top of Mathlib. Both are
+(Table~\ref{tab:lean}); the spectral, frame and sub-extensive files add about $2200$ lines on top of Mathlib. Both are
 rebuilt by continuous integration on every change, which also rejects any axiom beyond the
 three standard ones. Finite computations use \lean{decide +kernel}, which is checked by the
 kernel and adds no axiom. Nonlinear natural-number identities are discharged by \lean{grind}.
@@ -759,7 +819,8 @@ elementary consequences of the known spectrum); the microcanonical, cutoff-unifo
 $F(n)^4\le61^n$ for the conformal scalar, $F(n)^6\le660^n$ for the Maxwell field and
 $F(n)^3\le9^n$ for the Dirac field with Pauli exclusion and $F(n)^8\le422^n$ for free QED,
 with their optimal constants $\tfrac14\ln61$, $\tfrac16\ln660$, $\tfrac13\ln9$ and
-$\tfrac18\ln422$ (Table~\ref{tab:fields}); the explicit law of
+$\tfrac18\ln422$ (Table~\ref{tab:fields}); the uniform sub-extensive bound
+$\ln F\le\tfrac43(\pi^4/15)^{1/4}n^{3/4}$ with its conditional Planck-scale corollary; the explicit law of
 Theorem~\ref{thm:universal}; and the optimal constants $\kappa(D)$ of
 Theorems~\ref{thm:kappa} and~\ref{thm:kappaall}. Entropy bounds derived from a density of
 states are standard in spirit; what we add are explicit, non-asymptotic, cutoff-uniform
@@ -789,6 +850,12 @@ Phys.\ Rev.\ D \textbf{23}, 287 (1981).
 
 \bibitem{Bousso1999}
 R.~Bousso, A covariant entropy conjecture, J.\ High Energy Phys.\ \textbf{07} (1999) 004.
+
+\bibitem{tHooft1993}
+G.~'t~Hooft, Dimensional reduction in quantum gravity, in \emph{Salamfestschrift}, edited by A.~Ali, J.~Ellis, and S.~Randjbar-Daemi (World Scientific, Singapore, 1993), arXiv:gr-qc/9310026.
+
+\bibitem{CohenKaplanNelson1999}
+A.~G.~Cohen, D.~B.~Kaplan, and A.~E.~Nelson, Effective field theory, black holes, and the cosmological constant, Phys.\ Rev.\ Lett.\ \textbf{82}, 4971 (1999).
 
 \bibitem{MargolusLevitin1998}
 N.~Margolus and L.~B.~Levitin, The maximum speed of dynamical evolution,

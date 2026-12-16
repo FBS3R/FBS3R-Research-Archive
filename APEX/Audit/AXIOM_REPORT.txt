@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-16 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1377; lines: 1377; non-standard: 0
+Targets: 1384; lines: 1384; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1379,3 +1379,10 @@ Targets: 1377; lines: 1377; non-standard: 0
 'APEX.PXP.Cantilever.bN_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.Cantilever.beam_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.Cantilever.beam_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.SubExt.rankin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.SubExt.sq_geom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.SubExt.lazarevic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.SubExt.geom_le_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.SubExt.fock_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.SubExt.fock_le_three_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.S3.SubExt.fock_le_planck' depends on axioms: [propext, Classical.choice, Quot.sound]

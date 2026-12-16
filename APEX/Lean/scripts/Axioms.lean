@@ -1376,3 +1376,10 @@ import APEX
 #print axioms APEX.PXP.Cantilever.bN_odd
 #print axioms APEX.PXP.Cantilever.beam_convolution
 #print axioms APEX.PXP.Cantilever.beam_recurrence
+#print axioms APEX.S3.SubExt.rankin
+#print axioms APEX.S3.SubExt.sq_geom_le
+#print axioms APEX.S3.SubExt.lazarevic
+#print axioms APEX.S3.SubExt.geom_le_cube
+#print axioms APEX.S3.SubExt.fock_le_exp
+#print axioms APEX.S3.SubExt.fock_le_three_quarter
+#print axioms APEX.S3.SubExt.fock_le_planck
