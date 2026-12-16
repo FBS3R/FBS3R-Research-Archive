@@ -53,5 +53,9 @@ end FockBekenstein
 #print axioms FockBekenstein.maxwell_sharp
 #print axioms FockBekenstein.maxwell_six
 #print axioms FockBekenstein.maxwell_end_to_end
+#print axioms FockBekenstein.dirac_pow
+#print axioms FockBekenstein.dirac_sharp
+#print axioms FockBekenstein.dirac_three
+#print axioms FockBekenstein.dirac_end_to_end
 X
 "$LEAN" "$tmp/Ax2.lean"

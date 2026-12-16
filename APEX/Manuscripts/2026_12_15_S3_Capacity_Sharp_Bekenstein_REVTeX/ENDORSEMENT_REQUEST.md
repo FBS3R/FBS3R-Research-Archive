@@ -48,7 +48,8 @@ Bekenstein bound / formalizing physics in Lean] is the closest to ours that we f
 The paper counts the Fock states of free fields on the Einstein static universe exactly, with
 no cutoff dependence. For the conformal scalar, the number of states with energy at most
 n hbar c/R satisfies F(n)^4 <= 61^n, with equality at n = 4. For the Maxwell field,
-F(n)^6 <= 660^n, with equality at n = 6. These are the optimal constants of a microcanonical
+F(n)^6 <= 660^n, with equality at n = 6. For the Dirac field with Pauli exclusion
+(unit hbar c/2R), F(n)^3 <= 9^n, with equality at n = 3. These are the optimal constants of a microcanonical
 Bekenstein-type bound. We also determine the optimal constant for every field whose
 degeneracy grows at most like D k^2, and the exact scalar capacity of Berger spheres.
 All counting theorems, and the scalar, Berger, Dirac and Maxwell spectra on S^3 that they use,

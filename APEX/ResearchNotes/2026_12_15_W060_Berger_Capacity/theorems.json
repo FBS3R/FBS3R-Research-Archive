@@ -365,6 +365,30 @@
    "statement": "SU(2) frames are orthonormal Killing frames of S^3; Berger frame identity",
    "status": "KERNEL_PROVED",
    "novelty": "KNOWN_FORMALIZED"
+  },
+  {
+   "id": "S3C-43",
+   "lean": "FockBekenstein.dirac_sharp",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Dirac field on S^3 with Pauli exclusion, units hbar c/(2R): F(n)^3 <= 9^n for every cut-off",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-44",
+   "lean": "FockBekenstein.dirac_three",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Dirac field: F(3) = 9 for every cut-off K >= 1 (constant ln9/3 attained)",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-45",
+   "lean": "FockBekenstein.dirac_end_to_end",
+   "file": "APEX/ResearchNotes/2026_12_15_W060_Berger_Capacity/FockBekenstein.lean",
+   "statement": "Dirac field end to end: explicit 0/1 occupation vectors, no repetitions, count F, F^3 <= 9^n, F(3) = 9",
+   "status": "KERNEL_PROVED",
+   "novelty": "PLAUSIBLY_NEW"
   }
  ],
  "formalized_spectral_input": [

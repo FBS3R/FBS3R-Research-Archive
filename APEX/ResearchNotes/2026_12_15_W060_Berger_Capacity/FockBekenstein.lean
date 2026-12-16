@@ -2421,4 +2421,507 @@ theorem maxwell_end_to_end (N n : Nat) :
   · rw [length_vecs _ (maxwell_pos N)]; exact maxwell_sharp N n
   · rw [length_vecs _ (maxwell_pos N)]; exact maxwell_six N h
 
+
+/-! ## Part XI. The sharp constant of the Dirac field with Pauli exclusion: F³ ≤ 9ⁿ, attained at n = 3
+
+Units ħc/(2R).  Method: a product (generating-function) bound at ratio 4/7 for the levels
+k ≤ 12 (energies ≤ 27), a geometric tail bound for k ≥ 13, and exact values for n < 28 from a
+verified fermionic dynamic programme, evaluated one level at a time. -/
+
+theorem fockF_cons (f : Nat) (r : List Nat) (n : Nat) :
+    fockF (f :: r) n = fockF r n + if 1 ≤ f ∧ f ≤ n then fockF r (n - f) else 0 := rfl
+
+theorem fockF_le_cons (f : Nat) (r : List Nat) (n : Nat) : fockF r n ≤ fockF (f :: r) n := by
+  rw [fockF_cons]; omega
+
+theorem fockF_le_append : ∀ (h L : List Nat) (n : Nat), fockF L n ≤ fockF (h ++ L) n
+  | [], _, _ => Nat.le_refl _
+  | f :: h, L, n => Nat.le_trans (fockF_le_append h L n) (fockF_le_cons f (h ++ L) n)
+
+theorem fockF_append_big : ∀ (h L : List Nat) (n : Nat), (∀ g ∈ h, n < g) →
+    fockF (h ++ L) n = fockF L n
+  | [], _, _, _ => rfl
+  | f :: h, L, n, H => by
+    show fockF (f :: (h ++ L)) n = _
+    rw [fockF_cons]
+    have hf : ¬ (1 ≤ f ∧ f ≤ n) := by have := H f (by simp); omega
+    simp only [hf, ite_false, Nat.add_zero]
+    exact fockF_append_big h L n (fun g hg => H g (by simp [hg]))
+
+theorem fockF_le_step_high : ∀ (h L : List Nat) (n : Nat),
+    fockF (h ++ L) n ≤ fockF L n + gsum (fockF (h ++ L)) n h
+  | [], L, n => by simp [gsum]
+  | f :: h, L, n => by
+    have ih := fockF_le_step_high h L n
+    have hm : gsum (fockF (h ++ L)) n h ≤ gsum (fockF (f :: (h ++ L))) n h :=
+      gsum_mono (fun m _ => fockF_le_cons f (h ++ L) m) h
+    show fockF (f :: (h ++ L)) n ≤ _
+    rw [fockF_cons]; simp only [List.cons_append, gsum]
+    by_cases hf : 1 ≤ f ∧ f ≤ n
+    · simp only [hf, and_self, ite_true]
+      have := fockF_le_cons f (h ++ L) (n - f)
+      omega
+    · simp only [hf, ite_false, Nat.add_zero]; omega
+
+/-! ### product bound at ratio 4/7: F(n)·Π 7^f·4ⁿ ≤ Π (7^f + 4^f)·7ⁿ -/
+
+def prodQ : List Nat → Nat
+  | [] => 1
+  | f :: r => 7 ^ f * prodQ r
+
+def prodS : List Nat → Nat
+  | [] => 1
+  | f :: r => (7 ^ f + 4 ^ f) * prodS r
+
+theorem fockF_prod_bound : ∀ (L : List Nat) (n : Nat),
+    fockF L n * prodQ L * 4 ^ n ≤ prodS L * 7 ^ n
+  | [], n => by simp [fockF, prodQ, prodS]; exact Nat.pow_le_pow_left (by decide) n
+  | f :: r, n => by
+    have ih1 := fockF_prod_bound r n
+    rw [fockF_cons]; simp only [prodQ, prodS]
+    by_cases hf : 1 ≤ f ∧ f ≤ n
+    · simp only [hf, and_self, ite_true]
+      have ih2 := fockF_prod_bound r (n - f)
+      have e4 : 4 ^ n = 4 ^ f * 4 ^ (n - f) := by rw [← Nat.pow_add]; congr 1; omega
+      have e7 : 7 ^ n = 7 ^ f * 7 ^ (n - f) := by rw [← Nat.pow_add]; congr 1; omega
+      have a1 : fockF r n * (7 ^ f * prodQ r) * 4 ^ n = 7 ^ f * (fockF r n * prodQ r * 4 ^ n) := by
+        grind
+      have a2 : fockF r (n - f) * (7 ^ f * prodQ r) * 4 ^ n
+          = 4 ^ f * 7 ^ f * (fockF r (n - f) * prodQ r * 4 ^ (n - f)) := by rw [e4]; grind
+      have b1 := Nat.mul_le_mul_left (7 ^ f) ih1
+      have b2 := Nat.mul_le_mul_left (4 ^ f * 7 ^ f) ih2
+      have c1 : 7 ^ f * (prodS r * 7 ^ n) + 4 ^ f * 7 ^ f * (prodS r * 7 ^ (n - f))
+          = (7 ^ f + 4 ^ f) * prodS r * 7 ^ n := by rw [e7]; grind
+      rw [Nat.add_mul, Nat.add_mul, a1, a2]; omega
+    · simp only [hf, ite_false, Nat.add_zero]
+      have a1 : fockF r n * (7 ^ f * prodQ r) * 4 ^ n = 7 ^ f * (fockF r n * prodQ r * 4 ^ n) := by
+        grind
+      rw [a1]
+      calc 7 ^ f * (fockF r n * prodQ r * 4 ^ n) ≤ 7 ^ f * (prodS r * 7 ^ n) :=
+            Nat.mul_le_mul_left _ ih1
+        _ ≤ (7 ^ f + 4 ^ f) * prodS r * 7 ^ n := by
+            rw [Nat.mul_assoc]; exact Nat.mul_le_mul_right _ (Nat.le_add_right _ _)
+
+set_option maxRecDepth 100000 in
+/-- Π_{k ≤ 12} (1 + (4/7)^{2k+3})^{4(k+1)(k+2)} ≤ 110.877 -/
+theorem dl_const : 1000 * prodS (diracModes 13) ≤ 110877 * prodQ (diracModes 13) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem dl_pos : 0 < prodQ (diracModes 13) := by decide +kernel
+
+theorem dirac_low (n : Nat) : 1000 * fockF (diracModes 13) n * 4 ^ n ≤ 110877 * 7 ^ n := by
+  have h := fockF_prod_bound (diracModes 13) n
+  have hc := dl_const
+  have hD := dl_pos
+  have : (1000 * fockF (diracModes 13) n * 4 ^ n) * prodQ (diracModes 13)
+      ≤ (110877 * 7 ^ n) * prodQ (diracModes 13) := by
+    calc (1000 * fockF (diracModes 13) n * 4 ^ n) * prodQ (diracModes 13)
+        = 1000 * (fockF (diracModes 13) n * prodQ (diracModes 13) * 4 ^ n) := by grind
+      _ ≤ 1000 * (prodS (diracModes 13) * 7 ^ n) := Nat.mul_le_mul_left _ h
+      _ = (1000 * prodS (diracModes 13)) * 7 ^ n := by rw [Nat.mul_assoc]
+      _ ≤ (110877 * prodQ (diracModes 13)) * 7 ^ n := Nat.mul_le_mul_right _ hc
+      _ = (110877 * 7 ^ n) * prodQ (diracModes 13) := by grind
+  exact Nat.le_of_mul_le_mul_right this hD
+
+/-! ### the Dirac levels k ≥ M and the geometric tail -/
+
+/-- Dirac levels M ≤ k < K -/
+def dhi (M : Nat) : Nat → List Nat
+  | 0 => []
+  | K + 1 => if M < K + 1 then List.replicate (4 * ((K + 1) * (K + 2))) (2 * K + 3) ++ dhi M K else []
+
+theorem dirac_split (M : Nat) : ∀ K, M ≤ K → diracModes K = dhi M K ++ diracModes M
+  | 0, h => by have : M = 0 := by omega
+               subst this; rfl
+  | K + 1, h => by
+    by_cases hM : M = K + 1
+    · subst hM; simp [dhi]
+    · have : M < K + 1 := by omega
+      simp only [diracModes, dhi, this, ite_true, List.append_assoc]
+      rw [dirac_split M K (by omega)]
+
+theorem dhi_ge (M : Nat) : ∀ K, ∀ g ∈ dhi M K, 2 * M + 3 ≤ g
+  | 0 => by simp [dhi]
+  | K + 1 => by
+    intro g hg
+    unfold dhi at hg
+    by_cases h : M < K + 1
+    · simp only [h, ite_true, List.mem_append] at hg
+      rcases hg with hg | hg
+      · rw [List.eq_of_mem_replicate hg]; omega
+      · exact dhi_ge M K g hg
+    · simp [h] at hg
+
+theorem dhi_le (M : Nat) : ∀ K, K ≤ M → dhi M K = []
+  | 0, _ => rfl
+  | K + 1, h => by simp [dhi]; omega
+
+/-- tail potential: 5000 · Σ_{tail, g ≤ n} 4^g 7^{n−g} + (next-level reserve) ≤ 7ⁿ -/
+theorem dtail_aux : ∀ j n, 5000 * gsum (fun m => 7 ^ m * 4 ^ (n - m)) n (dhi 13 (13 + j)) +
+    (if 2 * (13 + j) + 3 ≤ n then
+      10000 * (4 * ((13 + j + 1) * (13 + j + 2))) * 4 ^ (2 * (13 + j) + 3) * 7 ^ (n - (2 * (13 + j) + 3))
+     else 0) ≤ 7 ^ n
+  | 0, n => by
+    rw [dhi_le 13 13 (by omega)]
+    simp only [gsum, Nat.mul_zero, Nat.zero_add]
+    split
+    · rename_i hn
+      have e7 : 7 ^ n = 7 ^ 29 * 7 ^ (n - 29) := by rw [← Nat.pow_add]; congr 1; omega
+      have c : 10000 * (4 * ((13 + 0 + 1) * (13 + 0 + 2))) * 4 ^ (2 * (13 + 0) + 3) ≤ 7 ^ 29 := by
+        decide
+      have e : n - (2 * (13 + 0) + 3) = n - 29 := rfl
+      rw [e, e7]; exact Nat.mul_le_mul_right _ c
+    · exact Nat.zero_le _
+  | j + 1, n => by
+    have ih := dtail_aux j n
+    have e1 : 13 + (j + 1) = (13 + j) + 1 := by omega
+    rw [e1]
+    have hs : dhi 13 (13 + j + 1) = List.replicate (4 * ((13 + j + 1) * (13 + j + 2))) (2 * (13 + j) + 3)
+        ++ dhi 13 (13 + j) := by
+      show (if 13 < 13 + j + 1 then _ else []) = _
+      rw [ite_eq_left (by omega)]
+    rw [hs, gsum_append, gsum_replicate]
+    generalize hk : 13 + j = k at ih ⊢
+    have hk13 : 13 ≤ k := by omega
+    by_cases hn : 2 * k + 3 ≤ n
+    · have h1 : (1 ≤ 2 * k + 3 ∧ 2 * k + 3 ≤ n) := ⟨by omega, hn⟩
+      simp only [h1, and_self, ite_true] at ih ⊢
+      have e4 : n - (n - (2 * k + 3)) = 2 * k + 3 := by omega
+      rw [e4]
+      by_cases hn2 : 2 * (k + 1) + 3 ≤ n
+      · simp only [hn2, ite_true]
+        have e7 : 7 ^ (n - (2 * k + 3)) = 49 * 7 ^ (n - (2 * (k + 1) + 3)) := by
+          rw [show (49 : Nat) = 7 ^ 2 by rfl, ← Nat.pow_add]; congr 1; omega
+        have e44 : 4 ^ (2 * (k + 1) + 3) = 16 * 4 ^ (2 * k + 3) := by
+          rw [show (16 : Nat) = 4 ^ 2 by rfl, ← Nat.pow_add]; congr 1; omega
+        rw [e7] at ih ⊢; rw [e44]
+        have hd : 32 * ((k + 1 + 1) * (k + 1 + 2)) ≤ 49 * ((k + 1) * (k + 2)) := by
+          have : 32 * (k + 3) ≤ 49 * (k + 1) := by omega
+          have := Nat.mul_le_mul_left (k + 2) this
+          grind
+        generalize 4 ^ (2 * k + 3) = A at ih ⊢
+        generalize 7 ^ (n - (2 * (k + 1) + 3)) = B at ih ⊢
+        have key : 10000 * (4 * ((k + 1 + 1) * (k + 1 + 2))) * (16 * A) * B
+            ≤ 5000 * (4 * ((k + 1) * (k + 2))) * A * (49 * B) := by
+          have := Nat.mul_le_mul_right (20000 * A * B) hd
+          grind
+        grind
+      · simp only [hn2, ite_false, Nat.add_zero]
+        have : 5000 * (4 * ((k + 1) * (k + 2)) * (7 ^ (n - (2 * k + 3)) * 4 ^ (2 * k + 3)))
+            ≤ 10000 * (4 * ((k + 1) * (k + 2))) * 4 ^ (2 * k + 3) * 7 ^ (n - (2 * k + 3)) := by
+          grind
+        grind
+    · have h1 : ¬ (1 ≤ 2 * k + 3 ∧ 2 * k + 3 ≤ n) := by omega
+      have hn2 : ¬ (2 * (k + 1) + 3 ≤ n) := by omega
+      rw [ite_eq_right h1, ite_eq_right hn2]; rw [ite_eq_right hn] at ih
+      omega
+
+theorem dtail (K n : Nat) : 5000 * gsum (fun m => 7 ^ m * 4 ^ (n - m)) n (dhi 13 K) ≤ 7 ^ n := by
+  by_cases hK : K ≤ 13
+  · rw [dhi_le 13 K hK]; simp [gsum]
+  · obtain ⟨j, rfl⟩ : ∃ j, K = 13 + j := ⟨K - 13, by omega⟩
+    have := dtail_aux j n; omega
+
+/-- **Uniform bound (Dirac).** For every cut-off K ≥ 13: 4999000·4ⁿ·F(n) ≤ 554385000·7ⁿ. -/
+theorem dirac_pow (K : Nat) (hK : 13 ≤ K) (n : Nat) :
+    4999000 * 4 ^ n * fockF (diracModes K) n ≤ 554385000 * 7 ^ n := by
+  rw [dirac_split 13 K hK]
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    have h1 := fockF_le_step_high (dhi 13 K) (diracModes 13) n
+    have h2 : 4999000 * 4 ^ n * gsum (fockF (dhi 13 K ++ diracModes 13)) n (dhi 13 K)
+        ≤ 554385000 * gsum (fun m => 7 ^ m * 4 ^ (n - m)) n (dhi 13 K) := by
+      have hg : ∀ L : List Nat, 4999000 * 4 ^ n * gsum (fockF (dhi 13 K ++ diracModes 13)) n L
+          ≤ 554385000 * gsum (fun m => 7 ^ m * 4 ^ (n - m)) n L := by
+        intro L
+        induction L with
+        | nil => simp [gsum]
+        | cons g r ihL =>
+          simp only [gsum]
+          rw [Nat.mul_add, Nat.mul_add]
+          apply Nat.add_le_add _ ihL
+          by_cases hg : 1 ≤ g ∧ g ≤ n
+          · simp only [hg, and_self, ite_true]
+            have im := ih (n - g) (by omega)
+            have e4 : 4 ^ n = 4 ^ (n - (n - g)) * 4 ^ (n - g) := by
+              rw [← Nat.pow_add]; congr 1; omega
+            rw [e4]
+            have := Nat.mul_le_mul_left (4 ^ (n - (n - g))) im
+            grind
+          · simp [hg]
+      exact hg _
+    have h3 := dtail K n
+    have h4 := dirac_low n
+    have h5 : 4999000 * 4 ^ n * fockF (dhi 13 K ++ diracModes 13) n
+        ≤ 4999000 * 4 ^ n * (fockF (diracModes 13) n + gsum (fockF (dhi 13 K ++ diracModes 13)) n (dhi 13 K)) :=
+      Nat.mul_le_mul_left _ h1
+    have h6 : 4999000 * 4 ^ n * fockF (diracModes 13) n = 4999 * (1000 * fockF (diracModes 13) n * 4 ^ n) := by
+      grind
+    have h7 := Nat.mul_le_mul_left 110877 h3
+    rw [Nat.mul_add, h6] at h5
+    omega
+
+theorem dirac_big : ∀ j, 554385000 ^ 3 * 343 ^ (28 + j) ≤ 4999000 ^ 3 * 576 ^ (28 + j)
+  | 0 => by decide +kernel
+  | j + 1 => by
+    have ih := dirac_big j
+    have e : 28 + (j + 1) = (28 + j) + 1 := by omega
+    rw [e, Nat.pow_succ, Nat.pow_succ]
+    have := Nat.mul_le_mul ih (show 343 ≤ 576 by decide)
+    rw [Nat.mul_assoc, Nat.mul_assoc] at this; exact this
+
+/-! ### exact values for n < 28: a verified fermionic dynamic programme -/
+
+/-- one fermionic mode of energy f: row'[i] = row[i] + row[i − f] -/
+def stepF (f : Nat) (row : List Nat) : List Nat :=
+  if f = 0 then row else List.zipWith (· + ·) row (List.replicate f 0 ++ row)
+
+/-- `rowFrom row L` applies the modes of `L` (last one first) to `row` -/
+def rowFrom (row : List Nat) : List Nat → List Nat
+  | [] => row
+  | f :: r => stepF f (rowFrom row r)
+
+/-- `rowF L m = [F(0), …, F(m−1)]` for the fermionic count on `L` -/
+def rowF (L : List Nat) (m : Nat) : List Nat := rowFrom (List.replicate m 1) L
+
+theorem rowF_append (m : Nat) : ∀ (A B : List Nat), rowF (A ++ B) m = rowFrom (rowF B m) A
+  | [], _ => rfl
+  | f :: A, B => by
+    show stepF f (rowFrom (List.replicate m 1) (A ++ B)) = stepF f (rowFrom (rowF B m) A)
+    rw [← rowF_append m A B]; rfl
+
+theorem stepF_length (f : Nat) (row : List Nat) : (stepF f row).length = row.length := by
+  unfold stepF; split
+  · rfl
+  · simp
+
+theorem getD_replicate_append (f : Nat) (row : List Nat) (i : Nat) :
+    (List.replicate f 0 ++ row).getD i 0 = if i < f then 0 else row.getD (i - f) 0 := by
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_append]
+  split
+  · rename_i h; simp at h; simp [h]
+  · rename_i h; simp at h
+    have : ¬ i < f := by omega
+    simp [this]
+
+theorem stepF_getD (f : Nat) (row : List Nat) (i : Nat) (hi : i < row.length) :
+    (stepF f row).getD i 0 = row.getD i 0 + if 1 ≤ f ∧ f ≤ i then row.getD (i - f) 0 else 0 := by
+  unfold stepF
+  by_cases hf : f = 0
+  · simp [hf]
+  · simp only [hf, ite_false]
+    have hl : i < (List.replicate f 0 ++ row).length := by simp; omega
+    have h1 : (List.zipWith (· + ·) row (List.replicate f 0 ++ row)).getD i 0
+        = row.getD i 0 + (List.replicate f 0 ++ row).getD i 0 := by
+      simp only [List.getD_eq_getElem?_getD, List.getElem?_zipWith]
+      rw [List.getElem?_eq_getElem hi, List.getElem?_eq_getElem hl]; rfl
+    rw [h1, getD_replicate_append]
+    by_cases h : i < f
+    · have : ¬ (1 ≤ f ∧ f ≤ i) := by omega
+      simp [h, this]
+    · have : (1 ≤ f ∧ f ≤ i) := by omega
+      simp [h, this]
+
+theorem rowFrom_length (row : List Nat) : ∀ L, (rowFrom row L).length = row.length
+  | [] => rfl
+  | f :: r => by simp only [rowFrom]; rw [stepF_length, rowFrom_length row r]
+
+theorem rowF_correct (m : Nat) : ∀ (L : List Nat) (i : Nat), i < m → (rowF L m).getD i 0 = fockF L i
+  | [], i, hi => by
+    simp [rowF, rowFrom, fockF, List.getD_eq_getElem?_getD, List.getElem?_replicate, hi]
+  | f :: r, i, hi => by
+    have hl : i < (rowF r m).length := by simp [rowF, rowFrom_length]; exact hi
+    show (stepF f (rowF r m)).getD i 0 = _
+    rw [stepF_getD f _ i hl, fockF_cons, rowF_correct m r i hi]
+    by_cases h : 1 ≤ f ∧ f ≤ i
+    · simp only [h, and_self, ite_true]; rw [rowF_correct m r (i - f) (by omega)]
+    · simp [h]
+
+set_option maxRecDepth 100000 in
+theorem drow_1 : rowF (diracModes 1) 28 = [1, 1, 1, 9, 9, 9, 37, 37, 37, 93, 93, 93, 163, 163, 163, 219, 219, 219, 247, 247, 247, 255, 255, 255, 256, 256, 256, 256] := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_2 : rowF (diracModes 2) 28 = [1, 1, 1, 9, 9, 33, 61, 61, 253, 309, 585, 1257, 1327, 3535, 4879, 6959, 14687, 16367, 32587, 48043, 60013, 116693, 136013, 221693, 335038, 392998, 690718, 832398] := by
+  show rowF (List.replicate 24 5 ++ diracModes 1) 28 = _
+  rw [rowF_append, drow_1]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_3 : rowF (diracModes 3) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 357, 1017, 1689, 2911, 6463, 8935, 20231, 30647, 54599, 103075, 148963, 298501, 436989, 772725, 1292517, 1936198, 3530734, 5064406, 8755558] := by
+  show rowF (List.replicate 48 7 ++ diracModes 2) 28 = _
+  rw [rowF_append, drow_2]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_4 : rowF (diracModes 4) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1769, 3631, 7183, 11575, 25111, 39367, 78679, 134795, 233483, 436781, 698309, 1318205, 2111597, 3747438, 6326934, 10383486, 18211838] := by
+  show rowF (List.replicate 80 9 ++ diracModes 3) 28 = _
+  rw [rowF_append, drow_3]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_5 : rowF (diracModes 5) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7303, 12655, 26191, 43327, 85999, 147875, 269603, 489221, 829949, 1537625, 2554457, 4616538, 7780194, 13461066, 23171498] := by
+  show rowF (List.replicate 120 11 ++ diracModes 4) 28 = _
+  rw [rowF_append, drow_4]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_6 : rowF (diracModes 6) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26359, 44839, 87511, 153419, 279851, 507533, 880517, 1611041, 2738753, 4933890, 8410362, 14701998, 25311566] := by
+  show rowF (List.replicate 168 13 ++ diracModes 5) 28 = _
+  rw [rowF_append, drow_5]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_7 : rowF (diracModes 7) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 87735, 155435, 281867, 514925, 894181, 1635457, 2806177, 5031778, 8656090, 15125134, 26151790] := by
+  show rowF (List.replicate 224 15 ++ diracModes 6) 28 = _
+  rw [rowF_append, drow_6]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_8 : rowF (diracModes 8) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282155, 517517, 896773, 1644961, 2823745, 5063170, 8742778, 15250990, 26467726] := by
+  show rowF (List.replicate 288 17 ++ diracModes 7) 28 = _
+  rw [rowF_append, drow_7]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_9 : rowF (diracModes 9) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897133, 1648201, 2826985, 5075050, 8764738, 15290230, 26576086] := by
+  show rowF (List.replicate 360 19 ++ diracModes 8) 28 = _
+  rw [rowF_append, drow_8]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_10 : rowF (diracModes 10) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827425, 5079010, 8768698, 15304750, 26602926] := by
+  show rowF (List.replicate 440 21 ++ diracModes 9) 28 = _
+  rw [rowF_append, drow_9]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_11 : rowF (diracModes 11) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769226, 15309502, 26607678] := by
+  show rowF (List.replicate 528 23 ++ diracModes 10) 28 = _
+  rw [rowF_append, drow_10]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_12 : rowF (diracModes 12) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769850, 15310126, 26608302] := by
+  show rowF (List.replicate 624 25 ++ diracModes 11) 28 = _
+  rw [rowF_append, drow_11]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem drow_13 : rowF (diracModes 13) 28 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769850, 15310126, 26609030] := by
+  show rowF (List.replicate 728 27 ++ diracModes 12) 28 = _
+  rw [rowF_append, drow_12]; decide +kernel
+
+theorem drow_ok : ∀ n, n < 28 → ([1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769850, 15310126, 26609030] : List Nat).getD n 0 ^ 3 ≤ 9 ^ n := by
+  decide +kernel
+
+theorem d13_small (n : Nat) (hn : n < 28) : fockF (diracModes 13) n ^ 3 ≤ 9 ^ n := by
+  rw [← rowF_correct 28 (diracModes 13) n hn, drow_13]; exact drow_ok n hn
+
+/-- **Sharp Bekenstein-type bound for the Dirac field on S³_R with Pauli exclusion.**  For every
+cut-off K and every energy budget n·ħc/(2R), the number F of fermionic Fock states (particles and
+antiparticles, occupation 0 or 1) satisfies F³ ≤ 9ⁿ, i.e. ln F ≤ (ln 9 / 3)·n = (2 ln 9 / 3)·E R/(ħc). -/
+theorem dirac_sharp (K n : Nat) : fockF (diracModes K) n ^ 3 ≤ 9 ^ n := by
+  by_cases hn : n < 28
+  · by_cases hK : 13 ≤ K
+    · have : fockF (diracModes K) n = fockF (diracModes 13) n := by
+        rw [dirac_split 13 K hK]
+        exact fockF_append_big _ _ _ (fun g hg => by have := dhi_ge 13 K g hg; omega)
+      rw [this]; exact d13_small n hn
+    · have h1 : fockF (diracModes K) n ≤ fockF (diracModes 13) n := by
+        rw [dirac_split K 13 (by omega)]; exact fockF_le_append _ _ _
+      exact Nat.le_trans (Nat.pow_le_pow_left h1 3) (d13_small n hn)
+  · obtain ⟨j, rfl⟩ : ∃ j, n = 28 + j := ⟨n - 28, by omega⟩
+    have hF : fockF (diracModes K) (28 + j) ≤ fockF (diracModes (max K 13)) (28 + j) := by
+      rw [dirac_split K (max K 13) (by omega)]; exact fockF_le_append _ _ _
+    have h1 := dirac_pow (max K 13) (by omega) (28 + j)
+    have h2 : (4999000 * 4 ^ (28 + j) * fockF (diracModes K) (28 + j)) ^ 3
+        ≤ (554385000 * 7 ^ (28 + j)) ^ 3 :=
+      Nat.pow_le_pow_left (Nat.le_trans (Nat.mul_le_mul_left _ hF) h1) 3
+    rw [Nat.mul_pow, Nat.mul_pow, Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul,
+      Nat.mul_comm (28 + j) 3, Nat.pow_mul, Nat.pow_mul] at h2
+    have h3 := dirac_big j
+    have e1 : (4 : Nat) ^ 3 = 64 := rfl
+    have e2 : (7 : Nat) ^ 3 = 343 := rfl
+    rw [e1, e2] at h2
+    have e3 : (576 : Nat) ^ (28 + j) = 64 ^ (28 + j) * 9 ^ (28 + j) := by
+      rw [← Nat.mul_pow]
+    rw [e3] at h3
+    have h4 : (4999000 ^ 3 * 64 ^ (28 + j)) * fockF (diracModes K) (28 + j) ^ 3
+        ≤ (4999000 ^ 3 * 64 ^ (28 + j)) * 9 ^ (28 + j) := by
+      have := Nat.le_trans h2 h3
+      grind
+    exact Nat.le_of_mul_le_mul_left h4 (Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.pow_pos (by decide)))
+
+/-- The constant is attained: F(3) = 9 (vacuum plus the 8 lowest one-particle states) for every
+cut-off K ≥ 1. -/
+theorem dirac_three (K : Nat) (hK : 1 ≤ K) : fockF (diracModes K) 3 = 9 := by
+  rw [dirac_split 1 K hK, fockF_append_big _ _ _ (fun g hg => by have := dhi_ge 1 K g hg; omega)]
+  rw [← rowF_correct 28 (diracModes 1) 3 (by omega), drow_1]; rfl
+
+/-! ### semantics: `fockF` counts the occupation vectors with entries 0 or 1 -/
+
+/-- explicit list of all fermionic occupation vectors (entries 0/1) with energy ≤ n -/
+def vecsF : List Nat → Nat → List (List Nat)
+  | [], _ => [[]]
+  | f :: r, n => (List.range (min 1 (n / f) + 1)).flatMap (fun j => (vecsF r (n - j * f)).map (fun v => j :: v))
+
+theorem nodup_vecsF : ∀ (L : List Nat) n, (vecsF L n).Nodup
+  | [], _ => by simp [vecsF]
+  | f :: r, n => nodup_flatMap_heads _ (fun j => nodup_vecsF r _) _ List.nodup_range
+
+theorem length_vecsF : ∀ (L : List Nat), (∀ f ∈ L, 1 ≤ f) → ∀ n, (vecsF L n).length = fockF L n
+  | [], _, n => by simp [vecsF, fockF]
+  | f :: r, h, n => by
+    have hf : 1 ≤ f := h f (by simp)
+    have hr : ∀ g ∈ r, 1 ≤ g := fun g hg => h g (by simp [hg])
+    simp only [vecsF, List.length_flatMap, List.length_map]
+    rw [fockF_cons]
+    by_cases hn : f ≤ n
+    · have h1 : min 1 (n / f) + 1 = 2 := by
+        have : 1 ≤ n / f := (Nat.le_div_iff_mul_le (by omega)).2 (by omega)
+        omega
+      rw [h1]
+      simp [List.range_succ, length_vecsF r hr, hf, hn]
+    · have h1 : min 1 (n / f) + 1 = 1 := by
+        have : n / f = 0 := Nat.div_eq_of_lt (by omega)
+        omega
+      rw [h1]
+      have : ¬ (1 ≤ f ∧ f ≤ n) := by omega
+      simp [List.range_succ, length_vecsF r hr, this]
+
+theorem mem_vecsF : ∀ (L : List Nat), (∀ f ∈ L, 1 ≤ f) → ∀ n v,
+    v ∈ vecsF L n ↔ (v.length = L.length ∧ (∀ x ∈ v, x ≤ 1) ∧ energy L v ≤ n)
+  | [], _, n, v => by
+    cases v with
+    | nil => simp [vecsF, energy]
+    | cons j v => simp [vecsF]
+  | f :: r, h, n, v => by
+    have hf : 1 ≤ f := h f (by simp)
+    have hr : ∀ g ∈ r, 1 ≤ g := fun g hg => h g (by simp [hg])
+    simp only [vecsF, List.mem_flatMap, List.mem_range, List.mem_map]
+    constructor
+    · rintro ⟨j, hj, w, hw, rfl⟩
+      have := (mem_vecsF r hr _ w).1 hw
+      have hj1 : j ≤ 1 := by omega
+      have hjf : j * f ≤ n := by
+        have h2 : j ≤ n / f := by omega
+        have := Nat.mul_le_mul_right f h2
+        exact Nat.le_trans this (Nat.div_mul_le_self n f)
+      simp only [List.length_cons, energy, List.mem_cons, forall_eq_or_imp]
+      exact ⟨by omega, ⟨hj1, this.2.1⟩, by omega⟩
+    · intro hv
+      cases v with
+      | nil => simp at hv
+      | cons j w =>
+        simp only [List.length_cons, energy, List.mem_cons, forall_eq_or_imp] at hv
+        obtain ⟨hl, ⟨hj1, hw1⟩, he⟩ := hv
+        have hjf : j * f ≤ n := by omega
+        refine ⟨j, ?_, w, (mem_vecsF r hr _ w).2 ⟨by omega, hw1, by omega⟩, rfl⟩
+        have : j ≤ n / f := (Nat.le_div_iff_mul_le (by omega)).2 hjf
+        omega
+
+/-- Dirac field with Pauli exclusion, end to end: the fermionic Fock states with energy
+≤ n ħc/(2R) are exactly the listed 0/1 occupation vectors; their number F obeys F³ ≤ 9ⁿ for every
+cut-off, with equality at n = 3. -/
+theorem dirac_end_to_end (K n : Nat) :
+    (vecsF (diracModes K) n).Nodup ∧
+    (∀ v, v ∈ vecsF (diracModes K) n ↔
+      v.length = (diracModes K).length ∧ (∀ x ∈ v, x ≤ 1) ∧ energy (diracModes K) v ≤ n) ∧
+    (vecsF (diracModes K) n).length ^ 3 ≤ 9 ^ n ∧
+    (1 ≤ K → (vecsF (diracModes K) 3).length = 9) := by
+  refine ⟨nodup_vecsF _ _, mem_vecsF _ (dirac_pos K) n, ?_, fun h => ?_⟩
+  · rw [length_vecsF _ (dirac_pos K)]; exact dirac_sharp K n
+  · rw [length_vecsF _ (dirac_pos K)]; exact dirac_three K h
+
 end FockBekenstein
