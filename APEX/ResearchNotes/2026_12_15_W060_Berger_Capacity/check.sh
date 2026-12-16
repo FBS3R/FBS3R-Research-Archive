@@ -57,5 +57,10 @@ end FockBekenstein
 #print axioms FockBekenstein.dirac_sharp
 #print axioms FockBekenstein.dirac_three
 #print axioms FockBekenstein.dirac_end_to_end
+#print axioms FockBekenstein.qed_pow
+#print axioms FockBekenstein.qed_sharp
+#print axioms FockBekenstein.qed_eight_all
+#print axioms FockBekenstein.qed_end_to_end
+#print axioms FockBekenstein.fockQ_sum
 X
 "$LEAN" "$tmp/Ax2.lean"

@@ -85,7 +85,11 @@ $n\hbar c/R$ obey $F(n)^6\le660^n$ for every cutoff, with equality at $n=6$; the
 constant is $\tfrac16\ln660\approx1.0820$. For the Dirac field, with Pauli exclusion, the
 fermionic Fock states with energy at most $n\hbar c/2R$ obey $F(n)^3\le9^n$ for every cutoff,
 with equality at $n=3$; hence $S\le\tfrac23\ln9\,ER/\hbar c\approx0.2331\times2\pi ER/\hbar c$, and
-the constant cannot be improved. The scalar, Berger, Dirac and Maxwell spectra used as input are themselves
+the constant cannot be improved.
+(vi)~For free QED on $S^3_R\times\R$, photons and Dirac fermions together, the number of Fock
+states with energy at most $n\hbar c/2R$ obeys $F(n)^8\le422^n$ for every pair of cutoffs, with
+equality at $n=8$: $S\le\tfrac14\ln422\,ER/\hbar c\approx0.2405\times2\pi ER/\hbar c$, and storing one
+bit costs at least $0.4587\,\hbar c/R$. The scalar, Berger, Dirac and Maxwell spectra used as input are themselves
 derived in Lean from explicit operator formulas in the left-invariant frame of $SU(2)$. The counting
 function is proved, end to end, to equal the number of occupation vectors and to obey the
 generating-function product. We state precisely which
@@ -113,7 +117,9 @@ open problems ask how this capacity behaves under deformations of the carrier (O
 volume-type mode counts relate to area-type entropy bounds (OP4). We answer both questions
 exactly for the Berger family. We then pass from mode counts to quantum state counts and
 determine the optimal constant in a Bekenstein-type inequality for the conformal scalar on the
-Einstein static universe.
+Einstein static universe, for the Maxwell field, for the Dirac field with Pauli
+exclusion, and for free QED, in which photons and electrons share the energy budget
+(Sec.~\ref{sec:composite}, Table~\ref{tab:fields}).
 
 All counting theorems are kernel-checked in Lean~4~\cite{Lean4} using only its core library,
 with no \lean{sorry}, no \lean{native\_decide} and no user axioms. The printed axiom lists contain
@@ -604,6 +610,83 @@ For the conformal scalar, the whole chain
 \lean{conformal\_scalar\_end\_to\_end}.
 
 %% ===========================================================================
+\section{Information content of composite field systems}\label{sec:composite}
+
+A state of several independent free fields is a tuple of occupation vectors, one for each
+field, and its energy is the sum. For a bosonic mode list $B$ and any ``base'' count $b(n)$ of
+the remaining fields, we define $F_{B,b}$ by the bosonic recursion over $B$ with $F_{\emptyset,b}=b$
+(\lean{fockQ}). We prove that this is exactly the composite count,
+\begin{equation}
+F_{B,b}(n)=\sum_{v}\,b\bigl(n-E_B(v)\bigr),
+\end{equation}
+the sum running over all bosonic occupation vectors $v$ on $B$ with $E_B(v)\le n$
+(\lean{fockQ\_sum}). With $b=F^{\rm F}_{L}$ the fermionic count on a list $L$, the states are
+listed explicitly as pairs $(v,w)$, with $w$ a $0/1$ vector, without repetition, and their
+number is $F_{B,b}$ (\lean{vecsQ}, \lean{mem\_vecsQ}, \lean{nodup\_vecsQ}, \lean{length\_vecsQ}).
+The method of Theorems~\ref{thm:maxwell} and~\ref{thm:dirac} extends to mixed systems: the
+generating-function bound now has a factor $(1-q^f)^{-1}$ for each bosonic mode and $(1+q^f)$
+for each fermionic mode (\lean{fockQ\_prod\_bound}), and high modes of either kind are peeled
+one at a time (\lean{fockQ\_peelB}, \lean{fockQ\_peelF}).
+
+\begin{theorem}[Free QED on the Einstein static universe, sharp constant \K]\label{thm:qed}
+In units $\hbar c/2R$, take the photon modes at energies $2k$ with $2(k^2-1)$ modes each
+($1\le k\le N$) and the Dirac states at energies $2k+3$ with $4(k+1)(k+2)$ states each
+($0\le k<K$), the latter with occupation numbers $0$ or $1$. Let $F_{N,K}(n)$ count the joint
+Fock states with total energy at most $n$. For all cutoffs $N,K$ and every $n$,
+$F_{N,K}(n)^8\le422^n$, and $F_{N,K}(8)=422$ whenever $N\ge4$ and $K\ge3$. Hence
+\begin{equation}
+\sup_n\frac{\ln F(n)}{n}=\frac{\ln422}{8},\qquad
+S\le\frac{\ln422}{4}\,\frac{ER}{\hbar c}=1.51125\ldots\frac{ER}{\hbar c}=0.2405\times\frac{2\pi ER}{\hbar c}.
+\end{equation}
+(\lean{qed\_sharp}, \lean{qed\_eight\_all}, \lean{qed\_end\_to\_end})
+\end{theorem}
+\begin{proof}
+(a)~At ratio $q=4/7$ the exact certificate
+$\prod_{k\le16}(1-q^{2k})^{-2(k^2-1)}\prod_{k\le15}(1+q^{2k+3})^{4(k+1)(k+2)}\le752.890$ gives
+$1000F_{16,16}(n)4^n\le752\,890\cdot7^n$ (\lean{qed\_low}). (b)~The photon levels $k\ge17$
+and the Dirac levels $k\ge16$ each contribute $\sum_{g\le n}4^g7^{n-g}\le7^n/5000$, by a
+reserve-term induction (photons: $32(k+1)(k+3)\le49k(k+2)$ for $k\ge16$) and by step~(b) of
+the proof of Theorem~\ref{thm:dirac}. (c)~Peeling the high photon modes and then the high Dirac
+modes and inducting on $n$ gives
+$2\,498\,000\cdot4^nF_{N,K}(n)\le1\,882\,225\,000\cdot7^n$ for $N,K\ge16$ (\lean{qed\_pow}),
+hence $F^8\le422^n$ for $n\ge34$, since $7^8=5\,764\,801<27\,656\,192=4^8\cdot422$. (d)~For
+$n\le33$ only the photon levels $k\le16$ and Dirac levels $k\le15$ contribute; the fermionic
+row is computed first and the photon levels are then added one at a time by the verified
+bosonic programme (\lean{compRowFrom\_correct}). It gives
+$F(0..11)=1,1,1,9,15,39,83,179,422,830,1802,3674$, and every value up to $n=33$ satisfies
+$F^8\le422^n$. For $N\ge4$, $K\ge3$ the count at $n=8$ involves only photon levels $k\le4$ and
+Dirac levels $k\le2$, so $F(8)=422$ for all such cutoffs.
+\end{proof}
+
+\begin{table}[t]
+\caption{Sharp information content of free fields on $S^3_R$: $\ln F\le\kappa\,ER/\hbar c$ for
+every energy $E$ and every cutoff, with $\kappa$ optimal. All rows are kernel-checked.}
+\label{tab:fields}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Field & $\kappa$ & $\kappa/2\pi$ & attained at $E$ & energy per bit\\
+\hline
+Conformal scalar & $\tfrac14\ln61=1.0277$ & $0.1636$ & $4\hbar c/R$ & $0.6745\,\hbar c/R$\\
+Maxwell & $\tfrac16\ln660=1.0820$ & $0.1722$ & $6\hbar c/R$ & $0.6406\,\hbar c/R$\\
+Dirac (Pauli) & $\tfrac23\ln9=1.4648$ & $0.2331$ & $\tfrac32\hbar c/R$ & $0.4732\,\hbar c/R$\\
+QED (photons $+$ Dirac) & $\tfrac14\ln422=1.5113$ & $0.2405$ & $4\hbar c/R$ & $0.4587\,\hbar c/R$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:fields} collects the four sharp constants. The ``energy per bit'' column is
+$\ln2/\kappa$: a space of $2^b$ distinguishable states with energy at most $E$ requires
+$E\ge(b\ln2/\kappa)\,\hbar c/R$, and the ratio is attained at the listed energy. Three features
+are visible. First, every constant lies between $0.16$ and $0.25$ times $2\pi$, so these free
+fields on $S^3$ satisfy Bekenstein's bound with a margin of at least a factor of four, uniformly
+in energy and cutoff. Second, the constants are not additive: $\kappa_{\rm QED}=1.511$ is only
+$3\%$ above $\kappa_{\rm Dirac}$, far below $\kappa_{\rm Maxwell}+\kappa_{\rm Dirac}=2.547$.
+The worst case for a composite system sits at a single energy, and adding a field helps only
+through the states it contributes there. Third, the extremal energy is always a few quanta,
+not a thermodynamic limit. Each optimal constant is therefore a property of the low-lying
+spectrum, which is why it can be determined exactly.
+
+%% ===========================================================================
 \section{Formalization}
 
 \begin{table}[t]
@@ -635,6 +718,8 @@ Thm.~\ref{thm:kappaall} & \lean{fock\_class\_le}, \lean{kappa\_ge7}\\
 Fields & \lean{conformal\_scalar\_end\_to\_end}, \lean{maxwell\_bound}, \lean{dirac\_bound}\\
 Thm.~\ref{thm:maxwell} & \lean{maxwell\_sharp}, \lean{maxwell\_six}, \lean{maxwell\_end\_to\_end}\\
 Thm.~\ref{thm:dirac} & \lean{dirac\_pow}, \lean{dirac\_sharp}, \lean{dirac\_three}, \lean{dirac\_end\_to\_end}\\
+Sec.~\ref{sec:composite} & \lean{fockQ\_sum}, \lean{length\_vecsQ}, \lean{fockQ\_prod\_bound}\\
+Thm.~\ref{thm:qed} & \lean{qed\_pow}, \lean{qed\_sharp}, \lean{qed\_eight\_all}, \lean{qed\_end\_to\_end}\\
 \hline
 \multicolumn{2}{l}{Spectral input (Lean~4.36 + Mathlib, package \texttt{APEX/Lean})}\\
 Scalar & \lean{APEX.S3.SpectrumS3.scalar\_spectrum\_S3}\\
@@ -646,7 +731,7 @@ Frames & \lean{APEX.S3.Frame.E\_gram}, \lean{E\_killing}, \lean{EF\_comm}, \lean
 \end{ruledtabular}
 \end{table}
 
-The counting development uses about $3100$ lines and builds in about $4.5$\,min on one core
+The counting development uses about $3700$ lines and builds in about $6.5$\,min on one core
 (Table~\ref{tab:lean}); the spectral and frame files add about $1900$ lines on top of Mathlib. Both are
 rebuilt by continuous integration on every change, which also rejects any axiom beyond the
 three standard ones. Finite computations use \lean{decide +kernel}, which is checked by the
@@ -671,8 +756,9 @@ determines the worst-case ratio $\ln F/n$ over all energies in the microcanonica
 the grain formulation (Theorems~\ref{thm:mono}--\ref{thm:collapse} and the sandwich; these are
 elementary consequences of the known spectrum); the microcanonical, cutoff-uniform bounds
 $F(n)^4\le61^n$ for the conformal scalar, $F(n)^6\le660^n$ for the Maxwell field and
-$F(n)^3\le9^n$ for the Dirac field with Pauli exclusion, with their optimal constants
-$\tfrac14\ln61$, $\tfrac16\ln660$ and $\tfrac13\ln9$; the explicit law of
+$F(n)^3\le9^n$ for the Dirac field with Pauli exclusion and $F(n)^8\le422^n$ for free QED,
+with their optimal constants $\tfrac14\ln61$, $\tfrac16\ln660$, $\tfrac13\ln9$ and
+$\tfrac18\ln422$ (Table~\ref{tab:fields}); the explicit law of
 Theorem~\ref{thm:universal}; and the optimal constants $\kappa(D)$ of
 Theorems~\ref{thm:kappa} and~\ref{thm:kappaall}. Entropy bounds derived from a density of
 states are standard in spirit; what we add are explicit, non-asymptotic, cutoff-uniform

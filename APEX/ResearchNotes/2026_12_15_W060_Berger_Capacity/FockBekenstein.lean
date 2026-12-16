@@ -2924,4 +2924,801 @@ theorem dirac_end_to_end (K n : Nat) :
   · rw [length_vecsF _ (dirac_pos K)]; exact dirac_sharp K n
   · rw [length_vecsF _ (dirac_pos K)]; exact dirac_three K h
 
+/-! ## Part XII. Free QED on S³: photons and electrons together, F⁸ ≤ 422ⁿ, attained at n = 8
+
+Units ħc/(2R).  A state of a mixed system is a bosonic occupation vector on the photon modes
+together with a fermionic (0/1) occupation vector on the Dirac modes.  `fockQ B b n` counts the
+bosonic part on the list `B` over an arbitrary "base" count `b` (here the fermionic count). -/
+
+/-- bosonic modes `B` over the base count `b` -/
+def fockQ : List Nat → (Nat → Nat) → Nat → Nat
+  | [], b, n => b n
+  | f :: r, b, n => fockQ r b n + if _h : 1 ≤ f ∧ f ≤ n then fockQ (f :: r) b (n - f) else 0
+termination_by L _ n => (L.length, n)
+decreasing_by
+  · exact Prod.Lex.left _ _ (by simp)
+  · exact Prod.Lex.right _ (by omega)
+
+theorem fockQ_nil (b : Nat → Nat) (n : Nat) : fockQ [] b n = b n := by rw [fockQ]
+
+theorem fockQ_cons (f : Nat) (r : List Nat) (b : Nat → Nat) (n : Nat) :
+    fockQ (f :: r) b n = fockQ r b n + if 1 ≤ f ∧ f ≤ n then fockQ (f :: r) b (n - f) else 0 := by
+  rw [fockQ]; simp
+
+theorem fockQ_le_cons (f : Nat) (r : List Nat) (b : Nat → Nat) (n : Nat) :
+    fockQ r b n ≤ fockQ (f :: r) b n := by
+  rw [fockQ_cons f r b n]; omega
+
+theorem fockQ_le_append (b : Nat → Nat) : ∀ (h L : List Nat) (n : Nat), fockQ L b n ≤ fockQ (h ++ L) b n
+  | [], _, _ => Nat.le_refl _
+  | f :: h, L, n => Nat.le_trans (fockQ_le_append b h L n) (fockQ_le_cons f (h ++ L) b n)
+
+theorem fockQ_append_big (b : Nat → Nat) : ∀ (h L : List Nat) (n : Nat), (∀ g ∈ h, n < g) →
+    fockQ (h ++ L) b n = fockQ L b n
+  | [], _, _, _ => rfl
+  | f :: h, L, n, H => by
+    show fockQ (f :: (h ++ L)) b n = _
+    rw [fockQ_cons]
+    have hf : ¬ (1 ≤ f ∧ f ≤ n) := by have := H f (by simp); omega
+    simp only [hf, ite_false, Nat.add_zero]
+    exact fockQ_append_big b h L n (fun g hg => H g (by simp [hg]))
+
+/-- monotonicity in the base count -/
+theorem fockQ_mono_base {b b' : Nat → Nat} : ∀ (L : List Nat) (n : Nat),
+    (∀ m, m ≤ n → b m ≤ b' m) → fockQ L b n ≤ fockQ L b' n
+  | [], n, H => by rw [fockQ_nil, fockQ_nil]; exact H n (Nat.le_refl n)
+  | f :: r, n, H => by
+    induction n using Nat.strongRecOn with
+    | _ n ih =>
+      rw [fockQ_cons f r b n, fockQ_cons f r b' n]
+      have h1 := fockQ_mono_base r n H
+      by_cases hf : 1 ≤ f ∧ f ≤ n
+      · simp only [hf, and_self, ite_true]
+        have h2 := ih (n - f) (by omega) (fun m hm => H m (by omega))
+        omega
+      · simp only [hf, ite_false, Nat.add_zero]; exact h1
+
+theorem fockQ_congr_base {b b' : Nat → Nat} (L : List Nat) (n : Nat)
+    (H : ∀ m, m ≤ n → b m = b' m) : fockQ L b n = fockQ L b' n :=
+  Nat.le_antisymm (fockQ_mono_base L n (fun m hm => Nat.le_of_eq (H m hm)))
+    (fockQ_mono_base L n (fun m hm => Nat.le_of_eq (H m hm).symm))
+
+/-- peeling high bosonic modes -/
+theorem fockQ_peelB (b : Nat → Nat) : ∀ (h L : List Nat) (n : Nat),
+    fockQ (h ++ L) b n ≤ fockQ L b n + gsum (fockQ (h ++ L) b) n h
+  | [], L, n => by simp [gsum]
+  | f :: h, L, n => by
+    have ih := fockQ_peelB b h L n
+    have hm : gsum (fockQ (h ++ L) b) n h ≤ gsum (fockQ (f :: (h ++ L)) b) n h :=
+      gsum_mono (fun m _ => fockQ_le_cons f (h ++ L) b m) h
+    show fockQ (f :: (h ++ L)) b n ≤ _
+    rw [fockQ_cons]; simp only [List.cons_append, gsum]
+    by_cases hf : 1 ≤ f ∧ f ≤ n
+    · simp only [hf, and_self, ite_true]
+      have := fockQ_le_cons f (h ++ L) b (n - f)
+      omega
+    · simp only [hf, ite_false, Nat.add_zero]; omega
+
+/-- termwise lemma for peeling fermionic modes under a bosonic mode -/
+theorem gsum_shift_le (f : Nat) (r : List Nat) (b' : Nat → Nat) (n : Nat) : ∀ h : List Nat,
+    gsum (fockQ r b') n h + (if 1 ≤ f ∧ f ≤ n then gsum (fockQ (f :: r) b') (n - f) h else 0)
+      ≤ gsum (fockQ (f :: r) b') n h
+  | [] => by simp [gsum]
+  | g :: t => by
+    have ih := gsum_shift_le f r b' n t
+    simp only [gsum]
+    by_cases hf : 1 ≤ f ∧ f ≤ n
+    · simp only [hf, and_self, ite_true] at ih ⊢
+      by_cases hg : 1 ≤ g ∧ g ≤ n
+      · simp only [hg, and_self, ite_true]
+        rw [fockQ_cons f r b' (n - g)]
+        by_cases hfg : 1 ≤ g ∧ g ≤ n - f
+        · have hfg' : 1 ≤ f ∧ f ≤ n - g := by omega
+          simp only [hfg, hfg', and_self, ite_true]
+          have e : n - f - g = n - g - f := by omega
+          rw [e]; omega
+        · have hfg2 : ¬ (1 ≤ f ∧ f ≤ n - g) := by omega
+          have hfg3 : ¬ (g ≤ n - f) := by omega
+          (try simp only [hfg, hfg2, hfg3, and_false, ite_false]); omega
+      · have hfg : ¬ (1 ≤ g ∧ g ≤ n - f) := by omega
+        simp only [hg, hfg, ite_false]; omega
+    · simp only [hf, ite_false, Nat.add_zero] at ih ⊢
+      by_cases hg : 1 ≤ g ∧ g ≤ n
+      · simp only [hg, and_self, ite_true]
+        have := fockQ_le_cons f r b' (n - g)
+        omega
+      · simp only [hg, ite_false]; omega
+
+/-- peeling high fermionic modes through the bosonic list -/
+theorem fockQ_peelF {b b' : Nat → Nat} (h : List Nat)
+    (Hb : ∀ n, b' n ≤ b n + gsum b' n h) : ∀ (L : List Nat) (n : Nat),
+    fockQ L b' n ≤ fockQ L b n + gsum (fockQ L b') n h
+  | [], n => by
+    rw [fockQ_nil, fockQ_nil]
+    have : gsum (fockQ [] b') n h = gsum b' n h := by
+      have : fockQ [] b' = b' := by funext m; exact fockQ_nil b' m
+      rw [this]
+    rw [this]; exact Hb n
+  | f :: r, n => by
+    induction n using Nat.strongRecOn with
+    | _ n ih =>
+      rw [fockQ_cons f r b' n, fockQ_cons f r b n]
+      have h1 := fockQ_peelF h Hb r n
+      have h3 := gsum_shift_le f r b' n h
+      by_cases hf : 1 ≤ f ∧ f ≤ n
+      · simp only [hf, and_self, ite_true] at h3 ⊢
+        have h2 := ih (n - f) (by omega)
+        omega
+      · simp only [hf, ite_false, Nat.add_zero] at h3 ⊢
+        omega
+
+/-! ### product bound for the mixed system at ratio 4/7 -/
+
+def prodBP : List Nat → Nat
+  | [] => 1
+  | f :: r => 7 ^ f * prodBP r
+
+def prodBD : List Nat → Nat
+  | [] => 1
+  | f :: r => (7 ^ f - 4 ^ f) * prodBD r
+
+theorem fockQ_prod_bound (b : Nat → Nat) (Q S : Nat) (Hb : ∀ n, b n * Q * 4 ^ n ≤ S * 7 ^ n) :
+    ∀ (L : List Nat) (n : Nat), fockQ L b n * prodBD L * Q * 4 ^ n ≤ prodBP L * S * 7 ^ n
+  | [], n => by rw [fockQ_nil]; simp only [prodBD, prodBP, Nat.mul_one, Nat.one_mul]; exact Hb n
+  | f :: r, n => by
+    induction n using Nat.strongRecOn with
+    | _ n ihn =>
+      have ihr := fockQ_prod_bound b Q S Hb r n
+      have h47 : 4 ^ f ≤ 7 ^ f := Nat.pow_le_pow_left (by decide) f
+      have hsub : (7 ^ f - 4 ^ f) + 4 ^ f = 7 ^ f := Nat.sub_add_cancel h47
+      rw [fockQ_cons]; simp only [prodBD, prodBP]
+      have a1 : fockQ r b n * ((7 ^ f - 4 ^ f) * prodBD r) * Q * 4 ^ n
+          = (7 ^ f - 4 ^ f) * (fockQ r b n * prodBD r * Q * 4 ^ n) := by grind
+      have b1 := Nat.mul_le_mul_left (7 ^ f - 4 ^ f) ihr
+      by_cases hf : 1 ≤ f ∧ f ≤ n
+      · simp only [hf, and_self, ite_true]
+        have h2 := ihn (n - f) (by omega)
+        simp only [prodBD, prodBP] at h2
+        have e4 : 4 ^ n = 4 ^ f * 4 ^ (n - f) := by rw [← Nat.pow_add]; congr 1; omega
+        have e7 : 7 ^ n = 7 ^ f * 7 ^ (n - f) := by rw [← Nat.pow_add]; congr 1; omega
+        have a2 : fockQ (f :: r) b (n - f) * ((7 ^ f - 4 ^ f) * prodBD r) * Q * 4 ^ n
+            = 4 ^ f * (fockQ (f :: r) b (n - f) * ((7 ^ f - 4 ^ f) * prodBD r) * Q * 4 ^ (n - f)) := by
+          rw [e4]; grind
+        have b2 := Nat.mul_le_mul_left (4 ^ f) h2
+        have c1 : (7 ^ f - 4 ^ f) * (prodBP r * S * 7 ^ n) + 4 ^ f * (7 ^ f * prodBP r * S * 7 ^ (n - f))
+            = 7 ^ f * prodBP r * S * 7 ^ n := by
+          have : 4 ^ f * (7 ^ f * prodBP r * S * 7 ^ (n - f)) = 4 ^ f * (prodBP r * S * 7 ^ n) := by
+            rw [e7]; grind
+          rw [this, ← Nat.add_mul, hsub]; grind
+        rw [Nat.add_mul, Nat.add_mul, Nat.add_mul, a1, a2]; omega
+      · simp only [hf, ite_false, Nat.add_zero]
+        rw [a1]
+        calc (7 ^ f - 4 ^ f) * (fockQ r b n * prodBD r * Q * 4 ^ n)
+            ≤ (7 ^ f - 4 ^ f) * (prodBP r * S * 7 ^ n) := b1
+          _ ≤ 7 ^ f * (prodBP r * S * 7 ^ n) := Nat.mul_le_mul_right _ (Nat.sub_le _ _)
+          _ = 7 ^ f * prodBP r * S * 7 ^ n := by grind
+
+/-! ### the dynamic programme over a base row -/
+
+theorem compRowFrom_append (row : List Nat) : ∀ (A B : List Nat),
+    compRowFrom row (A ++ B) = compRowFrom (compRowFrom row B) A
+  | [], _ => rfl
+  | f :: A, B => by
+    simp only [List.cons_append, compRowFrom]; rw [compRowFrom_append row A B]
+
+theorem compRowFrom_correct (b : Nat → Nat) (m : Nat) : ∀ (L : List Nat),
+    compRowFrom (rp b m) L = rp (fockQ L b) m
+  | [] => by
+    simp only [compRowFrom]; congr; funext i; rw [fockQ_nil]
+  | f :: r => by
+    simp only [compRowFrom]
+    rw [compRowFrom_correct b m r, rp_reverse]
+    have := go_correct f (fockQ r b) (fockQ (f :: r) b) (fun i => by rw [fockQ_cons]) m 0
+    simp only [rp, Nat.zero_add] at this; exact this
+
+theorem rowF_reverse (L : List Nat) (m : Nat) : (rowF L m).reverse = rp (fockF L) m := by
+  apply List.ext_getElem
+  · simp [rowF, rowFrom_length, rp_length]
+  · intro j h1 h2
+    have hl : (rowF L m).length = m := by simp [rowF, rowFrom_length]
+    rw [List.getElem_reverse]
+    have e1 := rowF_correct m L ((rowF L m).length - 1 - j) (by rw [List.length_reverse, hl] at h1; rw [hl]; omega)
+    have e2 := rp_getD (fockF L) m j (by simp [rp_length] at h2; exact h2)
+    rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by simp only [List.length_reverse] at h1; omega)] at e1
+    rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h2] at e2
+    simp only [Option.getD_some] at e1 e2
+    rw [e1, e2, hl]
+
+/-! ### the photon modes in units ħc/(2R) -/
+
+/-- photon levels k = 1..N in units ħc/(2R): energy 2k, 2(k−1)(k+1) = 2(k² − 1) modes -/
+def qedPhot : Nat → List Nat
+  | 0 => []
+  | N + 1 => List.replicate (2 * (N * (N + 2))) (2 * (N + 1)) ++ qedPhot N
+
+/-- the same photon list as `maxwellModes`, with every energy doubled (unit change) -/
+theorem qedPhot_eq_maxwell : ∀ N, qedPhot N = (maxwellModes N).map (2 * ·)
+  | 0 => rfl
+  | N + 1 => by
+    simp only [qedPhot, maxwellModes, List.map_append, List.map_replicate]
+    rw [qedPhot_eq_maxwell N]
+    have : 2 * ((N + 1) * (N + 1) - 1) = 2 * (N * (N + 2)) := by
+      have : (N + 1) * (N + 1) = N * (N + 2) + 1 := by grind
+      omega
+    rw [this]
+
+/-- photon levels M < k ≤ N -/
+def phi (M : Nat) : Nat → List Nat
+  | 0 => []
+  | N + 1 => if M < N + 1 then List.replicate (2 * (N * (N + 2))) (2 * (N + 1)) ++ phi M N else []
+
+theorem phot_split (M : Nat) : ∀ N, M ≤ N → qedPhot N = phi M N ++ qedPhot M
+  | 0, h => by have : M = 0 := by omega
+               subst this; rfl
+  | N + 1, h => by
+    by_cases hM : M = N + 1
+    · subst hM; simp [phi]
+    · have : M < N + 1 := by omega
+      simp only [qedPhot, phi, this, ite_true, List.append_assoc]
+      rw [phot_split M N (by omega)]
+
+theorem phi_ge (M : Nat) : ∀ N, ∀ g ∈ phi M N, 2 * (M + 1) ≤ g
+  | 0 => by simp [phi]
+  | N + 1 => by
+    intro g hg
+    unfold phi at hg
+    by_cases h : M < N + 1
+    · simp only [h, ite_true, List.mem_append] at hg
+      rcases hg with hg | hg
+      · rw [List.eq_of_mem_replicate hg]; omega
+      · exact phi_ge M N g hg
+    · simp [h] at hg
+
+theorem phi_le (M : Nat) : ∀ N, N ≤ M → phi M N = []
+  | 0, _ => rfl
+  | N + 1, h => by simp [phi]; omega
+
+/-- photon tail potential for levels k ≥ 17 -/
+theorem ptail_aux : ∀ j n, 5000 * gsum (fun m => 7 ^ m * 4 ^ (n - m)) n (phi 16 (16 + j)) +
+    (if 2 * (16 + j + 1) ≤ n then
+      10000 * (2 * ((16 + j) * (16 + j + 2))) * 4 ^ (2 * (16 + j + 1)) * 7 ^ (n - 2 * (16 + j + 1))
+     else 0) ≤ 7 ^ n
+  | 0, n => by
+    rw [phi_le 16 16 (by omega)]
+    simp only [gsum, Nat.mul_zero, Nat.zero_add]
+    split
+    · rename_i hn
+      have e7 : 7 ^ n = 7 ^ 34 * 7 ^ (n - 34) := by rw [← Nat.pow_add]; congr 1; omega
+      have c : 10000 * (2 * ((16 + 0) * (16 + 0 + 2))) * 4 ^ (2 * (16 + 0 + 1)) ≤ 7 ^ 34 := by
+        decide
+      have e : n - 2 * (16 + 0 + 1) = n - 34 := rfl
+      rw [e, e7]; exact Nat.mul_le_mul_right _ c
+    · exact Nat.zero_le _
+  | j + 1, n => by
+    have ih := ptail_aux j n
+    have e1 : 16 + (j + 1) = (16 + j) + 1 := by omega
+    rw [e1]
+    have hs : phi 16 (16 + j + 1) = List.replicate (2 * ((16 + j) * (16 + j + 2))) (2 * (16 + j + 1))
+        ++ phi 16 (16 + j) := by
+      show (if 16 < 16 + j + 1 then _ else []) = _
+      rw [ite_eq_left (by omega)]
+    rw [hs, gsum_append, gsum_replicate]
+    generalize hk : 16 + j = k at ih ⊢
+    have hk16 : 16 ≤ k := by omega
+    by_cases hn : 2 * (k + 1) ≤ n
+    · have h1 : (1 ≤ 2 * (k + 1) ∧ 2 * (k + 1) ≤ n) := ⟨by omega, hn⟩
+      simp only [h1, and_self, ite_true] at ih ⊢
+      have e4 : n - (n - 2 * (k + 1)) = 2 * (k + 1) := by omega
+      rw [e4]
+      by_cases hn2 : 2 * (k + 1 + 1) ≤ n
+      · simp only [hn2, ite_true]
+        have e7 : 7 ^ (n - 2 * (k + 1)) = 49 * 7 ^ (n - 2 * (k + 1 + 1)) := by
+          rw [show (49 : Nat) = 7 ^ 2 by rfl, ← Nat.pow_add]; congr 1; omega
+        have e44 : 4 ^ (2 * (k + 1 + 1)) = 16 * 4 ^ (2 * (k + 1)) := by
+          rw [show (16 : Nat) = 4 ^ 2 by rfl, ← Nat.pow_add]; congr 1; omega
+        rw [e7] at ih ⊢; rw [e44]
+        have hd : 32 * ((k + 1) * (k + 1 + 2)) ≤ 49 * (k * (k + 2)) := by
+          have : 32 * ((k + 1) * (k + 3)) ≤ 49 * (k * (k + 2)) := by
+            obtain ⟨t, rfl⟩ : ∃ t, k = t + 16 := ⟨k - 16, by omega⟩
+            grind
+          grind
+        generalize 4 ^ (2 * (k + 1)) = A at ih ⊢
+        generalize 7 ^ (n - 2 * (k + 1 + 1)) = B at ih ⊢
+        have key : 10000 * (2 * ((k + 1) * (k + 1 + 2))) * (16 * A) * B
+            ≤ 5000 * (2 * (k * (k + 2))) * A * (49 * B) := by
+          have := Nat.mul_le_mul_right (10000 * A * B) hd
+          grind
+        grind
+      · simp only [hn2, ite_false, Nat.add_zero]
+        have : 5000 * (2 * (k * (k + 2)) * (7 ^ (n - 2 * (k + 1)) * 4 ^ (2 * (k + 1))))
+            ≤ 10000 * (2 * (k * (k + 2))) * 4 ^ (2 * (k + 1)) * 7 ^ (n - 2 * (k + 1)) := by
+          grind
+        grind
+    · have h1 : ¬ (1 ≤ 2 * (k + 1) ∧ 2 * (k + 1) ≤ n) := by omega
+      have hn2 : ¬ (2 * (k + 1 + 1) ≤ n) := by omega
+      rw [ite_eq_right h1, ite_eq_right hn2]; rw [ite_eq_right hn] at ih
+      omega
+
+theorem ptail (N n : Nat) : 5000 * gsum (fun m => 7 ^ m * 4 ^ (n - m)) n (phi 16 N) ≤ 7 ^ n := by
+  by_cases hN : N ≤ 16
+  · rw [phi_le 16 N hN]; simp [gsum]
+  · obtain ⟨j, rfl⟩ : ∃ j, N = 16 + j := ⟨N - 16, by omega⟩
+    have := ptail_aux j n; omega
+
+theorem dhi_split2 : ∀ K, 16 ≤ K → dhi 13 K = dhi 16 K ++ dhi 13 16
+  | 0, h => by omega
+  | K + 1, h => by
+    by_cases hK : K + 1 = 16
+    · rw [hK, dhi_le 16 16 (Nat.le_refl _)]; rfl
+    · have h13 : 13 < K + 1 := by omega
+      have h16 : 16 < K + 1 := by omega
+      have e1 : dhi 13 (K + 1) = List.replicate (4 * ((K + 1) * (K + 2))) (2 * K + 3) ++ dhi 13 K := by
+        show (if 13 < K + 1 then _ else []) = _
+        rw [ite_eq_left h13]
+      have e2 : dhi 16 (K + 1) = List.replicate (4 * ((K + 1) * (K + 2))) (2 * K + 3) ++ dhi 16 K := by
+        show (if 16 < K + 1 then _ else []) = _
+        rw [ite_eq_left h16]
+      rw [e1, e2, dhi_split2 K (by omega), List.append_assoc]
+
+theorem dtail16 (K n : Nat) : 5000 * gsum (fun m => 7 ^ m * 4 ^ (n - m)) n (dhi 16 K) ≤ 7 ^ n := by
+  by_cases hK : K ≤ 16
+  · rw [dhi_le 16 K hK]; simp [gsum]
+  · have h := dtail K n
+    rw [dhi_split2 K (by omega), gsum_append] at h
+    rw [Nat.mul_add] at h; omega
+
+/-! ### the uniform bound for free QED -/
+
+set_option maxRecDepth 100000 in
+/-- Π_{k ≤ 16} (1 − (4/7)^{2k})^{−2(k²−1)} · Π_{k ≤ 15} (1 + (4/7)^{2k+3})^{4(k+1)(k+2)} ≤ 752.890 -/
+theorem qlow_const : 1000 * (prodBP (qedPhot 16) * prodS (diracModes 16))
+    ≤ 752890 * (prodBD (qedPhot 16) * prodQ (diracModes 16)) := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qlow_pos : 0 < prodBD (qedPhot 16) * prodQ (diracModes 16) := by decide +kernel
+
+theorem qed_low (n : Nat) :
+    1000 * fockQ (qedPhot 16) (fockF (diracModes 16)) n * 4 ^ n ≤ 752890 * 7 ^ n := by
+  have h := fockQ_prod_bound (fockF (diracModes 16)) (prodQ (diracModes 16)) (prodS (diracModes 16))
+    (fockF_prod_bound (diracModes 16)) (qedPhot 16) n
+  have hc := qlow_const
+  have hD := qlow_pos
+  generalize fockQ (qedPhot 16) (fockF (diracModes 16)) n = F at h ⊢
+  generalize prodBD (qedPhot 16) = a at h hc hD
+  generalize prodQ (diracModes 16) = b at h hc hD
+  generalize prodBP (qedPhot 16) = c at h hc
+  generalize prodS (diracModes 16) = d at h hc
+  have : (1000 * F * 4 ^ n) * (a * b) ≤ (752890 * 7 ^ n) * (a * b) := by
+    calc (1000 * F * 4 ^ n) * (a * b) = 1000 * (F * a * b * 4 ^ n) := by grind
+      _ ≤ 1000 * (c * d * 7 ^ n) := Nat.mul_le_mul_left _ h
+      _ = (1000 * (c * d)) * 7 ^ n := by grind
+      _ ≤ (752890 * (a * b)) * 7 ^ n := Nat.mul_le_mul_right _ hc
+      _ = (752890 * 7 ^ n) * (a * b) := by grind
+  exact Nat.le_of_mul_le_mul_right this hD
+
+/-- **Uniform bound (free QED).** For all cut-offs N, K ≥ 16:
+2498000·4ⁿ·F(n) ≤ 1882225000·7ⁿ. -/
+theorem qed_pow (N K : Nat) (hN : 16 ≤ N) (hK : 16 ≤ K) (n : Nat) :
+    2498000 * 4 ^ n * fockQ (qedPhot N) (fockF (diracModes K)) n ≤ 1882225000 * 7 ^ n := by
+  rw [phot_split 16 N hN, dirac_split 16 K hK]
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    have hg : ∀ L : List Nat,
+        2498000 * 4 ^ n * gsum (fockQ (phi 16 N ++ qedPhot 16) (fockF (dhi 16 K ++ diracModes 16))) n L
+          ≤ 1882225000 * gsum (fun m => 7 ^ m * 4 ^ (n - m)) n L := by
+      intro L
+      induction L with
+      | nil => simp [gsum]
+      | cons g r ihL =>
+        simp only [gsum]
+        rw [Nat.mul_add, Nat.mul_add]
+        apply Nat.add_le_add _ ihL
+        by_cases hg : 1 ≤ g ∧ g ≤ n
+        · simp only [hg, and_self, ite_true]
+          have im := ih (n - g) (by omega)
+          have e4 : 4 ^ n = 4 ^ (n - (n - g)) * 4 ^ (n - g) := by
+            rw [← Nat.pow_add]; congr 1; omega
+          rw [e4]
+          have := Nat.mul_le_mul_left (4 ^ (n - (n - g))) im
+          grind
+        · simp [hg]
+    have h1 := fockQ_peelB (fockF (dhi 16 K ++ diracModes 16)) (phi 16 N) (qedPhot 16) n
+    have h2 := fockQ_peelF (b := fockF (diracModes 16)) (b' := fockF (dhi 16 K ++ diracModes 16))
+      (dhi 16 K) (fun m => fockF_le_step_high (dhi 16 K) (diracModes 16) m) (qedPhot 16) n
+    have h3 : gsum (fockQ (qedPhot 16) (fockF (dhi 16 K ++ diracModes 16))) n (dhi 16 K)
+        ≤ gsum (fockQ (phi 16 N ++ qedPhot 16) (fockF (dhi 16 K ++ diracModes 16))) n (dhi 16 K) :=
+      gsum_mono (fun m _ => fockQ_le_append _ _ _ m) _
+    have h4 := hg (phi 16 N)
+    have h5 := hg (dhi 16 K)
+    have h6 := ptail N n
+    have h7 := dtail16 K n
+    have h8 := qed_low n
+    generalize fockQ (phi 16 N ++ qedPhot 16) (fockF (dhi 16 K ++ diracModes 16)) n = G at h1 ⊢
+    generalize fockQ (qedPhot 16) (fockF (dhi 16 K ++ diracModes 16)) n = G1 at h1 h2
+    generalize fockQ (qedPhot 16) (fockF (diracModes 16)) n = G0 at h2 h8
+    generalize gsum (fockQ (phi 16 N ++ qedPhot 16) (fockF (dhi 16 K ++ diracModes 16))) n (phi 16 N) = SB at h1 h4
+    generalize gsum (fockQ (phi 16 N ++ qedPhot 16) (fockF (dhi 16 K ++ diracModes 16))) n (dhi 16 K) = SF at h3 h5
+    generalize gsum (fockQ (qedPhot 16) (fockF (dhi 16 K ++ diracModes 16))) n (dhi 16 K) = SF1 at h2 h3
+    generalize gsum (fun m => 7 ^ m * 4 ^ (n - m)) n (phi 16 N) = TB at h4 h6
+    generalize gsum (fun m => 7 ^ m * 4 ^ (n - m)) n (dhi 16 K) = TF at h5 h7
+    generalize 4 ^ n = P at h4 h5 h8 ⊢
+    generalize 7 ^ n = Z at h6 h7 h8 ⊢
+    have hG : G ≤ G0 + SF + SB := by omega
+    have k1 : 2498000 * P * G ≤ 2498000 * P * (G0 + SF + SB) := Nat.mul_le_mul_left _ hG
+    have k2 : 2498000 * P * (G0 + SF + SB) = 2498 * (1000 * G0 * P) + 2498000 * P * SF + 2498000 * P * SB := by
+      grind
+    have k3 := Nat.mul_le_mul_left 2498 h8
+    have k4 := Nat.mul_le_mul_left 376445 h6
+    have k5 := Nat.mul_le_mul_left 376445 h7
+    omega
+
+theorem qed_big : ∀ j, 1882225000 ^ 8 * 5764801 ^ (34 + j) ≤ 2498000 ^ 8 * 27656192 ^ (34 + j)
+  | 0 => by decide +kernel
+  | j + 1 => by
+    have ih := qed_big j
+    have e : 34 + (j + 1) = (34 + j) + 1 := by omega
+    rw [e, Nat.pow_succ, Nat.pow_succ]
+    have := Nat.mul_le_mul ih (show 5764801 ≤ 27656192 by decide)
+    rw [Nat.mul_assoc, Nat.mul_assoc] at this; exact this
+
+set_option maxRecDepth 100000 in
+theorem qd_1 : rowF (diracModes 1) 34 = [1, 1, 1, 9, 9, 9, 37, 37, 37, 93, 93, 93, 163, 163, 163, 219, 219, 219, 247, 247, 247, 255, 255, 255, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256] := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_2 : rowF (diracModes 2) 34 = [1, 1, 1, 9, 9, 33, 61, 61, 253, 309, 585, 1257, 1327, 3535, 4879, 6959, 14687, 16367, 32587, 48043, 60013, 116693, 136013, 221693, 335038, 392998, 690718, 832398, 1180158, 1775238, 2023178, 3215498, 3959318, 5092758] := by
+  show rowF (List.replicate 24 5 ++ diracModes 1) 34 = _
+  rw [rowF_append, qd_1]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_3 : rowF (diracModes 3) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 357, 1017, 1689, 2911, 6463, 8935, 20231, 30647, 54599, 103075, 148963, 298501, 436989, 772725, 1292517, 1936198, 3530734, 5064406, 8755558, 13534570, 20724082, 34770422, 49628678, 83073650, 121812658] := by
+  show rowF (List.replicate 48 7 ++ diracModes 2) 34 = _
+  rw [rowF_append, qd_2]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_4 : rowF (diracModes 4) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1769, 3631, 7183, 11575, 25111, 39367, 78679, 134795, 233483, 436781, 698309, 1318205, 2111597, 3747438, 6326934, 10383486, 18211838, 28747490, 50023562, 79667742, 132609198, 217420890, 345650218] := by
+  show rowF (List.replicate 80 9 ++ diracModes 3) 34 = _
+  rw [rowF_append, qd_3]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_5 : rowF (diracModes 5) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7303, 12655, 26191, 43327, 85999, 147875, 269603, 489221, 829949, 1537625, 2554457, 4616538, 7780194, 13461066, 23171498, 38624510, 66977222, 109834842, 188143098, 309050550, 516746318] := by
+  show rowF (List.replicate 120 11 ++ diracModes 4) 34 = _
+  rw [rowF_append, qd_4]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_6 : rowF (diracModes 6) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26359, 44839, 87511, 153419, 279851, 507533, 880517, 1611041, 2738753, 4933890, 8410362, 14701998, 25311566, 43038626, 74382410, 124408926, 213449022, 355199562, 600464498] := by
+  show rowF (List.replicate 168 13 ++ diracModes 5) 34 = _
+  rw [rowF_append, qd_5]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_7 : rowF (diracModes 7) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 87735, 155435, 281867, 514925, 894181, 1635457, 2806177, 5031778, 8656090, 15125134, 26151790, 44712130, 77254762, 130338318, 223517934, 374827002, 635055138] := by
+  show rowF (List.replicate 224 15 ++ diracModes 6) 34 = _
+  rw [rowF_append, qd_6]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_8 : rowF (diracModes 8) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282155, 517517, 896773, 1644961, 2823745, 5063170, 8742778, 15250990, 26467726, 45256162, 78335050, 132489966, 227210958, 382482906, 648033282] := by
+  show rowF (List.replicate 288 17 ++ diracModes 7) 34 = _
+  rw [rowF_append, qd_7]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_9 : rowF (diracModes 9) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897133, 1648201, 2826985, 5075050, 8764738, 15290230, 26576086, 45413482, 78729970, 133170006, 228561318, 385172466, 652649562] := by
+  show rowF (List.replicate 360 19 ++ diracModes 8) 34 = _
+  rw [rowF_append, qd_8]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_10 : rowF (diracModes 10) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827425, 5079010, 8768698, 15304750, 26602926, 45461442, 78862410, 133362286, 229043998, 386003626, 654300002] := by
+  show rowF (List.replicate 440 21 ++ diracModes 9) 34 = _
+  rw [rowF_append, qd_9]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_11 : rowF (diracModes 11) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769226, 15309502, 26607678, 45478866, 78894618, 133419838, 229202926, 386234362, 654879218] := by
+  show rowF (List.replicate 528 23 ++ diracModes 10) 34 = _
+  rw [rowF_append, qd_10]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_12 : rowF (diracModes 12) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769850, 15310126, 26608302, 45484482, 78900234, 133440430, 229240990, 386302378, 655067042] := by
+  show rowF (List.replicate 624 25 ++ diracModes 11) 34 = _
+  rw [rowF_append, qd_11]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_13 : rowF (diracModes 13) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769850, 15310126, 26609030, 45485210, 78900962, 133446982, 229247542, 386326402, 655111450] := by
+  show rowF (List.replicate 728 27 ++ diracModes 12) 34 = _
+  rw [rowF_append, qd_12]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_14 : rowF (diracModes 14) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769850, 15310126, 26609030, 45485210, 78901802, 133447822, 229248382, 386333962, 655119010] := by
+  show rowF (List.replicate 840 29 ++ diracModes 13) 34 = _
+  rw [rowF_append, qd_13]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_15 : rowF (diracModes 15) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769850, 15310126, 26609030, 45485210, 78901802, 133447822, 229249342, 386334922, 655119970] := by
+  show rowF (List.replicate 960 31 ++ diracModes 14) 34 = _
+  rw [rowF_append, qd_14]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qd_16 : rowF (diracModes 16) 34 = [1, 1, 1, 9, 9, 33, 61, 109, 301, 437, 1097, 1889, 3751, 7471, 12823, 26583, 45063, 88023, 155723, 282515, 517877, 897573, 1648641, 2827953, 5079538, 8769850, 15310126, 26609030, 45485210, 78901802, 133447822, 229249342, 386334922, 655121058] := by
+  show rowF (List.replicate 1088 33 ++ diracModes 15) 34 = _
+  rw [rowF_append, qd_15]; decide +kernel
+
+/-- the fermionic row in reversed order -/
+theorem qR0 : rp (fockF (diracModes 16)) 34 = [655121058, 386334922, 229249342, 133447822, 78901802, 45485210, 26609030, 15310126, 8769850, 5079538, 2827953, 1648641, 897573, 517877, 282515, 155723, 88023, 45063, 26583, 12823, 7471, 3751, 1889, 1097, 437, 301, 109, 61, 33, 9, 9, 1, 1, 1] := by
+  rw [← rowF_reverse, qd_16]; rfl
+
+set_option maxRecDepth 100000 in
+theorem qp_1 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 1) = [655121058, 386334922, 229249342, 133447822, 78901802, 45485210, 26609030, 15310126, 8769850, 5079538, 2827953, 1648641, 897573, 517877, 282515, 155723, 88023, 45063, 26583, 12823, 7471, 3751, 1889, 1097, 437, 301, 109, 61, 33, 9, 9, 1, 1, 1] := by
+  rw [qR0]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_2 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 2) = [1376165715, 801688259, 467994347, 270571643, 156366731, 89914811, 51267851, 29344299, 16485987, 9383835, 5203072, 2921632, 1611484, 885268, 488920, 259240, 144000, 74520, 40710, 20742, 10842, 5802, 2732, 1484, 656, 376, 163, 67, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 6 4 ++ qedPhot 1) = _
+  rw [compRowFrom_append, qp_1]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_3 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 3) = [2451514707, 1409991843, 807757623, 460979271, 261580359, 148064727, 83158335, 46640191, 25920103, 14379295, 7910448, 4328016, 2359404, 1269092, 685376, 362000, 193016, 100304, 52430, 26894, 13586, 7010, 3356, 1724, 800, 392, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 16 6 ++ qedPhot 2) = _
+  rw [compRowFrom_append, qp_2]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_4 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 4) = [3322879157, 1889997293, 1070338853, 603737141, 338873409, 189471537, 105324795, 58306811, 32087543, 17575655, 9566583, 5173431, 2785119, 1486367, 790241, 414185, 217481, 112529, 57800, 29384, 14756, 7460, 3626, 1754, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 30 8 ++ qedPhot 3) = _
+  rw [compRowFrom_append, qp_3]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_5 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 5) = [3799604597, 2147114541, 1208308341, 677165061, 377781057, 209848689, 115974387, 63805811, 34907807, 19003727, 10285455, 5532687, 2960343, 1571735, 830081, 434441, 226073, 116513, 59672, 30104, 15188, 7508, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 48 10 ++ qedPhot 4) = _
+  rw [compRowFrom_append, qp_4]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_6 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 6) = [4008891157, 2258184661, 1266858826, 707782186, 393703082, 218041874, 120173792, 65915576, 35973452, 19531772, 10542635, 5658827, 3018443, 1601275, 842611, 440251, 228803, 117563, 60302, 30174, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 70 12 ++ qedPhot 5) = _
+  rw [compRowFrom_append, qp_5]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_7 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 7) = [4089963397, 2300518597, 1288865818, 719072890, 399496730, 220943234, 121638560, 66643064, 36326156, 19704764, 10622315, 5699339, 3035627, 1609243, 846355, 441691, 229667, 117659, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 96 14 ++ qedPhot 6) = _
+  rw [compRowFrom_append, qp_6]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_8 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 8) = [4118909440, 2315351632, 1296475966, 722886910, 401419238, 221898062, 122101484, 66870116, 36430736, 19757936, 10644869, 5709797, 3040541, 1611133, 847489, 441817, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 126 16 ++ qedPhot 7) = _
+  rw [compRowFrom_append, qp_7]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_9 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 9) = [4128573120, 2320194832, 1298917246, 724099390, 402007078, 222186382, 122234284, 66937636, 36459376, 19771216, 10651109, 5712197, 3041981, 1611293, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 160 18 ++ qedPhot 8) = _
+  rw [compRowFrom_append, qp_8]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_10 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 10) = [4131594204, 2321695276, 1299644698, 724456186, 402171418, 222269938, 122269726, 66954070, 36467098, 19774186, 10652891, 5712395, 3042179, 1611491, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 198 20 ++ qedPhot 9) = _
+  rw [compRowFrom_append, qp_9]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_11 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 11) = [4132475964, 2322127756, 1299843898, 724557466, 402214378, 222289858, 122279086, 66957670, 36469258, 19774426, 10653131, 5712635, 3042179, 1611491, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 240 22 ++ qedPhot 10) = _
+  rw [compRowFrom_append, qp_10]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_12 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 12) = [4132713344, 2322248448, 1299895092, 724581204, 402225532, 222294148, 122281660, 66957956, 36469544, 19774712, 10653131, 5712635, 3042179, 1611491, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 286 24 ++ qedPhot 11) = _
+  rw [compRowFrom_append, qp_11]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_13 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 13) = [4132773488, 2322276336, 1299908196, 724586244, 402228556, 222294484, 122281996, 66958292, 36469544, 19774712, 10653131, 5712635, 3042179, 1611491, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 336 26 ++ qedPhot 12) = _
+  rw [compRowFrom_append, qp_12]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_14 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 14) = [4132788698, 2322282186, 1299911706, 724586634, 402228946, 222294874, 122281996, 66958292, 36469544, 19774712, 10653131, 5712635, 3042179, 1611491, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 390 28 ++ qedPhot 13) = _
+  rw [compRowFrom_append, qp_13]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_15 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 15) = [4132792730, 2322282634, 1299912154, 724587082, 402228946, 222294874, 122281996, 66958292, 36469544, 19774712, 10653131, 5712635, 3042179, 1611491, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 448 30 ++ qedPhot 14) = _
+  rw [compRowFrom_append, qp_14]; decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem qp_16 : compRowFrom (rp (fockF (diracModes 16)) 34) (qedPhot 16) = [4132793240, 2322283144, 1299912154, 724587082, 402228946, 222294874, 122281996, 66958292, 36469544, 19774712, 10653131, 5712635, 3042179, 1611491, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] := by
+  show compRowFrom _ (List.replicate 510 32 ++ qedPhot 15) = _
+  rw [compRowFrom_append, qp_15]; decide +kernel
+
+theorem qrow_ok : ∀ n, n < 34 → ([4132793240, 2322283144, 1299912154, 724587082, 402228946, 222294874, 122281996, 66958292, 36469544, 19774712, 10653131, 5712635, 3042179, 1611491, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] : List Nat).getD (33 - n) 0 ^ 8 ≤ 422 ^ n := by
+  decide +kernel
+
+theorem q16_eq (n : Nat) (hn : n < 34) :
+    fockQ (qedPhot 16) (fockF (diracModes 16)) n = ([4132793240, 2322283144, 1299912154, 724587082, 402228946, 222294874, 122281996, 66958292, 36469544, 19774712, 10653131, 5712635, 3042179, 1611491, 847649, 441977, 229793, 117785, 60398, 30270, 15258, 7578, 3674, 1802, 830, 422, 179, 83, 39, 15, 9, 1, 1, 1] : List Nat).getD (33 - n) 0 := by
+  rw [← qp_16, compRowFrom_correct, rp_getD _ 34 (33 - n) (by omega)]; congr 1; omega
+
+theorem q16_small (n : Nat) (hn : n < 34) :
+    fockQ (qedPhot 16) (fockF (diracModes 16)) n ^ 8 ≤ 422 ^ n := by
+  rw [q16_eq n hn]; exact qrow_ok n hn
+
+/-- enlarging both cut-offs can only increase the count -/
+theorem qed_mono (N N' K K' n : Nat) (hN : N ≤ N') (hK : K ≤ K') :
+    fockQ (qedPhot N) (fockF (diracModes K)) n ≤ fockQ (qedPhot N') (fockF (diracModes K')) n := by
+  rw [phot_split N N' hN]
+  refine Nat.le_trans (fockQ_le_append _ _ _ n) (fockQ_mono_base _ n (fun m _ => ?_))
+  rw [dirac_split K K' hK]; exact fockF_le_append _ _ _
+
+/-- below energy 34 only the cut-offs N = K = 16 matter -/
+theorem qed_cut (N K n : Nat) (hN : 16 ≤ N) (hK : 16 ≤ K) (hn : n < 34) :
+    fockQ (qedPhot N) (fockF (diracModes K)) n = fockQ (qedPhot 16) (fockF (diracModes 16)) n := by
+  rw [phot_split 16 N hN, fockQ_append_big _ _ _ _ (fun g hg => by have := phi_ge 16 N g hg; omega)]
+  apply fockQ_congr_base
+  intro m hm
+  rw [dirac_split 16 K hK, fockF_append_big _ _ _ (fun g hg => by have := dhi_ge 16 K g hg; omega)]
+
+/-- **Sharp Bekenstein-type bound for free QED on S³_R.**  Photons (energies k·ħc/R, 2(k²−1)
+modes) and Dirac fermions with Pauli exclusion (energies (k+3/2)·ħc/R, 4(k+1)(k+2) states)
+together: for all cut-offs N, K and every energy budget n·ħc/(2R), the number F of Fock states
+satisfies F⁸ ≤ 422ⁿ, i.e. ln F ≤ (ln 422 / 4)·E R/(ħc). -/
+theorem qed_sharp (N K n : Nat) : fockQ (qedPhot N) (fockF (diracModes K)) n ^ 8 ≤ 422 ^ n := by
+  have hm := qed_mono N (max N 16) K (max K 16) n (by omega) (by omega)
+  by_cases hn : n < 34
+  · rw [qed_cut (max N 16) (max K 16) n (by omega) (by omega) hn] at hm
+    exact Nat.le_trans (Nat.pow_le_pow_left hm 8) (q16_small n hn)
+  · obtain ⟨j, rfl⟩ : ∃ j, n = 34 + j := ⟨n - 34, by omega⟩
+    have h1 := qed_pow (max N 16) (max K 16) (by omega) (by omega) (34 + j)
+    have h2 : (2498000 * 4 ^ (34 + j) * fockQ (qedPhot N) (fockF (diracModes K)) (34 + j)) ^ 8
+        ≤ (1882225000 * 7 ^ (34 + j)) ^ 8 :=
+      Nat.pow_le_pow_left (Nat.le_trans (Nat.mul_le_mul_left _ hm) h1) 8
+    rw [Nat.mul_pow, Nat.mul_pow, Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul,
+      Nat.mul_comm (34 + j) 8, Nat.pow_mul, Nat.pow_mul] at h2
+    have h3 := qed_big j
+    have e1 : (4 : Nat) ^ 8 = 65536 := rfl
+    have e2 : (7 : Nat) ^ 8 = 5764801 := rfl
+    rw [e1, e2] at h2
+    have e3 : (27656192 : Nat) ^ (34 + j) = 65536 ^ (34 + j) * 422 ^ (34 + j) := by
+      rw [← Nat.mul_pow]
+    rw [e3] at h3
+    have h4 : (2498000 ^ 8 * 65536 ^ (34 + j)) * fockQ (qedPhot N) (fockF (diracModes K)) (34 + j) ^ 8
+        ≤ (2498000 ^ 8 * 65536 ^ (34 + j)) * 422 ^ (34 + j) := by
+      have := Nat.le_trans h2 h3
+      grind
+    exact Nat.le_of_mul_le_mul_left h4 (Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.pow_pos (by decide)))
+
+/-- The constant is attained: F(8) = 422 (energy 4ħc/R) for all cut-offs N, K ≥ 16. -/
+theorem qed_eight (N K : Nat) (hN : 16 ≤ N) (hK : 16 ≤ K) :
+    fockQ (qedPhot N) (fockF (diracModes K)) 8 = 422 := by
+  rw [qed_cut N K 8 hN hK (by omega), q16_eq 8 (by omega)]; rfl
+
+/-- The attainment holds for every cut-off that contains the modes below energy 8: photon levels
+k ≤ 4 and Dirac levels k ≤ 2. -/
+theorem qed_eight_all (N K : Nat) (hN : 4 ≤ N) (hK : 3 ≤ K) :
+    fockQ (qedPhot N) (fockF (diracModes K)) 8 = 422 := by
+  have hlow : ∀ N' K', 4 ≤ N' → 3 ≤ K' →
+      fockQ (qedPhot N') (fockF (diracModes K')) 8 = fockQ (qedPhot 4) (fockF (diracModes 3)) 8 := by
+    intro N' K' hN' hK'
+    rw [phot_split 4 N' hN', fockQ_append_big _ _ _ _ (fun g hg => by have := phi_ge 4 N' g hg; omega)]
+    apply fockQ_congr_base
+    intro m hm
+    rw [dirac_split 3 K' hK', fockF_append_big _ _ _ (fun g hg => by have := dhi_ge 3 K' g hg; omega)]
+  rw [hlow N K hN hK, ← hlow 16 16 (by omega) (by omega)]
+  exact qed_eight 16 16 (Nat.le_refl _) (Nat.le_refl _)
+
+/-! ### semantics of the mixed count -/
+
+/-- cumulative generating-function identity for a bosonic mode over any base count -/
+theorem fockQ_gf (f : Nat) (hf : 1 ≤ f) (r : List Nat) (b : Nat → Nat) :
+    ∀ n, fockQ (f :: r) b n = sumTo (fun j => fockQ r b (n - j * f)) (n / f + 1) := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    rw [fockQ_cons, sumTo_shift]
+    simp only [Nat.zero_mul, Nat.sub_zero]
+    by_cases hn : f ≤ n
+    · have h1 : 1 ≤ f ∧ f ≤ n := ⟨hf, hn⟩
+      simp only [h1, and_self, ite_true]
+      rw [ih (n - f) (by omega)]
+      have hq : (n - f) / f + 1 = n / f := by
+        have := Nat.add_div_right (n - f) (show 0 < f by omega)
+        rw [Nat.sub_add_cancel hn] at this; omega
+      rw [hq]
+      congr 1
+      have : ∀ m, sumTo (fun j => fockQ r b (n - f - j * f)) m
+          = sumTo (fun j => fockQ r b (n - (j + 1) * f)) m := by
+        intro m; induction m with
+        | zero => rfl
+        | succ m ihm =>
+          simp only [sumTo]; rw [ihm]; congr 2; rw [Nat.succ_mul]; omega
+      rw [this]
+    · have h1 : ¬ (1 ≤ f ∧ f ≤ n) := by omega
+      simp only [h1, ite_false, Nat.add_zero]
+      have : n / f = 0 := Nat.div_eq_of_lt (by omega)
+      rw [this]; rfl
+
+theorem sum_flatMap_map {α : Type} (l : List Nat) (g : Nat → List α) (c : α → Nat) :
+    ((l.flatMap g).map c).sum = (l.map (fun j => ((g j).map c).sum)).sum := by
+  induction l with
+  | nil => rfl
+  | cons j t ih => simp [List.flatMap_cons, List.map_append, List.sum_append, ih]
+
+/-- the mixed count is the sum, over bosonic occupation vectors, of the base count at the
+remaining energy -/
+theorem fockQ_sum (b : Nat → Nat) : ∀ (L : List Nat), (∀ f ∈ L, 1 ≤ f) → ∀ n,
+    fockQ L b n = ((vecs L n).map (fun v => b (n - energy L v))).sum
+  | [], _, n => by simp [vecs, energy, fockQ_nil]
+  | f :: r, h, n => by
+    have hf : 1 ≤ f := h f (by simp)
+    have hr : ∀ g ∈ r, 1 ≤ g := fun g hg => h g (by simp [hg])
+    rw [fockQ_gf f hf r b n]
+    simp only [vecs]
+    rw [sum_flatMap_map, sum_range_eq]
+    congr 1; funext j
+    rw [fockQ_sum b r hr, List.map_map]
+    congr 1
+    apply List.map_congr_left
+    intro w _
+    simp only [Function.comp, energy]
+    congr 1; omega
+
+/-- explicit list of the states of the mixed system: bosonic vector `v` on `B` and fermionic 0/1
+vector `w` on `Fm` with total energy ≤ n -/
+def vecsQ (B Fm : List Nat) (n : Nat) : List (List Nat × List Nat) :=
+  (vecs B n).flatMap (fun v => (vecsF Fm (n - energy B v)).map (fun w => (v, w)))
+
+theorem length_vecsQ (B Fm : List Nat) (hB : ∀ f ∈ B, 1 ≤ f) (hF : ∀ f ∈ Fm, 1 ≤ f) (n : Nat) :
+    (vecsQ B Fm n).length = fockQ B (fockF Fm) n := by
+  rw [fockQ_sum _ B hB, vecsQ, List.length_flatMap]
+  congr 1
+  apply List.map_congr_left
+  intro v _
+  rw [List.length_map, length_vecsF Fm hF]
+
+theorem mem_vecsQ (B Fm : List Nat) (hB : ∀ f ∈ B, 1 ≤ f) (hF : ∀ f ∈ Fm, 1 ≤ f) (n : Nat)
+    (v w : List Nat) :
+    (v, w) ∈ vecsQ B Fm n ↔ (v.length = B.length ∧ w.length = Fm.length ∧ (∀ x ∈ w, x ≤ 1) ∧
+      energy B v + energy Fm w ≤ n) := by
+  simp only [vecsQ, List.mem_flatMap, List.mem_map, Prod.mk.injEq]
+  constructor
+  · rintro ⟨v', hv', w', hw', rfl, rfl⟩
+    have h1 := (mem_vecs B hB n v').1 hv'
+    have h2 := (mem_vecsF Fm hF _ w').1 hw'
+    exact ⟨h1.1, h2.1, h2.2.1, by omega⟩
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact ⟨v, (mem_vecs B hB n v).2 ⟨h1, by omega⟩, w, (mem_vecsF Fm hF _ w).2 ⟨h2, h3, by omega⟩,
+      rfl, rfl⟩
+
+theorem nodup_vecsQ (B Fm : List Nat) (n : Nat) : (vecsQ B Fm n).Nodup := by
+  unfold vecsQ
+  have hv := nodup_vecs B n
+  generalize vecs B n = l at hv ⊢
+  induction l with
+  | nil => exact List.nodup_nil
+  | cons v t ih =>
+    rw [List.flatMap_cons, List.nodup_append]
+    have ht := List.nodup_cons.1 hv
+    refine ⟨?_, ih ht.2, ?_⟩
+    · exact List.Pairwise.map _ (fun a b hab h => hab (Prod.mk.inj h).2) (nodup_vecsF Fm _)
+    · intro a ha c hc hac
+      obtain ⟨w, _, rfl⟩ := List.mem_map.1 ha
+      obtain ⟨u, hu, hc'⟩ := List.mem_flatMap.1 hc
+      obtain ⟨w', _, rfl⟩ := List.mem_map.1 hc'
+      have : v = u := (Prod.mk.inj hac).1
+      subst this; exact ht.1 hu
+
+theorem qedPhot_pos : ∀ N, ∀ g ∈ qedPhot N, 1 ≤ g
+  | 0 => by simp [qedPhot]
+  | N + 1 => by
+    intro g hg; simp only [qedPhot, List.mem_append] at hg
+    rcases hg with hg | hg
+    · rw [List.eq_of_mem_replicate hg]; omega
+    · exact qedPhot_pos N g hg
+
+/-- Free QED on S³_R, end to end (units ħc/(2R)): the states are exactly the pairs (photon
+occupation vector, 0/1 electron–positron occupation vector) with total energy ≤ n, listed without
+repetition; their number F obeys F⁸ ≤ 422ⁿ for all cut-offs, with equality at n = 8. -/
+theorem qed_end_to_end (N K n : Nat) :
+    (vecsQ (qedPhot N) (diracModes K) n).Nodup ∧
+    (∀ v w, (v, w) ∈ vecsQ (qedPhot N) (diracModes K) n ↔
+      (v.length = (qedPhot N).length ∧ w.length = (diracModes K).length ∧ (∀ x ∈ w, x ≤ 1) ∧
+        energy (qedPhot N) v + energy (diracModes K) w ≤ n)) ∧
+    (vecsQ (qedPhot N) (diracModes K) n).length ^ 8 ≤ 422 ^ n ∧
+    (4 ≤ N → 3 ≤ K → (vecsQ (qedPhot N) (diracModes K) 8).length = 422) := by
+  refine ⟨nodup_vecsQ _ _ _, mem_vecsQ _ _ (qedPhot_pos N) (dirac_pos K) n, ?_, fun hN hK => ?_⟩
+  · rw [length_vecsQ _ _ (qedPhot_pos N) (dirac_pos K)]; exact qed_sharp N K n
+  · rw [length_vecsQ _ _ (qedPhot_pos N) (dirac_pos K)]; exact qed_eight_all N K hN hK
+
 end FockBekenstein
