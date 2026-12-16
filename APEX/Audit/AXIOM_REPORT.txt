@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-16 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1337; lines: 1337; non-standard: 0
+Targets: 1359; lines: 1359; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1339,3 +1339,25 @@ Targets: 1337; lines: 1337; non-standard: 0
 'APEX.ClassicAudit.CollatzReductions.oddPart_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.ClassicAudit.CollatzReductions.T_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.ClassicAudit.CollatzReductions.descent_implies_reaches_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.pow_mod_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.three_ne_zero'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.one_ne_zero'' depends on axioms: [propext, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.three_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.intCast_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.q_dvd_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.Φ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.Φ_sub_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.prime_p_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.sophieGermain_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.sophieGermain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.flt_caseI_of_sophieGermain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.flt_caseI_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.flt_caseI_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.flt_caseI_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.flt_caseI_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.flt_caseI_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.flt_caseI_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.flt_caseI_83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.SophieGermain.flt_caseI_89' depends on axioms: [propext, Classical.choice, Quot.sound]
