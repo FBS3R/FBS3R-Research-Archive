@@ -1367,3 +1367,11 @@ APEX.ClassicAudit.ZeckendorfDrift.syracuse_two_sided
 APEX.ClassicAudit.ZeckendorfDrift.phi_pow_le_fib
 APEX.ClassicAudit.ZeckendorfDrift.fib_le_phi_pow
 APEX.ClassicAudit.ZeckendorfDrift.fibHeight_log_comparison
+APEX.PXP.Cantilever.beamDen_eq
+APEX.PXP.Cantilever.num_core
+APEX.PXP.Cantilever.cantilever_egf
+APEX.PXP.Cantilever.coeff_beamDen
+APEX.PXP.Cantilever.coeff_beamNum
+APEX.PXP.Cantilever.bN_odd
+APEX.PXP.Cantilever.beam_convolution
+APEX.PXP.Cantilever.beam_recurrence

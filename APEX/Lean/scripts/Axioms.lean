@@ -1368,3 +1368,11 @@ import APEX
 #print axioms APEX.ClassicAudit.ZeckendorfDrift.phi_pow_le_fib
 #print axioms APEX.ClassicAudit.ZeckendorfDrift.fib_le_phi_pow
 #print axioms APEX.ClassicAudit.ZeckendorfDrift.fibHeight_log_comparison
+#print axioms APEX.PXP.Cantilever.beamDen_eq
+#print axioms APEX.PXP.Cantilever.num_core
+#print axioms APEX.PXP.Cantilever.cantilever_egf
+#print axioms APEX.PXP.Cantilever.coeff_beamDen
+#print axioms APEX.PXP.Cantilever.coeff_beamNum
+#print axioms APEX.PXP.Cantilever.bN_odd
+#print axioms APEX.PXP.Cantilever.beam_convolution
+#print axioms APEX.PXP.Cantilever.beam_recurrence

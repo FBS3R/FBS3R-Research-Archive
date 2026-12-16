@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1369,
- "registered_results": 131,
- "targets_in_registry": 1213,
+ "axiom_targets": 1377,
+ "registered_results": 132,
+ "targets_in_registry": 1221,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2531,6 +2531,24 @@
    ],
    "file": "APEX/Lean/APEX/ClassicAudit/ZeckendorfDrift.lean",
    "scope": "Numerically the drift bounds are not sharp in m (true slope is log_phi 2 per halving)."
+  },
+  {
+   "claim": "APEX-PXP-14",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "new theorem candidate: web search (2026-12-16) found no source linking PXP/Fibonacci-cube moment coefficients to 1+cos s cosh s; OEIS could not be queried directly from the cloud; the identity is an elementary consequence of APEX-PXP-12",
+   "lean": [
+    "APEX.PXP.Cantilever.beamDen_eq",
+    "APEX.PXP.Cantilever.num_core",
+    "APEX.PXP.Cantilever.cantilever_egf",
+    "APEX.PXP.Cantilever.coeff_beamDen",
+    "APEX.PXP.Cantilever.coeff_beamNum",
+    "APEX.PXP.Cantilever.bN_odd",
+    "APEX.PXP.Cantilever.beam_convolution",
+    "APEX.PXP.Cantilever.beam_recurrence"
+   ],
+   "file": "APEX/Lean/APEX/PXP/Cantilever.lean",
+   "scope": "Asymptotics c_m ~ K (2m)! beta_1^{-2m}, beta_1 = 1.8751040687 (first cantilever root, 1+cos b cosh b = 0), K = -2N(beta_1)/h'(beta_1) = 2.1555848932838 are NOT formalized: numerical (mpmath, m<=20) plus the standard meromorphic transfer argument; the complex zero location of cos x cosh x - sin x sinh x is not formalized."
   }
  ]
 }
