@@ -154,7 +154,7 @@ theorem hmul_choose (a b : Seq R) (n : ℕ) :
     have hr : (∑ k ∈ range (n+1), r k) =
         r 0 + ∑ k ∈ range (n+1), r (k+1) := by
       calc
-        _ = r 0 + ∑ k ∈ range n, r (k+1) := Finset.sum_range_succ' r n
+        _ = r 0 + ∑ k ∈ range n, r (k+1) := by rw [Finset.sum_range_succ']; exact add_comm _ _
         _ = _ := by
           rw [Finset.sum_range_succ (fun k => r (k+1)) n, hz, add_zero]
     have h0 : r 0 = c 0 := by simp [r, c]
@@ -174,7 +174,7 @@ theorem hmul_choose (a b : Seq R) (n : ℕ) :
         ring
       _ = c 0 + ∑ k ∈ range (n+1), c (k+1) := by
         rw [h0, Finset.sum_congr rfl hstep]
-      _ = _ := (Finset.sum_range_succ' c (n+1)).symm
+      _ = _ := by rw [Finset.sum_range_succ']; exact add_comm _ _
 
 def hpow (a : Seq R) : ℕ → Seq R
   | 0 => hunit
