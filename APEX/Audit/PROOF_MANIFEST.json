@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1359,
- "registered_results": 130,
- "targets_in_registry": 1203,
+ "axiom_targets": 1369,
+ "registered_results": 131,
+ "targets_in_registry": 1213,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2511,6 +2511,26 @@
    ],
    "file": "APEX/Lean/APEX/ClassicAudit/SophieGermain.lean",
    "scope": "First case only (p does not divide abc); the second case and FLT in general are not covered."
+  },
+  {
+   "claim": "APEX-CLA-5",
+   "area": "Collatz",
+   "status": "KERNEL_PROVED",
+   "novelty": "small extensions of the authors' own Zeckendorf-height framework; no claim of significance",
+   "lean": [
+    "APEX.ClassicAudit.ZeckendorfDrift.le_fibHeight_of_fib_le",
+    "APEX.ClassicAudit.ZeckendorfDrift.fibHeight_lt_of_lt_fib",
+    "APEX.ClassicAudit.ZeckendorfDrift.halve_bounds",
+    "APEX.ClassicAudit.ZeckendorfDrift.halve_exact",
+    "APEX.ClassicAudit.ZeckendorfDrift.two_pow_mul_bounds",
+    "APEX.ClassicAudit.ZeckendorfDrift.superstep_two_sided",
+    "APEX.ClassicAudit.ZeckendorfDrift.syracuse_two_sided",
+    "APEX.ClassicAudit.ZeckendorfDrift.phi_pow_le_fib",
+    "APEX.ClassicAudit.ZeckendorfDrift.fib_le_phi_pow",
+    "APEX.ClassicAudit.ZeckendorfDrift.fibHeight_log_comparison"
+   ],
+   "file": "APEX/Lean/APEX/ClassicAudit/ZeckendorfDrift.lean",
+   "scope": "Numerically the drift bounds are not sharp in m (true slope is log_phi 2 per halving)."
   }
  ]
 }

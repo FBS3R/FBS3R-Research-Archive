@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-16 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1359; lines: 1359; non-standard: 0
+Targets: 1369; lines: 1369; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1361,3 +1361,13 @@ Targets: 1359; lines: 1359; non-standard: 0
 'APEX.ClassicAudit.SophieGermain.flt_caseI_53' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.ClassicAudit.SophieGermain.flt_caseI_83' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.ClassicAudit.SophieGermain.flt_caseI_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.le_fibHeight_of_fib_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.fibHeight_lt_of_lt_fib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.halve_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.halve_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.two_pow_mul_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.superstep_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.syracuse_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.phi_pow_le_fib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.fib_le_phi_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.ClassicAudit.ZeckendorfDrift.fibHeight_log_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
