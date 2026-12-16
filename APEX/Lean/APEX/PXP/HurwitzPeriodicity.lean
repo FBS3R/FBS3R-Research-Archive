@@ -213,8 +213,7 @@ theorem map_hmul {S : Type} [CommRing S] (f : R →+* S) (a b : Seq R) (n : ℕ)
   | succ n ih =>
     change f (hmul (shift a) b n + hmul a (shift b) n) =
       hmul (shift (f ∘ a)) (f ∘ b) n + hmul (f ∘ a) (shift (f ∘ b)) n
-    rw [map_add, ih, ih]
-    rfl
+    rw [map_add, ih, ih] <;> rfl
 
 end Algebra
 
@@ -302,8 +301,9 @@ theorem recognizable_of_recurrence {a : Seq R} (h : HasRecurrence a) :
     by_cases h : i.val+1 < d
     · simp [h, ite_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
     · have he : i.val+1 = d := by have := i.isLt; omega
-      simp only [h, dif_neg]
-      convert hc n using 2 <;> omega
+      simp only [dif_neg h]
+      rw [show n+1+i.val = n+d by omega]
+      exact hc n
   · funext n
     simp
 
@@ -416,8 +416,7 @@ theorem integer_hurwitz_quotient_periodic (m : ℕ) (hm : 0 < m)
   let f : ℤ →+* ZMod m := Int.castRingHom (ZMod m)
   have he : hmul (f ∘ u) (f ∘ q) = f ∘ v := by
     funext n
-    rw [← map_hmul f u q n, hmul_choose, hq]
-    rfl
+    rw [← map_hmul f u q n, hmul_choose, hq] <;> rfl
   exact universal_hurwitz_periodicity m hm (f ∘ u) (f ∘ v) (f ∘ q)
     (by change f (u 0) = 1; rw [hu, map_one])
     (recurrence_map f hU) (recurrence_map f hV) he
