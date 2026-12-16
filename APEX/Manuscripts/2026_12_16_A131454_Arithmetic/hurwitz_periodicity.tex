@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Modular Periodicity of Hurwitz Quotients, Bala's Congruences, and the PXP--Cantilever Connection}
+\author{FBS3R--APEX Research Programme}
+\date{16 December 2026 --- public research preprint, version 0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $U,V$ be integer Hurwitz series whose coefficient sequences satisfy monic
+constant-coefficient recurrences, with $U_0=1$. We establish that the coefficients
+of $V/U$ are eventually periodic modulo every positive integer. The proof combines
+the differential identity $U^M=1$ over $\mathbb Z/M\mathbb Z$ with a finite linear
+realization of Hurwitz products. It yields an explicit, generally nonoptimal bound
+on the period and preperiod. We apply the theorem to the exponential generating
+function of OEIS A131454, and combine it with an independently kernel-checked
+proof of Bala's three congruences and the exact identity connecting these
+coefficients to the PXP top-coefficient sequence. The general theorem and the
+specific congruences have been verified in Lean 4 in separate, identified builds.
+The application of the general theorem to this specific generating function and
+the explicit period bounds are mathematical corollaries not yet independently
+formalized end-to-end.
+\end{abstract}
+
+\section{Setting and prior work}
+For a commutative ring $R$, the Hurwitz series ring $H(R)$ consists of
+sequences $u=(u_j)_{j\geq0}$, with coefficientwise addition and product
+\[
+(u*v)_n=\sum_{k=0}^n\binom nk u_k v_{n-k}.
+\]
+The unit is $\delta=(1,0,0,\ldots)$. This notation requires no factorial
+division in positive characteristic. Over $\mathbb Q$ the usual exponential
+generating series $\sum u_n x^n/n!$ realizes the same operations.
+The algebra of recurrent sequences under this product, including characteristic
+polynomials of products, has been studied by Alecci, Barbero and Murru
+\cite{alecci}. We do not claim priority for this closure property.
+Our contribution in this note is the explicit finite-characteristic quotient
+argument, its formal verification, and the application to A131454 and the
+PXP chain counts. The historical priority of the general periodicity
+statement remains subject to a fuller literature search.
+
+Write $D u$ for the shifted sequence $(u_{n+1})_{n\geq0}$.
+Pascal's identity implies $D(u*v)=(Du)*v+u*(Dv)$.
+A sequence is called recurrent if there exist $d\geq1$ and $c_j\in R$
+such that $u_{n+d}=\sum_{j=0}^{d-1} c_j u_{n+j}$ for every $n\geq0$.
+The recurrence is monic; no nonzero coefficient is assumed invertible.
+
+\section{A universal quotient theorem}
+\begin{lemma}
+For $M\geq1$ and $u\in H(\mathbb Z/M\mathbb Z)$ with $u_0=1$,
+$u^{*M}=\delta$.
+\end{lemma}
+\begin{proof}
+The Leibniz rule and commutativity give
+$D(u^{*M})=M u^{*(M-1)}*Du=0$.
+The kernel of $D$ consists exactly of sequences supported at index zero.
+The constant coefficient of $u^{*M}$ is $u_0^M=1$.
+\end{proof}
+Thus $u$ is a unit with inverse $u^{*(M-1)}$, even for composite or even $M$.
+
+\begin{lemma}
+If $u,v$ possess finite linear shift realizations of dimensions $d,e$,
+then $u*v$ possesses such a realization of dimension at most $de$.
+\end{lemma}
+\begin{proof}
+Write the realizations as families $u_i,v_j$ closed under $D$, with
+$Du_i=\sum_k A_{ik}u_k$ and $Dv_j=\sum_l B_{jl}v_l$.
+Then the family $u_i*v_j$ is closed under $D$, since its derivative is
+$\sum_k A_{ik}u_k*v_j+\sum_l B_{jl}u_i*v_l$.
+The corresponding transition matrix is the Kronecker sum
+$A\otimes I+I\otimes B$.
+A monic recurrence of order $d$ supplies a shift realization by its first
+$d$ successive shifts.
+\end{proof}
+
+\begin{theorem}[Universal modular periodicity]
+Let $u,v,q\in H(\mathbb Z)$ satisfy $u_0=1$ and $u*q=v$.
+If $u,v$ have monic recurrences of orders $d,e\geq1$, respectively, then
+for each $M\geq1$ there are integers $N\geq0,T>0$ such that
+\[
+q_{n+T}\equiv q_n\pmod M\qquad(n\geq N).
+\]
+In fact one may choose $N+T\leq M^{e d^{M-1}}$.
+\end{theorem}
+\begin{proof}
+Reduction modulo $M$ commutes with the finite binomial sums. By the
+first lemma, the reduction of $q$ is $u^{*(M-1)}*v$.
+Repeated application of the second lemma realizes it using at most
+$L=e d^{M-1}$ coordinates over $\mathbb Z/M\mathbb Z$. The state vector
+of their $n$th coefficients evolves by one fixed matrix. Among the
+first $M^L+1$ states two coincide, at indices $N$ and $N+T$.
+Determinism propagates this equality to every subsequent state.
+This proves the assertion and the bound, including $M=1$.
+\end{proof}
+
+\section{A131454: periodicity at every modulus}
+Let $a_n$ denote the exponential coefficients specified in OEIS A131454
+\cite{oeis}:
+\[
+\sum_{n\geq0}a_n\frac{x^{4n+3}}{(4n+3)!}
+=\frac{\sinh x-\sin x}{1+\cos x\cosh x}.
+\]
+Put $U=(1+\cos x\cosh x)/2$ and $V=(\sinh x-\sin x)/2$.
+The normalized Hurwitz coefficients satisfy $U_0=1$,
+$U_{4k}=(-4)^k/2$ for $k\geq1$, and vanish at other positive indices;
+$V_j=1$ for $j\equiv3\pmod4$ and zero otherwise. The denominator
+pattern follows by expanding the four exponentials with bases
+$\pm1\pm i$, whose fourth powers are $-4$.
+Since $U_0=1$, the integral quotient exists uniquely by triangular
+recursion; it is supported at indices $4n+3$. Its coefficients give
+\[
+a_n=1-\sum_{k=1}^n \frac{(-4)^k}{2}
+\binom{4n+3}{4k}a_{n-k}.
+\]
+The identities $D^5U=-4DU$ and $D^4V=V$ supply recurrences of orders
+$5,4$. The universal theorem and passage to the arithmetic
+subsequence $4n+3$ prove eventual periodicity of $a_n$ modulo every
+positive integer. More explicitly, sampling the same finite state
+system by its fourth transition gives a period and preperiod whose
+sum is at most $M^{4\cdot5^{M-1}}$. A smaller, still nonoptimal bound
+comes from commutativity: derivatives of $U^{*(M-1)}*V$ lie in the
+span of $D^i V * \prod_{j=0}^4(D^jU)^{*e_j}$, where $0\le i<4$ and
+$\sum e_j=M-1$. There are $4\binom{M+3}{4}$ such products; hence
+$N+T\le M^{4\binom{M+3}{4}}$.
+
+\section{Exact congruences and the PXP identity}
+The following stronger residue formula is established by the separate
+Lean module \texttt{TwoUpTwoDown.lean}:
+\[
+a_n\equiv P(n)=1+70n+200n(n-1)\pmod{1000}.
+\]
+For reproducibility, the elementary certificate is as follows.
+Let $W(n)=1+\sum_{k<n}2(-4)^{n-1-k}
+\binom{4n+3}{4k+3}P(k)$.
+A fourth-root-of-unity filter with $y=1+i$ expresses
+$E(n)=16(P(n)-W(n))$ as a sum of degree-at-most-two polynomial
+multiples of exponentials with bases $1,-7+24i,-7-24i$.
+The integer sequence therefore satisfies the monic order-nine
+recurrence with polynomial $(X-1)^3(X^2+14X+625)^3$.
+The first nine values are divisible by $16000$, and recurrence
+propagates divisibility. Consequently $W(n)\equiv P(n)\pmod{1000}$,
+and induction in the displayed quotient recurrence proves the formula.
+The full filter algebra and nine initial certificates are contained in
+the checked source; the argument does not rest on finite sampling alone.
+Reduction gives the mod-100 and mod-10 claims.
+
+The minimal periods modulo $10,100,1000$ are respectively $1,10,100$.
+For the last, $P(n)\equiv1-2n\pmod8$ forces $4\mid T$ for any period,
+and $P(T)-P(0)=5T(40T-26)$ forces $25\mid T$ modulo $125$.
+Conversely $P(n+100)-P(n)=1000(1987+40n)$.
+The mod-100 residue $1+70n$ immediately gives minimal period ten.
+
+The already checked PXP--cantilever identity is
+\[
+\left(\sum_{m\geq1} c_m\frac{x^{2m}}{(2m)!}\right)
+(1+\cos x\cosh x)
+=x(\sinh x-\sin x+\sin x\cosh x+\cos x\sinh x).
+\]
+Here $c_m$ denotes the unsigned PXP top-coefficient chain count,
+not the full many-body spectrum. The even subsequence identity
+$c_{2n+2}=4(n+1)a_n$ is proved in the same Lean module.
+Thus
+\[
+c_{2n+2}\equiv 4(n+1)P(n)\pmod{4000}.
+\]
+These equalities connect combinatorial enumeration, a beam
+characteristic function and quantum-chain moment-polynomial
+coefficients; they do not establish an isospectral equivalence of
+the full physical systems.
+
+\section{Reproducibility and precise verification scope}
+The general theorem, including binomial-product semantics and
+coefficientwise integer reduction, was built in Lean at commit
+\texttt{71ea57c3181757c35c8723659aaf65646e30907f},
+GitHub Actions run 49923494128 (job 153868230677).
+The central theorem is
+\texttt{APEX.PXP.HurwitzPeriodicity.integer\_hurwitz\_quotient\_periodic}.
+The separate Bala and PXP module was built on the main research branch
+at commit \texttt{872742a026d173409704b13fe748e2c355585b23},
+run 49924498459 (job 153871771108).
+Its targets include \texttt{bala\_mod\_1000}, \texttt{chainCount\_even},
+and \texttt{pxp\_even\_mod\_1000}. Both logs report only the standard
+Lean axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}
+for the named main targets.
+The universal and specific modules were checked on separate commits;
+the application of the universal theorem to the analytic A131454
+quotient, the explicit numerical bounds, and the exact minimal-period
+corollaries are mathematical proofs in this manuscript, not claimed
+as end-to-end Lean theorems. A separate earlier mod-125 prototype is
+not required for the certified results.
+No peer review, DOI or claim of established worldwide priority is implied.
+Source and evidence are publicly available in the FBS3R research archive.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} P. Bala, OEIS A131454, entry dated July 13, 2007,
+\url{https://oeis.org/A131454}.
+\bibitem{alecci} G. Alecci, S. Barbero, N. Murru,
+Some notes on the algebraic structure of linear recurrent sequences,
+Ricerche di Matematica 74 (2025), 431--447, online 2023,
+\url{https://doi.org/10.1007/s11587-023-00826-5}.
+\bibitem{general} FBS3R--APEX, universal Hurwitz quotient Lean source,
+\url{https://github.com/FBS3R/FBS3R-Research-Archive/pull/22}.
+\bibitem{specific} FBS3R--APEX, APEX-PXP-15, independent congruence
+and PXP formalization,
+\url{https://github.com/FBS3R/FBS3R-Research-Archive/pull/23}.
+\end{thebibliography}
+\end{document}
