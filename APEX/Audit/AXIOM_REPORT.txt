@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-16 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1369; lines: 1369; non-standard: 0
+Targets: 1377; lines: 1377; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1371,3 +1371,11 @@ Targets: 1369; lines: 1369; non-standard: 0
 'APEX.ClassicAudit.ZeckendorfDrift.phi_pow_le_fib' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.ClassicAudit.ZeckendorfDrift.fib_le_phi_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.ClassicAudit.ZeckendorfDrift.fibHeight_log_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.Cantilever.beamDen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.Cantilever.num_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.Cantilever.cantilever_egf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.Cantilever.coeff_beamDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.Cantilever.coeff_beamNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.Cantilever.bN_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.Cantilever.beam_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.Cantilever.beam_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]

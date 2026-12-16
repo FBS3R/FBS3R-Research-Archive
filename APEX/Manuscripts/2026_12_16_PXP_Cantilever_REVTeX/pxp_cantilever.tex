@@ -1,0 +1,241 @@
+%% ---------------------------------------------------------------------------
+%% REVTeX 4.2, Physical Review E style ("pre"; switch to "pra" for Phys. Rev. A).
+%% Every statement marked [K] is kernel-checked in Lean 4.36.0 + Mathlib v4.36.0:
+%%   APEX/Lean/APEX/PXP/Cantilever.lean   (this note, registry id APEX-PXP-14)
+%%   APEX/Lean/APEX/PXP/{Rational,Degree,TopCoefficient,ChainEGF,ChainEGFAll}.lean (inputs)
+%% branch research/fbs3r-apex of FBS3R/FBS3R-Research-Archive.
+%% Statements marked [N] are numerical and NOT formalized.
+%% ---------------------------------------------------------------------------
+\documentclass[aps,pre,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\hfill$\square$\par\smallskip}
+\newenvironment{remark}{\par\smallskip\noindent\textit{Remark.}\ }{\par\smallskip}
+
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\K}{\textsf{[K]}}
+\newcommand{\Nn}{\textsf{[N]}}
+
+\begin{document}
+
+\title{Spectral moments of the PXP chain and the cantilever beam:\\
+a machine-checked generating-function identity}
+
+%% Author order, e-mails and ORCID iDs as in the authors' previous works.
+%% APS policy: AI tools cannot be authors; their use is disclosed in the Acknowledgments.
+\author{Andrei Preece}
+\email{andre.preece@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-5978-795X}{0009-0004-5978-795X}}
+\affiliation{Independent Researcher, Berlin, Germany}
+\author{Boris Batenin}
+\email{batenin@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
+\affiliation{Independent Researcher, Berlin, Germany}
+
+\date{December 16, 2026}
+
+\begin{abstract}
+For the open PXP chain (equivalently, the adjacency matrix $A_n$ of the Fibonacci cube
+$\Gamma_n$), the spectral moments have rational generating functions
+$\sum_n \operatorname{Tr}A_n^{2m}z^n=P_m(z)/(1-z-z^2)^{m+1}$ with $\deg P_m=3m-2$, and the top
+coefficients are $\pm c_m$ with $c_m=2,4,36,568,14560,\dots$ counting compatible chains of
+flip trajectories. We prove that the exponential generating function of $c_m$ is governed by
+the characteristic function of the clamped--free (cantilever) Euler--Bernoulli beam:
+\[
+\Big(\sum_{m\ge1}c_m\frac{s^{2m}}{(2m)!}\Big)(1+\cos s\cosh s)
+ = s\,(\sinh s-\sin s+\sin s\cosh s+\cos s\sinh s).
+\]
+This gives an integer recurrence $2c_M+\sum_{j\ge1}(-4)^j\binom{2M}{4j}c_{M-2j}=4M\,\epsilon_M$
+with $\epsilon_M\in\{1,(-4)^{(M-1)/2}\}$. Both statements are kernel-checked in Lean~4 with
+Mathlib, with only the standard axioms. Numerically, $c_m=(2m)!\sum_k A_k\lambda_k^{-m}$, where
+the $\lambda_k=\pm\beta_k^2$ are the signed squared cantilever eigenvalues
+($\beta_1^2=3.5160\ldots$). In particular $c_m\sim 2.15558\,(2m)!\,\beta_1^{-2m}$. These
+asymptotic statements are not formalized.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and prior results}
+
+Let $A_n$ be the PXP Hamiltonian on an open chain of $n$ sites. It is the adjacency matrix of
+the Fibonacci cube $\Gamma_n$, the graph on binary words of length $n$ with no two adjacent
+1s, in which two words are joined when they differ in one letter
+\cite{Hsu1993,Klavzar2013,Lesanovsky2012,Turner2018}. $\operatorname{Tr}A_n^{k}$ counts the
+closed walks of length $k$ in $\Gamma_n$; odd moments vanish. The second moment is twice
+the number of edges. Small induced cycles are counted in Ref.~\cite{Egecioglu2021}, and the
+size of higher-order Fibonacci cubes in Ref.~\cite{Saygi2026}. We found no closed form for the
+full hierarchy of moments in the literature that we searched.
+
+Earlier work in this programme \cite{APEXreview} proved in Lean the following facts for every
+$m\ge1$, with $D(z)=1-z-z^2$ (registry ids APEX-PXP-1,2,3,8,11,12):
+\begin{itemize}
+\item[(a)] $\sum_{n}\operatorname{Tr}A_n^{2m}z^n\,D(z)^{m+1}=P_m(z)\in\mathbb Z[z]$, with
+$\deg P_m=3m-2$ exactly, and $P_m\equiv(2m)!\,z^{2m-1}\pmod D$, so the denominator is exact.
+\item[(b)] $[z^{3m-2}]P_m=(-1)^{m-1}c_m$. Here $c_m$ is the number of $m$-tuples of
+two-flip cyclic trajectories on $2m$ time slots whose flip sets are disjoint and cover all
+slots, with neighbouring members blockade-compatible. Also $c_{m}=2m\,u_m$ for a
+triangle recurrence $u_m$.
+\item[(c)] As formal power series over $\mathbb Q$,
+\begin{equation}\label{eq:egf-old}
+\sum_{m\ge1}c_m\frac{s^{2m}}{(2m)!}
+=\frac{4x\sinh x\cos x}{\cosh x\cos x-\sinh x\sin x},\qquad x=\tfrac s2 .
+\end{equation}
+\end{itemize}
+The first values are $c_m=2,4,36,568,14560,546492,28289184,1930982576,\dots$ (APEX-PXP-11,
+kernel-checked up to $m=12$).
+
+\section{The cantilever form}
+
+Write $h(s)=1+\cos s\cosh s$. The equation $h(\beta)=0$ is the frequency equation of a
+uniform Euler--Bernoulli beam clamped at one end and free at the other. Its roots
+$\beta_1=1.8751041$, $\beta_2=4.6940911$, $\beta_3=7.8547574,\dots$ give the bending
+frequencies $\omega_k=\beta_k^2\sqrt{EI/(\rho AL^4)}$ \cite{Blevins}. The first coefficient
+$\beta_1^2=3.5160$ is the textbook cantilever constant.
+
+\begin{lemma}[\K\ \lean{beamDen\_eq}]\label{lem:factor}
+With $x=s/2$, as formal power series over $\mathbb Q$,
+\[
+1+\cos s\cosh s=2\,(\cosh x\cos x-\sinh x\sin x)(\cosh x\cos x+\sinh x\sin x).
+\]
+\end{lemma}
+\begin{proof}
+Expand both sides in exponentials $e^{as}$ with $a\in\{0,\pm1\pm i,\pm1,\pm i\}$ over
+$\mathbb C$ and use $e^{as}e^{bs}=e^{(a+b)s}$. In Lean the embedding
+$\mathbb Q[[s]]\hookrightarrow\mathbb C[[s]]$ is injective, so the identity can be checked
+coefficient by coefficient after this expansion.
+\end{proof}
+
+The denominator in Eq.~\eqref{eq:egf-old} is therefore one of the two factors of the beam
+function. Multiplying Eq.~\eqref{eq:egf-old} by the other factor gives the main identity.
+
+\begin{theorem}[\K\ \lean{cantilever\_egf}]\label{thm:main}
+As formal power series over $\mathbb Q$,
+\begin{equation}\label{eq:main}
+\Big(\sum_{m\ge1}c_m\frac{s^{2m}}{(2m)!}\Big)\,(1+\cos s\cosh s)
+= s\,N(s),
+\end{equation}
+where $N(s)=\sinh s-\sin s+\sin s\cosh s+\cos s\sinh s$.
+\end{theorem}
+
+\begin{lemma}[\K\ \lean{coeff\_beamDen}, \lean{coeff\_beamNum}]\label{lem:coeff}
+\[
+1+\cos s\cosh s=2+\sum_{j\ge1}(-4)^j\frac{s^{4j}}{(4j)!},
+\]
+\[
+N(s)=\sum_{j\ge0}2(-4)^j\frac{s^{4j+1}}{(4j+1)!}+\sum_{j\ge0}2\,\frac{s^{4j+3}}{(4j+3)!}.
+\]
+\end{lemma}
+
+Comparing the coefficients of $s^{2M}$ in Eq.~\eqref{eq:main} gives an integer recurrence
+that steps back by two indices at a time.
+
+\begin{corollary}[\K\ \lean{beam\_convolution}, \lean{beam\_recurrence}]\label{cor:rec}
+For every $M\ge1$,
+\begin{equation}\label{eq:rec}
+2c_M+\sum_{1\le j\le M/2}(-4)^j\binom{2M}{4j}c_{M-2j}
+=\begin{cases}4M\,(-4)^{(M-1)/2}, & M\text{ odd},\\ 4M, & M\text{ even}.\end{cases}
+\end{equation}
+\end{corollary}
+For example, $M=3$ gives $2\cdot36-4\cdot15\cdot2=-48=4\cdot3\cdot(-4)$, and $M=4$ gives
+$2\cdot568-4\cdot70\cdot4=16$. In Lean the sum is written over all $l\le M$ as
+$\sum_l\binom{2M}{2l}c_l\,b(2M-2l)$, with $b(0)=2$, $b(4j)=(-4)^j$ and $b=0$ otherwise.
+
+\section{Asymptotics from the beam spectrum \Nn}
+
+Let $g(s)=sN(s)/h(s)$. By Lemma~\ref{lem:factor} and Eq.~\eqref{eq:egf-old},
+$g(s)=4x\sinh x\cos x/D_1(x)$ with $D_1(x)=\cosh x\cos x-\sinh x\sin x$, $x=s/2$. Because
+$D_1(iy)=D_2(y)$, where $D_2(y)=\cosh y\cos y+\sinh y\sin y$, the zeros of $D_1$ are
+$x=\pm\beta_k/2$ for odd $k$ and $x=\pm i\beta_k/2$ for even $k$. An argument-principle count
+on the circles $|x|=1,3,5,8,12$ finds no other zeros. So the poles of $g$ are the simple
+poles at $s_k$ with $s_k^2=\lambda_k:=(-1)^{k+1}\beta_k^2$.
+
+\begin{proposition}[\Nn]\label{prop:ml}
+With $A_k=-2N(s_k)/h'(s_k)$, for every $m\ge1$,
+\begin{equation}\label{eq:ml}
+c_m=(2m)!\sum_{k\ge1}\frac{A_k}{\lambda_k^{\,m}},\qquad
+A_1=2.1555848933,\ A_2=-4.1491,\ A_k\to4(-1)^{k+1}.
+\end{equation}
+In particular $c_m=K\,(2m)!\,\beta_1^{-2m}\big(1+O((\beta_1/\beta_2)^{2m})\big)$ with
+$K=A_1=2.155584893283848$.
+\end{proposition}
+
+For $m\ge2$, summing 300 eigenvalues reproduces $c_2,\dots,c_7$ to all printed digits. For
+$m=1$ the series converges like $\sum k^{-2}$; the truncation gives $1.9973$ against the
+exact value $c_1=2$. The ratio $c_m\beta_1^{2m}/(2m)!$ equals $2.1553$ at $m=6$ and agrees
+with $K$ to 13 digits at $m=20$. Its error alternates in sign with ratio
+$-(\beta_1/\beta_2)^2=-0.160$, as Eq.~\eqref{eq:ml} predicts.
+
+\textit{Status.} The pole structure and the Mittag-Leffler expansion~\eqref{eq:ml} follow from
+standard singularity analysis of meromorphic functions \cite{FlajoletSedgewick}. Two inputs
+are verified here only numerically: the location of the complex zeros of $D_1$, and the
+boundedness of $g$ on circles between consecutive poles. We do not claim
+Proposition~\ref{prop:ml} as a theorem.
+
+\section{Discussion and novelty}
+
+The beam function $1+\cos x\cosh x$ has appeared in enumeration before:
+$2/(1+\cos x\cosh x)$ is the e.g.f.\ of OEIS A008775 \cite{OEIS8775,GouldenJackson}, a
+permutation-counting sequence with the same growth constant $\beta_1$. Theorem~\ref{thm:main}
+connects that family to the closed-walk moments of the Fibonacci cube (the PXP chain). Our web
+searches on 2026-12-16 found no earlier statement of this connection, of the recurrence
+\eqref{eq:rec}, or of the sequence $c_m$. OEIS itself could not be queried directly from our
+environment. We therefore describe the result as a \emph{new-theorem candidate}, not an
+established priority. Mathematically, Theorem~\ref{thm:main} is a short consequence of
+Eq.~\eqref{eq:egf-old} and Lemma~\ref{lem:factor}. Its value is that it identifies the
+singularity structure: the top coefficients of the PXP moment numerators are controlled by the
+bending spectrum of a cantilever. A combinatorial explanation, for example a bijection between
+trajectory chains and the permutations counted by A008775, is open.
+
+\section{Formal verification}
+
+All \K\ statements are in \lean{APEX/Lean/APEX/PXP/Cantilever.lean} (namespace
+\lean{APEX.PXP.Cantilever}). They build on \lean{corrected\_egf} and
+\lean{egfLHS\_mul\_den} of \lean{APEX.PXP.ChainEGF}. The toolchain is Lean 4.36.0 with Mathlib
+v4.36.0. \lean{\#print axioms} reports only \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. There is no \lean{sorry} and no \lean{native\_decide}. The proof maps
+$\mathbb Q[[s]]$ injectively into $\mathbb C[[s]]$ and writes $\cos,\sin,\cosh,\sinh$ through
+\lean{rescale a (exp ℂ)}. It then applies Mathlib's \lean{exp\_mul\_exp\_eq\_exp\_add} and
+compares coefficients with \lean{ring\_nf} and $i^2=-1$. The coefficient patterns use
+$(\pm1\pm i)^4=-4$.
+
+\begin{acknowledgments}
+The Lean formalization, the numerical checks and the drafting of this note were carried out
+with the assistance of an AI system (Claude, Anthropic). The authors take responsibility for
+the content. Per APS policy, the AI system is not an author.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{Hsu1993} W.-J. Hsu, Fibonacci cubes---a new interconnection topology,
+IEEE Trans. Parallel Distrib. Syst. \textbf{4}, 3 (1993).
+\bibitem{Klavzar2013} S. Klav\v{z}ar, Structure of Fibonacci cubes: a survey,
+J. Comb. Optim. \textbf{25}, 505 (2013).
+\bibitem{Lesanovsky2012} I. Lesanovsky and H. Katsura, Interacting Fibonacci anyons in a
+Rydberg gas, Phys. Rev. A \textbf{86}, 041601(R) (2012).
+\bibitem{Turner2018} C. J. Turner, A. A. Michailidis, D. A. Abanin, M. Serbyn, and
+Z. Papi\'c, Weak ergodicity breaking from quantum many-body scars, Nat. Phys. \textbf{14}, 745 (2018).
+\bibitem{Egecioglu2021} \"O. E\u{g}ecio\u{g}lu, E. Sayg\i, and Z. Sayg\i, The number of
+short cycles in Fibonacci cubes, Theor. Comput. Sci. \textbf{871}, 134 (2021).
+\bibitem{Saygi2026} On the size of $k$-th order Fibonacci cubes, arXiv:2601.17273 (2026).
+\bibitem{APEXreview} A. Preece and B. Batenin, FBS3R--APEX machine-checked results, review
+manuscript, FBS3R Research Archive, \lean{APEX/Manuscripts/2026\_12\_05\_APEX\_Review\_REVTeX} (2026).
+\bibitem{Blevins} R. D. Blevins, \emph{Formulas for Natural Frequency and Mode Shape}
+(Van Nostrand Reinhold, New York, 1979).
+\bibitem{FlajoletSedgewick} P. Flajolet and R. Sedgewick, \emph{Analytic Combinatorics}
+(Cambridge University Press, Cambridge, 2009), Ch.~IV--V.
+\bibitem{OEIS8775} OEIS Foundation, Sequence A008775, \emph{The On-Line Encyclopedia of
+Integer Sequences}, \url{https://oeis.org/A008775}.
+\bibitem{GouldenJackson} I. P. Goulden and D. M. Jackson, \emph{Combinatorial Enumeration}
+(Wiley, New York, 1983), p.~287.
+\end{thebibliography}
+
+\end{document}
