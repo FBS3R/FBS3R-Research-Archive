@@ -49,5 +49,8 @@ end FockBekenstein
 #print axioms FockBekenstein.fock_energy
 #print axioms FockBekenstein.fock_class_le
 #print axioms FockBekenstein.kappa_ge7
+#print axioms FockBekenstein.maxwell_sharp
+#print axioms FockBekenstein.maxwell_six
+#print axioms FockBekenstein.maxwell_end_to_end
 X
 "$LEAN" "$tmp/Ax2.lean"

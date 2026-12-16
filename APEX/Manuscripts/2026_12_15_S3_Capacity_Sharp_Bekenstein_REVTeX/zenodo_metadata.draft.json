@@ -1,8 +1,8 @@
 {
- "title": "Exact distinguishability capacities of squashed three-spheres, a sharp Bekenstein-type constant on the Einstein static universe, and a universal state-counting law, with machine-checked proofs",
+ "title": "Exact distinguishability capacities of squashed three-spheres, sharp Bekenstein-type constants on the Einstein static universe, and a universal state-counting law, with machine-checked proofs",
  "upload_type": "publication",
  "publication_type": "preprint",
- "description": "We count field degrees of freedom and quantum states on compact three-sphere geometries exactly, with all counting theorems kernel-checked in Lean 4. (i) The band-limited scalar capacity of Berger spheres is monotone in the fibre squashing and collapses exactly to the capacity of the base S^2(R/2) once the fibre falls below the grain (volume-to-area transition). (ii) For the conformal scalar on the Einstein static universe the number of Fock states with energy at most n hbar c/R satisfies F(n)^4 <= 61^n for every cutoff, with equality at n=4, so the optimal Bekenstein-type constant is ln(61)/4. (iii) Any free bosonic field with at most D k^2 modes at frequency k omega_0 has at most (4D)^n Fock states with energy at most n hbar omega_0, giving S <= ln(4D) E/(hbar omega_0) for Maxwell and Dirac fields on S^3 and for gapped fields on closed three-manifolds.",
+ "description": "We count field degrees of freedom and quantum states on compact three-sphere geometries exactly and verify every counting theorem in the Lean 4 proof assistant. (i) The band-limited scalar capacity of Berger spheres is nondecreasing in the fibre squashing and collapses exactly to the capacity of the base S^2(R/2) once the fibre falls below the grain (volume-to-area transition). (ii) For the conformal scalar on the Einstein static universe S^3_R x R, the number F(n) of Fock states with energy at most n hbar c/R satisfies F(n)^4 <= 61^n for every ultraviolet cutoff, with equality at n=4; the optimal constant is ln(61)/4, i.e. S <= 0.1636 x 2 pi E R/(hbar c). (iii) For the Maxwell field, F(n)^6 <= 660^n with equality at n=6; the optimal constant is ln(660)/6. (iv) Any free bosonic field with at most D k^2 modes at frequency k omega_0 has at most (4D)^n Fock states with energy at most n hbar omega_0; the optimal constant kappa(D) of this class is determined for every D, with kappa(D) = ln(D+1) for all D >= 7. The scalar, Berger, Dirac and Maxwell spectra used as input are derived in Lean (Mathlib) from explicit operator formulas in the left-invariant frame of SU(2); only their identification with the Riemannian operators lies outside the formal proof. All Lean statements use only the standard axioms. We state which ingredients are classical, which statements are new as far as our literature search found, and which are physical interpretation.",
  "creators": [
   {
    "name": "Preece, Andrei",
@@ -29,9 +29,12 @@
   "Margolus-Levitin",
   "Lean 4",
   "formal verification",
-  "FBS3R"
+  "FBS3R",
+  "Maxwell field",
+  "Dirac operator",
+  "spectral geometry"
  ],
- "license": "TO_BE_DECIDED_BY_AUTHORS",
+ "license": "cc-by-4.0",
  "related_identifiers": [
   {
    "identifier": "10.5281/zenodo.21157317",
@@ -44,5 +47,7 @@
    "scheme": "url"
   }
  ],
- "notes": "DRAFT METADATA. Not deposited. No DOI reserved. Deposit only after explicit author approval and rights review (APEX/PUBLICATION_PROTOCOL.md). AI assistance disclosed in the manuscript Acknowledgments."
+ "notes": "Lean 4.36.0 proofs: https://github.com/FBS3R/FBS3R-Research-Archive (branch research/fbs3r-apex). The PDF is a single-column preprint build of the REVTeX 4.2 source (same text). AI assistance is disclosed in the Acknowledgments. License cc-by-4.0 is the recommended choice; the authors confirm it at upload.",
+ "publication_date": "2026-12-16",
+ "version": "1"
 }

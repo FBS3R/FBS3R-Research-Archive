@@ -62,8 +62,7 @@ gravitational entropy bounds.
 
 ## 3. Physical limits of computation on S³ (energy cost of a bit)
 
-`FockBekenstein.lean` (core Lean, same check script; SHA-256
-`c1918b54ca2b1ac1f26688b335c704d0cd06cd086ae622017b6b4e7b5b5b46bd`).
+`FockBekenstein.lean` (core Lean, same check script; SHA-256 in `SHA256SUMS.txt`).
 
 Physical input (KNOWN; derived in the Mathlib package, see "Spectral input" below): the conformally
 coupled scalar on the Einstein static universe S³_R × ℝ has frequencies ω_k = k c/R with degeneracy k²
@@ -135,6 +134,9 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   F_L(n) ≤ (D+1)ⁿ for every list with ≤ D·k² modes at frequency k, equality at n = 1.
   The threshold D = 7 is forced at n = 2 (7D² ≤ D³).
 - `conformal_scalar_end_to_end` gives the full chain in one statement. `maxwell_bound` gives F² ≤ 14ⁿ.
+- Maxwell field, sharp: `maxwell_sharp` F(n)⁶ ≤ 660ⁿ for every cut-off, `maxwell_six` F(6) = 660,
+  `maxwell_end_to_end` (enumeration + count + bound). Optimal constant ln660/6 ≈ 1.0820. Small energies
+  n ≤ 26 are evaluated by the kernel in 26 stages (`compRow_append`, `mxrow_0` … `mxrow_26`).
   `dirac_bound` gives F⁴ ≤ 61ⁿ, with Pauli exclusion handled by `fockF_le_fock`.
 - Spectral input, all four spectra derived in the Mathlib APEX package (standard axioms only):
   scalar `APEX.S3.SpectrumS3.scalar_spectrum_S3` (dim (k+1)², eigenvalue −k(k+2), L²(S³)-orthogonality
@@ -144,5 +146,5 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   modes; curl∘grad = 0, div∘curl = 0). The operators are explicit formulas in the left-invariant SU(2)
   frame; their identification with the Riemannian Laplace–Beltrami, spin-Dirac and ∗d operators is a
   textbook fact that Mathlib cannot yet state (no manifold Laplacian, spin structures or forms).
-- Full check: about 2.5 min (`check.sh`). All 32 printed theorems use only propext, Quot.sound and
+- Full check: about 4.5 min (`check.sh`). All 38 printed theorems use only propext, Quot.sound and
   Classical.choice.
