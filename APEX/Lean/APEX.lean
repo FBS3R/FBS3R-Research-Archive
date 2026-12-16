@@ -149,3 +149,6 @@ import APEX.Topology.NonorientableDiagonal
 import APEX.QG.ModularData
 import APEX.Cosmology.Kasner
 import APEX.Cosmology.TorusCircles
+import APEX.ClassicAudit.Riemann
+import APEX.ClassicAudit.Fermat
+import APEX.ClassicAudit.CollatzReductions

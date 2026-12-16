@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1305,
- "registered_results": 126,
- "targets_in_registry": 1149,
+ "axiom_targets": 1337,
+ "registered_results": 129,
+ "targets_in_registry": 1181,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2417,6 +2417,68 @@
    ],
    "file": "APEX/Lean/APEX/S3/FrameGeometry.lean",
    "scope": "Polynomial identities on R^4 (any char-0 field). The frame formula Delta = sum(e_a e_a + div(e_a) e_a) for an orthonormal frame and the coordinate identification V = F1 are textbook steps not stated in Mathlib."
+  },
+  {
+   "claim": "APEX-CLA-1",
+   "area": "NT",
+   "status": "DISPROVED",
+   "novelty": "refutation of an archive claim; standard facts formalized",
+   "lean": [
+    "APEX.ClassicAudit.Riemann.paperEigen_pos",
+    "APEX.ClassicAudit.Riemann.zeta_conj_zero",
+    "APEX.ClassicAudit.Riemann.critical_zero_neg",
+    "APEX.ClassicAudit.Riemann.positive_spectrum_forces_no_critical_zeros",
+    "APEX.ClassicAudit.Riemann.paper_spectral_claim_false",
+    "APEX.ClassicAudit.Riemann.paper_map_not_linear",
+    "APEX.ClassicAudit.Riemann.not_bounded_of_eigen_sqrt",
+    "APEX.ClassicAudit.Riemann.compact_not_selfadjoint",
+    "APEX.ClassicAudit.Riemann.critical_line_iff_does_not_give_RH",
+    "APEX.ClassicAudit.Riemann.hilbertPolya_conditional",
+    "APEX.ClassicAudit.Riemann.zeta_one_sub_zero",
+    "APEX.ClassicAudit.Riemann.nontrivial_zero_in_strip"
+   ],
+   "file": "APEX/Lean/APEX/ClassicAudit/Riemann.lean",
+   "scope": "RiemannHypothesis is Mathlib's statement; nothing here proves or disproves it."
+  },
+  {
+   "claim": "APEX-CLA-2",
+   "area": "NT",
+   "status": "DISPROVED",
+   "novelty": "refutation of archive claims; FLT n=3,4 from Mathlib",
+   "lean": [
+    "APEX.ClassicAudit.Fermat.flt_three",
+    "APEX.ClassicAudit.Fermat.flt_four",
+    "APEX.ClassicAudit.Fermat.flt_of_three_or_four_dvd",
+    "APEX.ClassicAudit.Fermat.flt_iff_primes_ge_five",
+    "APEX.ClassicAudit.Fermat.integer_phi_coordinate",
+    "APEX.ClassicAudit.Fermat.goldenRatio_pow_succ_eq",
+    "APEX.ClassicAudit.Fermat.goldenConj_pow_succ_eq",
+    "APEX.ClassicAudit.Fermat.binet_cancellation",
+    "APEX.ClassicAudit.Fermat.fib_sum_two_squares",
+    "APEX.ClassicAudit.Fermat.fibonacci_argument_proves_too_much",
+    "APEX.ClassicAudit.Fermat.binet_power_is_natural",
+    "APEX.ClassicAudit.Fermat.zeckendorf_power_is_integer",
+    "APEX.ClassicAudit.Fermat.fractalLevel_add_iff",
+    "APEX.ClassicAudit.Fermat.fractal_level_step_fails",
+    "APEX.ClassicAudit.Fermat.cyclotomic_factor_integral"
+   ],
+   "file": "APEX/Lean/APEX/ClassicAudit/Fermat.lean",
+   "scope": "FermatLastTheorem in general is not formalized here (or in Mathlib)."
+  },
+  {
+   "claim": "APEX-CLA-3",
+   "area": "Collatz",
+   "status": "KERNEL_PROVED",
+   "novelty": "no-go for an archive reduction",
+   "lean": [
+    "APEX.ClassicAudit.CollatzReductions.reductionA_impossible",
+    "APEX.ClassicAudit.CollatzReductions.reductionA_vacuous_at_one",
+    "APEX.ClassicAudit.CollatzReductions.oddPart_odd",
+    "APEX.ClassicAudit.CollatzReductions.T_odd",
+    "APEX.ClassicAudit.CollatzReductions.descent_implies_reaches_one"
+   ],
+   "file": "APEX/Lean/APEX/ClassicAudit/CollatzReductions.lean",
+   "scope": "Reduction B' (2-adic invariant measures) not formalized."
   }
  ]
 }
