@@ -147,9 +147,28 @@ flt-regular доказал первый и второй случаи для ре
   нужной эргодической теории для отображения Сиракуз; сама работа признаёт, что эта
   редукция по сути равносильна гипотезе Коллатца.
 
+## 6. Третий проход (2026-12-16): поиск нового в подходе через высоту Цекендорфа
+
+Литература (поиск в arXiv) почти не содержит работ о высоте Цекендорфа в задаче `3n+1`,
+поэтому этот подход проверялся как место, где возможны новые утверждения
+(`ZeckendorfDrift.lean`, реестр `APEX-CLA-5`, 10 объявлений):
+
+* деление пополам уменьшает высоту на 1 или 2, с точным критерием для чётных `n`
+  (`halve_bounds`, `halve_exact`), и `h(t) + j ≤ h(2^j t) ≤ h(t) + 2j`;
+* двусторонняя оценка суперполушага `2 − 2m ≤ h(T n) − h(n) ≤ 3 − m`; в работе 2025 года
+  была только верхняя;
+* главное: `h(x) − 2 ≤ log_φ x < h(x)` (`fibHeight_log_comparison`).
+
+Вывод из последнего пункта. Высота Цекендорфа — это логарифм с ограниченной ошибкой.
+Поэтому подход через неё не может дать больше, чем классический логарифмический дрейф,
+а ограниченные поправки к логарифму уже исключены (`no_bounded_log_correction_gt_one`).
+Это честный отрицательный результат: направление закрыто. Оценки дрейфа не точны по `m`
+(численно истинный наклон `log_φ 2 ≈ 1.44` на одно деление). Мировым открытием это не
+является.
+
 ## Как проверить
 
 ```
-cd APEX/Lean && lake build APEX.ClassicAudit.Riemann APEX.ClassicAudit.Fermat APEX.ClassicAudit.CollatzReductions APEX.ClassicAudit.SophieGermain
-lake env lean scripts/Axioms.lean   # 54 новые цели, все со стандартными аксиомами
+cd APEX/Lean && lake build APEX.ClassicAudit.Riemann APEX.ClassicAudit.Fermat APEX.ClassicAudit.CollatzReductions APEX.ClassicAudit.SophieGermain APEX.ClassicAudit.ZeckendorfDrift
+lake env lean scripts/Axioms.lean   # 64 новые цели, все со стандартными аксиомами
 ```

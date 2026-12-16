@@ -2545,5 +2545,26 @@
   "statement": "Sophie Germain's theorem: if p is an odd prime and 2p+1 is prime, then x^p+y^p+z^p=0 in integers implies p | xyz. Hence the first case of Fermat's Last Theorem holds for p = 5, 11, 23, 29, 41, 53, 83, 89 (instances proved).",
   "scope": "First case only (p does not divide abc); the second case and FLT in general are not covered.",
   "file": "APEX/Lean/APEX/ClassicAudit/SophieGermain.lean"
+ },
+ {
+  "id": "APEX-CLA-5",
+  "area": "Collatz",
+  "status": "KERNEL_PROVED",
+  "novelty": "small extensions of the authors' own Zeckendorf-height framework; no claim of significance",
+  "lean": [
+   "APEX.ClassicAudit.ZeckendorfDrift.le_fibHeight_of_fib_le",
+   "APEX.ClassicAudit.ZeckendorfDrift.fibHeight_lt_of_lt_fib",
+   "APEX.ClassicAudit.ZeckendorfDrift.halve_bounds",
+   "APEX.ClassicAudit.ZeckendorfDrift.halve_exact",
+   "APEX.ClassicAudit.ZeckendorfDrift.two_pow_mul_bounds",
+   "APEX.ClassicAudit.ZeckendorfDrift.superstep_two_sided",
+   "APEX.ClassicAudit.ZeckendorfDrift.syracuse_two_sided",
+   "APEX.ClassicAudit.ZeckendorfDrift.phi_pow_le_fib",
+   "APEX.ClassicAudit.ZeckendorfDrift.fib_le_phi_pow",
+   "APEX.ClassicAudit.ZeckendorfDrift.fibHeight_log_comparison"
+  ],
+  "statement": "Zeckendorf height h: halving lowers h by 1 or 2 (exact criterion for even n); h(t)+j <= h(2^j t) <= h(t)+2j; two-sided superstep drift 2-2m <= h(t)-h(n) <= 3-m for 3n+1 = 2^m t; and h(x)-2 <= log_phi x < h(x). Consequence: the Zeckendorf-height method is the logarithmic method up to a bounded error, so it cannot go beyond the classical log drift (bounded log corrections are ruled out).",
+  "scope": "Numerically the drift bounds are not sharp in m (true slope is log_phi 2 per halving).",
+  "file": "APEX/Lean/APEX/ClassicAudit/ZeckendorfDrift.lean"
  }
 ]

@@ -1358,3 +1358,13 @@ import APEX
 #print axioms APEX.ClassicAudit.SophieGermain.flt_caseI_53
 #print axioms APEX.ClassicAudit.SophieGermain.flt_caseI_83
 #print axioms APEX.ClassicAudit.SophieGermain.flt_caseI_89
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.le_fibHeight_of_fib_le
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.fibHeight_lt_of_lt_fib
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.halve_bounds
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.halve_exact
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.two_pow_mul_bounds
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.superstep_two_sided
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.syracuse_two_sided
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.phi_pow_le_fib
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.fib_le_phi_pow
+#print axioms APEX.ClassicAudit.ZeckendorfDrift.fibHeight_log_comparison
