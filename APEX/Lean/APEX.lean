@@ -152,3 +152,4 @@ import APEX.Cosmology.TorusCircles
 import APEX.ClassicAudit.Riemann
 import APEX.ClassicAudit.Fermat
 import APEX.ClassicAudit.CollatzReductions
+import APEX.ClassicAudit.SophieGermain
