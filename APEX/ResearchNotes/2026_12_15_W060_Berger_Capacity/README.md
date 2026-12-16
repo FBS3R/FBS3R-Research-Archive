@@ -138,6 +138,12 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   `maxwell_end_to_end` (enumeration + count + bound). Optimal constant ln660/6 ≈ 1.0820. Small energies
   n ≤ 26 are evaluated by the kernel in 26 stages (`compRow_append`, `mxrow_0` … `mxrow_26`).
   `dirac_bound` gives F⁴ ≤ 61ⁿ, with Pauli exclusion handled by `fockF_le_fock`.
+- Dirac field with Pauli exclusion, sharp (2026-12-16): `dirac_sharp` F(n)³ ≤ 9ⁿ for every cut-off
+  (energy unit ħc/(2R)), `dirac_three` F(3) = 9, `dirac_end_to_end` (0/1 occupation vectors, no
+  repetitions, count, bound). Optimal constant ln9/3 per ħc/(2R), i.e. S ≤ (2/3)ln9 · ER/ħc ≈
+  0.2331 × 2πER/ħc. Method: product bound at ratio 4/7 (`fockF_prod_bound`, certificate
+  `dl_const`), geometric tail for levels k ≥ 13 (`dtail`), uniform bound `dirac_pow`, and a verified
+  fermionic dynamic programme for n ≤ 27 (`rowF_correct`, `drow_1` … `drow_13`).
 - Spectral input, all four spectra derived in the Mathlib APEX package (standard axioms only):
   scalar `APEX.S3.SpectrumS3.scalar_spectrum_S3` (dim (k+1)², eigenvalue −k(k+2), L²(S³)-orthogonality
   for the surface measure, density); Berger `APEX.S3.Berger.berger_eigen` / `berger_multiplicity`;
@@ -146,7 +152,7 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   modes; curl∘grad = 0, div∘curl = 0). The operators are explicit formulas in the left-invariant SU(2)
   frame; their identification with the Riemannian Laplace–Beltrami, spin-Dirac and ∗d operators is a
   textbook fact that Mathlib cannot yet state (no manifold Laplacian, spin structures or forms).
-- Full check: about 4.5 min (`check.sh`). All 39 printed theorems use only propext, Quot.sound and
+- Full check: about 4.5 min (`check.sh`). All 43 printed theorems use only propext, Quot.sound and
   Classical.choice.
 
 - Exact collapse threshold (2026-12-16): `cap_collapse_iff` — cap = P² **iff** L < 3d + a, i.e. iff

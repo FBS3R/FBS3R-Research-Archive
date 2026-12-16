@@ -85,8 +85,10 @@ exactly for every $D$, with machine-checked proofs: $\kappa(1)=\tfrac14\ln61$, $
 for $2\le D\le7$, and $\kappa(D)=\ln(D+1)$ for all $D\ge7$, the last via an exact energy identity for $F$.
 (v)~For the Maxwell field on $S^3_R\times\R$ the photon Fock states with energy at most
 $n\hbar c/R$ obey $F(n)^6\le660^n$ for every cutoff, with equality at $n=6$; the optimal
-constant is $\tfrac16\ln660\approx1.0820$. For the Dirac field we prove $F^4\le61^n$ (energy unit
-$\hbar c/2R$). The scalar, Berger, Dirac and Maxwell spectra used as input are themselves
+constant is $\tfrac16\ln660\approx1.0820$. For the Dirac field, with Pauli exclusion, the
+fermionic Fock states with energy at most $n\hbar c/2R$ obey $F(n)^3\le9^n$ for every cutoff,
+with equality at $n=3$; hence $S\le\tfrac23\ln9\,ER/\hbar c\approx0.2331\times2\pi ER/\hbar c$, and
+the constant cannot be improved. The scalar, Berger, Dirac and Maxwell spectra used as input are themselves
 derived in Lean from explicit operator formulas in the left-invariant frame of $SU(2)$. The counting
 function is proved, end to end, to equal the number of occupation vectors and to obey the
 generating-function product. We state precisely which
@@ -424,7 +426,8 @@ $F(n)\le8^n$; the sharp constant is Theorem~\ref{thm:maxwell}.
 with multiplicity $(k+1)(k+2)$~\cite{CamporesiHiguchi1996}. In units $\omega_0=c/2R$ the
 frequencies are $m=2k+3$, and the single-particle degeneracy (particles and antiparticles) is
 at most $m^2-1$. Pauli exclusion only removes states, so $D=1$ and
-$F(E\le N\hbar c/2R)\le4^N$.
+$F(E\le N\hbar c/2R)\le4^N$; with Pauli exclusion taken into account the sharp constant is
+$\tfrac13\ln9$ (Theorem~\ref{thm:dirac}).
 (d)~\emph{Any closed three-manifold}: suppose a field has spectral gap $\omega\ge\omega_0$ and
 at most $Dk^2$ modes in each window $k\omega_0\le\omega<(k+1)\omega_0$. Rounding the spectrum
 down to the ladder and applying Lemma~\ref{lem:lower} and Theorem~\ref{thm:universal} gives
@@ -558,12 +561,46 @@ programme is evaluated by the kernel in $26$ stages, one frequency at a time
 $F(26)=39\,917\,000\,671$, and each value satisfies $F(n)^6\le660^n$.
 \end{proof}
 
-For the Dirac field in units $\hbar c/2R$, the $4(k+1)(k+2)=m^2-1$ single-particle states at $m=2k+3$
-place it in $\mathcal C_1$. Pauli exclusion only lowers the count (\lean{fockF\_le\_fock}), so
-$F_{\rm Dirac}(n)^4\le61^n$ (\lean{dirac\_bound}). This bound ignores Pauli exclusion and is not
-sharp: a direct count of fermionic states gives $\sup_nn^{-1}\ln F=\tfrac13\ln9\approx0.732$
-(attained at $n=3$, unit $\hbar c/2R$); the same method as above would need exact values up to
-$n\approx60$, and we do not formalize this. For the conformal scalar, the whole chain
+For the Dirac field in units $\hbar c/2R$, the $4(k+1)(k+2)=m^2-1$ single-particle states
+(particles and antiparticles) at $m=2k+3$ place it in $\mathcal C_1$. Pauli exclusion only
+lowers the count (\lean{fockF\_le\_fock}), so $F_{\rm Dirac}(n)^4\le61^n$ (\lean{dirac\_bound}).
+This bound ignores Pauli exclusion and is not sharp. The exact constant is as follows.
+
+\begin{theorem}[Dirac field with Pauli exclusion, sharp constant \K]\label{thm:dirac}
+Let $F_K(n)$ count the fermionic Fock states (occupation numbers $0$ or $1$) on the Dirac
+single-particle states of $S^3_R$ with energies $(2k+3)\hbar c/2R$, $0\le k<K$,
+$4(k+1)(k+2)$ states each, and total energy at most $n\hbar c/2R$. For every cutoff $K$ and every
+$n$, $F_K(n)^3\le9^n$, and $F_K(3)=9$ for $K\ge1$. Hence
+$\sup_nn^{-1}\ln F(n)=\tfrac13\ln9=0.73241\ldots$ per unit $\hbar c/2R$, i.e.\
+$S\le\tfrac23\ln9\,ER/\hbar c=1.46482\ldots\,ER/\hbar c=0.2331\times2\pi ER/\hbar c$.
+(\lean{dirac\_sharp}, \lean{dirac\_three}, \lean{dirac\_end\_to\_end})
+\end{theorem}
+\begin{proof}
+The ratio $1/2$ used for the bosonic fields gives a constant that forces exact values up to
+$n\approx59$. We use the ratio $q=4/7$ instead. (a)~For a single fermionic mode of energy $f$,
+$F_{f\cup L}(n)=F_L(n)+F_L(n-f)$; by induction over the modes,
+$F_L(n)\prod_{f\in L}7^f\cdot4^n\le\prod_{f\in L}(7^f+4^f)\cdot7^n$ (\lean{fockF\_prod\_bound}).
+For the levels $k\le12$ the exact integer certificate
+$\prod_{k\le12}\bigl(1+(4/7)^{2k+3}\bigr)^{4(k+1)(k+2)}\le110.877$ gives
+$1000F_{13}(n)4^n\le110\,877\cdot7^n$. (b)~For the levels $k\ge13$ the weights
+$4(k+1)(k+2)(4/7)^{2k+3}$ decrease at least by the factor $1/2$ from one level to the next,
+because $32(k+3)\le49(k+1)$; an induction with a reserve term for the next level gives
+$5000\sum_{g\le n}4^g7^{n-g}\le7^n$ over all tail modes, for every cutoff (\lean{dtail}).
+(c)~Peeling the tail modes as in Lemma~\ref{lem:last} and inducting on $n$ gives, for every
+$K\ge13$, $4\,999\,000\cdot4^nF_K(n)\le554\,385\,000\cdot7^n$ (\lean{dirac\_pow}). Cubing,
+$F^3\le9^n$ follows for $n\ge28$ because $7^3=343<576=4^3\cdot9$. (d)~For $n\le27$ only the
+levels $k\le12$ contribute. A verified fermionic dynamic programme (\lean{rowF\_correct}),
+evaluated by the kernel one level at a time, gives
+$F(0..8)=1,1,1,9,9,33,61,109,301$ and $F(27)=26\,609\,030$, and each value satisfies
+$F(n)^3\le9^n$. The vacuum and the $8$ states of the lowest level give $F(3)=9$.
+\end{proof}
+\noindent The same chain holds end to end: the fermionic states are listed explicitly as $0/1$
+occupation vectors, the list has no repetitions, and its length is $F$ (\lean{mem\_vecsF},
+\lean{nodup\_vecsF}, \lean{length\_vecsF}). Per unit $\hbar c/R$ the Dirac constant is
+$\tfrac23\ln9\approx1.465$, larger than the scalar and Maxwell constants ($1.028$ and $1.082$):
+the Dirac field has eight states already at energy $\tfrac32\hbar c/R$, below the lowest scalar
+and photon excitations, and Pauli exclusion does not remove the advantage at small $n$.
+For the conformal scalar, the whole chain
 (enumeration, uniqueness, count, sharp bound, attainment) is the single statement
 \lean{conformal\_scalar\_end\_to\_end}.
 
@@ -598,6 +635,7 @@ Lemma~\ref{lem:energy} & \lean{fock\_energy}\\
 Thm.~\ref{thm:kappaall} & \lean{fock\_class\_le}, \lean{kappa\_ge7}\\
 Fields & \lean{conformal\_scalar\_end\_to\_end}, \lean{maxwell\_bound}, \lean{dirac\_bound}\\
 Thm.~\ref{thm:maxwell} & \lean{maxwell\_sharp}, \lean{maxwell\_six}, \lean{maxwell\_end\_to\_end}\\
+Thm.~\ref{thm:dirac} & \lean{dirac\_pow}, \lean{dirac\_sharp}, \lean{dirac\_three}, \lean{dirac\_end\_to\_end}\\
 \hline
 \multicolumn{2}{l}{Spectral input (Lean~4.36 + Mathlib, package \texttt{APEX/Lean})}\\
 Scalar & \lean{APEX.S3.SpectrumS3.scalar\_spectrum\_S3}\\
@@ -609,7 +647,7 @@ Frames & \lean{APEX.S3.Frame.E\_gram}, \lean{E\_killing}, \lean{EF\_comm}, \lean
 \end{ruledtabular}
 \end{table}
 
-The counting development uses about $2700$ lines and builds in about $4.5$\,min on one core
+The counting development uses about $3100$ lines and builds in about $4.5$\,min on one core
 (Table~\ref{tab:lean}); the spectral and frame files add about $1900$ lines on top of Mathlib. Both are
 rebuilt by continuous integration on every change, which also rejects any axiom beyond the
 three standard ones. Finite computations use \lean{decide +kernel}, which is checked by the
@@ -633,8 +671,9 @@ determines the worst-case ratio $\ln F/n$ over all energies in the microcanonica
 \emph{New, as far as our search found.} The exact capacity statements for Berger spheres in
 the grain formulation (Theorems~\ref{thm:mono}--\ref{thm:collapse} and the sandwich; these are
 elementary consequences of the known spectrum); the microcanonical, cutoff-uniform bounds
-$F(n)^4\le61^n$ for the conformal scalar and $F(n)^6\le660^n$ for the Maxwell field, with
-their optimal constants $\tfrac14\ln61$ and $\tfrac16\ln660$; the explicit law of
+$F(n)^4\le61^n$ for the conformal scalar, $F(n)^6\le660^n$ for the Maxwell field and
+$F(n)^3\le9^n$ for the Dirac field with Pauli exclusion, with their optimal constants
+$\tfrac14\ln61$, $\tfrac16\ln660$ and $\tfrac13\ln9$; the explicit law of
 Theorem~\ref{thm:universal}; and the optimal constants $\kappa(D)$ of
 Theorems~\ref{thm:kappa} and~\ref{thm:kappaall}. Entropy bounds derived from a density of
 states are standard in spirit; what we add are explicit, non-asymptotic, cutoff-uniform
