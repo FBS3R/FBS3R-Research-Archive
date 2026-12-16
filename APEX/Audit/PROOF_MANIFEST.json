@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1377,
- "registered_results": 132,
- "targets_in_registry": 1221,
+ "axiom_targets": 1384,
+ "registered_results": 133,
+ "targets_in_registry": 1228,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2549,6 +2549,23 @@
    ],
    "file": "APEX/Lean/APEX/PXP/Cantilever.lean",
    "scope": "Asymptotics c_m ~ K (2m)! beta_1^{-2m}, beta_1 = 1.8751040687 (first cantilever root, 1+cos b cosh b = 0), K = -2N(beta_1)/h'(beta_1) = 2.1555848932838 are NOT formalized: numerical (mpmath, m<=20) plus the standard meromorphic transfer argument; the complex zero location of cos x cosh x - sin x sinh x is not formalized."
+  },
+  {
+   "claim": "APEX-S3-9",
+   "area": "S3",
+   "status": "KERNEL_PROVED",
+   "novelty": "plausibly new (explicit uniform constant); method standard (Rankin bound)",
+   "lean": [
+    "APEX.S3.SubExt.rankin",
+    "APEX.S3.SubExt.sq_geom_le",
+    "APEX.S3.SubExt.lazarevic",
+    "APEX.S3.SubExt.geom_le_cube",
+    "APEX.S3.SubExt.fock_le_exp",
+    "APEX.S3.SubExt.fock_le_three_quarter",
+    "APEX.S3.SubExt.fock_le_planck"
+   ],
+   "file": "APEX/Lean/APEX/S3/SubExtensive.lean",
+   "scope": "Exact real-number inequalities. The constant (4/3)(pi^4/15)^(1/4) is the asymptotic value (sharpness from the saddle-point asymptotics, not formalized). The Einstein-static-universe energy bound in fock_le_planck is a hypothesis."
   }
  ]
 }

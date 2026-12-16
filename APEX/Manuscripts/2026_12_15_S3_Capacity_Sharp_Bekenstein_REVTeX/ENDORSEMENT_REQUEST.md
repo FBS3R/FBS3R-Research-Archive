@@ -53,6 +53,8 @@ F(n)^6 <= 660^n, with equality at n = 6. For the Dirac field with Pauli exclusio
 electrons together, F(n)^8 <= 422^n, with equality at n = 8. These are the optimal constants of a microcanonical
 Bekenstein-type bound. We also determine the optimal constant for every field whose
 degeneracy grows at most like D k^2, and the exact scalar capacity of Berger spheres.
+At large energy we prove the sub-extensive bound ln F <= 2.1285 n^(3/4) for every cut-off,
+which under the Einstein static universe energy bound gives S <= 4.05 (R/l_P)^(3/2).
 All counting theorems, and the scalar, Berger, Dirac and Maxwell spectra on S^3 that they use,
 are proved in Lean 4. The axiom check prints only propext, Classical.choice and Quot.sound,
 and anyone can rerun the proofs from the public repository.

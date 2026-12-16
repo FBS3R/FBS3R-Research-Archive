@@ -150,6 +150,14 @@ adds: D_total = Σ D_i. On any closed 3-manifold with spectral gap ≥ ω₀ and
   General composite-system tools: `fockQ` (bosonic modes over any base count), `fockQ_sum`
   (composite count = Σ_v b(n − E(v))), `fockQ_prod_bound`, `fockQ_peelB`, `fockQ_peelF`,
   `compRowFrom_correct`.
+- Sub-extensive law and gravitational bound (2026-12-16, Mathlib package, `APEX/Lean/APEX/S3/SubExtensive.lean`):
+  `APEX.S3.SubExt.fock_le_exp` F_N(n) ≤ exp(ns + π⁴/(45s³)) for every s > 0 and every cut-off N;
+  `fock_le_three_quarter` ln F ≤ (4/3)(π⁴/15)^{1/4} n^{3/4} ≈ 2.1285 n^{3/4} (Rankin trick, Lazarević
+  inequality x³cosh x ≤ sinh³x proved from power series, ζ(4) = π⁴/90 from Mathlib);
+  `fock_le_planck`: if the energy obeys the Einstein-static-universe bound n ≤ (3π/4)(R/l_P)² (a
+  hypothesis, not derived), then S ≤ 4.05 (R/l_P)^{3/2}. The X^{3/2} scaling is the known heuristic of
+  't Hooft (1993) and Cohen–Kaplan–Nelson (1999); new here is the explicit, cut-off-uniform,
+  machine-checked inequality. No quantization of gravity is involved.
 - Spectral input, all four spectra derived in the Mathlib APEX package (standard axioms only):
   scalar `APEX.S3.SpectrumS3.scalar_spectrum_S3` (dim (k+1)², eigenvalue −k(k+2), L²(S³)-orthogonality
   for the surface measure, density); Berger `APEX.S3.Berger.berger_eigen` / `berger_multiplicity`;

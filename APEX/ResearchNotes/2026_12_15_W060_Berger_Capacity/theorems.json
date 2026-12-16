@@ -421,6 +421,22 @@
    "statement": "free QED end to end: explicit pairs of occupation vectors, no repetitions, count F, F^8 <= 422^n, F(8) = 422",
    "status": "KERNEL_PROVED",
    "novelty": "PLAUSIBLY_NEW"
+  },
+  {
+   "id": "S3C-50",
+   "lean": "APEX.S3.SubExt.fock_le_three_quarter",
+   "file": "APEX/Lean/APEX/S3/SubExtensive.lean",
+   "statement": "sub-extensive law, conformal scalar on S^3, every cut-off N and every n: F_N(n) <= exp((4/3)(pi^4/15)^(1/4) n^(3/4)) (via Rankin, Lazarevic x^3 cosh x <= sinh^3 x, zeta(4) = pi^4/90); companion fock_le_exp: F <= exp(n s + pi^4/(45 s^3)) for all s > 0",
+   "status": "MATHLIB_PROVED",
+   "novelty": "KNOWN_IDEA_NEW_EXPLICIT_FORM"
+  },
+  {
+   "id": "S3C-51",
+   "lean": "APEX.S3.SubExt.fock_le_planck",
+   "file": "APEX/Lean/APEX/S3/SubExtensive.lean",
+   "statement": "gravitational corollary (Einstein static universe energy bound n <= (3 pi/4) X^2, X = R/l_P, taken as hypothesis): ln F <= (4/3)(pi^4/15)^(1/4)(3 pi/4)^(3/4) X^(3/2) ~ 4.05 X^(3/2); rigorous version of the 't Hooft / Cohen-Kaplan-Nelson X^(3/2) counting",
+   "status": "MATHLIB_PROVED",
+   "novelty": "KNOWN_IDEA_NEW_EXPLICIT_FORM"
   }
  ],
  "formalized_spectral_input": [
