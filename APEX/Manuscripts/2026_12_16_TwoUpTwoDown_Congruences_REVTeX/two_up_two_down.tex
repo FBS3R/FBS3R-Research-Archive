@@ -1,0 +1,218 @@
+%% ---------------------------------------------------------------------------
+%% REVTeX 4.2, Physical Review E style ("pre"; switch to "pra" for Phys. Rev. A).
+%% Every statement marked [K] is kernel-checked in Lean 4.36.0 + Mathlib v4.36.0:
+%%   APEX/Lean/APEX/PXP/TwoUpTwoDown.lean   (this note, registry id APEX-PXP-15)
+%%   APEX/Lean/APEX/PXP/Cantilever.lean      (input, APEX-PXP-14)
+%% branch research/fbs3r-apex of FBS3R/FBS3R-Research-Archive.
+%% [N] = numerical only; [L] = cited literature, not formalized.
+%% ---------------------------------------------------------------------------
+\documentclass[aps,pre,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\hfill$\square$\par\smallskip}
+\newenvironment{remark}{\par\smallskip\noindent\textit{Remark.}\ }{\par\smallskip}
+
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\K}{\textsf{[K]}}
+\newcommand{\Nn}{\textsf{[N]}}
+\newcommand{\Lit}{\textsf{[L]}}
+
+\begin{document}
+
+\title{Bala's congruences for 2-up-2-down permutations, the cantilever function,\\
+and the top spectral moments of the PXP chain: a machine-checked proof}
+
+%% Author order, e-mails and ORCID iDs as in the authors' previous works.
+%% APS policy: AI tools cannot be authors; their use is disclosed in the Acknowledgments.
+\author{Andrei Preece}
+\email{andre.preece@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-5978-795X}{0009-0004-5978-795X}}
+\affiliation{Independent Researcher, Berlin, Germany}
+\author{Boris Batenin}
+\email{batenin@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
+\affiliation{Independent Researcher, Berlin, Germany}
+
+\date{December 16, 2026}
+
+\begin{abstract}
+Let $a(n)$ be the number of 2-up, 2-down, \dots, 2-up permutations of length $4n+3$
+(OEIS A131454), with exponential generating function $(\sinh x-\sin x)/(1+\cos x\cosh x)$.
+In 2007 P.~Bala observed $a(n)\equiv1\pmod{10}$, $a(n)\equiv1+70n\pmod{100}$ and
+$a(n)\equiv1+70n+200n(n-1)\pmod{1000}$ on the listed terms and asked whether these hold for
+all $n$. We prove that they do. The proof reduces the question, through the convolution
+recurrence of the generating function, to the single statement
+$16000\mid16\,(P(n)-U(n))$ for an explicit binomial sum $U(n)$. A fourth-roots-of-unity
+filter at $y=1+i$ shows that this quantity is an exponential polynomial in $1$ and
+$-7\pm24i=(2\pm i)^4$, so it obeys an integer recurrence of order 9 whose initial values are
+divisible by $16000$. The denominator $1+\cos x\cosh x$ is the frequency function of the
+cantilever beam, which also governs the top coefficients $c_m$ of the PXP spectral-moment
+generating functions. We show $c_{2n+2}=(4n+4)\,a(n)$ and, more generally,
+$c_{m+1}=(2m+2)\,(2m+1)!\,[x^{2m+1}]\,N(x)/(1+\cos x\cosh x)$, the odd part of the
+generating function of OEIS A058258. All statements are kernel-checked in Lean~4 with
+Mathlib and use only the standard axioms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Permutations whose descent pattern repeats a fixed word are a classical subject of
+enumerative combinatorics. For the pattern ``up, up, down, down'', their exponential
+generating functions involve the combination $\cos x\cosh x$ \cite{GouldenJackson,Carlitz}.
+The sequence $a(n)=1,71,45541,120686411,\dots$ of OEIS A131454 \cite{OEIS131454} counts
+2-up-2-down permutations of length $4n+3$. Its e.g.f.\ is \Lit
+\begin{equation}
+\sum_{n\ge0}a(n)\frac{x^{4n+3}}{(4n+3)!}=\frac{\sinh x-\sin x}{1+\cos x\cosh x}.
+\label{eq:egf}
+\end{equation}
+Bala's comment in the entry reads: ``The entries listed above suggest various congruences
+for $a(n)$: $a(n)\equiv 1\pmod{10}$, $a(n)\equiv 1+70n\pmod{100}$,
+$a(n)\equiv 1+70n+200n(n-1)\pmod{1000}$. Are these congruences true for all $n$?''
+We did not find an answer in the literature or in the open-problem catalogues that we
+searched (Sec.~\ref{sec:context}).
+
+The same denominator $1+\cos x\cosh x$ appeared in our recent work on the PXP model of
+Rydberg-blockaded atoms \cite{APEXcantilever}. There it governs the top coefficients of
+the spectral-moment generating functions of the Fibonacci cube. This note proves Bala's
+congruences and makes the PXP connection exact.
+
+\section{Results}
+
+Throughout, $a(n):=(4n+3)!\,[x^{4n+3}]$ of the right-hand side of \eqref{eq:egf}. This is
+the definition used in the OEIS entry's programs, and it is the one formalized
+(\lean{seq udEGF n}). Put $P(n)=1+70n+200n(n-1)$.
+
+\begin{theorem}[\K\ \lean{bala\_mod\_1000}]\label{thm:main}
+For every $n\ge0$, $a(n)$ is an integer and $a(n)\equiv 1+70n+200n(n-1)\pmod{1000}$.
+Consequently $a(n)\equiv1+70n\pmod{100}$ and $a(n)\equiv1\pmod{10}$
+(\lean{bala\_mod\_100}, \lean{bala\_mod\_10}).
+\end{theorem}
+
+\begin{theorem}[\K\ \lean{chainCount\_eq}, \lean{chainCount\_even}]\label{thm:pxp}
+Let $c_m$ be the PXP top coefficients of Ref.~\cite{APEXcantilever} ($c_m=2,4,36,568,14560,\dots$)
+and $N(x)=\sinh x-\sin x+\sin x\cosh x+\cos x\sinh x$. Then for all $m\ge0$
+\[
+c_{m+1}=(2m+2)\,(2m+1)!\,[x^{2m+1}]\frac{N(x)}{1+\cos x\cosh x},
+\qquad c_{2n+2}=(4n+4)\,a(n).
+\]
+Hence $c_{2n+2}=4(n+1)z_n$ with $z_n\equiv1+70n+200n(n-1)\pmod{1000}$
+(\lean{pxp\_even\_mod\_1000}).
+\end{theorem}
+
+\begin{remark}
+$N/(1+\cos\cosh)$ is the odd part of J.~M.~Luck's e.g.f.\ of OEIS A058258 \cite{OEIS58258},
+whose odd-index entries form A005981 \cite{OEIS5981}. With that identification \Lit\ the
+theorem reads $c_m=2m\cdot\mathrm{A005981}(m-1)$: $2=2\cdot1$, $4=4\cdot1$, $36=6\cdot6$,
+$568=8\cdot71$, $14560=10\cdot1456$. The permutation meaning of these e.g.f.'s is cited, not
+formalized. The sequence $c_m$ itself is not in the OEIS (checked against the 2026-12 data dump).
+\end{remark}
+
+\section{Proof}
+
+\paragraph*{Recurrence.}
+The coefficients of $1+\cos x\cosh x$ are $2$ at $x^0$, $(-4)^j/(4j)!$ at $x^{4j}$ ($j\ge1$)
+and $0$ otherwise, and $\sinh x-\sin x=\sum_j 2x^{4j+3}/(4j+3)!$ \K\
+(\lean{coeff\_beamDen}, \lean{coeff\_udNum}). Comparing coefficients of
+$x^{4n+3}$ in $f\cdot(1+\cos\cosh)=\sinh-\sin$ gives \K\ (\lean{ud\_rec})
+\begin{equation}
+2a(n)+\sum_{k<n}\binom{4n+3}{4k+3}(-4)^{\,n-k}a(k)=2 .
+\label{eq:rec}
+\end{equation}
+Since $(-4)^{n-k}/2=-2(-4)^{n-1-k}$, this gives integrality, with
+$a(n)=1+\sum_{k<n}2(-4)^{n-1-k}\binom{4n+3}{4k+3}a(k)$.
+
+\paragraph*{Reduction.}
+Let $U(n)=1+\sum_{k<n}2(-4)^{n-1-k}\binom{4n+3}{4k+3}P(k)$. If $U(n)\equiv P(n)$ modulo $1000$
+for all $n$, strong induction on \eqref{eq:rec} gives Theorem~\ref{thm:main}
+(\lean{rec\_modEq}). So everything rests on
+
+\begin{proposition}[\K\ \lean{e\_dvd}, \lean{U\_modEq}]\label{prop:key}
+$e(n):=16\,(P(n)-U(n))$ is divisible by $16000$ for every $n$.
+\end{proposition}
+
+\paragraph*{Closed form.}
+Reflecting the summation index gives $e(n)=8V(n)+8P(n)-16$ with
+$V(n)=\sum_{k\le n}(-4)^k\binom{N}{4k}P(n-k)$ and $N=4n+3$. Write
+$2P(n-k)=q_0+q_1 j+25\,j(j-1)$ with $j=4k$, $q_0=2-260n+400n^2$ and $q_1=90-200n$. With
+$y=1+i$ we have $y^{4k}=(-4)^k$. The filter
+$\sum_{\omega^4=1}\omega^j=4[4\mid j]$ and the identities
+$\sum_j\binom Nj z^j j^{\underline r}=N^{\underline r}z^r(1+z)^{N-r}$ ($r=0,1,2$) give \K\
+(\lean{V\_closed})
+\[
+8V(n)=\sum_{\omega^4=1}\Big[q_0B_\omega^{N}+q_1N\,\omega y\,B_\omega^{N-1}
++25N(N-1)(\omega y)^2B_\omega^{N-2}\Big],
+\]
+where $B_\omega=1+\omega y\in\{2+i,\;i,\;-i,\;2-i\}$. Because $B_\omega^{N-r}=(B_\omega^4)^n B_\omega^{3-r}$,
+$e(n)$ is a sum of terms $\alpha^n Q(n)$ with $\deg Q\le2$ and
+$\alpha\in\{1,(2+i)^4,(2-i)^4\}=\{1,-7\pm24i\}$.
+
+\paragraph*{Recurrence of order 9.}
+Every such term is annihilated by the shift operator
+$\chi(E)=(E-1)^3(E^2+14E+625)^3$: each $\alpha$ is a root of $(x-1)(x^2+14x+625)$, so it is
+a triple root of $\chi$. Hence \K\ (\lean{e\_rec})
+\[
+\sum_{t=0}^{9}\gamma_t\,e(n+t)=0,\qquad
+\chi(x)=\sum_t\gamma_t x^t = x^9+39x^8+\dots-244140625 .
+\]
+$\chi$ is monic with integer coefficients, so divisibility of nine consecutive values
+propagates. The values $e(0),\dots,e(8)$ are divisible by $16000$; they are evaluated exactly in
+the kernel (\lean{e\_init}). This proves Proposition~\ref{prop:key}.
+
+\paragraph*{PXP.}
+Reference~\cite{APEXcantilever} proved
+$(\sum_m c_m s^{2m}/(2m)!)(1+\cos s\cosh s)=s\,N(s)$. Dividing by $1+\cos s\cosh s$ gives the
+first formula of Theorem~\ref{thm:pxp}. At the index $4n+3$, $N$ and $\sinh-\sin$ have the
+same coefficient, so both quotients satisfy \eqref{eq:rec}. Uniqueness of the solution
+(\lean{rec\_unique}) gives $c_{2n+2}=(4n+4)a(n)$.
+
+\section{Scope and numerical remarks}
+\Nn\ For $n<400$ the residues $a(n)\bmod 625$ and $a(n)\bmod 10^4$ are not given by any
+polynomial in $n$ of degree $<8$, so modulus $1000$ is where Bala's polynomial pattern stops.
+Modulo $16$ and $64$ the residues are polynomials of degree $2$ and $3$. The mechanism is
+transparent from the proof: $5=(2+i)(2-i)$ splits, and $|2\pm i|^2=5$ controls the 5-adic
+behaviour. We have not formalized these observations, nor the combinatorial meaning of
+\eqref{eq:egf}.
+
+\section{Context: where new machine-checked results are achievable}\label{sec:context}
+This problem was selected after a survey (December 2026) of AI and formal-mathematics
+catalogues: the OpenAI manuscript repository, the DeepMind \emph{formal-conjectures} collection
+(2239 files, including Erd\H{o}s, OEIS and Open Quantum Problems), the OEIS-Open benchmark
+(492 conjectures, 191 settled in the published runs), FrontierMath Erd\H{o}s, and community
+efforts that formalize Hardin's empirical OEIS recurrences at scale. Bala's question is in
+none of these lists. Its denominator coincides with that of our PXP results, which is why it
+was a natural target. A successful Lean check certifies the encoded statements. It does not
+by itself establish priority.
+
+\begin{acknowledgments}
+The literature survey, the proof, the Lean formalization and the drafting of this note were
+carried out with the assistance of an AI system (Claude, Anthropic). The authors take
+responsibility for the content. Per APS policy, the AI system is not an author.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{OEIS131454} OEIS Foundation, Sequence A131454 (P. Bala, 2007), \emph{The On-Line
+Encyclopedia of Integer Sequences}, \url{https://oeis.org/A131454}.
+\bibitem{OEIS5981} OEIS Foundation, Sequence A005981, \url{https://oeis.org/A005981}.
+\bibitem{OEIS58258} OEIS Foundation, Sequence A058258 (e.g.f.\ by J. M. Luck, 2013),
+\url{https://oeis.org/A058258}.
+\bibitem{GouldenJackson} I. P. Goulden and D. M. Jackson, \emph{Combinatorial Enumeration}
+(Wiley, New York, 1983).
+\bibitem{Carlitz} L. Carlitz, Permutations with prescribed pattern, Math. Nachr. \textbf{58},
+31 (1973).
+\bibitem{APEXcantilever} A. Preece and B. Batenin, Spectral moments of the PXP chain and the
+cantilever beam: a machine-checked generating-function identity, FBS3R--APEX note
+APEX-PXP-14 (2026).
+\end{thebibliography}
+
+\end{document}
