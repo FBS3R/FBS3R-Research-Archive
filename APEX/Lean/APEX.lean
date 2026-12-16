@@ -120,6 +120,7 @@ import APEX.AKLT.GapLocal
 import APEX.AKLT.GapRing
 import APEX.PXP.ChainEGFAll
 import APEX.PXP.Cantilever
+import APEX.PXP.TwoUpTwoDown
 import APEX.AKLT.GapPeriodic
 import APEX.AKLT.GapSOS5a
 import APEX.AKLT.GapSOS5b
