@@ -159,3 +159,5 @@ import APEX.ClassicAudit.CollatzReductions
 import APEX.ClassicAudit.SophieGermain
 import APEX.ClassicAudit.ZeckendorfDrift
 import APEX.S3.SubExtensive
+import APEX.PXP.SpectralDivisibility
+import APEX.PXP.FiniteSpectralPeriod
