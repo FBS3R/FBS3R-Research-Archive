@@ -121,6 +121,11 @@ import APEX.AKLT.GapRing
 import APEX.PXP.ChainEGFAll
 import APEX.PXP.Cantilever
 import APEX.PXP.TwoUpTwoDown
+import APEX.PXP.HurwitzPeriodicity
+import APEX.PXP.BalaHurwitzBridge
+import APEX.PXP.DescentSignature
+import APEX.PXP.TwoUpTwoDownPeriod
+import APEX.PXP.TwoUpTwoDownSpectralPeriod
 import APEX.AKLT.GapPeriodic
 import APEX.AKLT.GapSOS5a
 import APEX.AKLT.GapSOS5b
@@ -157,3 +162,5 @@ import APEX.ClassicAudit.CollatzReductions
 import APEX.ClassicAudit.SophieGermain
 import APEX.ClassicAudit.ZeckendorfDrift
 import APEX.S3.SubExtensive
+import APEX.PXP.SpectralDivisibility
+import APEX.PXP.FiniteSpectralPeriod

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "lean": "4.36.0 (611c117b)",
  "mathlib": "fc4f59e5 (v4.36.0)",
  "accepted_axioms": [
@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1410,
- "registered_results": 134,
- "targets_in_registry": 1254,
+ "axiom_targets": 1444,
+ "registered_results": 137,
+ "targets_in_registry": 1288,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2602,6 +2602,70 @@
    ],
    "file": "APEX/Lean/APEX/PXP/TwoUpTwoDown.lean",
    "scope": "Modulus 1000 is the one asked; numerically (n<400) no quadratic works mod 10^4 or 625, while mod 16 / mod 64 the sequence is polynomial of degree 2 / 3 (not formalized). The identification of the e.g.f. with permutation counts is cited, not formalized."
+  },
+  {
+   "claim": "APEX-PXP-16",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "exact period 100 of A131454 mod 1000 and exact period 250 of the PXP top coefficients mod 1000 are elementary consequences of APEX-PXP-15; no prior source found (web search 2026-12-17). Contributed in PR 24 (Boris's APEX agents), independently rebuilt from scratch in this round.",
+   "lean": [
+    "APEX.PXP.TwoUpTwoDown.P_shift_100",
+    "APEX.PXP.TwoUpTwoDown.P_shift_requires_100",
+    "APEX.PXP.TwoUpTwoDown.bala_shift_100",
+    "APEX.PXP.TwoUpTwoDown.bala_shift_requires_100",
+    "APEX.PXP.TwoUpTwoDown.spectralQ_shift_iff",
+    "APEX.PXP.TwoUpTwoDown.spectralC_shift_iff",
+    "APEX.PXP.TwoUpTwoDown.spectral_power_two_iff",
+    "APEX.PXP.TwoUpTwoDown.spectralPermutationValue_bijective",
+    "APEX.PXP.FiniteSpectralPeriod.power_small_period",
+    "APEX.PXP.FiniteSpectralPeriod.power_factorial_period",
+    "APEX.PXP.FiniteSpectralPeriod.exponential_sum_period",
+    "APEX.PXP.FiniteSpectralPeriod.test_shift_on_block",
+    "APEX.PXP.FiniteSpectralPeriod.least_period_dvd"
+   ],
+   "file": "APEX/Lean/APEX/PXP/TwoUpTwoDownPeriod.lean",
+   "scope": "The 2-adic exact period 2^(r-1) and the odd prime-power bounds of the PR 24 note are analytic (paper APEX/Manuscripts/2026_12_17_Descent_Signature_Periodicity_REVTeX, Thm. 4), not formalized here."
+  },
+  {
+   "claim": "APEX-PXP-17",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "unit lemma u^m = 1 in the Hurwitz ring over Z/m is elementary (divided powers); closure of linear recurrences under the Hurwitz product is known (Alecci-Barbero-Murru 2025). The application answering Bala's 2007 periodicity question on A131454 for every modulus was not found in the literature (search 2026-12-17). Contributed in PRs 22/25, rebuilt from scratch in this round.",
+   "lean": [
+    "APEX.PXP.HurwitzPeriodicity.hmul_choose",
+    "APEX.PXP.HurwitzPeriodicity.hpow_modulus",
+    "APEX.PXP.HurwitzPeriodicity.recognizable_mul",
+    "APEX.PXP.HurwitzPeriodicity.eventuallyPeriodic_of_recognizable",
+    "APEX.PXP.HurwitzPeriodicity.universal_hurwitz_periodicity",
+    "APEX.PXP.HurwitzPeriodicity.modular_quotient_exists",
+    "APEX.PXP.HurwitzPeriodicity.integer_hurwitz_quotient_periodic",
+    "APEX.PXP.BalaHurwitzBridge.quotient_identity",
+    "APEX.PXP.BalaHurwitzBridge.a131454_representation",
+    "APEX.PXP.BalaHurwitzBridge.a131454_eventually_periodic"
+   ],
+   "file": "APEX/Lean/APEX/PXP/HurwitzPeriodicity.lean",
+   "scope": "Combinatorial meaning of the e.g.f. is the published theorem for A131454 and is re-derived in APEX-PXP-18 for the general recurrence; explicit period bounds are not formalized here."
+  },
+  {
+   "claim": "APEX-PXP-18",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "no source found (web search 2026-12-17) stating modular periodicity of permutation counts for general ultimately periodic descent signatures; Euler numbers (Knuth-Buckholtz 1967) and Guelec 2026 (odd prime powers) are special cases/related methods. Claimed as a new-theorem candidate, modest.",
+   "lean": [
+    "APEX.PXP.DescentSignature.recognizable_add",
+    "APEX.PXP.DescentSignature.matrix_quotient_periodic",
+    "APEX.PXP.DescentSignature.per_congr",
+    "APEX.PXP.DescentSignature.KF_apply",
+    "APEX.PXP.DescentSignature.HK_apply",
+    "APEX.PXP.DescentSignature.system_eq",
+    "APEX.PXP.DescentSignature.isCut_eventuallyPeriodic",
+    "APEX.PXP.DescentSignature.cutCount_shift",
+    "APEX.PXP.DescentSignature.signed_eventuallyPeriodic",
+    "APEX.PXP.DescentSignature.signedCut_isCut",
+    "APEX.PXP.DescentSignature.descentCounts_eventuallyPeriodic"
+   ],
+   "file": "APEX/Lean/APEX/PXP/DescentSignature.lean",
+   "scope": "The classical inclusion-exclusion identity (-1)^{|D_n|} B_n = #{permutations of [n] with descent set exactly D cap [1,n)} (MacMahon; Stanley EC1 1.4) is not formalized here; checked by brute force (480 cases) and #eval (A131454: 1, 71, 45541)."
   }
  ]
 }

@@ -2640,5 +2640,72 @@
   "statement": "Let a(n) = (4n+3)! [x^(4n+3)] (sinh x - sin x)/(1 + cos x cosh x) (OEIS A131454, 2-up-2-down permutations of length 4n+3). For all n, a(n) is an integer with a(n) = 1 + 70n + 200n(n-1) (mod 1000); hence a(n) = 1+70n (mod 100) and a(n) = 1 (mod 10). Recurrence 2a(n) + sum_{k<n} C(4n+3,4k+3)(-4)^(n-k) a(k) = 2. Proof: U(n) = 1 + sum_{k<n} 2(-4)^(n-1-k) C(4n+3,4k+3) P(k) satisfies 16000 | 16(P(n)-U(n)) via a fourth-roots-of-unity filter with y = 1+i and the order-9 recurrence with characteristic polynomial (x-1)^3 (x^2+14x+625)^3. PXP link: c_(m+1) = (2m+2)(2m+1)! [x^(2m+1)] beamNum/beamDen and c_(2n+2) = (4n+4) a(n), so c_(2n+2) = 4(n+1) z with z = 1+70n+200n(n-1) (mod 1000).",
   "scope": "Modulus 1000 is the one asked; numerically (n<400) no quadratic works mod 10^4 or 625, while mod 16 / mod 64 the sequence is polynomial of degree 2 / 3 (not formalized). The identification of the e.g.f. with permutation counts is cited, not formalized.",
   "file": "APEX/Lean/APEX/PXP/TwoUpTwoDown.lean"
+ },
+ {
+  "id": "APEX-PXP-16",
+  "area": "PXP",
+  "status": "KERNEL_PROVED",
+  "novelty": "exact period 100 of A131454 mod 1000 and exact period 250 of the PXP top coefficients mod 1000 are elementary consequences of APEX-PXP-15; no prior source found (web search 2026-12-17). Contributed in PR 24 (Boris's APEX agents), independently rebuilt from scratch in this round.",
+  "lean": [
+   "APEX.PXP.TwoUpTwoDown.P_shift_100",
+   "APEX.PXP.TwoUpTwoDown.P_shift_requires_100",
+   "APEX.PXP.TwoUpTwoDown.bala_shift_100",
+   "APEX.PXP.TwoUpTwoDown.bala_shift_requires_100",
+   "APEX.PXP.TwoUpTwoDown.spectralQ_shift_iff",
+   "APEX.PXP.TwoUpTwoDown.spectralC_shift_iff",
+   "APEX.PXP.TwoUpTwoDown.spectral_power_two_iff",
+   "APEX.PXP.TwoUpTwoDown.spectralPermutationValue_bijective",
+   "APEX.PXP.FiniteSpectralPeriod.power_small_period",
+   "APEX.PXP.FiniteSpectralPeriod.power_factorial_period",
+   "APEX.PXP.FiniteSpectralPeriod.exponential_sum_period",
+   "APEX.PXP.FiniteSpectralPeriod.test_shift_on_block",
+   "APEX.PXP.FiniteSpectralPeriod.least_period_dvd"
+  ],
+  "statement": "A131454: a(n+T) = a(n) (mod 1000) for one n iff 100 | T (bala_shift_requires_100, bala_shift_100). PXP top coefficients C_n = c_(2n+2) = 4(n+1)a(n): C_(n+T) = C_n (mod 1000) iff 250 | T; n -> C_n/4 mod 250 is a permutation of Z/250; 2^r | C_n iff 2^r | 4(n+1). Generic finite-ring lemmas: power periods in finite monoids, exponential-sum periods, finite-window test of a candidate period, least tail period divides every tail period.",
+  "scope": "The 2-adic exact period 2^(r-1) and the odd prime-power bounds of the PR 24 note are analytic (paper APEX/Manuscripts/2026_12_17_Descent_Signature_Periodicity_REVTeX, Thm. 4), not formalized here.",
+  "file": "APEX/Lean/APEX/PXP/TwoUpTwoDownPeriod.lean"
+ },
+ {
+  "id": "APEX-PXP-17",
+  "area": "PXP",
+  "status": "KERNEL_PROVED",
+  "novelty": "unit lemma u^m = 1 in the Hurwitz ring over Z/m is elementary (divided powers); closure of linear recurrences under the Hurwitz product is known (Alecci-Barbero-Murru 2025). The application answering Bala's 2007 periodicity question on A131454 for every modulus was not found in the literature (search 2026-12-17). Contributed in PRs 22/25, rebuilt from scratch in this round.",
+  "lean": [
+   "APEX.PXP.HurwitzPeriodicity.hmul_choose",
+   "APEX.PXP.HurwitzPeriodicity.hpow_modulus",
+   "APEX.PXP.HurwitzPeriodicity.recognizable_mul",
+   "APEX.PXP.HurwitzPeriodicity.eventuallyPeriodic_of_recognizable",
+   "APEX.PXP.HurwitzPeriodicity.universal_hurwitz_periodicity",
+   "APEX.PXP.HurwitzPeriodicity.modular_quotient_exists",
+   "APEX.PXP.HurwitzPeriodicity.integer_hurwitz_quotient_periodic",
+   "APEX.PXP.BalaHurwitzBridge.quotient_identity",
+   "APEX.PXP.BalaHurwitzBridge.a131454_representation",
+   "APEX.PXP.BalaHurwitzBridge.a131454_eventually_periodic"
+  ],
+  "statement": "If u, v are Hurwitz (binomial-convolution) sequences over Z with monic constant-coefficient recurrences, u_0 = 1 and u*q = v, then q mod m is eventually periodic for every m > 0 (proof: u^m = 1 over Z/m since the shift is a derivation; finite linear realizations close under products). Specialization: the integer coefficients of (sinh x - sin x)/(1 + cos x cosh x) (OEIS A131454) are eventually periodic modulo every m > 0.",
+  "scope": "Combinatorial meaning of the e.g.f. is the published theorem for A131454 and is re-derived in APEX-PXP-18 for the general recurrence; explicit period bounds are not formalized here.",
+  "file": "APEX/Lean/APEX/PXP/HurwitzPeriodicity.lean"
+ },
+ {
+  "id": "APEX-PXP-18",
+  "area": "PXP",
+  "status": "KERNEL_PROVED",
+  "novelty": "no source found (web search 2026-12-17) stating modular periodicity of permutation counts for general ultimately periodic descent signatures; Euler numbers (Knuth-Buckholtz 1967) and Guelec 2026 (odd prime powers) are special cases/related methods. Claimed as a new-theorem candidate, modest.",
+  "lean": [
+   "APEX.PXP.DescentSignature.recognizable_add",
+   "APEX.PXP.DescentSignature.matrix_quotient_periodic",
+   "APEX.PXP.DescentSignature.per_congr",
+   "APEX.PXP.DescentSignature.KF_apply",
+   "APEX.PXP.DescentSignature.HK_apply",
+   "APEX.PXP.DescentSignature.system_eq",
+   "APEX.PXP.DescentSignature.isCut_eventuallyPeriodic",
+   "APEX.PXP.DescentSignature.cutCount_shift",
+   "APEX.PXP.DescentSignature.signed_eventuallyPeriodic",
+   "APEX.PXP.DescentSignature.signedCut_isCut",
+   "APEX.PXP.DescentSignature.descentCounts_eventuallyPeriodic"
+  ],
+  "statement": "Hurwitz sequences over a commutative ring form a commutative ring; recognizable (linear-recurrent) sequences form a subring. Matrix quotient theorem: over Z/m, if M F = g with recognizable entries and M(0) = I then each F_j is eventually periodic (Cramer + det^m = 1). For an ultimately periodic D (k in D iff k+L in D for k >= K), every solution of B_0 = 0, B_n = 1 - sum_{0<k<n, k in D} C(n,k) B_k in Z/m is eventually periodic with a period divisible by L, and so is (-1)^{|D cap [1,n)|} B_n; integer form descentCounts_eventuallyPeriodic for the integer solution signedCut.",
+  "scope": "The classical inclusion-exclusion identity (-1)^{|D_n|} B_n = #{permutations of [n] with descent set exactly D cap [1,n)} (MacMahon; Stanley EC1 1.4) is not formalized here; checked by brute force (480 cases) and #eval (A131454: 1, 71, 45541).",
+  "file": "APEX/Lean/APEX/PXP/DescentSignature.lean"
  }
 ]
