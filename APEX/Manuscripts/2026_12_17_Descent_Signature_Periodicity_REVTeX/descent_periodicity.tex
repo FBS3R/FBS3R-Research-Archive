@@ -1,0 +1,335 @@
+%% ---------------------------------------------------------------------------
+%% REVTeX 4.2, Physical Review E style ("pre"; switch to "pra" for Phys. Rev. A).
+%% Evidence tiers:
+%%   [K] kernel-checked in Lean 4.36.0 + Mathlib v4.36.0 (branch research/fbs3r-apex,
+%%       FBS3R/FBS3R-Research-Archive), only axioms propext, Classical.choice, Quot.sound;
+%%   [A] complete analytic proof in this paper, not yet formalized in this repository;
+%%   [N] numerical evidence only;  [L] cited literature.
+%% Lean files: APEX/Lean/APEX/PXP/{HurwitzPeriodicity,DescentSignature,BalaHurwitzBridge,
+%%   TwoUpTwoDown,TwoUpTwoDownPeriod,TwoUpTwoDownSpectralPeriod,SpectralDivisibility}.lean
+%% ---------------------------------------------------------------------------
+\documentclass[aps,pre,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\hfill$\square$\par\smallskip}
+\newenvironment{remark}{\par\smallskip\noindent\textit{Remark.}\ }{\par\smallskip}
+
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\K}{\textsf{[K]}}
+\newcommand{\A}{\textsf{[A]}}
+\newcommand{\Nn}{\textsf{[N]}}
+\newcommand{\Lit}{\textsf{[L]}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hur}{\mathcal{H}}
+
+\begin{document}
+
+\title{Modular periodicity of permutations with ultimately periodic descent signatures,\\
+and an answer to Bala's question on 2-up-2-down permutations}
+
+%% Author order, e-mails and ORCID iDs as in the authors' previous works.
+%% APS policy: AI tools cannot be authors; their use is disclosed in the Acknowledgments.
+\author{Andrei Preece}
+\email{andre.preece@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-5978-795X}{0009-0004-5978-795X}}
+\affiliation{Independent Researcher, Berlin, Germany}
+\author{Boris Batenin}
+\email{batenin@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
+\affiliation{Independent Researcher, Berlin, Germany}
+
+\date{17 December 2026}
+
+\begin{abstract}
+Let $D$ be a set of positive integers whose indicator function is ultimately
+periodic, and let $A_n(D)$ be the number of permutations of $\{1,\dots,n\}$ whose
+descent set is exactly $D\cap\{1,\dots,n-1\}$. We prove that for every integer
+$m\ge 1$ the sequence $A_n(D)\bmod m$ is eventually periodic. The proof works in the
+Hurwitz (binomial-convolution) ring over $\Z/m$, where every series with constant
+term $1$ satisfies $u^{m}=1$; residue filtering turns the descent recurrence into
+a square linear system whose determinant is such a series, and Cramer's rule
+reduces everything to products of linearly recurrent sequences. The algebraic core
+and the signed-cut recurrence are machine-checked in Lean~4/Mathlib with no
+axioms beyond the standard three. As the case $D=\{3,4,7,8,\dots\}$ we answer a 2007
+question of P.~Bala on OEIS A131454 (2-up-2-down permutations of length $4n+3$):
+$a(n)\bmod m$ is eventually periodic for every $m$. For this sequence we prove
+the explicit period bounds $2^{r-1}$ modulo $2^r$ (exact), $100$ modulo $1000$
+(exact, machine-checked), $p^{r-1}(p^2-1)/4$ or $p^{r-1}(p-1)/4$ modulo odd prime
+powers, and observe numerically that the odd bounds are attained for all
+$p<140$. Through an identity proved earlier, the same periods govern the top
+spectral moments of the PXP chain.
+\end{abstract}
+
+\maketitle
+
+%% ===========================================================================
+\section{Introduction}
+
+Counting permutations by their descent set is one of the oldest topics in
+enumerative combinatorics: MacMahon's inclusion--exclusion gives
+$\beta_n(S)=\sum_{T\subseteq S}(-1)^{|S\setminus T|}\alpha_n(T)$ with
+multinomial $\alpha_n(T)$~\cite{Stanley}, and for periodic signatures the
+exponential generating functions are quotients of exponential
+polynomials~\cite{Gessel,ShapiroDeBruijn}. The arithmetic of these numbers is
+much less developed. For alternating permutations (the Euler numbers) periodicity
+modulo every integer goes back to Knuth and Buckholtz~\cite{KnuthBuckholtz};
+exact periods at odd prime powers were settled only recently by
+G\"ule\c{c}~\cite{Gulec}. In 2007 Bala observed congruences for the
+2-up-2-down numbers $a(n)$ (A131454~\cite{OEIS}: $1,71,45541,120686411,\dots$) and
+asked whether $a(n)\bmod m$ is eventually periodic for arbitrary~$m$.
+His three congruences modulo $10,100,1000$ were proved, with a Lean
+certificate, in Ref.~\cite{TwoUpTwoDown}. Here we settle the periodicity
+question in a general form.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $D\subseteq\Z_{>0}$ be ultimately periodic and $m\ge1$. Then
+$A_n(D)\bmod m$ is eventually periodic, with a period divisible by
+the period of $D$.
+\end{theorem}
+
+The proof (Secs.~\ref{sec:hurwitz}--\ref{sec:descent}) is short, uses no
+factorial division, and is formalized: the signed-cut recurrence implies
+eventual periodicity of $(-1)^{|D\cap[1,n)|}B_n$ for every solution $B$ in
+$\Z/m$ \K; the identification of $A_n(D)$ with that signed solution is the
+classical inclusion--exclusion above \Lit, which we also re-derive and check by
+exhaustive enumeration \Nn.
+
+Section~\ref{sec:bala} specializes to A131454 and gives explicit periods.
+Section~\ref{sec:formal} lists the Lean declarations, Sec.~\ref{sec:novelty}
+discusses novelty and limitations.
+
+%% ===========================================================================
+\section{The Hurwitz ring modulo $m$}\label{sec:hurwitz}
+
+For a commutative ring $R$ let $\Hur(R)$ be the set of sequences
+$u=(u_n)_{n\ge0}$ with pointwise addition and the binomial product
+\begin{equation}
+(u*v)_n=\sum_{k=0}^n\binom nk u_k v_{n-k}.
+\end{equation}
+Over $\mathbb Q$ this is the product of exponential generating functions; over
+$\Z/m$ it requires no division. With $\delta=(1,0,0,\dots)$ it is a commutative
+ring \K\ (\lean{DescentSignature.Hur}). The shift $\partial u=(u_{n+1})$ is a
+derivation, $\partial(u*v)=\partial u*v+u*\partial v$.
+
+\begin{lemma}[Unit lemma]\label{lem:unit}
+If $u\in\Hur(\Z/m)$ and $u_0=1$, then $u^{*m}=\delta$. \K
+\end{lemma}
+\begin{proof}
+$\partial(u^{*m})=m\,u^{*(m-1)}*\partial u=0$, so $u^{*m}$ is supported at
+index $0$, where it equals $u_0^m=1$.
+\end{proof}
+
+A sequence is \emph{recognizable} if it is a coordinate of a finite family
+closed under $\partial$ with a constant transition matrix; this is equivalent
+to satisfying a monic linear recurrence with constant coefficients.
+Recognizable sequences form a subring of $\Hur(R)$ \K: sums use direct sums of
+the families, and products use the Kronecker sum $A\otimes I+I\otimes B$ of the
+transition matrices (the closure of linear recurrences under the Hurwitz
+product is classical~\cite{Alecci}). Over a finite ring a recognizable sequence
+is eventually periodic, because the state vector evolves deterministically in a
+finite set \K.
+
+\begin{theorem}[Matrix quotient theorem]\label{thm:matrix}
+Let $M\in\Hur(\Z/m)^{\ell\times\ell}$ and $g\in\Hur(\Z/m)^\ell$ have
+recognizable entries, with $M_{ij}(0)=\delta_{ij}$. If $MF=g$, then every
+component $F_j$ is eventually periodic. \K
+\end{theorem}
+\begin{proof}
+The constant-term map is a ring homomorphism, so $(\det M)_0=\det I=1$ and
+$(\det M)^{*m}=\delta$ by Lemma~\ref{lem:unit}. Cramer's rule
+$\det M\cdot F=\operatorname{adj}M\,g$ gives
+$F_j=(\det M)^{*(m-1)}*(\operatorname{adj}M\,g)_j$, a polynomial in
+recognizable sequences.
+\end{proof}
+
+For $\ell=1$ this is the scalar quotient theorem of the companion
+formalization (\lean{integer\_hurwitz\_quotient\_periodic}): if $u,v$ are
+integer linear-recurrent with $u_0=1$ and $u*q=v$, then $q\bmod m$ is
+eventually periodic for every $m$.
+
+%% ===========================================================================
+\section{Ultimately periodic descent signatures}\label{sec:descent}
+
+Fix $D$ with $k\in D\Leftrightarrow k+L\in D$ for $k\ge K$. Write
+$D_n=D\cap[1,n)$ and $c(n)=|D_n|$.
+
+\paragraph*{Signed cut recurrence.}
+Let $B_0=0$ and, for $n\ge1$, $B_n=(-1)^{c(n)}A_n(D)$. The number of
+permutations whose descent set is contained in a cut set
+$T=\{t_1<\dots<t_s\}$ is the multinomial $n!/\prod_j(t_{j+1}-t_j)!$
+(fill consecutive blocks increasingly). Inclusion--exclusion over $T\subseteq D_n$
+and grouping by the largest cut $k$ gives
+\begin{equation}\label{eq:rec}
+B_n=1-\sum_{\substack{0<k<n\\k\in D}}\binom nk B_k\qquad(n\ge1).
+\end{equation}
+We verified \eqref{eq:rec} against brute-force enumeration for $60$ random
+ultimately periodic signatures (periods $\le5$, preperiods $\le4$) at all
+$n\le8$: $480$ cases, no discrepancy \Nn.
+
+\paragraph*{Residue system.}
+For residues $i,j\in\Z/L$ let $K_{ij}(t)=1$ if $t>0$ and $i+t\equiv j$, else $0$;
+$K_{ij}$ satisfies $K_{ij}(t+L+1)=K_{ij}(t+1)$. Let $S=\{s:\ s+LK\in D\}$ be the
+periodic part, $F_j(n)=B_n$ if $n>0$, $n\equiv j$, else $0$, and
+$H_k=(\delta_{tk})_t$. A direct convolution computation shows that
+\eqref{eq:rec} is equivalent to the system \K\ (\lean{system\_eq})
+\begin{equation}
+F_j+\sum_{s\in S}K_{sj}*F_s
+ =K_{0j}-\sum_{k<K}\epsilon_kB_k\,(H_k*K_{k\bmod L,\,j}),
+\end{equation}
+with $\epsilon_k=[k\in D]-[k\bmod L\in S]$ correcting the finitely many
+pre-periodic positions. The matrix $M=I+([s\in S]K_{sj})$ has $M(0)=I$; all
+entries are recognizable ($H_k$ is finitely supported). Theorem~\ref{thm:matrix}
+gives eventual periodicity of each $F_j$, hence of $B_n$ with a period that is a
+multiple of $L$ \K\ (\lean{isCut\_eventuallyPeriodic}). Finally
+$c(n+2P)-c(n)$ is even for $n\ge K$ and $L\mid P$, so $(-1)^{c(n)}B_n$ is
+eventually periodic \K\ (\lean{signed\_eventuallyPeriodic}; for the integer
+solution of \eqref{eq:rec}, \lean{descentCounts\_eventuallyPeriodic}). This proves
+Theorem~\ref{thm:main}. As a sanity check, the Lean definition evaluated at the
+up-up-down-down signature returns $1,71,45541$ for $n=3,7,11$.
+
+\paragraph*{Example: A131454.}
+For up-up-down-down, $L=4$, $S=\{0,3\}$. With
+$H_r(x)=\sum_j x^{4j+r}/(4j+r)!$ the two residue equations read
+$H_0F_0+H_1F_3=H_0-1$, $H_3F_0+H_0F_3=H_3$, whence
+$(H_0^2-H_1H_3)F_3=H_3$ and, using $\cosh^2-\sinh^2=\cos^2+\sin^2=1$,
+\begin{equation}
+\sum_{n\ge0}a(n)\frac{x^{4n+3}}{(4n+3)!}=\frac{\sinh x-\sin x}{1+\cos x\cosh x}.
+\end{equation}
+This recovers the OEIS generating function from the combinatorics. The direct
+specialization of the scalar quotient theorem to this generating function is
+\lean{BalaHurwitzBridge.a131454\_eventually\_periodic} \K.
+
+%% ===========================================================================
+\section{Explicit periods for A131454}\label{sec:bala}
+
+\begin{theorem}\label{thm:periods}
+Let $a(n)$ be A131454.
+\begin{enumerate}
+\item[(i)] Modulo $2^r$ the least period is exactly $2^{r-1}$, with preperiod $0$. \A
+\item[(ii)] Modulo $1000$ the least period is exactly $100$; more precisely
+$a(n+T)\equiv a(n)\pmod{1000}$ for one $n$ forces $100\mid T$. \K
+\item[(iii)] For odd $p$ and $4n+3\ge r$, $a(n+T)\equiv a(n)\pmod{p^r}$ with
+$T=p^{r-1}(p^2-1)/4$, and $T=p^{r-1}(p-1)/4$ if $p\equiv1\pmod4$. \A
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(i) The integral recurrence
+$a(n)=1+\sum_{j=1}^n2(-4)^{j-1}\binom{4n+3}{4j}a(n-j)$~\cite{TwoUpTwoDown}
+has weights $w_j$ of $2$-adic valuation $2j-1$. With $K=2^{r+1}$, Vandermonde's
+identity and $v_2\binom Ki\ge r+1-v_2(i)$ give
+$w_j\binom{N+K}{4j}\equiv w_j\binom N{4j}\pmod{2^r}$, and strong induction yields
+the period $2^{r-1}$. At half that shift only the $j=1$ term survives and equals
+$2^{r-1}a(\cdot)\equiv2^{r-1}$ since all $a(n)$ are odd; Euclidean division of
+periods gives minimality.
+(ii) $a(n)\equiv P(n)=1+70n+200n(n-1)\pmod{1000}$~\cite{TwoUpTwoDown}, and
+$P(n+T)-P(n)\equiv0$ forces $10\mid T$ and then $100\mid T$ \K.
+(iii) Over $R=(\Z/p^r)[i]$ write $D=(1+\cos x\cosh x)/2$ and
+$F=(\sinh x-\sin x)/2$ as combinations of $E_b=(b^N)_N$, $b\in\{0,\pm1,\pm i,\pm1\pm i\}$.
+By Lemma~\ref{lem:unit}, $F/D=F*D^{*(p^r-1)}$ is a finite combination of $E_b$
+(this frequency method is that of Ref.~\cite{Gulec}). In $R$, $b^{k+L}=b^k$ for
+$k\ge r$ with $L=p^{r-1}(p^2-1)$, refined to $p^{r-1}(p-1)$ when $X^2+1$ splits;
+sampling at $k=4n+3$ divides $L$ by~$4$.
+\end{proof}
+
+\paragraph*{Sharpness.}
+Computing $a(n)\bmod p$ by the Hurwitz quotient for all odd primes $p<140$, the
+least period equals the bound of (iii) in every case
+($2,1,12,30,3,4,90,132,7,240,\dots$) and the preperiod is $0$ \Nn. Modulo
+$9,27,81,25,125,49,121,169,289,361$ the least periods are again exactly
+$p^{r-1}$ times the prime period; modulo $81$ the preperiod is $1$, matching the
+threshold $4n+3\ge r$ \Nn.
+
+\begin{conjecture}
+For every odd prime $p$ and $r\ge1$ the least period of $a(n)\bmod p^r$ equals
+$p^{r-1}(p^2-1)/4$ if $p\equiv3\pmod 4$ and $p^{r-1}(p-1)/4$ if $p\equiv1\pmod4$.
+\end{conjecture}
+
+\paragraph*{PXP chain.}
+The top spectral coefficients of the PXP chain satisfy
+$c_{2n+2}=4(n+1)a(n)$~\cite{TwoUpTwoDown}. Hence they are eventually periodic
+modulo every $m$, and modulo $1000$ the residues of $c_{2n+2}$ have least period
+exactly $250$ and run through all multiples of $4$ \K\
+(\lean{spectralC\_shift\_iff}, \lean{spectralPermutationValue\_bijective}). This
+is a statement about integer combinatorics of the moments, not about dynamical
+revivals.
+
+%% ===========================================================================
+\section{Formal verification}\label{sec:formal}
+
+\begin{table}[t]
+\caption{\label{tab:lean}Statements and Lean declarations
+(namespace \lean{APEX.PXP}). All print only \lean{propext},
+\lean{Classical.choice}, \lean{Quot.sound}.}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Statement & Declaration\\ \hline
+Lemma~\ref{lem:unit} & \lean{HurwitzPeriodicity.hpow\_modulus}\\
+scalar quotient & \lean{HurwitzPeriodicity.integer\_hurwitz\_quotient\_periodic}\\
+Hurwitz ring, subring & \lean{DescentSignature.Hur}, \lean{recSubring}\\
+Theorem~\ref{thm:matrix} & \lean{DescentSignature.matrix\_quotient\_periodic}\\
+residue system & \lean{DescentSignature.system\_eq}\\
+Theorem~\ref{thm:main}, $\Z/m$ form & \lean{DescentSignature.signed\_eventuallyPeriodic}\\
+Theorem~\ref{thm:main}, integer form & \lean{DescentSignature.descentCounts\_eventuallyPeriodic}\\
+A131454, all $m$ & \lean{BalaHurwitzBridge.a131454\_eventually\_periodic}\\
+Thm.~\ref{thm:periods}(ii) & \lean{TwoUpTwoDown.bala\_shift\_requires\_100}\\
+PXP, period 250 & \lean{TwoUpTwoDown.spectralC\_shift\_iff}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The scalar theorem, the bridge to the generating function and the
+mod-$1000$/PXP period statements were contributed in pull requests 22, 24 and 25 of the
+research archive; the matrix theorem and the descent-signature theorem are
+new in this paper (\lean{DescentSignature.lean}). Not formalized here: the
+inclusion--exclusion identification of $B_n$ with $\pm A_n(D)$ for general $D$,
+and Theorem~\ref{thm:periods}(i),(iii).
+
+%% ===========================================================================
+\section{Novelty and limitations}\label{sec:novelty}
+
+Lemma~\ref{lem:unit} is elementary (it is equivalent to the divided-power
+structure of Hurwitz series) and closure of linear recurrences under the Hurwitz
+product is known~\cite{Alecci}; Bala's note~\cite{BalaPeriodic} and
+Kallat's recent work~\cite{Kallat} treat different classes
+($F(x)e^{xG(x)}$ and weighted permutations), and Specker--Blatter-type
+theorems~\cite{FFMR} concern definable structures without a built-in order. We
+did not find in the literature the statement of Theorem~\ref{thm:main} for general
+ultimately periodic signatures, nor an answer to Bala's question for A131454; the
+odd-prime technique is that of Ref.~\cite{Gulec}. The contribution is therefore
+modest and arithmetic: a uniform periodicity theorem with a formal proof, and
+explicit periods for one sequence. Our literature search was web-based and may
+be incomplete; we make no priority claim.
+
+\begin{acknowledgments}
+Proof search, Lean formalization and drafting were assisted by AI systems
+(Anthropic Claude and other models used in the APEX programme). The authors take
+full responsibility for the content. AI systems are not authors.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{Stanley} R.~P.~Stanley, \emph{Enumerative Combinatorics}, Vol.~1, 2nd ed. (Cambridge University Press, 2012), Sec.~1.4.
+\bibitem{Gessel} I.~M.~Gessel, \emph{Generating functions and enumeration of sequences}, Ph.D. thesis, MIT (1977).
+\bibitem{ShapiroDeBruijn} B.~Shapiro, M.~Shapiro, and A.~Vainshtein, Periodic de Bruijn triangles: exact and asymptotic results, Discrete Math. (2005); arXiv:math/0302202.
+\bibitem{KnuthBuckholtz} D.~E.~Knuth and T.~J.~Buckholtz, Computation of tangent, Euler, and Bernoulli numbers, Math. Comp. \textbf{21}, 663 (1967).
+\bibitem{Gulec} B.~G\"ule\c{c}, Modular periodicity of the Euler up/down numbers at odd prime powers, arXiv:2608.27058 (2026).
+\bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, A131454 (P.~Bala, 2007), \url{https://oeis.org/A131454}.
+\bibitem{TwoUpTwoDown} A.~Preece and B.~Batenin, Bala's congruences for 2-up-2-down permutations, the cantilever function, and the top spectral moments of the PXP chain (2026), FBS3R Research Archive, APEX-PXP-15.
+\bibitem{Alecci} G.~Alecci, S.~Barbero, and N.~Murru, Some notes on the algebraic structure of linear recurrent sequences, Ricerche Mat. \textbf{74}, 431 (2025).
+\bibitem{BalaPeriodic} P.~Bala, Integer sequences that become periodic on reduction modulo $k$ for all $k$ (2017), \url{https://oeis.org/A047974/a047974_1.pdf}.
+\bibitem{Kallat} A.~Kallat, Universal shift congruences for weighted permutation sequences, arXiv:2610.15849 (2026); A proof of Bala's congruence conjectures for A158690, arXiv:2609.07238 (2026).
+\bibitem{FFMR} Y.~Filmus, E.~Fischer, J.~A.~Makowsky, and V.~Rakita, MC-finiteness of restricted set partition functions, J. Integer Seq. \textbf{26}, 23.7.7 (2023).
+\end{thebibliography}
+
+\end{document}
