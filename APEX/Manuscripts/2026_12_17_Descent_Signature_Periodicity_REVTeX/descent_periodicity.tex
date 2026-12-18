@@ -64,10 +64,12 @@ and the signed-cut recurrence are machine-checked in Lean~4/Mathlib with no
 axioms beyond the standard three. As the case $D=\{3,4,7,8,\dots\}$ we answer a 2007
 question of P.~Bala on OEIS A131454 (2-up-2-down permutations of length $4n+3$):
 $a(n)\bmod m$ is eventually periodic for every $m$. For this sequence we prove
-the explicit period bounds $2^{r-1}$ modulo $2^r$ (exact), $100$ modulo $1000$
-(exact, machine-checked), $p^{r-1}(p^2-1)/4$ or $p^{r-1}(p-1)/4$ modulo odd prime
-powers, and observe numerically that the odd bounds are attained for all
-$p<140$. Through an identity proved earlier, the same periods govern the top
+the exact least periods $2^{r-1}$ modulo $2^r$, $100$ modulo $1000$, and
+$2\cdot3^{s}$, $5^{s}$, $12\cdot7^{s}$, $30\cdot11^{s}$, $3\cdot13^{s}$ modulo
+$p^{s+1}$ for $p\le13$, the bounds $p^{r-1}(p^2-1)/4$ or $p^{r-1}(p-1)/4$ at every
+odd prime power, and exact least preperiods $\lfloor (s+1)/4\rfloor$ modulo
+$3^{s+1}$ and $7^{s+1}$, all machine-checked for the actual permutation counts.
+Numerically the odd bounds are attained for all $p<140$. Through an identity proved earlier, the same periods govern the top
 spectral moments of the PXP chain.
 \end{abstract}
 
@@ -216,12 +218,24 @@ specialization of the scalar quotient theorem to this generating function is
 \begin{theorem}\label{thm:periods}
 Let $a(n)$ be A131454.
 \begin{enumerate}
-\item[(i)] Modulo $2^r$ the least period is exactly $2^{r-1}$, with preperiod $0$. \A
+\item[(i)] Modulo $2^r$ the least period is exactly $2^{r-1}$, with preperiod $0$. \K
 \item[(ii)] Modulo $1000$ the least period is exactly $100$; more precisely
 $a(n+T)\equiv a(n)\pmod{1000}$ for one $n$ forces $100\mid T$. \K
 \item[(iii)] For odd $p$ and $4n+3\ge r$, $a(n+T)\equiv a(n)\pmod{p^r}$ with
-$T=p^{r-1}(p^2-1)/4$, and $T=p^{r-1}(p-1)/4$ if $p\equiv1\pmod4$. \A
+$T=p^{r-1}(p^2-1)/4$, and $T=p^{r-1}(p-1)/4$ if $p\equiv1\pmod4$. \K
+\item[(iv)] The least period modulo $p^{s+1}$ is exactly $2\cdot3^s$, $5^s$,
+$12\cdot7^s$, $30\cdot11^s$, $3\cdot13^s$ for $p=3,5,7,11,13$ and every $s\ge0$;
+the least preperiod modulo $3^{s+1}$ and modulo $7^{s+1}$ is exactly
+$\lfloor (s+1)/4\rfloor$. \K
+\item[(v)] (Lifting.) If at an odd prime $p$ the least period equals the bound of
+(iii) and that shift fails modulo $p^2$, then the least period modulo $p^r$ is
+the bound of (iii) for every $r$. At every odd prime the least period equals the
+lcm of the multiplicative orders of the active Gaussian modes. \K
 \end{enumerate}
+All statements are about the actual permutation counts: Lean proves that the
+number of permutations of $\{1,\dots,4n+3\}$ with exact descent pattern
+UUDD$\cdots$UU equals the generating-function coefficient
+(\lean{BalaFirstCut.balaCoeff\_eq\_permutationCount}) \K.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
@@ -248,8 +262,9 @@ Computing $a(n)\bmod p$ by the Hurwitz quotient for all odd primes $p<140$, the
 least period equals the bound of (iii) in every case
 ($2,1,12,30,3,4,90,132,7,240,\dots$) and the preperiod is $0$ \Nn. Modulo
 $9,27,81,25,125,49,121,169,289,361$ the least periods are again exactly
-$p^{r-1}$ times the prime period; modulo $81$ the preperiod is $1$, matching the
-threshold $4n+3\ge r$ \Nn.
+$p^{r-1}$ times the prime period; modulo $81$ the preperiod is $1$, as
+Theorem~\ref{thm:periods}(iv) predicts \Nn. By (v), the conjecture below
+reduces to two finite checks per prime; it is proved for $p\le13$.
 
 \begin{conjecture}
 For every odd prime $p$ and $r\ge1$ the least period of $a(n)\bmod p^r$ equals
@@ -284,6 +299,13 @@ Theorem~\ref{thm:main}, $\Z/m$ form & \lean{DescentSignature.signed\_eventuallyP
 Theorem~\ref{thm:main}, integer form & \lean{DescentSignature.descentCounts\_eventuallyPeriodic}\\
 A131454, all $m$ & \lean{BalaHurwitzBridge.a131454\_eventually\_periodic}\\
 Thm.~\ref{thm:periods}(ii) & \lean{TwoUpTwoDown.bala\_shift\_requires\_100}\\
+Thm.~\ref{thm:periods}(i) & \lean{BalaFirstCut.permutationCount\_power\_two}\\
+permutations $=$ coefficients & \lean{BalaFirstCut.balaCoeff\_eq\_permutationCount}\\
+Thm.~\ref{thm:periods}(iv), periods & \lean{BalaExactPeriod.\{three,five,seven,}\\
+ & \lean{\ \ eleven,thirteen\}\_leastPeriod}\\
+Thm.~\ref{thm:periods}(iv), preperiods & \lean{\{Three,Seven\}...\_tower\_least\_preperiod}\\
+Thm.~\ref{thm:periods}(v) & \lean{inert/split\_period\_lifts\_from\_square},\\
+ & \lean{BalaPrimeModeOrder.prime\_bala\_exact\_order}\\
 PXP, period 250 & \lean{TwoUpTwoDown.spectralC\_shift\_iff}\\
 \end{tabular}
 \end{ruledtabular}
@@ -292,9 +314,13 @@ PXP, period 250 & \lean{TwoUpTwoDown.spectralC\_shift\_iff}\\
 The scalar theorem, the bridge to the generating function and the
 mod-$1000$/PXP period statements were contributed in pull requests 22, 24 and 25 of the
 research archive; the matrix theorem and the descent-signature theorem are
-new in this paper (\lean{DescentSignature.lean}). Not formalized here: the
-inclusion--exclusion identification of $B_n$ with $\pm A_n(D)$ for general $D$,
-and Theorem~\ref{thm:periods}(i),(iii).
+new in this paper (\lean{DescentSignature.lean}). The A131454 exact-period
+modules (registry APEX-PXP-22/23/24, 54 files) were developed by the authors'
+agent pipeline on 17 December 2026 and released here on 18 December 2026;
+they were rebuilt from scratch together with the rest of the package. Not
+formalized: the inclusion--exclusion identification of $B_n$ with $\pm A_n(D)$
+for a general signature $D$ (it is formalized for A131454), and the
+conjecture below.
 
 %% ===========================================================================
 \section{Novelty and limitations}\label{sec:novelty}
