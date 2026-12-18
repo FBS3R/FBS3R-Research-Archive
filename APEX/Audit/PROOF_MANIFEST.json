@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "lean": "4.36.0 (611c117b)",
  "mathlib": "fc4f59e5 (v4.36.0)",
  "accepted_axioms": [
@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1444,
- "registered_results": 137,
- "targets_in_registry": 1288,
+ "axiom_targets": 1469,
+ "registered_results": 140,
+ "targets_in_registry": 1313,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2666,6 +2666,61 @@
    ],
    "file": "APEX/Lean/APEX/PXP/DescentSignature.lean",
    "scope": "The classical inclusion-exclusion identity (-1)^{|D_n|} B_n = #{permutations of [n] with descent set exactly D cap [1,n)} (MacMahon; Stanley EC1 1.4) is not formalized here; checked by brute force (480 cases) and #eval (A131454: 1, 71, 45541)."
+  },
+  {
+   "claim": "APEX-PXP-19",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "OEIS A185071 comment 'a(n) == 1 (mod 10)' (P. D. Hanna 2012): no proof found (OEIS, arXiv, GitHub search 2026-12-18). Elementary once phrased in the Hurwitz ring mod m; new-theorem candidate, modest.",
+   "lean": [
+    "APEX.PXP.HannaSqrt.fco_succ",
+    "APEX.PXP.HannaSqrt.g_ode",
+    "APEX.PXP.HannaSqrt.sq_mul_eq_one",
+    "APEX.PXP.HannaSqrt.hanna_sq",
+    "APEX.PXP.HannaSqrt.hanna_mod_two",
+    "APEX.PXP.HannaSqrt.fsq_mod_five",
+    "APEX.PXP.HannaSqrt.hanna_odd_formula",
+    "APEX.PXP.HannaSqrt.hanna_mod_five",
+    "APEX.PXP.HannaSqrt.hanna_mod_ten",
+    "APEX.PXP.HannaSqrt.hanna_odd_periodic"
+   ],
+   "file": "APEX/Lean/APEX/PXP/HannaSqrt.lean",
+   "scope": "Identification of the Hurwitz sequence g with the OEIS e.g.f. coefficients uses the standard Hurwitz-product/e.g.f. dictionary (and agrees with the OEIS data, n <= 120, numerically). Exact periods (conjectured: (p-1)/2, (p^2-1)/2, 2^(r-1)) and periodicity mod 2^r are not proved."
+  },
+  {
+   "claim": "APEX-PXP-20",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "OEIS A227051 formula line 'a(n) == 3 (mod 10) for n>0 (conjecture)' (P. D. Hanna 2013): no proof found (search 2026-12-18); registered as an open target by the-omega-institute/trureturing issue 21582 (2026-12-16). New-theorem candidate, modest.",
+   "lean": [
+    "APEX.PXP.HannaSqrt.gB_inv",
+    "APEX.PXP.HannaSqrt.redB_five",
+    "APEX.PXP.HannaSqrt.gB_mod_five_formula",
+    "APEX.PXP.HannaSqrt.gB_mod_five",
+    "APEX.PXP.HannaSqrt.C2_sq",
+    "APEX.PXP.HannaSqrt.gB_mod_two",
+    "APEX.PXP.HannaSqrt.A227051_mod_ten"
+   ],
+   "file": "APEX/Lean/APEX/PXP/HannaSqrt.lean",
+   "scope": "Same e.g.f. dictionary remark as APEX-PXP-19; numerically checked against OEIS data to n = 120."
+  },
+  {
+   "claim": "APEX-PXP-21",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "NOT new: Bala's 2022 conjecture (A354242/A354253: e.g.f. G(e^x-1), G integral, period mod k divides phi(k)) was proved independently by others before this round (QuantQJ/palomar-oeis-a004123-a301921; lean4human A305550 publication 2026-12-10). Independent formalization only.",
+   "lean": [
+    "APEX.PXP.BalaStirling.hpow_u_eq",
+    "APEX.PXP.BalaStirling.upow_formula",
+    "APEX.PXP.BalaStirling.pow_add_totient_modEq",
+    "APEX.PXP.BalaStirling.a_mod",
+    "APEX.PXP.BalaStirling.bala_periodic",
+    "APEX.PXP.BalaStirling.bala_periodic_int",
+    "APEX.PXP.BalaStirling.A354242_periodic",
+    "APEX.PXP.BalaStirling.A354253_periodic"
+   ],
+   "file": "APEX/Lean/APEX/PXP/BalaStirling.lean",
+   "scope": "Preperiod bound n >= k is crude (numerically much smaller). Identification of a with the OEIS sequences is via their stated e.g.f. formula Sum binomial(2k,k)(exp(x)-1)^k."
   }
  ]
 }

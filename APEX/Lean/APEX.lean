@@ -124,6 +124,8 @@ import APEX.PXP.TwoUpTwoDown
 import APEX.PXP.HurwitzPeriodicity
 import APEX.PXP.BalaHurwitzBridge
 import APEX.PXP.DescentSignature
+import APEX.PXP.HannaSqrt
+import APEX.PXP.BalaStirling
 import APEX.PXP.TwoUpTwoDownPeriod
 import APEX.PXP.TwoUpTwoDownSpectralPeriod
 import APEX.AKLT.GapPeriodic
