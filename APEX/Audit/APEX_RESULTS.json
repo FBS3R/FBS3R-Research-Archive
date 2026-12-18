@@ -2765,5 +2765,27 @@
   "statement": "For u = e^x - 1 = (0,1,1,...): (e^x-1)^j = j! D_j with integer D_j (divided powers, D_j(n) = S(n,j)); (e^x-1)^j coefficients = sum_i C(j,i)(-1)^(j-i) i^n; i^(n+phi(k)) == i^n mod k for n >= k. Hence for every integer sequence G, a(n) = sum_{j<=n} G_j (e^x-1)^j_n satisfies a(n+phi(k)) == a(n) mod k for all n >= k; instances A354242 (G_j = C(2j,j)) and A354253 (G_j = 2^j C(2j,j)).",
   "scope": "Preperiod bound n >= k is crude (numerically much smaller). Identification of a with the OEIS sequences is via their stated e.g.f. formula Sum binomial(2k,k)(exp(x)-1)^k.",
   "file": "APEX/Lean/APEX/PXP/BalaStirling.lean"
+ },
+ {
+  "id": "APEX-PXP-22",
+  "area": "PXP",
+  "status": "KERNEL_PROVED",
+  "novelty": "Period bounds for A185071 / A227051 modulo primes: not asked or proved anywhere we found (search 2026-12-18); they are the conjectured exact periods except p = 5. The Frobenius-derivation lemma (S^(p^e) is a derivation of the Hurwitz ring over F_p) is an elementary, likely folklore, consequence of Lucas/Kummer divisibility of binomials.",
+  "lean": [
+   "APEX.PXP.FrobeniusPeriod.shN_mul",
+   "APEX.PXP.FrobeniusPeriod.shN_pow_mul",
+   "APEX.PXP.FrobeniusPeriod.inK_mul",
+   "APEX.PXP.FrobeniusPeriod.inK_pow",
+   "APEX.PXP.FrobeniusPeriod.inK_periodic",
+   "APEX.PXP.FrobeniusPeriod.neg_four_pow_sq",
+   "APEX.PXP.FrobeniusPeriod.neg_four_pow_one_mod_four",
+   "APEX.PXP.FrobeniusPeriod.fco_inK",
+   "APEX.PXP.FrobeniusPeriod.fB_inK",
+   "APEX.PXP.FrobeniusPeriod.hanna_period_mod_p",
+   "APEX.PXP.FrobeniusPeriod.A227051_period_mod_p"
+  ],
+  "statement": "General Leibniz rule for the N-fold shift in the Hurwitz ring; over ZMod p, S^(p^e) is a derivation, so K_q = {a | S^q a = S a} (q = p^e) is closed under products and powers, and members satisfy a(n+q-1) = a(n) for n >= 1. For odd primes p with q = p (p = 1 mod 4) or q = p^2 (otherwise): (-4)^((q-1)/4) = 1 in ZMod p; f = cos x cosh x - sin x sinh x and h = cos x - sin x sinh x lie in K_q; hence A185071(n+(q-1)/2) == A185071(n) and A227051(n+(q-1)/2) == A227051(n) (mod p) for all n >= 1.",
+  "scope": "Upper bounds only. Sharpness (least period exactly (q-1)/2 for p != 5) is numerical for p < 45 (A185071 and A227051) and remains a conjecture; prime powers and 2^r not covered.",
+  "file": "APEX/Lean/APEX/PXP/FrobeniusPeriod.lean"
  }
 ]

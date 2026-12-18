@@ -61,8 +61,10 @@ $n\ge1$. We prove both statements for all $n$. The proofs work in the Hurwitz
 satisfies $u^m=1$; this turns $f^{-1/2}$ into the polynomial $f^{(m-1)/2}$ and $h^{-1}$
 into $h^{m-1}$, and modulo $5$ both become finite computations in the group ring
 $\F_5[\Z/5]$. Modulo $2$ we use a derivation argument. We also prove that $a(n)\bmod m$ is
-eventually periodic for every odd $m$, and record the observed exact periods as
-conjectures. All theorems are machine-checked in Lean~4/Mathlib with the standard axioms
+eventually periodic for every odd $m$. Using the fact that the $p^e$-fold shift is a
+derivation of the Hurwitz ring over $\F_p$, we prove that modulo an odd prime $p$
+both sequences have period dividing $(p-1)/2$ ($p\equiv1\bmod4$) or $(p^2-1)/2$
+($p\equiv3\bmod4$) from $n=1$ on; numerically these periods are exact for $p\ne5$. All theorems are machine-checked in Lean~4/Mathlib with the standard axioms
 only.
 \end{abstract}
 
@@ -169,25 +171,44 @@ $f_{n+4}=-4f_n$, so $f^k$ is a coordinate of a finite linear system over $\Z/m$ 
 eventually periodic~\cite{DescentSig}.
 \end{proof}
 
-For an odd prime $p$, $f$ is a combination of $E_\omega$ with $\omega^4=-4$, i.e.\
-$\omega=\pm1\pm i$, in $\F_q$ with $q=p$ ($p\equiv1\bmod4$) or $q=p^2$
-($p\equiv3\bmod4$). Then $g=f^{(p-1)/2}$ is a combination of $E_\lambda$ with
-$\lambda\in\F_q$, and $\lambda^{q-1}=1$ for $\lambda\ne0$, while $\lambda=0$ only
-contributes at index $0$. Hence \A
+For prime moduli we obtain explicit period bounds from a Frobenius property of the
+Hurwitz ring. Let $S$ be the shift and $S^N$ its $N$-fold iterate. The general
+Leibniz rule $S^N(u*v)=\sum_i\binom Ni S^iu*S^{N-i}v$ holds in $\Hur(R)$ \K, and
+$p\mid\binom{p^e}{i}$ for $0<i<p^e$, so:
+
+\begin{lemma}[Frobenius derivation]\label{lem:frob}
+Over $\F_p$, $S^{q}$ with $q=p^e$ is a derivation of $\Hur(\F_p)$. Hence
+$K_q=\{u: S^qu=Su\}$, the set of sequences with $u_{n+q-1}=u_n$ for $n\ge1$, is
+closed under products and powers. \K
+\end{lemma}
+
+\begin{theorem}[Period bounds]\label{thm:pbound}
+Let $p$ be an odd prime, and $q=p$ if $p\equiv1\pmod4$, $q=p^2$ otherwise. Then for all
+$n\ge1$
 \begin{equation}
-a(n+\tfrac{q-1}{2})\equiv a(n)\pmod p\qquad(n\ge1).
+a\bigl(n+\tfrac{q-1}{2}\bigr)\equiv a(n),\qquad
+b\bigl(n+\tfrac{q-1}{2}\bigr)\equiv b(n)\pmod p. \qquad\K
 \end{equation}
-The same argument in $\Z_p[i]/p^r$ gives the period bound $p^{r-1}(q-1)/2$ modulo $p^r$
-with preperiod at most $r$ \A. Numerically (first $700$ terms) these bounds are sharp:
+\end{theorem}
+\begin{proof}
+Since $f_{j+4t}=(-4)^tf_j$ and similarly for $h$, both $f$ and $h$ lie in $K_q$ as soon as
+$4\mid q-1$ and $(-4)^{(q-1)/4}=1$ in $\F_p$. For $q=p^2$ this follows from
+$(p^2-1)/4=m(m+1)$ ($p=2m+1$) and Fermat's little theorem; for $p\equiv1\pmod4$ write
+$-4=(1+i)^4$ with $i^2=-1$ in $\F_p$. By Lemma~\ref{lem:unit}, $g=f^{(p-1)/2}$ and
+$\tilde g=h^{p-1}$ in $\Hur(\F_p)$, so both lie in $K_q$ by Lemma~\ref{lem:frob}.
+\end{proof}
+
+For prime powers the same exponential-sum argument in $\Z_p[i]/p^r$ gives the bound
+$p^{r-1}(q-1)/2$ with preperiod at most $r$ \A. Numerically these bounds are sharp:
 
 \begin{conjecture}\label{conj:periods}
-The least period of $a(n)\bmod p^r$ is $p^{r-1}(p-1)/2$ for $p\equiv1\pmod4$, $p\ne5$,
-and $p^{r-1}(p^2-1)/2$ for $p\equiv3\pmod4$; it is $1$ modulo $5$ and $2\cdot5^{r-1}$
-modulo $5^r$, $r\ge2$; it is $2^{r-1}$ modulo $2^r$ for $r\ge3$ (and $4$ modulo $4$).
-\Nn
+The bounds of Theorem~\ref{thm:pbound} are the least periods of $a(n)$ and of
+$b(n)$ modulo every odd prime $p\ne5$ (both are $1$ modulo $5$). Modulo $p^r$ the least
+period of $a(n)$ is $p^{r-1}(q-1)/2$ for $p\ne5$, and $2\cdot5^{r-1}$ modulo $5^r$,
+$r\ge2$; modulo $2^r$ it is $2^{r-1}$ for $r\ge3$ (and $4$ modulo $4$). \Nn
 \end{conjecture}
 
-Checked: $p\le 61$ wherever the period fits in the window, $9,27,81,25,125,49$, and
+Checked: $p\le 61$ for $a$ and $p\le41$ for $b$ wherever the period fits in the window, $9,27,81,25,125,49$, and
 $2^r$ for $r\le8$ (e.g.\ $a(n)\bmod 16$ has period $8$). Eventual periodicity modulo
 $2^r$ is itself open in our setting: the unit lemma gives no square root in
 characteristic $2$, and we do not have a proof.
@@ -195,7 +216,8 @@ characteristic $2$, and we do not have a proof.
 %% ===========================================================================
 \section{Formalization}\label{sec:formal}
 
-Lean~4.36.0 with Mathlib v4.36.0; file \lean{APEX/PXP/HannaSqrt.lean}; every
+Lean~4.36.0 with Mathlib v4.36.0; files \lean{APEX/PXP/HannaSqrt.lean} and
+\lean{APEX/PXP/FrobeniusPeriod.lean}; every
 declaration below depends only on \lean{propext}, \lean{Classical.choice},
 \lean{Quot.sound} (\lean{\#print axioms}).
 
@@ -211,6 +233,8 @@ $g\equiv\cosh$ mod 2 & \lean{hanna\_mod\_two} \\
 $g\equiv f^2$, $a\equiv1$ mod 5 & \lean{hanna\_odd\_formula}, \lean{hanna\_mod\_five} \\
 Thm.~\ref{thm:main}, A185071 & \lean{hanna\_mod\_ten} \\
 Thm.~\ref{thm:odd} & \lean{hanna\_odd\_periodic} \\
+Lemma~\ref{lem:frob} & \lean{shN\_mul}, \lean{shN\_pow\_mul}, \lean{inK\_pow} \\
+Thm.~\ref{thm:pbound} & \lean{hanna\_period\_mod\_p}, \lean{A227051\_period\_mod\_p} \\
 $h*\tilde g=1$ & \lean{gB\_inv} \\
 $\tilde g\equiv 3+4E_1+4E_4$ mod 5 & \lean{gB\_mod\_five\_formula} \\
 $C*C=1$ mod 2 & \lean{C2\_sq} \\
@@ -234,7 +258,8 @@ of either OEIS statement (search of OEIS, arXiv and GitHub on 18 December 2026).
 check confirms the encoded statements; the identification of $g$ and $\tilde g$ with
 the OEIS e.g.f.s rests on the standard dictionary between the Hurwitz product and the
 product of e.g.f.s, and on the first terms, which agree with the OEIS data (checked to
-$n=120$) \Nn. The 2-adic behaviour of A185071 (Conjecture~\ref{conj:periods}) is open.
+$n=120$) \Nn. Sharpness of the period bounds and the 2-adic behaviour of A185071
+(Conjecture~\ref{conj:periods}) are open.
 
 The same method applies to any e.g.f.\ of the form (exponential polynomial)$^{r}$ with
 rational $r$ whose denominator is prime to the modulus, which covers further OEIS

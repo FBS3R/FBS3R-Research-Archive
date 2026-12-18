@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1469,
- "registered_results": 140,
- "targets_in_registry": 1313,
+ "axiom_targets": 1480,
+ "registered_results": 141,
+ "targets_in_registry": 1324,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2721,6 +2721,27 @@
    ],
    "file": "APEX/Lean/APEX/PXP/BalaStirling.lean",
    "scope": "Preperiod bound n >= k is crude (numerically much smaller). Identification of a with the OEIS sequences is via their stated e.g.f. formula Sum binomial(2k,k)(exp(x)-1)^k."
+  },
+  {
+   "claim": "APEX-PXP-22",
+   "area": "PXP",
+   "status": "KERNEL_PROVED",
+   "novelty": "Period bounds for A185071 / A227051 modulo primes: not asked or proved anywhere we found (search 2026-12-18); they are the conjectured exact periods except p = 5. The Frobenius-derivation lemma (S^(p^e) is a derivation of the Hurwitz ring over F_p) is an elementary, likely folklore, consequence of Lucas/Kummer divisibility of binomials.",
+   "lean": [
+    "APEX.PXP.FrobeniusPeriod.shN_mul",
+    "APEX.PXP.FrobeniusPeriod.shN_pow_mul",
+    "APEX.PXP.FrobeniusPeriod.inK_mul",
+    "APEX.PXP.FrobeniusPeriod.inK_pow",
+    "APEX.PXP.FrobeniusPeriod.inK_periodic",
+    "APEX.PXP.FrobeniusPeriod.neg_four_pow_sq",
+    "APEX.PXP.FrobeniusPeriod.neg_four_pow_one_mod_four",
+    "APEX.PXP.FrobeniusPeriod.fco_inK",
+    "APEX.PXP.FrobeniusPeriod.fB_inK",
+    "APEX.PXP.FrobeniusPeriod.hanna_period_mod_p",
+    "APEX.PXP.FrobeniusPeriod.A227051_period_mod_p"
+   ],
+   "file": "APEX/Lean/APEX/PXP/FrobeniusPeriod.lean",
+   "scope": "Upper bounds only. Sharpness (least period exactly (q-1)/2 for p != 5) is numerical for p < 45 (A185071 and A227051) and remains a conjecture; prime powers and 2^r not covered."
   }
  ]
 }

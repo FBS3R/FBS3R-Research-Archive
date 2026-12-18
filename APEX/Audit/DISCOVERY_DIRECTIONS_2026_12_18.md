@@ -58,13 +58,22 @@
   другими** (QuantQJ/palomar-oeis-a004123-a301921; lean4human, 10.12.2026). Наш файл
   `BalaStirling.lean` — независимая формализация известного результата, не открытие.
 
-## 6. Очередь (следующие цели того же типа)
+## 6. Очередь (обновлено вечером 18.12)
 
-1. A126156 (√sec(√2·x)) и A276371 (exp(x/2)(2−e^{2x})^(−1/4)): гипотезы Балы о периоде | φ(k).
-   Нечётные модули закрываются нашим методом сразу; для 2^r нужна идея.
-2. Остальные «≡ c (mod 10)»-наблюдения в OEIS для e.g.f. из cos/cosh/sin/sinh: 65 записей с
-   «≡ 1 (mod 10)», скрипт отбора `APEX/Audit/scripts/oeis_egf_scan.py` (полный дамп OEIS с GitHub доступен из облака).
-3. Точный период A185071 mod 2^r (численно 2^(r−1)) и mod p ((p−1)/2 или (p²−1)/2).
+1. ~~A126156, A276371 (гипотезы Балы о периоде | φ(k))~~: **уже заняты другими**. По A126156 есть
+   опубликованное доказательство (lean4human, 10.12) и опровержение при k = 4 (trureturing PR 24261);
+   по A276371 есть опровержение при k = 4 при выполнении для всех остальных k (markprizmic1-source).
+   Вывод: гипотезы Балы в OEIS разбирают за дни. Наше преимущество — вопросы, которые
+   мы ставим сами.
+2. **Сделано (APEX-PXP-22):** «лемма Фробениуса»: над F_p сдвиг S^(p^e) является
+   дифференцированием кольца Гурвица. Отсюда в Lean доказано: A185071 и A227051 по модулю
+   нечётного простого p имеют период, делящий (p−1)/2 (p ≡ 1 mod 4) или (p²−1)/2 (p ≡ 3 mod 4),
+   начиная с n = 1. Численно эти периоды точные при p ≠ 5.
+3. Открыто: точность этих периодов (нужен аргумент о невырожденности), периоды по p^r и 2^r.
+   Тот же метод даёт оценки для A131454 и других «наших» последовательностей.
+4. Остальные «≡ c (mod 10)»-наблюдения в OEIS (65 записей с «≡ 1 (mod 10)»): перед работой
+   сначала проверять, не заняты ли они (поиск по GitHub: trureturing, lean4human, open-math-agents,
+   markprizmic1-source).
 
 ## Источники
 - Quanta, «The AI Avalanche Continues to Sweep Over Math», 11.12.2026: https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/
@@ -75,3 +84,6 @@
 - Гипотеза Балы, чужие доказательства: https://github.com/QuantQJ/palomar-oeis-a004123-a301921 ,
   https://github.com/lean4human/L4H-20261210-100702-BCD8-oeis-a305550-integral-egf-substitution-totient-period
 - Дамп OEIS: https://github.com/oeis/oeisdata
+- A126156: https://github.com/lean4human/L4H-20261210-095748-2E50-BalaA126156TotientPeriod ,
+  https://github.com/the-omega-institute/trureturing/pull/24261
+- A276371: https://github.com/markprizmic1-source/oeis-conjecture-proofs/blob/main/docs/disproved.md
