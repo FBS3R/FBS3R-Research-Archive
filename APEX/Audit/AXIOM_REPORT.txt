@@ -1,6 +1,6 @@
-AXIOM REPORT — FBS3R-APEX (generated 2026-12-17 by sync_registries.py)
+AXIOM REPORT — FBS3R-APEX (generated 2026-12-18 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1444; lines: 1444; non-standard: 0
+Targets: 1469; lines: 1469; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1446,3 +1446,28 @@ Targets: 1444; lines: 1444; non-standard: 0
 'APEX.PXP.DescentSignature.signed_eventuallyPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.DescentSignature.signedCut_isCut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.DescentSignature.descentCounts_eventuallyPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.fco_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.g_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.sq_mul_eq_one' depends on axioms: [propext, Quot.sound]
+'APEX.PXP.HannaSqrt.hanna_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.hanna_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.fsq_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.hanna_odd_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.hanna_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.hanna_mod_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.hanna_odd_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.gB_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.redB_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.gB_mod_five_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.gB_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.C2_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.gB_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.HannaSqrt.A227051_mod_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.BalaStirling.hpow_u_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.BalaStirling.upow_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.BalaStirling.pow_add_totient_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.BalaStirling.a_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.BalaStirling.bala_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.BalaStirling.bala_periodic_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.BalaStirling.A354242_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.BalaStirling.A354253_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]

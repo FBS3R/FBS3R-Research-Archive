@@ -1,0 +1,263 @@
+%% ---------------------------------------------------------------------------
+%% REVTeX 4.2, Physical Review E style ("pre"; switch to "pra" if preferred).
+%% Evidence tiers:
+%%   [K] kernel-checked in Lean 4.36.0 + Mathlib v4.36.0 (branch research/fbs3r-apex,
+%%       FBS3R/FBS3R-Research-Archive), only axioms propext, Classical.choice, Quot.sound;
+%%   [A] complete analytic proof in this paper, not formalized;
+%%   [N] numerical evidence only;  [L] cited literature.
+%% Lean files: APEX/Lean/APEX/PXP/HannaSqrt.lean, APEX/Lean/APEX/PXP/BalaStirling.lean
+%% ---------------------------------------------------------------------------
+\documentclass[aps,pre,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\hfill$\square$\par\smallskip}
+\newenvironment{remark}{\par\smallskip\noindent\textit{Remark.}\ }{\par\smallskip}
+
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\K}{\textsf{[K]}}
+\newcommand{\A}{\textsf{[A]}}
+\newcommand{\Nn}{\textsf{[N]}}
+\newcommand{\Lit}{\textsf{[L]}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Hur}{\mathcal{H}}
+
+\begin{document}
+
+\title{Two congruences of Hanna modulo 10 via the Hurwitz ring:\\
+OEIS A185071 and A227051}
+
+%% Author order, e-mails and ORCID iDs as in the authors' previous works.
+%% APS policy: AI tools cannot be authors; their use is disclosed in the Acknowledgments.
+\author{Andrei Preece}
+\email{andre.preece@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-5978-795X}{0009-0004-5978-795X}}
+\affiliation{Independent Researcher, Berlin, Germany}
+\author{Boris Batenin}
+\email{batenin@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
+\affiliation{Independent Researcher, Berlin, Germany}
+
+\date{18 December 2026}
+
+\begin{abstract}
+Let $f(x)=\cos x\cosh x-\sin x\sinh x$ and $h(x)=\cos x-\sin x\sinh x$. P.~D.~Hanna
+recorded that the coefficients $a(n)=(2n)!\,[x^{2n}]\,f(x)^{-1/2}$
+(OEIS A185071: $1,1,11,311,17401,\dots$) all end in the digit $1$, and conjectured that
+$b(n)=(2n)!\,[x^{2n}]\,h(x)^{-1}$ (OEIS A227051: $1,3,53,2333,\dots$) end in $3$ for
+$n\ge1$. We prove both statements for all $n$. The proofs work in the Hurwitz
+(binomial-convolution) ring over $\Z/m$, where every series with constant term $1$
+satisfies $u^m=1$; this turns $f^{-1/2}$ into the polynomial $f^{(m-1)/2}$ and $h^{-1}$
+into $h^{m-1}$, and modulo $5$ both become finite computations in the group ring
+$\F_5[\Z/5]$. Modulo $2$ we use a derivation argument. We also prove that $a(n)\bmod m$ is
+eventually periodic for every odd $m$, and record the observed exact periods as
+conjectures. All theorems are machine-checked in Lean~4/Mathlib with the standard axioms
+only.
+\end{abstract}
+
+\maketitle
+
+%% ===========================================================================
+\section{Introduction}
+
+Many integer sequences in the OEIS~\cite{OEIS} are exponential generating functions
+(e.g.f.s) of simple transcendental expressions, and their entries often record digit
+patterns that were observed numerically but never proved. Two such entries are due to
+P.~D.~Hanna:
+\begin{itemize}
+\item A185071 (2012): e.g.f.\ $f(x)^{-1/2}$ with $f=\cos x\cosh x-\sin x\sinh x$, odd
+coefficients omitted; comment: ``$a(n)\equiv1\pmod{10}$'';
+\item A227051 (2013): e.g.f.\ $h(x)^{-1}$ with $h=\cos x-\sin x\sinh x$, odd
+coefficients omitted; formula line: ``$a(n)\equiv3\pmod{10}$ for $n>0$ (conjecture)''.
+\end{itemize}
+We found no proof of either statement in the literature or online \Lit; the second was
+listed as an open target by an independent group on 16 December 2026~\cite{Trureturing}.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+For all $n\ge0$, $a(n)\equiv1\pmod{10}$. For all $n\ge1$, $b(n)\equiv3\pmod{10}$. \K
+\end{theorem}
+
+The method is the one used for 2-up-2-down permutations in Ref.~\cite{DescentSig}:
+the Hurwitz ring over $\Z/m$ and its unit lemma. Section~\ref{sec:hurwitz} recalls it,
+Secs.~\ref{sec:a185071} and \ref{sec:a227051} prove Theorem~\ref{thm:main},
+Sec.~\ref{sec:periods} treats periodicity, Sec.~\ref{sec:formal} lists the Lean
+declarations and Sec.~\ref{sec:novelty} discusses scope and limitations.
+
+%% ===========================================================================
+\section{The Hurwitz ring}\label{sec:hurwitz}
+
+For a commutative ring $R$, $\Hur(R)$ is the set of sequences $(u_n)_{n\ge0}$ with
+pointwise addition and binomial product $(u*v)_n=\sum_k\binom nk u_kv_{n-k}$. Over
+$\mathbb Q$ this is the product of e.g.f.s; over $\Z/m$ it needs no division. Reduction
+$\Z\to\Z/m$ is a ring homomorphism $\Hur(\Z)\to\Hur(\Z/m)$ \K. The shift
+$\partial u=(u_{n+1})$ is a derivation \K.
+
+\begin{lemma}[Unit lemma~\cite{DescentSig}]\label{lem:unit}
+If $u\in\Hur(\Z/m)$ and $u_0=1$ then $u^{m}=1$. \K
+\end{lemma}
+
+Write $E_c=(c^n)_{n\ge0}$ for $c\in R$ (the e.g.f.\ $e^{cx}$). The binomial theorem gives
+$E_c*E_d=E_{c+d}$ and $E_0=1$ \K. Hence the span of the $E_c$, $c\in\Z/p$, is a copy of
+the group ring $\F_p[\Z/p]$ inside $\Hur(\F_p)$.
+
+%% ===========================================================================
+\section{A185071}\label{sec:a185071}
+
+The e.g.f.\ coefficients of $f$ are $f_{4q}=(-4)^q$, $f_{4q+2}=-2(-4)^q$ and $0$ at odd
+indices; those of $s=\sin x\cosh x$ satisfy $\partial f=-2s$ \K. Define $g\in\Hur(\Z)$ by
+$g_0=1$ and the integer recursion encoding $f*\partial g=s*g$ \K.
+
+\begin{proposition}\label{prop:sq}
+$g*g*f=1$ in $\Hur(\Z)$; hence the e.g.f.\ of $g$ is $f^{-1/2}$ and $a(n)=g_{2n}$. \K
+\end{proposition}
+\begin{proof}
+$P=g*g*f$ has $P_0=1$ and
+$\partial P=2g*(f*\partial g)+g*g*\partial f=2g*s*g-2g*g*s=0$.
+\end{proof}
+
+\paragraph{Modulo 2.} Since $f\equiv1$ and $s\equiv x$ (the sequence
+$(0,1,0,0,\dots)$) modulo $2$, the ODE becomes $g_{n+1}\equiv n\,g_{n-1}$, so
+$g\equiv\cosh x$: $g_{2n}$ is odd \K.
+
+\paragraph{Modulo 5.} In $\Hur(\F_5)$ Lemma~\ref{lem:unit} gives $g^5=1$, so
+$g=g\,(g^2f)^2=g^5f^2=f^2$ \K. Because $-4\equiv1$ and $t^4=1$ for $t\in\F_5^\times$,
+\begin{equation}
+f\equiv E_1+E_4+2E_2+2E_3 \pmod 5 \qquad\K,
+\end{equation}
+and a computation in $\F_5[\Z/5]$ gives $f^2\equiv3(E_1+E_4)$ \K. Therefore
+$g_{2n}\equiv3(1+16^n)\equiv1\pmod5$. Together with the parity statement this proves
+the first half of Theorem~\ref{thm:main}.
+
+%% ===========================================================================
+\section{A227051}\label{sec:a227051}
+
+Here $h_{4q}=1$, $h_{4q+2}=-1-2(-4)^q$, odd coefficients $0$, and $\tilde g=h^{-1}$ is
+defined by the usual inverse recursion, so $h*\tilde g=1$ in $\Hur(\Z)$ \K.
+
+\paragraph{Modulo 5.} $h\equiv2E_1+2E_4+E_2+E_3$, and in $\F_5[\Z/5]$ one checks
+$h*(3+4E_1+4E_4)=1$ \K. Inverses are unique, so $\tilde g\equiv3+4E_1+4E_4$, and for
+$n\ge1$ we get $\tilde g_{2n}\equiv4+4\cdot16^n\equiv3\pmod5$ (the constant $3=3E_0$
+only contributes at $n=0$, where $b(0)=1$).
+
+\paragraph{Modulo 2.} $h\equiv C:=\cosh x=(1,0,1,0,\dots)$. In characteristic $2$,
+$\partial(C*C)=2\,C*\partial C=0$ and $(C*C)_0=1$, so $C*C=1$ and
+$\tilde g\equiv C$; thus $b(n)$ is odd \K.
+
+Combining both moduli proves the second half of Theorem~\ref{thm:main}.
+
+%% ===========================================================================
+\section{Periodicity and exact periods}\label{sec:periods}
+
+\begin{theorem}\label{thm:odd}
+For every odd $m=2k+1$, $g\equiv f^{k}$ in $\Hur(\Z/m)$, and $n\mapsto a(n)\bmod m$ is
+eventually periodic. \K
+\end{theorem}
+\begin{proof}
+$g=g(g^2f)^k=g^{2k+1}f^k=f^k$ by Lemma~\ref{lem:unit}. The sequence $f$ satisfies
+$f_{n+4}=-4f_n$, so $f^k$ is a coordinate of a finite linear system over $\Z/m$ and is
+eventually periodic~\cite{DescentSig}.
+\end{proof}
+
+For an odd prime $p$, $f$ is a combination of $E_\omega$ with $\omega^4=-4$, i.e.\
+$\omega=\pm1\pm i$, in $\F_q$ with $q=p$ ($p\equiv1\bmod4$) or $q=p^2$
+($p\equiv3\bmod4$). Then $g=f^{(p-1)/2}$ is a combination of $E_\lambda$ with
+$\lambda\in\F_q$, and $\lambda^{q-1}=1$ for $\lambda\ne0$, while $\lambda=0$ only
+contributes at index $0$. Hence \A
+\begin{equation}
+a(n+\tfrac{q-1}{2})\equiv a(n)\pmod p\qquad(n\ge1).
+\end{equation}
+The same argument in $\Z_p[i]/p^r$ gives the period bound $p^{r-1}(q-1)/2$ modulo $p^r$
+with preperiod at most $r$ \A. Numerically (first $700$ terms) these bounds are sharp:
+
+\begin{conjecture}\label{conj:periods}
+The least period of $a(n)\bmod p^r$ is $p^{r-1}(p-1)/2$ for $p\equiv1\pmod4$, $p\ne5$,
+and $p^{r-1}(p^2-1)/2$ for $p\equiv3\pmod4$; it is $1$ modulo $5$ and $2\cdot5^{r-1}$
+modulo $5^r$, $r\ge2$; it is $2^{r-1}$ modulo $2^r$ for $r\ge3$ (and $4$ modulo $4$).
+\Nn
+\end{conjecture}
+
+Checked: $p\le 61$ wherever the period fits in the window, $9,27,81,25,125,49$, and
+$2^r$ for $r\le8$ (e.g.\ $a(n)\bmod 16$ has period $8$). Eventual periodicity modulo
+$2^r$ is itself open in our setting: the unit lemma gives no square root in
+characteristic $2$, and we do not have a proof.
+
+%% ===========================================================================
+\section{Formalization}\label{sec:formal}
+
+Lean~4.36.0 with Mathlib v4.36.0; file \lean{APEX/PXP/HannaSqrt.lean}; every
+declaration below depends only on \lean{propext}, \lean{Classical.choice},
+\lean{Quot.sound} (\lean{\#print axioms}).
+
+\begin{table}[h]
+\caption{Theorem-to-declaration map.}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Statement & Lean declaration \\ \hline
+$\partial f=-2s$ & \lean{fco\_succ} \\
+ODE for $g$ & \lean{g\_ode} \\
+Prop.~\ref{prop:sq} & \lean{hanna\_sq}, \lean{sq\_mul\_eq\_one} \\
+$g\equiv\cosh$ mod 2 & \lean{hanna\_mod\_two} \\
+$g\equiv f^2$, $a\equiv1$ mod 5 & \lean{hanna\_odd\_formula}, \lean{hanna\_mod\_five} \\
+Thm.~\ref{thm:main}, A185071 & \lean{hanna\_mod\_ten} \\
+Thm.~\ref{thm:odd} & \lean{hanna\_odd\_periodic} \\
+$h*\tilde g=1$ & \lean{gB\_inv} \\
+$\tilde g\equiv 3+4E_1+4E_4$ mod 5 & \lean{gB\_mod\_five\_formula} \\
+$C*C=1$ mod 2 & \lean{C2\_sq} \\
+Thm.~\ref{thm:main}, A227051 & \lean{A227051\_mod\_ten} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The companion file \lean{BalaStirling.lean} formalizes, with the same tools, the known
+fact that e.g.f.s $G(e^x-1)$ with integral $G$ satisfy $a(n+\varphi(k))\equiv a(n)
+\pmod k$ for $n\ge k$ (Bala's conjecture for A354242/A354253, proved independently by
+others~\cite{QuantQJ,L4H}); we include it only as an independent check.
+
+%% ===========================================================================
+\section{Scope, novelty and limitations}\label{sec:novelty}
+
+The results are elementary: once the problems are placed in the Hurwitz ring modulo
+$m$, each congruence reduces to a few identities in $\F_5[\Z/5]$ and one derivation
+argument modulo $2$. We claim novelty only in the sense that we found no earlier proof
+of either OEIS statement (search of OEIS, arXiv and GitHub on 18 December 2026). The Lean
+check confirms the encoded statements; the identification of $g$ and $\tilde g$ with
+the OEIS e.g.f.s rests on the standard dictionary between the Hurwitz product and the
+product of e.g.f.s, and on the first terms, which agree with the OEIS data (checked to
+$n=120$) \Nn. The 2-adic behaviour of A185071 (Conjecture~\ref{conj:periods}) is open.
+
+The same method applies to any e.g.f.\ of the form (exponential polynomial)$^{r}$ with
+rational $r$ whose denominator is prime to the modulus, which covers further OEIS
+observations; the 2-adic part needs a separate argument in each case.
+
+\begin{acknowledgments}
+The proofs and Lean code were developed with the assistance of an AI system (Claude,
+Anthropic), used as a tool; the authors take full responsibility for the content.
+\end{acknowledgments}
+
+\begin{thebibliography}{9}
+\bibitem{OEIS} OEIS Foundation Inc., \textit{The On-Line Encyclopedia of Integer
+Sequences}, entries A185071 and A227051, \url{https://oeis.org}.
+\bibitem{DescentSig} A.~Preece and B.~Batenin, \textit{Modular periodicity of
+permutations with ultimately periodic descent signatures} (2026), Lean sources in
+FBS3R/FBS3R-Research-Archive, branch \texttt{research/fbs3r-apex}.
+\bibitem{Trureturing} the-omega-institute/trureturing, issue 21582 (16 December 2026),
+\url{https://github.com/the-omega-institute/trureturing/issues/21582}.
+\bibitem{QuantQJ} QuantQJ, \textit{Period $\lambda(k)$ modulo $k$ for integer sequences with
+e.g.f.\ $G(\exp(x)-1)$}, \url{https://github.com/QuantQJ/palomar-oeis-a004123-a301921}.
+\bibitem{L4H} lean4human, \textit{OEIS A305550: integral e.g.f.\ substitution, totient period}
+(10 December 2026),
+\url{https://github.com/lean4human/L4H-20261210-100702-BCD8-oeis-a305550-integral-egf-substitution-totient-period}.
+\end{thebibliography}
+
+\end{document}
