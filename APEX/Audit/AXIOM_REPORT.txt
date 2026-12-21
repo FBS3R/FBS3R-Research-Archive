@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-21 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1667; lines: 1667; non-standard: 0
+Targets: 1681; lines: 1681; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1669,3 +1669,17 @@ Targets: 1667; lines: 1667; non-standard: 0
 'APEX.PXP.FrobeniusPeriod.fB_inK' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.FrobeniusPeriod.hanna_period_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.FrobeniusPeriod.A227051_period_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.SpeedLimit.ml_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.SpeedLimit.margolus_levitin_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.SpeedLimit.margolus_levitin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.SpeedLimit.margolus_levitin_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.SpeedLimit.orthogonal_steps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.SpeedLimit.mandelstam_tamm_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.Landauer.negMulLog_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.Landauer.negMulLog_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.Landauer.entropy_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.Landauer.landauer_bound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.Landauer.entropy_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.Landauer.entropy_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.Landauer.erase_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.Landauer.erase_bits' depends on axioms: [propext, Classical.choice, Quot.sound]

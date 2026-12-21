@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1667,
- "registered_results": 144,
- "targets_in_registry": 1511,
+ "axiom_targets": 1681,
+ "registered_results": 146,
+ "targets_in_registry": 1525,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2959,6 +2959,40 @@
    ],
    "file": "APEX/Lean/APEX/PXP/FrobeniusPeriod.lean",
    "scope": "Upper bounds only. Sharpness (least period exactly (q-1)/2 for p != 5) is numerical for p < 45 and remains a conjecture; prime powers and 2^r not covered."
+  },
+  {
+   "claim": "APEX-QI-6",
+   "area": "QI",
+   "status": "KERNEL_PROVED",
+   "novelty": "Known physics (Mandelstam-Tamm 1945, Margolus-Levitin 1998, Lloyd 2000). No machine-checked formalization found (search 2026-12-21); new only as a formal artifact.",
+   "lean": [
+    "APEX.Quantum.SpeedLimit.ml_core",
+    "APEX.Quantum.SpeedLimit.margolus_levitin_real",
+    "APEX.Quantum.SpeedLimit.margolus_levitin",
+    "APEX.Quantum.SpeedLimit.margolus_levitin_sharp",
+    "APEX.Quantum.SpeedLimit.orthogonal_steps_le",
+    "APEX.Quantum.SpeedLimit.mandelstam_tamm_weak"
+   ],
+   "file": "APEX/Lean/APEX/Quantum/SpeedLimit.lean",
+   "scope": "Spectral form: p_k = |<E_k|psi>|^2 is the modelling input (spectral theorem). Mandelstam-Tamm proved with constant sqrt2, not the sharp pi/2."
+  },
+  {
+   "claim": "APEX-QI-7",
+   "area": "QI",
+   "status": "KERNEL_PROVED",
+   "novelty": "Classical information theory; machine-checked form only.",
+   "lean": [
+    "APEX.Quantum.Landauer.negMulLog_add_le",
+    "APEX.Quantum.Landauer.negMulLog_sum_le",
+    "APEX.Quantum.Landauer.entropy_map_le",
+    "APEX.Quantum.Landauer.landauer_bound_nonneg",
+    "APEX.Quantum.Landauer.entropy_injective",
+    "APEX.Quantum.Landauer.entropy_uniform",
+    "APEX.Quantum.Landauer.erase_uniform",
+    "APEX.Quantum.Landauer.erase_bits"
+   ],
+   "file": "APEX/Lean/APEX/Quantum/Landauer.lean",
+   "scope": "The thermodynamic inequality Q >= kT * entropy drop (second law) is physics input, not formalized."
   }
  ]
 }
