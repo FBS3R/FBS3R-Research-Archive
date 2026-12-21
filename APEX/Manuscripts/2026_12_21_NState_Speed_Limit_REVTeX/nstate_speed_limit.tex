@@ -1,0 +1,378 @@
+%% ---------------------------------------------------------------------------
+%% REVTeX 4.2, Physical Review A style ("pra").
+%% Evidence tiers:
+%%   [K] kernel-checked in Lean 4.36.0 + Mathlib v4.36.0 (branch research/fbs3r-apex,
+%%       FBS3R/FBS3R-Research-Archive), only axioms propext, Classical.choice, Quot.sound;
+%%   [A] analytic argument in this paper, not formalized;
+%%   [N] numerical evidence only;  [L] cited literature.
+%% Lean files: APEX/Lean/APEX/Quantum/VaalerProof.lean (main theorem),
+%%             APEX/Lean/APEX/Quantum/CyclicSpeedLimit.lean (cyclic case, sharpness),
+%%             APEX/Lean/APEX/Quantum/SpeedLimit.lean (N = 2, Margolus-Levitin).
+%% DRAFT 2026-12-21. Not submitted or deposited anywhere.
+%% ---------------------------------------------------------------------------
+\documentclass[aps,pra,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\hfill$\square$\par\smallskip}
+\newenvironment{remark}{\par\smallskip\noindent\textit{Remark.}\ }{\par\smallskip}
+
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\K}{\textsf{[K]}}
+\newcommand{\A}{\textsf{[A]}}
+\newcommand{\Nn}{\textsf{[N]}}
+\newcommand{\Lit}{\textsf{[L]}}
+\newcommand{\ev}[1]{\langle #1\rangle}
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\braket}[2]{\langle #1\vert #2\rangle}
+
+\begin{document}
+
+\title{Quantum speed limit for $N$ equally spaced orthogonal states\\
+with an arbitrary energy spectrum}
+
+%% Author order, e-mails and ORCID iDs as in the authors' previous works.
+%% APS policy: AI tools cannot be authors; their use is disclosed in the Acknowledgments.
+\author{Andrei Preece}
+\email{andre.preece@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-5978-795X}{0009-0004-5978-795X}}
+\affiliation{Independent Researcher, Berlin, Germany}
+\author{Boris Batenin}
+\email{batenin@web.de}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
+\affiliation{Independent Researcher, Berlin, Germany}
+
+\date{21 December 2026}
+
+\begin{abstract}
+The Margolus--Levitin theorem bounds the time a quantum system needs to reach one
+orthogonal state, $\tau\ge\pi\hbar/(2\ev{E})$, where $\ev{E}$ is the mean energy above
+the ground state. For a computer one needs a long sequence of mutually orthogonal
+states. Margolus and Levitin showed that an evolution which runs through a closed cycle
+of $N$ mutually orthogonal states at a constant rate obeys the stronger bound
+$\tau\ge\pi\hbar(N-1)/(N\ev{E})$, but their argument requires the spectrum to be
+commensurate with the cycle. We prove the same bound with no assumption on the
+spectrum: whenever a pure state passes through $N$ mutually orthogonal states at equal
+time steps $\tau$, then $\tau\ev{E}\ge\pi\hbar(N-1)/N$, with equality exactly for the
+``clock'' state. Hence a sustained sequence of orthogonal steps runs at most at the rate
+$2\ev{E}/h$, half of the single-step Margolus--Levitin rate. The proof reduces the
+problem to a one-sided trigonometric approximation of the sawtooth function, whose
+extremal solution is Vaaler's minorant; we give a finite proof of the needed inequality,
+based on sums over roots of unity and the convexity of $-a\cot a$, which avoids Beurling's
+entire function. The complete argument is machine-checked in Lean~4 with Mathlib, using
+only the standard axioms.
+\end{abstract}
+
+\maketitle
+
+%% ===========================================================================
+\section{Introduction}
+
+Quantum speed limits bound how fast a state can change. The Mandelstam--Tamm bound
+$\tau\ge\pi\hbar/(2\Delta E)$~\cite{MT45} and the Margolus--Levitin (ML) bound
+$\tau\ge\pi\hbar/(2\ev{E})$~\cite{ML98} give the minimal time $\tau$ to reach an
+orthogonal state in terms of the energy spread $\Delta E$ and the mean energy $\ev{E}$
+above the ground state. The ML bound is the basis of Lloyd's estimate of the maximal
+number of elementary operations of a physical computer~\cite{Lloyd00} and of many later
+discussions of the energy cost of computation~\cite{Frank04,KTP21}.
+
+A computation is not a single orthogonal transition but a long sequence of them. Already
+in Ref.~\cite{ML98} Margolus and Levitin observed that if the evolution passes through a
+closed cycle of $N$ mutually orthogonal states at a constant rate, the bound improves to
+\begin{equation}
+  \tau\,\ev{E}\;\ge\;\pi\hbar\,\frac{N-1}{N},
+  \label{eq:main}
+\end{equation}
+so for long cycles the maximal rate of orthogonal steps is $2\ev{E}/h$, half of the
+single-step value $4\ev{E}/h$. Their proof (Appendix~A of Ref.~\cite{ML98}) uses that an
+exactly periodic evolution has energies that are integer multiples of $h/(N\tau)$; the
+orthogonality conditions then force equal weights on all residue classes, and the bound
+follows. Non-cyclic sequences, and in particular systems whose spectrum is not
+commensurate with the step, were treated only approximately or numerically: equal-weight
+superpositions of equally spaced levels~\cite{VHS20,SVHB21}, and large-$N$ asymptotics for
+anharmonic spectra~\cite{KTP21}. We found no proof of Eq.~\eqref{eq:main} for general
+spectra.
+
+In this paper we prove Eq.~\eqref{eq:main} for every pure state, every Hamiltonian
+$H\ge0$ and every $N\ge1$ (Theorem~\ref{thm:main}). The argument has two parts. A
+linear-programming reduction turns the problem into the construction of a trigonometric
+polynomial of degree $N-1$ that lies below the sawtooth function $x\mapsto x$ on
+$[0,2\pi)$ and has the largest possible mean. The extremal polynomial is Vaaler's
+minorant of the sawtooth~\cite{Vaaler85,CV10}, whose classical proof uses Beurling's
+entire function and the Poisson summation formula. We give instead a finite proof based
+on sums over the $N$-th roots of unity and on the convexity of $\Gamma(a)=-a\cot a$
+(Sec.~\ref{sec:proof}). Every step is machine-checked in the proof assistant Lean~4 with
+the Mathlib library (Sec.~\ref{sec:lean}).
+
+%% ===========================================================================
+\section{Statement}\label{sec:statement}
+
+Let $\ket{\psi}=\sum_k c_k\ket{E_k}$ with $H\ket{E_k}=E_k\ket{E_k}$, energies measured
+from the ground state ($E_k\ge0$), and weights $p_k=|c_k|^2$, $\sum_kp_k=1$. Put
+$\ket{\psi_j}=e^{-iHj\tau/\hbar}\ket{\psi}$. Since
+$\braket{\psi_a}{\psi_b}=A((b-a)\tau)$ with the survival amplitude
+\begin{equation}
+  A(t)=\sum_k p_k\,e^{-iE_kt/\hbar},\qquad A(-t)=\overline{A(t)},
+\end{equation}
+the states $\psi_0,\dots,\psi_{N-1}$ are mutually orthogonal if and only if
+\begin{equation}
+  A(j\tau)=0\qquad (j=1,\dots,N-1).
+  \label{eq:orth}
+\end{equation}
+
+\begin{theorem}[\K]\label{thm:main}
+If Eq.~\eqref{eq:orth} holds, then $\tau\ev{E}\ge\pi\hbar(N-1)/N$, where
+$\ev{E}=\sum_kp_kE_k$.
+\end{theorem}
+
+\begin{proposition}[sharpness \K, equality \A]\label{prop:sharp}
+The clock state $p_k=1/N$, $E_k=2\pi\hbar k/(N\tau)$, $k=0,\dots,N-1$, satisfies
+Eq.~\eqref{eq:orth} and $\tau\ev{E}=\pi\hbar(N-1)/N$. Conversely, equality in
+Theorem~\ref{thm:main} holds only if all $E_k\tau/\hbar$ with $p_k>0$ lie in
+$\{2\pi k/N:0\le k<N\}$ with total weight $1/N$ on each point.
+\end{proposition}
+
+For $N=2$ Theorem~\ref{thm:main} is the ML bound. For a commensurate spectrum it is the
+cyclic result of Ref.~\cite{ML98}, which we also formalized separately.
+
+\begin{corollary}[rate of orthogonal steps]\label{cor:rate}
+A pure state that passes through $N$ mutually orthogonal states at equal steps needs the
+total time $T=(N-1)\tau\ge\pi\hbar(N-1)^2/(N\ev{E})$; the rate of orthogonal steps obeys
+\begin{equation}
+  \frac{N-1}{T}\;\le\;\frac{N}{N-1}\,\frac{2\ev{E}}{h}\;\xrightarrow[N\to\infty]{}\;\frac{2\ev{E}}{h}.
+\end{equation}
+\end{corollary}
+
+Thus the often quoted ``$4E/h$ operations per second''~\cite{Lloyd00} applies to a single
+orthogonal transition; a sustained computation that runs through orthogonal states at a
+constant rate is limited to $2\ev{E}/h$, for any spectrum.
+
+%% ===========================================================================
+\section{Reduction to a one-sided approximation}\label{sec:reduction}
+
+Write $x_k=E_k\tau/\hbar\ge0$. By Eq.~\eqref{eq:orth}, the real and imaginary parts give
+$\sum_kp_k\cos(jx_k)=\sum_kp_k\sin(jx_k)=0$ for $1\le j\le N-1$.
+
+\begin{lemma}[dual certificate, \K]\label{lem:dual}
+Let $f(x)=c_0+\sum_{j=1}^{N-1}(a_j\cos jx+b_j\sin jx)$ satisfy $f(x)\le x$ for all
+$x\ge0$. Then $\tau\ev{E}/\hbar\ge c_0$.
+\end{lemma}
+\begin{proof}
+$\tau\ev{E}/\hbar=\sum_kp_kx_k\ge\sum_kp_kf(x_k)=c_0$, since all other Fourier moments
+vanish.
+\end{proof}
+
+Lemma~\ref{lem:dual} is the weak-duality half of a linear program; the clock state shows
+that no certificate can have $c_0>\pi(N-1)/N$. As an independent check \Nn, we solved the
+primal linear program on a grid of $6001$ points in $[0,4\pi]$ for $2\le N\le8$; its
+minimum agrees with $\pi(N-1)/N$ to six digits and the minimizer is the clock state.
+
+Since $x\mapsto x$ increases while a trigonometric polynomial is $2\pi$-periodic, it
+suffices to have $f(\theta)\le\theta$ on one period $[0,2\pi)$ (Lean:
+\lean{cert\_le\_all}).
+
+%% ===========================================================================
+\section{The certificate and its finite proof}\label{sec:proof}
+
+Let $\xi_k=2\pi k/N$ ($0\le k<N$) and
+\begin{align}
+  A_N(y)&=N+2\sum_{j=1}^{N-1}(N-j)\cos jy=\frac{\sin^2(Ny/2)}{\sin^2(y/2)},\\
+  S_N(\theta)&=\sum_{j=1}^{N-1}\sin j\theta .
+\end{align}
+$A_N$ is $N$ times the Fej\'er kernel. Define
+\begin{equation}
+  c_N(\theta)=\frac1{N^2}\sum_{k=0}^{N-1}\xi_k\,A_N(\theta-\xi_k)-\frac2N\,S_N(\theta).
+  \label{eq:cert}
+\end{equation}
+This is a trigonometric polynomial of degree $N-1$. Its constant term is
+$N^{-1}\sum_k\xi_k=\pi(N-1)/N$, because the constant term of $A_N$ is $N$ and $S_N$ has
+none. More precisely, under the moment conditions of Sec.~\ref{sec:reduction} one has
+$\sum_kp_kA_N(x_k-\xi_l)=N$ for each $l$ and $\sum_kp_kS_N(x_k)=0$, so
+$\sum_kp_kc_N(x_k)=\pi(N-1)/N$ (Lean: \lean{cert\_moment}).
+
+\begin{remark}
+Expanding Eq.~\eqref{eq:cert} with $\sum_{k}k\sin(2\pi jk/N)=-\tfrac N2\cot(\pi j/N)$
+gives the coefficients $a_j=-2\pi(N-j)/N^2$ and $b_j=-2J(j/N)/j$ with
+$J(u)=\pi u(1-u)\cot\pi u+u$, i.e.\ Vaaler's minorant of the sawtooth of degree $N-1$
+\cite{Vaaler85,CV10}. We checked this identity numerically \Nn{} for $N\le12$ (to
+$10^{-15}$); it is not used in the proof.
+\end{remark}
+
+\begin{proposition}[\K]\label{prop:vaaler}
+$c_N(\theta)\le\theta$ for $0\le\theta<2\pi$.
+\end{proposition}
+
+The proof uses three finite identities and one inequality.
+
+\begin{lemma}[node sums, \K]\label{lem:sums}
+For $N\ge1$ and real $\theta$:
+\begin{enumerate}
+\item[(i)] $A_N(y)\,(1-\cos y)=1-\cos Ny$;
+\item[(ii)] $\sum_{k=0}^{N-1}A_N(\theta-\xi_k)=N^2$;
+\item[(iii)] $2\sin(\theta/2)\,S_N(\theta)=\cos(\theta/2)-\cos\!\big((N-\tfrac12)\theta\big)$;
+\item[(iv)] if $\sin(N\theta/2)\ne0$, then
+$\sum_{k=0}^{N-1}\cot\!\big(\tfrac\theta2-\tfrac{k\pi}N\big)=N\cot\tfrac{N\theta}2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) and (iii) follow by induction on $N$ from product-to-sum formulas. (ii) follows from
+$\sum_k\cos j(\theta-\xi_k)=0$ for $1\le j\le N-1$ (sum over $N$-th roots of unity). For
+(iv) write $\cot a=i(w+1)/(w-1)$ with $w=e^{2ia}$; the $w_k=e^{i\theta}\eta^k$,
+$\eta=e^{-2\pi i/N}$, satisfy $w_k^N=W^N$ with $W=e^{i\theta}$, and
+$\sum_k(w_k-1)^{-1}=N/(W^N-1)$ because
+$(W^N-1)/(w_k-1)=\sum_{m<N}w_k^m$ and $\sum_k\eta^{km}=N\delta_{m0}$.
+\end{proof}
+
+\begin{lemma}[secant inequality, \K]\label{lem:secant}
+Let $\Gamma(a)=-a\cot a$. If $h>0$, $a<\pi$, $b=a-h>-\pi$ and $a,b\ne0$, then
+\begin{equation}
+  \cot a+\frac{\Gamma(a)-\Gamma(b)}{h}\;\le\;\frac{a}{\sin^2a}.
+  \label{eq:secant}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\Gamma'(a)=a/\sin^2a-\cot a$, Eq.~\eqref{eq:secant} says that the secant slope of
+$\Gamma$ on $[b,a]$ does not exceed $\Gamma'(a)$, which holds because $\Gamma$ is convex
+on $(-\pi,\pi)$: $\Gamma''(a)=2\sin^{-2}a\,(1-a\cot a)\ge0$. For a proof without
+calculus, multiply by $h\sin^2a\sin^2b>0$; Eq.~\eqref{eq:secant} becomes
+$\sin b\,(ha\sin b-b\sin h\sin a)\ge0$, which we check in three cases using only
+$x\cos x\le\sin x$, $\sin x\cos x\le x$ and $\sin^2x\le x^2$ for $x\in[0,\pi]$:
+(a) $b>0$: expand $\sin a=\sin(b+h)$;
+(b) $a<0$: with $p=-a$ it reads $(p+h)\sin p\sin h\ge ph\sin(p+h)$, i.e.\
+$p\sin p(\sin h-h\cos h)+h\sin h(\sin p-p\cos p)\ge0$;
+(c) $a>0>b$: with $q=-b$ it reads $q\sin(a+q)\sin a\le(a+q)a\sin q$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:vaaler}]
+By Lemma~\ref{lem:sums}(ii),
+\begin{equation}
+  \theta-c_N(\theta)=\frac1{N^2}\sum_k(\theta-\xi_k)A_N(\theta-\xi_k)+\frac2NS_N(\theta).
+  \label{eq:gap}
+\end{equation}
+Let $s=\sin(N\theta/2)$ and $c=\cos(N\theta/2)$.
+
+\emph{Nodes, $s=0$.} Then $\cos N(\theta-\xi_k)=\cos N\theta=1$, so by (i) each term
+$(\theta-\xi_k)A_N(\theta-\xi_k)$ vanishes (either $A_N=0$, or $\theta=\xi_k$). By (iii)
+also $S_N(\theta)=0$. Hence $\theta-c_N(\theta)=0$.
+
+\emph{Off the nodes, $s\ne0$.} Then $\theta>0$. Put $a_k=\theta/2-k\pi/N$ for
+$0\le k\le N$; these lie in $(-\pi,\pi)$ and are nonzero. By (i),
+$A_N(\theta-\xi_k)=A_N(2a_k)=s^2/\sin^2a_k$, so Eq.~\eqref{eq:gap} reads
+\begin{equation}
+  \theta-c_N(\theta)=\frac{2s^2}{N^2}\sum_{k=0}^{N-1}\frac{a_k}{\sin^2a_k}+\frac2NS_N(\theta).
+\end{equation}
+Apply Lemma~\ref{lem:secant} with $a=a_k$, $h=\pi/N$, $b=a_{k+1}$ and sum over $k$; the
+$\Gamma$ terms telescope to $\Gamma(a_0)-\Gamma(a_N)=-\pi\cot(\theta/2)$:
+\begin{equation}
+  \sum_{k=0}^{N-1}\frac{a_k}{\sin^2a_k}\ge\sum_{k=0}^{N-1}\cot a_k-N\cot\frac\theta2
+  =N\frac cs-N\cot\frac\theta2,
+\end{equation}
+by (iv). By (iii) and $\cos N\theta=1-2s^2$, $\sin N\theta=2sc$,
+$S_N(\theta)=s^2\cot(\theta/2)-sc$. Therefore
+\begin{equation*}
+  \theta-c_N(\theta)\ge\frac{2s^2}{N^2}\Big(N\frac cs-N\cot\frac\theta2\Big)
+  +\frac2N\Big(s^2\cot\frac\theta2-sc\Big)=0.
+\end{equation*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:dual} with $f=c_N$, Proposition~\ref{prop:vaaler} and periodicity.
+\end{proof}
+
+\begin{proof}[Proof of the equality statement in Proposition~\ref{prop:sharp} \A]
+Equality forces $\sum_kp_k(x_k-c_N(x_k))=0$, so every $x_k$ with $p_k>0$ is a zero of
+$x-c_N(x)$ on $[0,\infty)$. For $x\ge2\pi$ we have $c_N(x)=c_N(x-2\pi m)\le x-2\pi m<x$.
+On $[0,2\pi)$ off the nodes the secant inequality is strict, because $\Gamma$ is strictly
+convex ($1-a\cot a>0$ for $0<|a|<\pi$ and $\Gamma''(0)=2/3$), so the zeros are exactly the
+nodes $\xi_k$. A measure on the nodes with vanishing Fourier moments $1,\dots,N-1$ has
+weight $1/N$ on each node (discrete Fourier inversion).
+\end{proof}
+
+%% ===========================================================================
+\section{Formal verification}\label{sec:lean}
+
+All statements marked \K{} are proved in Lean~4.36.0 with Mathlib v4.36.0 in the public
+repository FBS3R/FBS3R-Research-Archive, branch \texttt{research/fbs3r-apex}, registry
+entries APEX-QI-6, -8, -10. The main file is
+\texttt{APEX/Lean/APEX/Quantum/VaalerProof.lean} (30 theorems). Each listed declaration
+depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound};
+there is no \lean{sorry}, no \lean{native\_decide} and no added axiom.
+
+\begin{table}[t]
+\caption{Correspondence between statements and Lean declarations.}
+\label{tab:lean}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Statement & Lean declaration \\
+\hline
+Theorem~\ref{thm:main} & \lean{VaalerProof.nstep\_speed\_limit}\\
+Proposition~\ref{prop:vaaler} & \lean{VaalerProof.cert\_le}, \lean{cert\_le\_all}\\
+Mean of $c_N$ & \lean{VaalerProof.cert\_moment}\\
+Lemma~\ref{lem:sums}(i)--(iv) & \lean{A\_mul}, \lean{A\_nodes\_sum}, \lean{S\_mul}, \lean{cot\_nodes\_sum}\\
+Lemma~\ref{lem:secant} & \lean{secant\_cleared}, \lean{secant}\\
+Lemma~\ref{lem:dual} & \lean{CyclicSpeedLimit.nstep\_of\_certificate}\\
+Sharpness & \lean{CyclicSpeedLimit.cyclic\_speed\_limit\_sharp}\\
+Cyclic case~\cite{ML98} & \lean{CyclicSpeedLimit.cyclic\_speed\_limit}\\
+$N=2$ (ML) & \lean{SpeedLimit.margolus\_levitin}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The formal statement of Theorem~\ref{thm:main} is spectral: it quantifies over a finite
+family of weights $p_k\ge0$ with $\sum p_k=1$, energies $E_k\ge0$ and a step $\tau\ge0$
+(units $\hbar=1$), and assumes
+$\sum_kp_k\exp(-ijE_k\tau)=0$ for $1\le j<N$. The identification
+$p_k=|\braket{E_k}{\psi}|^2$ (spectral theorem) is the modelling input.
+
+%% ===========================================================================
+\section{Discussion}
+
+Theorem~\ref{thm:main} removes the commensurability assumption from the multi-step bound
+of Margolus and Levitin. For computation it means that the factor two between
+single-step and sustained rates is universal: no choice of spectrum lets a quantum
+system run through a long chain of orthogonal states at equal time steps faster than
+$2\ev{E}/h$.
+
+The harmonic-analysis core is classical: Vaaler determined the extremal one-sided
+trigonometric approximations of the sawtooth~\cite{Vaaler85}, and they are a standard
+tool in analytic number theory~\cite{Montgomery94,CV10}. We are not aware of an earlier
+use of them for quantum speed limits, nor of the finite proof of
+Proposition~\ref{prop:vaaler} given here, but we do not exclude that either exists.
+
+Open questions: unequal time steps; the corresponding variance (Mandelstam--Tamm) bound
+for $N$ steps; mixed states; and bounds that combine the orthogonal-step rate with the
+information capacity of a bounded region.
+
+\begin{acknowledgments}
+The proofs, the numerical checks and the Lean code were developed with the assistance of
+an AI system (Claude, Anthropic), used as a tool; the authors take full responsibility for
+the content.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{MT45} L. Mandelstam and I. Tamm, J. Phys. (USSR) \textbf{9}, 249 (1945).
+\bibitem{ML98} N. Margolus and L. B. Levitin, Physica D \textbf{120}, 188 (1998),
+  arXiv:quant-ph/9710043.
+\bibitem{Lloyd00} S. Lloyd, Nature (London) \textbf{406}, 1047 (2000).
+\bibitem{Frank04} M. P. Frank, arXiv:quant-ph/0409056.
+\bibitem{KTP21} F. Khorasani, M. R. Tanhayi, and R. Pirmoradian, arXiv:2103.03124.
+\bibitem{VHS20} A. Vald\'es-Hern\'andez and F. J. Sevilla, J. Phys. A (2020).
+\bibitem{SVHB21} F. J. Sevilla, A. Vald\'es-Hern\'andez, and A. J. Barrios, Quantum Rep.
+  \textbf{3}, 24 (2021), doi:10.3390/quantum3030024.
+\bibitem{Vaaler85} J. D. Vaaler, Bull. Am. Math. Soc. \textbf{12}, 183 (1985).
+\bibitem{CV10} E. Carneiro and J. D. Vaaler, arXiv:0809.4049.
+\bibitem{Montgomery94} H. L. Montgomery, \textit{Ten Lectures on the Interface between
+  Analytic Number Theory and Harmonic Analysis} (American Mathematical Society,
+  Providence, 1994).
+\end{thebibliography}
+
+\end{document}
