@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1694,
- "registered_results": 148,
- "targets_in_registry": 1538,
+ "axiom_targets": 1724,
+ "registered_results": 149,
+ "targets_in_registry": 1568,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -3025,7 +3025,47 @@
     "APEX.Quantum.NStepSpeedLimit.vaaler_two"
    ],
    "file": "APEX/Lean/APEX/Quantum/NStepSpeedLimit.lean",
-   "scope": "Vaaler's inequality for N >= 3 is a published theorem used as an explicit hypothesis (not formalized: needs Beurling's function and Poisson summation); numerically checked on a 2e6-point grid for N <= 15."
+   "scope": "Superseded by APEX-QI-10, which proves the same speed limit for every N with no hypothesis (finite proof of Vaaler's inequality in node form)."
+  },
+  {
+   "claim": "APEX-QI-10",
+   "area": "QI",
+   "status": "KERNEL_PROVED",
+   "novelty": "New as a physics theorem as far as we found (search 2026-12-21: Margolus-Levitin 1998 and Margolus 2011 prove only the cyclic case; Frank 2021, Valdes-Hernandez-Sevilla 2020, Khorasani et al. 2021 treat special cases or numerics). The certificate is Vaaler's 1985 sawtooth minorant; the proof here is finite (Fejer/Lagrange/cotangent node sums + convexity of -a cot a), avoiding Beurling's function; we have not seen this finite proof in the literature but it may exist.",
+   "lean": [
+    "APEX.Quantum.VaalerProof.mul_cos_le_sin",
+    "APEX.Quantum.VaalerProof.sin_mul_cos_le",
+    "APEX.Quantum.VaalerProof.sin_sq_le_sq",
+    "APEX.Quantum.VaalerProof.secant_cleared",
+    "APEX.Quantum.VaalerProof.two_cos_mul_one_sub",
+    "APEX.Quantum.VaalerProof.D_mul",
+    "APEX.Quantum.VaalerProof.A_succ",
+    "APEX.Quantum.VaalerProof.A_mul",
+    "APEX.Quantum.VaalerProof.S_mul",
+    "APEX.Quantum.VaalerProof.cos_nodes_sum",
+    "APEX.Quantum.VaalerProof.A_nodes_sum",
+    "APEX.Quantum.VaalerProof.nodes_sum",
+    "APEX.Quantum.VaalerProof.exp_two_mul_ne_one",
+    "APEX.Quantum.VaalerProof.cot_eq_exp",
+    "APEX.Quantum.VaalerProof.sum_inv_sub_one",
+    "APEX.Quantum.VaalerProof.sin_half_ne",
+    "APEX.Quantum.VaalerProof.cot_nodes_sum",
+    "APEX.Quantum.VaalerProof.secant",
+    "APEX.Quantum.VaalerProof.cos_N_sub_node",
+    "APEX.Quantum.VaalerProof.g_formula",
+    "APEX.Quantum.VaalerProof.S_formula",
+    "APEX.Quantum.VaalerProof.cert_le_node",
+    "APEX.Quantum.VaalerProof.cert_le_offnode",
+    "APEX.Quantum.VaalerProof.cert_le",
+    "APEX.Quantum.VaalerProof.A_periodic",
+    "APEX.Quantum.VaalerProof.S_periodic",
+    "APEX.Quantum.VaalerProof.cert_periodic",
+    "APEX.Quantum.VaalerProof.cert_le_all",
+    "APEX.Quantum.VaalerProof.cert_moment",
+    "APEX.Quantum.VaalerProof.nstep_speed_limit"
+   ],
+   "file": "APEX/Lean/APEX/Quantum/VaalerProof.lean",
+   "scope": "Pure-state spectral form; p_k = |<E_k|psi>|^2 is the modelling input. Unconditional, all N."
   }
  ]
 }
