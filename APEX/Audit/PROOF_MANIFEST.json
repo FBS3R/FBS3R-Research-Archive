@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1681,
- "registered_results": 146,
- "targets_in_registry": 1525,
+ "axiom_targets": 1690,
+ "registered_results": 147,
+ "targets_in_registry": 1534,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2993,6 +2993,25 @@
    ],
    "file": "APEX/Lean/APEX/Quantum/Landauer.lean",
    "scope": "The thermodynamic inequality Q >= kT * entropy drop (second law) is physics input, not formalized."
+  },
+  {
+   "claim": "APEX-QI-8",
+   "area": "QI",
+   "status": "KERNEL_PROVED",
+   "novelty": "Cyclic N-state bound and its uniform-residue lemma are Margolus-Levitin 1998 (quant-ph/9710043, Appendix A); first machine-checked proof as far as we found. The cut-off corollary and the dual-certificate reduction are elementary. OPEN (not proved): for ARBITRARY spectra, N equally spaced mutually orthogonal states force tau<E> >= pi*hbar*(N-1)/N; ML 1998 prove only the cyclic case; dual certificates verified numerically for N <= 12 (APEX/Audit/scripts/ml_nstep_certificates.py). No proof of the general case found in the literature (search 2026-12-21).",
+   "lean": [
+    "APEX.Quantum.CyclicSpeedLimit.char_sum",
+    "APEX.Quantum.CyclicSpeedLimit.dvd_iff_mod",
+    "APEX.Quantum.CyclicSpeedLimit.amp_eq",
+    "APEX.Quantum.CyclicSpeedLimit.residue_uniform",
+    "APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit",
+    "APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le",
+    "APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit_sharp",
+    "APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le_cutoff",
+    "APEX.Quantum.CyclicSpeedLimit.nstep_of_certificate"
+   ],
+   "file": "APEX/Lean/APEX/Quantum/CyclicSpeedLimit.lean",
+   "scope": "General-spectrum N-state bound pi(N-1)/N remains a conjecture for N >= 3 (N = 2 is Margolus-Levitin, APEX-QI-6)."
   }
  ]
 }

@@ -1,6 +1,6 @@
 AXIOM REPORT — FBS3R-APEX (generated 2026-12-21 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1681; lines: 1681; non-standard: 0
+Targets: 1690; lines: 1690; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1683,3 +1683,12 @@ Targets: 1681; lines: 1681; non-standard: 0
 'APEX.Quantum.Landauer.entropy_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Quantum.Landauer.erase_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Quantum.Landauer.erase_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.CyclicSpeedLimit.char_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.CyclicSpeedLimit.dvd_iff_mod' depends on axioms: [propext]
+'APEX.Quantum.CyclicSpeedLimit.amp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.CyclicSpeedLimit.residue_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.CyclicSpeedLimit.nstep_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1679,3 +1679,12 @@ APEX.Quantum.Landauer.entropy_injective
 APEX.Quantum.Landauer.entropy_uniform
 APEX.Quantum.Landauer.erase_uniform
 APEX.Quantum.Landauer.erase_bits
+APEX.Quantum.CyclicSpeedLimit.char_sum
+APEX.Quantum.CyclicSpeedLimit.dvd_iff_mod
+APEX.Quantum.CyclicSpeedLimit.amp_eq
+APEX.Quantum.CyclicSpeedLimit.residue_uniform
+APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit
+APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le
+APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit_sharp
+APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le_cutoff
+APEX.Quantum.CyclicSpeedLimit.nstep_of_certificate
