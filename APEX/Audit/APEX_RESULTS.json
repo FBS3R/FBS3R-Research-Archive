@@ -3043,5 +3043,25 @@
   "statement": "eta(x)=-x log x is subadditive on [0,inf); Shannon entropy of a push-forward along any map f is <= entropy of the input, with equality for injective f; the Landauer heat bound kT(H(p)-H(f_*p)) is nonnegative; erasing a uniform register on N states loses exactly log N nats (n log 2 for n bits).",
   "scope": "The thermodynamic inequality Q >= kT * entropy drop (second law) is physics input, not formalized.",
   "file": "APEX/Lean/APEX/Quantum/Landauer.lean"
+ },
+ {
+  "id": "APEX-QI-8",
+  "area": "QI",
+  "status": "KERNEL_PROVED",
+  "novelty": "Cyclic N-state bound and its uniform-residue lemma are Margolus-Levitin 1998 (quant-ph/9710043, Appendix A); first machine-checked proof as far as we found. The cut-off corollary and the dual-certificate reduction are elementary. OPEN (not proved): for ARBITRARY spectra, N equally spaced mutually orthogonal states force tau<E> >= pi*hbar*(N-1)/N; ML 1998 prove only the cyclic case; dual certificates verified numerically for N <= 12 (APEX/Audit/scripts/ml_nstep_certificates.py). No proof of the general case found in the literature (search 2026-12-21).",
+  "lean": [
+   "APEX.Quantum.CyclicSpeedLimit.char_sum",
+   "APEX.Quantum.CyclicSpeedLimit.dvd_iff_mod",
+   "APEX.Quantum.CyclicSpeedLimit.amp_eq",
+   "APEX.Quantum.CyclicSpeedLimit.residue_uniform",
+   "APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit",
+   "APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le",
+   "APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit_sharp",
+   "APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le_cutoff",
+   "APEX.Quantum.CyclicSpeedLimit.nstep_of_certificate"
+  ],
+  "statement": "Integer spectrum E_k in N (units of the level spacing), p probability: if the survival amplitudes sum_k p_k exp(-2 pi i E_k j/N) vanish for j=1..N-1 (N mutually orthogonal states per revival), then each residue class mod N carries weight exactly 1/N, <E> >= (N-1)/2 (sharp: clock state), N <= 2<E>+1, and N <= n+1 if all levels <= n. For arbitrary real spectra E >= 0 and step tau, every trig polynomial certificate f(x) = c0 + sum_{j<N}(a_j cos jx + b_j sin jx) <= x on [0,inf) gives tau<E> >= c0.",
+  "scope": "General-spectrum N-state bound pi(N-1)/N remains a conjecture for N >= 3 (N = 2 is Margolus-Levitin, APEX-QI-6).",
+  "file": "APEX/Lean/APEX/Quantum/CyclicSpeedLimit.lean"
  }
 ]

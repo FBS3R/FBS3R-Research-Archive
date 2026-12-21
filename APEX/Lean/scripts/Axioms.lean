@@ -1680,3 +1680,12 @@ import APEX
 #print axioms APEX.Quantum.Landauer.entropy_uniform
 #print axioms APEX.Quantum.Landauer.erase_uniform
 #print axioms APEX.Quantum.Landauer.erase_bits
+#print axioms APEX.Quantum.CyclicSpeedLimit.char_sum
+#print axioms APEX.Quantum.CyclicSpeedLimit.dvd_iff_mod
+#print axioms APEX.Quantum.CyclicSpeedLimit.amp_eq
+#print axioms APEX.Quantum.CyclicSpeedLimit.residue_uniform
+#print axioms APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit
+#print axioms APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le
+#print axioms APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit_sharp
+#print axioms APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le_cutoff
+#print axioms APEX.Quantum.CyclicSpeedLimit.nstep_of_certificate
