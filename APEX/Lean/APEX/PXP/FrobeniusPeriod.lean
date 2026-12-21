@@ -1,7 +1,7 @@
 import APEX.PXP.HannaSqrt
 
 /-!
-# APEX-PXP-22: Frobenius derivation and period bounds modulo primes
+# APEX-PXP-25: Frobenius derivation and period bounds modulo primes
 
 In the Hurwitz ring over `ZMod p` the `p^e`-fold shift `S^{p^e}` is again a derivation
 (general Leibniz rule + `p ∣ C(p^e, i)` for `0 < i < p^e`).  Hence for `q = p^e` the set
