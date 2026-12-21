@@ -63,6 +63,7 @@ import APEX.Quantum.Diamond
 import APEX.Quantum.SpeedLimit
 import APEX.Quantum.Landauer
 import APEX.Quantum.CyclicSpeedLimit
+import APEX.Quantum.NStepSpeedLimit
 import APEX.Archive.W005
 import APEX.Archive.W014
 import APEX.Archive.W038

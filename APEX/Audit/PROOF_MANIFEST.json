@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1690,
- "registered_results": 147,
- "targets_in_registry": 1534,
+ "axiom_targets": 1694,
+ "registered_results": 148,
+ "targets_in_registry": 1538,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2998,7 +2998,7 @@
    "claim": "APEX-QI-8",
    "area": "QI",
    "status": "KERNEL_PROVED",
-   "novelty": "Cyclic N-state bound and its uniform-residue lemma are Margolus-Levitin 1998 (quant-ph/9710043, Appendix A); first machine-checked proof as far as we found. The cut-off corollary and the dual-certificate reduction are elementary. OPEN (not proved): for ARBITRARY spectra, N equally spaced mutually orthogonal states force tau<E> >= pi*hbar*(N-1)/N; ML 1998 prove only the cyclic case; dual certificates verified numerically for N <= 12 (APEX/Audit/scripts/ml_nstep_certificates.py). No proof of the general case found in the literature (search 2026-12-21).",
+   "novelty": "Cyclic N-state bound and its uniform-residue lemma are Margolus-Levitin 1998 (quant-ph/9710043, Appendix A); first machine-checked proof as far as we found. The cut-off corollary and the dual-certificate reduction are elementary. Superseded by APEX-QI-9 for ARBITRARY spectra, N equally spaced mutually orthogonal states force tau<E> >= pi*hbar*(N-1)/N; ML 1998 prove only the cyclic case; dual certificates verified numerically for N <= 12 (APEX/Audit/scripts/ml_nstep_certificates.py). No proof of the general case found in the literature (search 2026-12-21).",
    "lean": [
     "APEX.Quantum.CyclicSpeedLimit.char_sum",
     "APEX.Quantum.CyclicSpeedLimit.dvd_iff_mod",
@@ -3011,7 +3011,21 @@
     "APEX.Quantum.CyclicSpeedLimit.nstep_of_certificate"
    ],
    "file": "APEX/Lean/APEX/Quantum/CyclicSpeedLimit.lean",
-   "scope": "General-spectrum N-state bound pi(N-1)/N remains a conjecture for N >= 3 (N = 2 is Margolus-Levitin, APEX-QI-6)."
+   "scope": "Cyclic (commensurate) case fully formal. General spectra: see APEX-QI-9."
+  },
+  {
+   "claim": "APEX-QI-9",
+   "area": "QI",
+   "status": "KERNEL_PROVED",
+   "novelty": "The N-step bound tau<E> >= pi hbar (N-1)/N for ARBITRARY spectra was proved by Margolus-Levitin (1998) only for cyclic evolutions; we found no proof of the general case (search 2026-12-21). It follows by combining our dual-certificate reduction with Vaaler's 1985 extremal minorant of the sawtooth (Bull. AMS 12, 183-216; Carneiro-Vaaler arXiv:0809.4049 Thm 1, n=0). Plausibly new as a physics statement; the harmonic-analysis input is classical.",
+   "lean": [
+    "APEX.Quantum.NStepSpeedLimit.V_sub_period",
+    "APEX.Quantum.NStepSpeedLimit.vaaler_extend",
+    "APEX.Quantum.NStepSpeedLimit.nstep_speed_limit",
+    "APEX.Quantum.NStepSpeedLimit.vaaler_two"
+   ],
+   "file": "APEX/Lean/APEX/Quantum/NStepSpeedLimit.lean",
+   "scope": "Vaaler's inequality for N >= 3 is a published theorem used as an explicit hypothesis (not formalized: needs Beurling's function and Poisson summation); numerically checked on a 2e6-point grid for N <= 15."
   }
  ]
 }

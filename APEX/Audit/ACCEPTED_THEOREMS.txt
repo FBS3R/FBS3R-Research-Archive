@@ -1688,3 +1688,7 @@ APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le
 APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit_sharp
 APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le_cutoff
 APEX.Quantum.CyclicSpeedLimit.nstep_of_certificate
+APEX.Quantum.NStepSpeedLimit.V_sub_period
+APEX.Quantum.NStepSpeedLimit.vaaler_extend
+APEX.Quantum.NStepSpeedLimit.nstep_speed_limit
+APEX.Quantum.NStepSpeedLimit.vaaler_two

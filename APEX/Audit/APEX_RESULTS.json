@@ -3048,7 +3048,7 @@
   "id": "APEX-QI-8",
   "area": "QI",
   "status": "KERNEL_PROVED",
-  "novelty": "Cyclic N-state bound and its uniform-residue lemma are Margolus-Levitin 1998 (quant-ph/9710043, Appendix A); first machine-checked proof as far as we found. The cut-off corollary and the dual-certificate reduction are elementary. OPEN (not proved): for ARBITRARY spectra, N equally spaced mutually orthogonal states force tau<E> >= pi*hbar*(N-1)/N; ML 1998 prove only the cyclic case; dual certificates verified numerically for N <= 12 (APEX/Audit/scripts/ml_nstep_certificates.py). No proof of the general case found in the literature (search 2026-12-21).",
+  "novelty": "Cyclic N-state bound and its uniform-residue lemma are Margolus-Levitin 1998 (quant-ph/9710043, Appendix A); first machine-checked proof as far as we found. The cut-off corollary and the dual-certificate reduction are elementary. Superseded by APEX-QI-9 for ARBITRARY spectra, N equally spaced mutually orthogonal states force tau<E> >= pi*hbar*(N-1)/N; ML 1998 prove only the cyclic case; dual certificates verified numerically for N <= 12 (APEX/Audit/scripts/ml_nstep_certificates.py). No proof of the general case found in the literature (search 2026-12-21).",
   "lean": [
    "APEX.Quantum.CyclicSpeedLimit.char_sum",
    "APEX.Quantum.CyclicSpeedLimit.dvd_iff_mod",
@@ -3061,7 +3061,22 @@
    "APEX.Quantum.CyclicSpeedLimit.nstep_of_certificate"
   ],
   "statement": "Integer spectrum E_k in N (units of the level spacing), p probability: if the survival amplitudes sum_k p_k exp(-2 pi i E_k j/N) vanish for j=1..N-1 (N mutually orthogonal states per revival), then each residue class mod N carries weight exactly 1/N, <E> >= (N-1)/2 (sharp: clock state), N <= 2<E>+1, and N <= n+1 if all levels <= n. For arbitrary real spectra E >= 0 and step tau, every trig polynomial certificate f(x) = c0 + sum_{j<N}(a_j cos jx + b_j sin jx) <= x on [0,inf) gives tau<E> >= c0.",
-  "scope": "General-spectrum N-state bound pi(N-1)/N remains a conjecture for N >= 3 (N = 2 is Margolus-Levitin, APEX-QI-6).",
+  "scope": "Cyclic (commensurate) case fully formal. General spectra: see APEX-QI-9.",
   "file": "APEX/Lean/APEX/Quantum/CyclicSpeedLimit.lean"
+ },
+ {
+  "id": "APEX-QI-9",
+  "area": "QI",
+  "status": "KERNEL_PROVED",
+  "novelty": "The N-step bound tau<E> >= pi hbar (N-1)/N for ARBITRARY spectra was proved by Margolus-Levitin (1998) only for cyclic evolutions; we found no proof of the general case (search 2026-12-21). It follows by combining our dual-certificate reduction with Vaaler's 1985 extremal minorant of the sawtooth (Bull. AMS 12, 183-216; Carneiro-Vaaler arXiv:0809.4049 Thm 1, n=0). Plausibly new as a physics statement; the harmonic-analysis input is classical.",
+  "lean": [
+   "APEX.Quantum.NStepSpeedLimit.V_sub_period",
+   "APEX.Quantum.NStepSpeedLimit.vaaler_extend",
+   "APEX.Quantum.NStepSpeedLimit.nstep_speed_limit",
+   "APEX.Quantum.NStepSpeedLimit.vaaler_two"
+  ],
+  "statement": "For every N: if VaalerIneq N (V_N(x) <= x on [0,2pi), V_N = pi(N-1)/N + sum_{j=1}^{N-1}(-2pi(N-j)/N^2 cos jx - 2J(j/N)/j sin jx), J(u)=pi u(1-u)cot(pi u)+u), then any state with E >= 0 whose survival amplitude vanishes at tau,...,(N-1)tau has tau<E> >= pi(N-1)/N; sharp by the clock state (APEX-QI-8). V_N is 2pi-periodic, so the inequality extends to [0,inf). VaalerIneq 2 is proved (Margolus-Levitin).",
+  "scope": "Vaaler's inequality for N >= 3 is a published theorem used as an explicit hypothesis (not formalized: needs Beurling's function and Poisson summation); numerically checked on a 2e6-point grid for N <= 15.",
+  "file": "APEX/Lean/APEX/Quantum/NStepSpeedLimit.lean"
  }
 ]
