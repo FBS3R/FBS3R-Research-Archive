@@ -1666,3 +1666,17 @@ import APEX
 #print axioms APEX.PXP.FrobeniusPeriod.fB_inK
 #print axioms APEX.PXP.FrobeniusPeriod.hanna_period_mod_p
 #print axioms APEX.PXP.FrobeniusPeriod.A227051_period_mod_p
+#print axioms APEX.Quantum.SpeedLimit.ml_core
+#print axioms APEX.Quantum.SpeedLimit.margolus_levitin_real
+#print axioms APEX.Quantum.SpeedLimit.margolus_levitin
+#print axioms APEX.Quantum.SpeedLimit.margolus_levitin_sharp
+#print axioms APEX.Quantum.SpeedLimit.orthogonal_steps_le
+#print axioms APEX.Quantum.SpeedLimit.mandelstam_tamm_weak
+#print axioms APEX.Quantum.Landauer.negMulLog_add_le
+#print axioms APEX.Quantum.Landauer.negMulLog_sum_le
+#print axioms APEX.Quantum.Landauer.entropy_map_le
+#print axioms APEX.Quantum.Landauer.landauer_bound_nonneg
+#print axioms APEX.Quantum.Landauer.entropy_injective
+#print axioms APEX.Quantum.Landauer.entropy_uniform
+#print axioms APEX.Quantum.Landauer.erase_uniform
+#print axioms APEX.Quantum.Landauer.erase_bits

@@ -3007,5 +3007,41 @@
   "statement": "General Leibniz rule for the N-fold shift in the Hurwitz ring; over ZMod p, S^(p^e) is a derivation, so K_q = {a | S^q a = S a} (q = p^e) is closed under products and powers, and members satisfy a(n+q-1) = a(n) for n >= 1. For odd primes p with q = p (p = 1 mod 4) or q = p^2 (otherwise): (-4)^((q-1)/4) = 1 in ZMod p; f = cos x cosh x - sin x sinh x and h = cos x - sin x sinh x lie in K_q; hence A185071(n+(q-1)/2) == A185071(n) and A227051(n+(q-1)/2) == A227051(n) (mod p) for all n >= 1.",
   "scope": "Upper bounds only. Sharpness (least period exactly (q-1)/2 for p != 5) is numerical for p < 45 and remains a conjecture; prime powers and 2^r not covered.",
   "file": "APEX/Lean/APEX/PXP/FrobeniusPeriod.lean"
+ },
+ {
+  "id": "APEX-QI-6",
+  "area": "QI",
+  "status": "KERNEL_PROVED",
+  "novelty": "Known physics (Mandelstam-Tamm 1945, Margolus-Levitin 1998, Lloyd 2000). No machine-checked formalization found (search 2026-12-21); new only as a formal artifact.",
+  "lean": [
+   "APEX.Quantum.SpeedLimit.ml_core",
+   "APEX.Quantum.SpeedLimit.margolus_levitin_real",
+   "APEX.Quantum.SpeedLimit.margolus_levitin",
+   "APEX.Quantum.SpeedLimit.margolus_levitin_sharp",
+   "APEX.Quantum.SpeedLimit.orthogonal_steps_le",
+   "APEX.Quantum.SpeedLimit.mandelstam_tamm_weak"
+  ],
+  "statement": "cos x >= 1 - (2/pi)(x + sin x) for x >= 0. Margolus-Levitin: for a probability vector p, energies E >= 0 and t >= 0 with sum_k p_k exp(-i E_k t) = 0, t * <E> >= pi/2 (hbar = 1); sharp for (|0>+|E>)/sqrt2 at t = pi/E. Computronium count: N successive orthogonal steps need N*pi/2 <= T*<E>. Mandelstam-Tamm type: orthogonality at time t forces t^2 Var(E) >= 2.",
+  "scope": "Spectral form: p_k = |<E_k|psi>|^2 is the modelling input (spectral theorem). Mandelstam-Tamm proved with constant sqrt2, not the sharp pi/2.",
+  "file": "APEX/Lean/APEX/Quantum/SpeedLimit.lean"
+ },
+ {
+  "id": "APEX-QI-7",
+  "area": "QI",
+  "status": "KERNEL_PROVED",
+  "novelty": "Classical information theory; machine-checked form only.",
+  "lean": [
+   "APEX.Quantum.Landauer.negMulLog_add_le",
+   "APEX.Quantum.Landauer.negMulLog_sum_le",
+   "APEX.Quantum.Landauer.entropy_map_le",
+   "APEX.Quantum.Landauer.landauer_bound_nonneg",
+   "APEX.Quantum.Landauer.entropy_injective",
+   "APEX.Quantum.Landauer.entropy_uniform",
+   "APEX.Quantum.Landauer.erase_uniform",
+   "APEX.Quantum.Landauer.erase_bits"
+  ],
+  "statement": "eta(x)=-x log x is subadditive on [0,inf); Shannon entropy of a push-forward along any map f is <= entropy of the input, with equality for injective f; the Landauer heat bound kT(H(p)-H(f_*p)) is nonnegative; erasing a uniform register on N states loses exactly log N nats (n log 2 for n bits).",
+  "scope": "The thermodynamic inequality Q >= kT * entropy drop (second law) is physics input, not formalized.",
+  "file": "APEX/Lean/APEX/Quantum/Landauer.lean"
  }
 ]

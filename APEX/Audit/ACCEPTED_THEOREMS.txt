@@ -1665,3 +1665,17 @@ APEX.PXP.FrobeniusPeriod.fco_inK
 APEX.PXP.FrobeniusPeriod.fB_inK
 APEX.PXP.FrobeniusPeriod.hanna_period_mod_p
 APEX.PXP.FrobeniusPeriod.A227051_period_mod_p
+APEX.Quantum.SpeedLimit.ml_core
+APEX.Quantum.SpeedLimit.margolus_levitin_real
+APEX.Quantum.SpeedLimit.margolus_levitin
+APEX.Quantum.SpeedLimit.margolus_levitin_sharp
+APEX.Quantum.SpeedLimit.orthogonal_steps_le
+APEX.Quantum.SpeedLimit.mandelstam_tamm_weak
+APEX.Quantum.Landauer.negMulLog_add_le
+APEX.Quantum.Landauer.negMulLog_sum_le
+APEX.Quantum.Landauer.entropy_map_le
+APEX.Quantum.Landauer.landauer_bound_nonneg
+APEX.Quantum.Landauer.entropy_injective
+APEX.Quantum.Landauer.entropy_uniform
+APEX.Quantum.Landauer.erase_uniform
+APEX.Quantum.Landauer.erase_bits
