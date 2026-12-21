@@ -1655,3 +1655,14 @@ import APEX
 #print axioms APEX.PXP.SevenProjection.projected_divided_nil7
 #print axioms APEX.PXP.SevenProjection.seven_tower_least_preperiod_of_nonzero
 #print axioms APEX.PXP.SevenExactPreperiod.seven_tower_least_preperiod
+#print axioms APEX.PXP.FrobeniusPeriod.shN_mul
+#print axioms APEX.PXP.FrobeniusPeriod.shN_pow_mul
+#print axioms APEX.PXP.FrobeniusPeriod.inK_mul
+#print axioms APEX.PXP.FrobeniusPeriod.inK_pow
+#print axioms APEX.PXP.FrobeniusPeriod.inK_periodic
+#print axioms APEX.PXP.FrobeniusPeriod.neg_four_pow_sq
+#print axioms APEX.PXP.FrobeniusPeriod.neg_four_pow_one_mod_four
+#print axioms APEX.PXP.FrobeniusPeriod.fco_inK
+#print axioms APEX.PXP.FrobeniusPeriod.fB_inK
+#print axioms APEX.PXP.FrobeniusPeriod.hanna_period_mod_p
+#print axioms APEX.PXP.FrobeniusPeriod.A227051_period_mod_p

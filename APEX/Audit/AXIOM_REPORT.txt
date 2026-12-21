@@ -1,6 +1,6 @@
-AXIOM REPORT — FBS3R-APEX (generated 2026-12-18 by sync_registries.py)
+AXIOM REPORT — FBS3R-APEX (generated 2026-12-21 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1656; lines: 1656; non-standard: 0
+Targets: 1667; lines: 1667; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1658,3 +1658,14 @@ Targets: 1656; lines: 1656; non-standard: 0
 'APEX.PXP.SevenProjection.projected_divided_nil7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.SevenProjection.seven_tower_least_preperiod_of_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.SevenExactPreperiod.seven_tower_least_preperiod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.shN_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.shN_pow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.inK_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.inK_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.inK_periodic' depends on axioms: [propext, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.neg_four_pow_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.neg_four_pow_one_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.fco_inK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.fB_inK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.hanna_period_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.PXP.FrobeniusPeriod.A227051_period_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1654,3 +1654,14 @@ APEX.PXP.SevenProjection.projected_quotient7
 APEX.PXP.SevenProjection.projected_divided_nil7
 APEX.PXP.SevenProjection.seven_tower_least_preperiod_of_nonzero
 APEX.PXP.SevenExactPreperiod.seven_tower_least_preperiod
+APEX.PXP.FrobeniusPeriod.shN_mul
+APEX.PXP.FrobeniusPeriod.shN_pow_mul
+APEX.PXP.FrobeniusPeriod.inK_mul
+APEX.PXP.FrobeniusPeriod.inK_pow
+APEX.PXP.FrobeniusPeriod.inK_periodic
+APEX.PXP.FrobeniusPeriod.neg_four_pow_sq
+APEX.PXP.FrobeniusPeriod.neg_four_pow_one_mod_four
+APEX.PXP.FrobeniusPeriod.fco_inK
+APEX.PXP.FrobeniusPeriod.fB_inK
+APEX.PXP.FrobeniusPeriod.hanna_period_mod_p
+APEX.PXP.FrobeniusPeriod.A227051_period_mod_p
