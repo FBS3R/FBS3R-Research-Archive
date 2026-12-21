@@ -18,3 +18,18 @@ for N in range(2,13):
     x=np.linspace(0,4*np.pi,400001)
     g=x-f(x)
     print(N, round(c[0],6), round(np.pi*(N-1)/N,6), "min(x-f)=",g.min(), "argmin",x[g.argmin()], "maxf", f(x).max())
+
+# Closed form (Vaaler 1985 minorant of the sawtooth, degree N-1):
+#   cos coeff a_j = -2 pi (N-j)/N^2,  sin coeff b_j = -2 J(j/N)/j,  J(u) = pi u (1-u) cot(pi u) + u.
+J = lambda u: np.pi*u*(1-u)/np.tan(np.pi*u) + u
+print("closed form vs interpolant / min(x - V_N) on [0,2pi):")
+for N in range(2, 16):
+    cos_c = [-2*np.pi*(N-j)/N**2 for j in range(1, N)]
+    sin_c = [-2*J(j/N)/j for j in range(1, N)]
+    err = None
+    if N <= 12:
+        c = interp(N)
+        err = max(abs(np.array(cos_c)-c[1:N]).max(), abs(np.array(sin_c)-c[N:]).max())
+    x = np.linspace(0, 2*np.pi, 2000001)[:-1]
+    f = np.pi*(N-1)/N + sum(cos_c[j-1]*np.cos(j*x) + sin_c[j-1]*np.sin(j*x) for j in range(1, N))
+    print(N, "coef err", err, "min(x-V)", (x-f).min())

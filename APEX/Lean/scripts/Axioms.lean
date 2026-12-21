@@ -1689,3 +1689,7 @@ import APEX
 #print axioms APEX.Quantum.CyclicSpeedLimit.cyclic_speed_limit_sharp
 #print axioms APEX.Quantum.CyclicSpeedLimit.cyclic_steps_le_cutoff
 #print axioms APEX.Quantum.CyclicSpeedLimit.nstep_of_certificate
+#print axioms APEX.Quantum.NStepSpeedLimit.V_sub_period
+#print axioms APEX.Quantum.NStepSpeedLimit.vaaler_extend
+#print axioms APEX.Quantum.NStepSpeedLimit.nstep_speed_limit
+#print axioms APEX.Quantum.NStepSpeedLimit.vaaler_two
