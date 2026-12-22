@@ -1,6 +1,7 @@
 # Quantum speed limit for N equally spaced orthogonal states (REVTeX)
 
-Version 1, 2026-12-22, prepared for Zenodo; the authors deposit it themselves.
+Version 1, 2026-12-22. Published by the authors on Zenodo: https://doi.org/10.5281/zenodo.25538209
+(citation data in `CITATION.cff` and `cite.bib`). `nstate_speed_limit.tex` is the source prepared for that version.
 
 - `nstate_speed_limit.tex` — REVTeX 4.2 (`aps,pra,reprint`), self-contained bibliography.
 - Main result: if a pure state passes through N mutually orthogonal states at equal steps τ
