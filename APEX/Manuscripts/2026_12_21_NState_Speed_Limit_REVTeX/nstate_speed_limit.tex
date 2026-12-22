@@ -4,12 +4,12 @@
 %%   [K] kernel-checked in Lean 4.36.0 + Mathlib v4.36.0 (branch research/fbs3r-apex,
 %%       FBS3R/FBS3R-Research-Archive), only axioms propext, Classical.choice, Quot.sound;
 %%   [A] analytic argument in this paper, not formalized;
-%%   [N] numerical evidence only;  [L] cited literature.
+%%   [N] numerical evidence only.
 %% Lean files: APEX/Lean/APEX/Quantum/VaalerProof.lean (main theorem),
 %%             APEX/Lean/APEX/Quantum/NStepMeasure.lean (any spectral measure, equality case),
 %%             APEX/Lean/APEX/Quantum/CyclicSpeedLimit.lean (cyclic case, sharpness),
 %%             APEX/Lean/APEX/Quantum/SpeedLimit.lean (N = 2, Margolus-Levitin).
-%% DRAFT 2026-12-22. Not submitted or deposited anywhere.
+%% Version 1, 22 December 2026.
 %% ---------------------------------------------------------------------------
 \documentclass[aps,pra,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
 
@@ -31,16 +31,18 @@
 \newcommand{\K}{\textsf{[K]}}
 \newcommand{\A}{\textsf{[A]}}
 \newcommand{\Nn}{\textsf{[N]}}
-\newcommand{\Lit}{\textsf{[L]}}
 \newcommand{\ev}[1]{\langle #1\rangle}
 \providecommand{\ket}[1]{\lvert #1\rangle}
 \providecommand{\bra}[1]{\langle #1\rvert}
 \providecommand{\braket}[2]{\langle #1\vert #2\rangle}
 
+\hypersetup{pdftitle={Proof of the quantum speed limit for N equally spaced orthogonal
+  states with an arbitrary energy spectrum},pdfauthor={Andrei Preece, Boris Batenin}}
+
 \begin{document}
 
-\title{Proof of the quantum speed limit for $N$ equally spaced orthogonal states\\
-with an arbitrary energy spectrum}
+\title{Proof of the quantum speed limit for \texorpdfstring{$N$}{N} equally spaced orthogonal states
+\texorpdfstring{\\}{}with an arbitrary energy spectrum}
 
 %% Author order, e-mails and ORCID iDs as in the authors' previous works.
 %% APS policy: AI tools cannot be authors; their use is disclosed in the Acknowledgments.
@@ -103,9 +105,9 @@ follows.
 
 The extension to non-cyclic sequences was formulated by Margolus~\cite{Margolus11,Margolus21}:
 the bound should hold for any portion of an evolution that contains $N$ distinct states
-with average separation $\tau$. The analytic argument there covers the periodic case; for a
-portion of an evolution the support consists of a sketch and of linear-programming
-numerics for many values of $N$. Related work treats qutrits~\cite{SVHB21}, equal-weight
+with average separation $\tau$. The analytic arguments there cover the periodic case and, for
+a portion of an evolution, $N=2$; for a portion with $N>2$ the support consists of a sketch
+and of linear-programming numerics for many values of $N$. Related work treats qutrits~\cite{SVHB21}, equal-weight
 superpositions~\cite{VHS20} and large-$N$ asymptotics for anharmonic
 spectra~\cite{KTP21}. We found no complete proof of Eq.~\eqref{eq:main} for general spectra
 in the literature.
@@ -119,15 +121,17 @@ $[0,2\pi)$ and has the largest possible mean. The extremal polynomial is Vaaler'
 minorant of the sawtooth~\cite{Vaaler85,Carneiro08}, whose classical proof uses Beurling's
 entire function and the Poisson summation formula. We give instead a finite proof based
 on sums over the $N$-th roots of unity and on the convexity of $\Gamma(a)=-a\cot a$
-(Sec.~\ref{sec:proof}). Every step is machine-checked in the proof assistant Lean~4 with
-the Mathlib library (Sec.~\ref{sec:lean}).
+(Sec.~\ref{sec:proof}). The bound and its equality case are
+machine-checked in the proof assistant Lean~4 with the Mathlib library
+(Sec.~\ref{sec:lean}). We mark the status of each statement: \K{} checked by the Lean kernel,
+\A{} proved in the text only, \Nn{} numerical evidence only.
 
 %% ===========================================================================
 \section{Statement}\label{sec:statement}
 
 Let $H\ge0$ be a self-adjoint Hamiltonian, with energies measured from the ground state
 (or from any lower bound of the spectrum), and let $\ket\psi$ be a unit vector. We make no
-assumption on the type of the spectrum. Let $\mu$ be the spectral measure of $H$ in the
+assumption on the type of the spectrum. Let $\tau\ge0$ be the time step and let $\mu$ be the spectral measure of $H$ in the
 state $\psi$, i.e.\ the probability distribution of energy on $[0,\infty)$. For a discrete
 spectrum, $\ket{\psi}=\sum_kc_k\ket{E_k}$ and $\mu$ has weights $p_k=|c_k|^2$ at $E_k$, so
 that all integrals below are finite or infinite sums $\sum_kp_k(\cdots)$. The mean energy is
@@ -367,6 +371,10 @@ spectral theorem this covers every pure state of every self-adjoint $H\ge0$, wit
 discrete, infinite or continuous spectrum; the spectral theorem itself, i.e.\ the
 passage from $(H,\psi)$ to $(\Omega,\mu,E)$, is the modelling input and is not formalized.
 The remark on mixed states is not formalized either.
+
+The Lean files and a script that rebuilds them and prints the axioms of every declaration in
+Table~\ref{tab:lean} are supplied as a supplement to this preprint and are available at
+\url{https://github.com/FBS3R/FBS3R-Research-Archive} (commit \texttt{da3c7fc}).
 
 %% ===========================================================================
 \section{Discussion}

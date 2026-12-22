@@ -1,6 +1,6 @@
-# Quantum speed limit for N equally spaced orthogonal states (REVTeX draft)
+# Quantum speed limit for N equally spaced orthogonal states (REVTeX)
 
-Draft, 2026-12-22 (third version). **Not submitted or deposited anywhere**; deposit/submission is the authors' decision.
+Version 1, 2026-12-22, prepared for Zenodo; the authors deposit it themselves.
 
 - `nstate_speed_limit.tex` — REVTeX 4.2 (`aps,pra,reprint`), self-contained bibliography.
 - Main result: if a pure state passes through N mutually orthogonal states at equal steps τ
@@ -17,6 +17,4 @@ Draft, 2026-12-22 (third version). **Not submitted or deposited anywhere**; depo
   steps and arbitrary spectra, the equality case, and the Lean verification; we found no earlier
   complete proof. The certificate is Vaaler's 1985 sawtooth minorant (classical). A finite proof of
   the needed inequality was not found in the literature, but may exist.
-- REVTeX itself is not available in the build container. The source was compiled without errors or
-  undefined references with a stand-in `article`-based class; compile once with REVTeX 4.2 before use.
-- Not submitted or deposited anywhere; that is the authors' decision.
+- Compiled with REVTeX 4.2: 4 pages, no errors or undefined references.
