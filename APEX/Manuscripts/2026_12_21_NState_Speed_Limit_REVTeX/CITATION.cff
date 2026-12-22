@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: article
+title: "Proof of the quantum speed limit for N equally spaced orthogonal states with an arbitrary energy spectrum"
+authors:
+  - {family-names: Preece, given-names: Andrei, orcid: "https://orcid.org/0009-0004-5978-795X", affiliation: "Independent Researcher, Berlin"}
+  - {family-names: Batenin, given-names: Boris, orcid: "https://orcid.org/0009-0000-7027-8583", affiliation: "Independent Researcher, Berlin"}
+doi: "10.5281/zenodo.25538209"
+version: "1"
+date-released: "2026-12-22"
+license: CC-BY-4.0
+repository-code: "https://github.com/FBS3R/FBS3R-Research-Archive"
