@@ -1,6 +1,6 @@
-AXIOM REPORT — FBS3R-APEX (generated 2026-12-21 by sync_registries.py)
+AXIOM REPORT — FBS3R-APEX (generated 2026-12-22 by sync_registries.py)
 Toolchain: Lean 4.36.0, Mathlib v4.36.0. Accepted: propext, Classical.choice, Quot.sound.
-Targets: 1724; lines: 1724; non-standard: 0
+Targets: 1747; lines: 1747; non-standard: 0
 
 'APEX.PXP.pxp_moment_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.PXP.good_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1726,3 +1726,26 @@ Targets: 1724; lines: 1724; non-standard: 0
 'APEX.Quantum.VaalerProof.cert_le_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Quantum.VaalerProof.cert_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'APEX.Quantum.VaalerProof.nstep_speed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.VaalerProof.mul_cos_lt_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.VaalerProof.sin_mul_cos_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.VaalerProof.secant_cleared_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.VaalerProof.secant_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.VaalerProof.cert_eq_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.VaalerProof.cert_lt_offnode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.cert_lt_of_two_pi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.cert_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.A_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.A_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.integrable_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.integrable_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.integrable_cos_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.integrable_A_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.integrable_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.integrable_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.integrable_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.integral_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.integral_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.moments_of_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.nstep_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.nstep_measure_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APEX.Quantum.NStepMeasure.nstep_equality' depends on axioms: [propext, Classical.choice, Quot.sound]

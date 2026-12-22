@@ -6,9 +6,10 @@
 %%   [A] analytic argument in this paper, not formalized;
 %%   [N] numerical evidence only;  [L] cited literature.
 %% Lean files: APEX/Lean/APEX/Quantum/VaalerProof.lean (main theorem),
+%%             APEX/Lean/APEX/Quantum/NStepMeasure.lean (any spectral measure, equality case),
 %%             APEX/Lean/APEX/Quantum/CyclicSpeedLimit.lean (cyclic case, sharpness),
 %%             APEX/Lean/APEX/Quantum/SpeedLimit.lean (N = 2, Margolus-Levitin).
-%% DRAFT 2026-12-21. Not submitted or deposited anywhere.
+%% DRAFT 2026-12-22. Not submitted or deposited anywhere.
 %% ---------------------------------------------------------------------------
 \documentclass[aps,pra,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
 
@@ -37,7 +38,7 @@
 
 \begin{document}
 
-\title{Quantum speed limit for $N$ equally spaced orthogonal states\\
+\title{Proof of the quantum speed limit for $N$ equally spaced orthogonal states\\
 with an arbitrary energy spectrum}
 
 %% Author order, e-mails and ORCID iDs as in the authors' previous works.
@@ -51,7 +52,7 @@ with an arbitrary energy spectrum}
 \thanks{ORCID: \href{https://orcid.org/0009-0000-7027-8583}{0009-0000-7027-8583}}
 \affiliation{Independent Researcher, Berlin, Germany}
 
-\date{21 December 2026}
+\date{22 December 2026}
 
 \begin{abstract}
 The Margolus--Levitin theorem bounds the time a quantum system needs to reach one
@@ -59,16 +60,17 @@ orthogonal state, $\tau\ge\pi\hbar/(2\ev{E})$, where $\ev{E}$ is the mean energy
 the ground state. For a computer one needs a long sequence of mutually orthogonal
 states. Margolus and Levitin showed that an evolution which runs through a closed cycle
 of $N$ mutually orthogonal states at a constant rate obeys the stronger bound
-$\tau\ge\pi\hbar(N-1)/(N\ev{E})$, but their argument requires the spectrum to be
-commensurate with the cycle. We prove the same bound with no assumption on the
-spectrum: whenever a pure state passes through $N$ mutually orthogonal states at equal
-time steps $\tau$, then $\tau\ev{E}\ge\pi\hbar(N-1)/N$, with equality exactly for the
-``clock'' state. Hence a sustained sequence of orthogonal steps runs at most at the rate
-$2\ev{E}/h$, half of the single-step Margolus--Levitin rate. The proof reduces the
+$\tau\ge\pi\hbar(N-1)/(N\ev{E})$. Margolus later stated the same bound for a portion of an
+arbitrary evolution, supported by a sketch and by numerical optimization. We give a
+complete proof: whenever a pure state passes through $N$ mutually orthogonal states at
+equal time steps $\tau$, then $\tau\ev{E}\ge\pi\hbar(N-1)/N$, for every spectrum bounded
+below, discrete or continuous. Equality holds exactly for the ``clock'' distribution of
+energies. Hence the rate of a long sustained sequence of orthogonal steps is at most
+$2\ev{E}/h$ asymptotically, half of the single-step Margolus--Levitin rate. The proof reduces the
 problem to a one-sided trigonometric approximation of the sawtooth function, whose
 extremal solution is Vaaler's minorant; we give a finite proof of the needed inequality,
 based on sums over roots of unity and the convexity of $-a\cot a$, which avoids Beurling's
-entire function. The complete argument is machine-checked in Lean~4 with Mathlib, using
+entire function. The bound and its equality case are machine-checked in Lean~4 with Mathlib, using
 only the standard axioms.
 \end{abstract}
 
@@ -96,18 +98,24 @@ so for long cycles the maximal rate of orthogonal steps is $2\ev{E}/h$, half of 
 single-step value $4\ev{E}/h$. Their proof (Appendix~A of Ref.~\cite{ML98}) uses that an
 exactly periodic evolution has energies that are integer multiples of $h/(N\tau)$; the
 orthogonality conditions then force equal weights on all residue classes, and the bound
-follows. Non-cyclic sequences, and in particular systems whose spectrum is not
-commensurate with the step, were treated only approximately or numerically: equal-weight
-superpositions of equally spaced levels~\cite{VHS20,SVHB21}, and large-$N$ asymptotics for
-anharmonic spectra~\cite{KTP21}. We found no proof of Eq.~\eqref{eq:main} for general
-spectra.
+follows.
 
-In this paper we prove Eq.~\eqref{eq:main} for every pure state, every Hamiltonian
-$H\ge0$ and every $N\ge1$ (Theorem~\ref{thm:main}). The argument has two parts. A
+The extension to non-cyclic sequences was formulated by Margolus~\cite{Margolus11,Margolus21}:
+the bound should hold for any portion of an evolution that contains $N$ distinct states
+with average separation $\tau$. The analytic argument there covers the periodic case; for a
+portion of an evolution the support consists of a sketch and of linear-programming
+numerics for many values of $N$. Related work treats qutrits~\cite{SVHB21}, equal-weight
+superpositions~\cite{VHS20} and large-$N$ asymptotics for anharmonic
+spectra~\cite{KTP21}. We found no complete proof of Eq.~\eqref{eq:main} for general spectra
+in the literature.
+
+In this paper we supply such a proof for equal steps, for every pure state, every
+self-adjoint $H\ge0$ and every $N\ge1$ (Theorem~\ref{thm:main}), and we determine all cases
+of equality. The argument has two parts. A
 linear-programming reduction turns the problem into the construction of a trigonometric
 polynomial of degree $N-1$ that lies below the sawtooth function $x\mapsto x$ on
 $[0,2\pi)$ and has the largest possible mean. The extremal polynomial is Vaaler's
-minorant of the sawtooth~\cite{Vaaler85,CV10}, whose classical proof uses Beurling's
+minorant of the sawtooth~\cite{Vaaler85,Carneiro08}, whose classical proof uses Beurling's
 entire function and the Poisson summation formula. We give instead a finite proof based
 on sums over the $N$-th roots of unity and on the convexity of $\Gamma(a)=-a\cot a$
 (Sec.~\ref{sec:proof}). Every step is machine-checked in the proof assistant Lean~4 with
@@ -116,12 +124,17 @@ the Mathlib library (Sec.~\ref{sec:lean}).
 %% ===========================================================================
 \section{Statement}\label{sec:statement}
 
-Let $\ket{\psi}=\sum_k c_k\ket{E_k}$ with $H\ket{E_k}=E_k\ket{E_k}$, energies measured
-from the ground state ($E_k\ge0$), and weights $p_k=|c_k|^2$, $\sum_kp_k=1$. Put
+Let $H\ge0$ be a self-adjoint Hamiltonian, with energies measured from the ground state
+(or from any lower bound of the spectrum), and let $\ket\psi$ be a unit vector. We make no
+assumption on the type of the spectrum. Let $\mu$ be the spectral measure of $H$ in the
+state $\psi$, i.e.\ the probability distribution of energy on $[0,\infty)$. For a discrete
+spectrum, $\ket{\psi}=\sum_kc_k\ket{E_k}$ and $\mu$ has weights $p_k=|c_k|^2$ at $E_k$, so
+that all integrals below are finite or infinite sums $\sum_kp_k(\cdots)$. The mean energy is
+$\ev{E}=\int E\,d\mu(E)\in[0,\infty]$; if it is infinite, the bound below is trivial. Put
 $\ket{\psi_j}=e^{-iHj\tau/\hbar}\ket{\psi}$. Since
 $\braket{\psi_a}{\psi_b}=A((b-a)\tau)$ with the survival amplitude
 \begin{equation}
-  A(t)=\sum_k p_k\,e^{-iE_kt/\hbar},\qquad A(-t)=\overline{A(t)},
+  A(t)=\int e^{-iEt/\hbar}\,d\mu(E),\qquad A(-t)=\overline{A(t)},
 \end{equation}
 the states $\psi_0,\dots,\psi_{N-1}$ are mutually orthogonal if and only if
 \begin{equation}
@@ -130,16 +143,24 @@ the states $\psi_0,\dots,\psi_{N-1}$ are mutually orthogonal if and only if
 \end{equation}
 
 \begin{theorem}[\K]\label{thm:main}
-If Eq.~\eqref{eq:orth} holds, then $\tau\ev{E}\ge\pi\hbar(N-1)/N$, where
-$\ev{E}=\sum_kp_kE_k$.
+If Eq.~\eqref{eq:orth} holds, then $\tau\ev{E}\ge\pi\hbar(N-1)/N$.
 \end{theorem}
 
-\begin{proposition}[sharpness \K, equality \A]\label{prop:sharp}
+\begin{proposition}[sharpness and equality, \K]\label{prop:sharp}
 The clock state $p_k=1/N$, $E_k=2\pi\hbar k/(N\tau)$, $k=0,\dots,N-1$, satisfies
 Eq.~\eqref{eq:orth} and $\tau\ev{E}=\pi\hbar(N-1)/N$. Conversely, equality in
-Theorem~\ref{thm:main} holds only if all $E_k\tau/\hbar$ with $p_k>0$ lie in
-$\{2\pi k/N:0\le k<N\}$ with total weight $1/N$ on each point.
+Theorem~\ref{thm:main} holds only if $E\tau/\hbar\in\{2\pi k/N:0\le k<N\}$ $\mu$-almost
+surely, with probability exactly $1/N$ for each value.
 \end{proposition}
+
+\begin{remark}
+The bound extends to mixed states \A. Let $\rho=\sum_iq_i\ket{i}\bra{i}$ with $q_i>0$ and let
+the states $U^j\rho U^{-j}$, $U=e^{-iH\tau/\hbar}$, $0\le j<N$, be mutually orthogonal, i.e.\
+perfectly distinguishable. Then $\operatorname{Tr}(\rho\,U^j\rho U^{-j})
+=\sum_{i,l}q_iq_l|\bra{i}U^j\ket{l}|^2=0$, so in particular $\bra{i}U^j\ket{i}=0$ for every
+$i$. Each $\ket i$ obeys Theorem~\ref{thm:main}; averaging with the weights $q_i$ gives the
+bound for $\ev{E}=\operatorname{Tr}\rho H$.
+\end{remark}
 
 For $N=2$ Theorem~\ref{thm:main} is the ML bound. For a commensurate spectrum it is the
 cyclic result of Ref.~\cite{ML98}, which we also formalized separately.
@@ -159,16 +180,17 @@ constant rate is limited to $2\ev{E}/h$, for any spectrum.
 %% ===========================================================================
 \section{Reduction to a one-sided approximation}\label{sec:reduction}
 
-Write $x_k=E_k\tau/\hbar\ge0$. By Eq.~\eqref{eq:orth}, the real and imaginary parts give
-$\sum_kp_k\cos(jx_k)=\sum_kp_k\sin(jx_k)=0$ for $1\le j\le N-1$.
+Write $x=E\tau/\hbar\ge0$ and $\ev{g(x)}=\int g(E\tau/\hbar)\,d\mu(E)$. The real and imaginary
+parts of Eq.~\eqref{eq:orth} give $\ev{\cos jx}=\ev{\sin jx}=0$ for $1\le j\le N-1$.
 
 \begin{lemma}[dual certificate, \K]\label{lem:dual}
 Let $f(x)=c_0+\sum_{j=1}^{N-1}(a_j\cos jx+b_j\sin jx)$ satisfy $f(x)\le x$ for all
 $x\ge0$. Then $\tau\ev{E}/\hbar\ge c_0$.
 \end{lemma}
 \begin{proof}
-$\tau\ev{E}/\hbar=\sum_kp_kx_k\ge\sum_kp_kf(x_k)=c_0$, since all other Fourier moments
-vanish.
+$f$ is bounded and continuous, hence $\mu$-integrable, and $f(x)\le x$ pointwise on the
+support of $\mu$. So $\tau\ev{E}/\hbar=\ev{x}\ge\ev{f(x)}=c_0$, since all other Fourier
+moments vanish. Nothing here depends on whether $\mu$ is discrete.
 \end{proof}
 
 Lemma~\ref{lem:dual} is the weak-duality half of a linear program; the clock state shows
@@ -177,8 +199,7 @@ primal linear program on a grid of $6001$ points in $[0,4\pi]$ for $2\le N\le8$;
 minimum agrees with $\pi(N-1)/N$ to six digits and the minimizer is the clock state.
 
 Since $x\mapsto x$ increases while a trigonometric polynomial is $2\pi$-periodic, it
-suffices to have $f(\theta)\le\theta$ on one period $[0,2\pi)$ (Lean:
-\lean{cert\_le\_all}).
+suffices to have $f(\theta)\le\theta$ on one period $[0,2\pi)$.
 
 %% ===========================================================================
 \section{The certificate and its finite proof}\label{sec:proof}
@@ -196,19 +217,20 @@ $A_N$ is $N$ times the Fej\'er kernel. Define
 This is a trigonometric polynomial of degree $N-1$. Its constant term is
 $N^{-1}\sum_k\xi_k=\pi(N-1)/N$, because the constant term of $A_N$ is $N$ and $S_N$ has
 none. More precisely, under the moment conditions of Sec.~\ref{sec:reduction} one has
-$\sum_kp_kA_N(x_k-\xi_l)=N$ for each $l$ and $\sum_kp_kS_N(x_k)=0$, so
-$\sum_kp_kc_N(x_k)=\pi(N-1)/N$ (Lean: \lean{cert\_moment}).
+$\ev{A_N(x-\xi_l)}=N$ for each $l$ and $\ev{S_N(x)}=0$, so $\ev{c_N(x)}=\pi(N-1)/N$ (Lean:
+\lean{integral\_cert}).
 
 \begin{remark}
 Expanding Eq.~\eqref{eq:cert} with $\sum_{k}k\sin(2\pi jk/N)=-\tfrac N2\cot(\pi j/N)$
 gives the coefficients $a_j=-2\pi(N-j)/N^2$ and $b_j=-2J(j/N)/j$ with
 $J(u)=\pi u(1-u)\cot\pi u+u$, i.e.\ Vaaler's minorant of the sawtooth of degree $N-1$
-\cite{Vaaler85,CV10}. We checked this identity numerically \Nn{} for $N\le12$ (to
+\cite{Vaaler85,Carneiro08}. We checked this identity numerically \Nn{} for $N\le12$ (to
 $10^{-15}$); it is not used in the proof.
 \end{remark}
 
 \begin{proposition}[\K]\label{prop:vaaler}
-$c_N(\theta)\le\theta$ for $0\le\theta<2\pi$.
+$c_N(\theta)\le\theta$ for all $\theta\ge0$, with equality if and only if
+$\theta=\xi_k$ for some $0\le k<N$.
 \end{proposition}
 
 The proof uses three finite identities and one inequality.
@@ -233,27 +255,29 @@ $(W^N-1)/(w_k-1)=\sum_{m<N}w_k^m$ and $\sum_k\eta^{km}=N\delta_{m0}$.
 \end{proof}
 
 \begin{lemma}[secant inequality, \K]\label{lem:secant}
-Let $\Gamma(a)=-a\cot a$. If $h>0$, $a<\pi$, $b=a-h>-\pi$ and $a,b\ne0$, then
+Let $\Gamma(a)=-a\cot a$. If $h>0$, $a<\pi$, $b=a-h>-\pi$ and $a,b\ne0$, then, strictly,
 \begin{equation}
-  \cot a+\frac{\Gamma(a)-\Gamma(b)}{h}\;\le\;\frac{a}{\sin^2a}.
+  \cot a+\frac{\Gamma(a)-\Gamma(b)}{h}\;<\;\frac{a}{\sin^2a}.
   \label{eq:secant}
 \end{equation}
 \end{lemma}
 \begin{proof}
 Since $\Gamma'(a)=a/\sin^2a-\cot a$, Eq.~\eqref{eq:secant} says that the secant slope of
-$\Gamma$ on $[b,a]$ does not exceed $\Gamma'(a)$, which holds because $\Gamma$ is convex
-on $(-\pi,\pi)$: $\Gamma''(a)=2\sin^{-2}a\,(1-a\cot a)\ge0$. For a proof without
-calculus, multiply by $h\sin^2a\sin^2b>0$; Eq.~\eqref{eq:secant} becomes
-$\sin b\,(ha\sin b-b\sin h\sin a)\ge0$, which we check in three cases using only
-$x\cos x\le\sin x$, $\sin x\cos x\le x$ and $\sin^2x\le x^2$ for $x\in[0,\pi]$:
+$\Gamma$ on $[b,a]$ is smaller than $\Gamma'(a)$. This holds because $\Gamma$ (with
+$\Gamma(0)=-1$) is strictly convex on $(-\pi,\pi)$:
+$\Gamma''(a)=2\sin^{-2}a\,(1-a\cot a)>0$ for $0<|a|<\pi$, since $a\cos a<\sin a$ on $(0,\pi)$
+and $a\cot a$ is even, and $\Gamma''(0)=2/3$. For a proof without calculus, multiply by
+$h\sin^2a\sin^2b>0$; Eq.~\eqref{eq:secant} becomes
+$\sin b\,(ha\sin b-b\sin h\sin a)>0$, which we check in three cases using only
+$x\cos x<\sin x$ on $(0,\pi]$, and $\sin x\cos x<x$ and $\sin^2x\le x^2$ for $x>0$:
 (a) $b>0$: expand $\sin a=\sin(b+h)$;
-(b) $a<0$: with $p=-a$ it reads $(p+h)\sin p\sin h\ge ph\sin(p+h)$, i.e.\
-$p\sin p(\sin h-h\cos h)+h\sin h(\sin p-p\cos p)\ge0$;
-(c) $a>0>b$: with $q=-b$ it reads $q\sin(a+q)\sin a\le(a+q)a\sin q$.
+(b) $a<0$: with $p=-a$ it reads $(p+h)\sin p\sin h>ph\sin(p+h)$, i.e.\
+$p\sin p(\sin h-h\cos h)+h\sin h(\sin p-p\cos p)>0$;
+(c) $a>0>b$: with $q=-b$ it reads $q\sin(a+q)\sin a<(a+q)a\sin q$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:vaaler}]
-By Lemma~\ref{lem:sums}(ii),
+Let first $0\le\theta<2\pi$. By Lemma~\ref{lem:sums}(ii),
 \begin{equation}
   \theta-c_N(\theta)=\frac1{N^2}\sum_k(\theta-\xi_k)A_N(\theta-\xi_k)+\frac2NS_N(\theta).
   \label{eq:gap}
@@ -273,28 +297,30 @@ $A_N(\theta-\xi_k)=A_N(2a_k)=s^2/\sin^2a_k$, so Eq.~\eqref{eq:gap} reads
 Apply Lemma~\ref{lem:secant} with $a=a_k$, $h=\pi/N$, $b=a_{k+1}$ and sum over $k$; the
 $\Gamma$ terms telescope to $\Gamma(a_0)-\Gamma(a_N)=-\pi\cot(\theta/2)$:
 \begin{equation}
-  \sum_{k=0}^{N-1}\frac{a_k}{\sin^2a_k}\ge\sum_{k=0}^{N-1}\cot a_k-N\cot\frac\theta2
+  \sum_{k=0}^{N-1}\frac{a_k}{\sin^2a_k}>\sum_{k=0}^{N-1}\cot a_k-N\cot\frac\theta2
   =N\frac cs-N\cot\frac\theta2,
 \end{equation}
 by (iv). By (iii) and $\cos N\theta=1-2s^2$, $\sin N\theta=2sc$,
 $S_N(\theta)=s^2\cot(\theta/2)-sc$. Therefore
 \begin{equation*}
-  \theta-c_N(\theta)\ge\frac{2s^2}{N^2}\Big(N\frac cs-N\cot\frac\theta2\Big)
+  \theta-c_N(\theta)>\frac{2s^2}{N^2}\Big(N\frac cs-N\cot\frac\theta2\Big)
   +\frac2N\Big(s^2\cot\frac\theta2-sc\Big)=0.
 \end{equation*}
+Finally, for $\theta\ge2\pi$ choose $m\ge1$ with $\theta-2\pi m\in[0,2\pi)$; then
+$c_N(\theta)=c_N(\theta-2\pi m)\le\theta-2\pi m<\theta$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Lemma~\ref{lem:dual} with $f=c_N$, Proposition~\ref{prop:vaaler} and periodicity.
+Lemma~\ref{lem:dual} with $f=c_N$, Proposition~\ref{prop:vaaler}.
 \end{proof}
 
-\begin{proof}[Proof of the equality statement in Proposition~\ref{prop:sharp} \A]
-Equality forces $\sum_kp_k(x_k-c_N(x_k))=0$, so every $x_k$ with $p_k>0$ is a zero of
-$x-c_N(x)$ on $[0,\infty)$. For $x\ge2\pi$ we have $c_N(x)=c_N(x-2\pi m)\le x-2\pi m<x$.
-On $[0,2\pi)$ off the nodes the secant inequality is strict, because $\Gamma$ is strictly
-convex ($1-a\cot a>0$ for $0<|a|<\pi$ and $\Gamma''(0)=2/3$), so the zeros are exactly the
-nodes $\xi_k$. A measure on the nodes with vanishing Fourier moments $1,\dots,N-1$ has
-weight $1/N$ on each node (discrete Fourier inversion).
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+For the clock state, $A(j\tau)=N^{-1}\sum_ke^{-2\pi ijk/N}=0$ for $1\le j<N$, and
+$\tau\ev{E}/\hbar=N^{-1}\sum_k\xi_k=\pi(N-1)/N$. Conversely, equality in the bound means
+$\ev{x-c_N(x)}=0$ with a nonnegative integrand, so $x=c_N(x)$ almost surely and, by
+Proposition~\ref{prop:vaaler}, $x\in\{\xi_0,\dots,\xi_{N-1}\}$ almost surely. By
+Lemma~\ref{lem:sums}(i), $A_N(\xi_k-\xi_r)=N^2\delta_{kr}$ for $0\le k,r<N$. Hence
+$N=\ev{A_N(x-\xi_r)}=N^2\,\mu(x=\xi_r)$, i.e.\ $\mu(x=\xi_r)=1/N$.
 \end{proof}
 
 %% ===========================================================================
@@ -302,8 +328,9 @@ weight $1/N$ on each node (discrete Fourier inversion).
 
 All statements marked \K{} are proved in Lean~4.36.0 with Mathlib v4.36.0 in the public
 repository FBS3R/FBS3R-Research-Archive, branch \texttt{research/fbs3r-apex}, registry
-entries APEX-QI-6, -8, -10. The main file is
-\texttt{APEX/Lean/APEX/Quantum/VaalerProof.lean} (30 theorems). Each listed declaration
+entries APEX-QI-6, -8, -10 and -11. The main files are \texttt{VaalerProof.lean} (the
+certificate) and \texttt{NStepMeasure.lean} (general spectra and equality) in
+\texttt{APEX/Lean/APEX/Quantum/}. Each listed declaration
 depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound};
 there is no \lean{sorry}, no \lean{native\_decide} and no added axiom.
 
@@ -314,42 +341,50 @@ there is no \lean{sorry}, no \lean{native\_decide} and no added axiom.
 \begin{tabular}{ll}
 Statement & Lean declaration \\
 \hline
-Theorem~\ref{thm:main} & \lean{VaalerProof.nstep\_speed\_limit}\\
-Proposition~\ref{prop:vaaler} & \lean{VaalerProof.cert\_le}, \lean{cert\_le\_all}\\
-Mean of $c_N$ & \lean{VaalerProof.cert\_moment}\\
-Lemma~\ref{lem:sums}(i)--(iv) & \lean{A\_mul}, \lean{A\_nodes\_sum}, \lean{S\_mul}, \lean{cot\_nodes\_sum}\\
-Lemma~\ref{lem:secant} & \lean{secant\_cleared}, \lean{secant}\\
-Lemma~\ref{lem:dual} & \lean{CyclicSpeedLimit.nstep\_of\_certificate}\\
-Sharpness & \lean{CyclicSpeedLimit.cyclic\_speed\_limit\_sharp}\\
-Cyclic case~\cite{ML98} & \lean{CyclicSpeedLimit.cyclic\_speed\_limit}\\
-$N=2$ (ML) & \lean{SpeedLimit.margolus\_levitin}\\
+Theorem~\ref{thm:main} & \lean{nstep\_measure}\\
+\quad $\ev E\in[0,\infty]$ & \lean{nstep\_measure\_lintegral}\\
+\quad finite sums & \lean{nstep\_speed\_limit}\\
+Proposition~\ref{prop:sharp}, ``only if'' & \lean{nstep\_equality}\\
+Proposition~\ref{prop:vaaler} & \lean{cert\_le\_all}, \lean{cert\_eq\_iff}\\
+Mean of $c_N$ & \lean{integral\_cert}\\
+Lemma~\ref{lem:sums}(i), (ii) & \lean{A\_mul}, \lean{A\_nodes\_sum}\\
+Lemma~\ref{lem:sums}(iii), (iv) & \lean{S\_mul}, \lean{cot\_nodes\_sum}\\
+Lemma~\ref{lem:secant} & \lean{secant\_cleared\_pos}, \lean{secant\_lt}\\
+Lemma~\ref{lem:dual} (finite sums) & \lean{nstep\_of\_certificate}\\
+Sharpness & \lean{cyclic\_speed\_limit\_sharp}\\
+Cyclic case~\cite{ML98} & \lean{cyclic\_speed\_limit}\\
+$N=2$ (ML) & \lean{margolus\_levitin}\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
-The formal statement of Theorem~\ref{thm:main} is spectral: it quantifies over a finite
-family of weights $p_k\ge0$ with $\sum p_k=1$, energies $E_k\ge0$ and a step $\tau\ge0$
-(units $\hbar=1$), and assumes
-$\sum_kp_k\exp(-ijE_k\tau)=0$ for $1\le j<N$. The identification
-$p_k=|\braket{E_k}{\psi}|^2$ (spectral theorem) is the modelling input.
+The formal statement of Theorem~\ref{thm:main} is spectral. It quantifies over an arbitrary
+probability space $(\Omega,\mu)$, a measurable energy function $E\ge0$ on it and a step
+$\tau\ge0$ (units $\hbar=1$), and assumes $\int e^{-ijE\tau}\,d\mu=0$ for $1\le j<N$. By the
+spectral theorem this covers every pure state of every self-adjoint $H\ge0$, with
+discrete, infinite or continuous spectrum; the spectral theorem itself, i.e.\ the
+passage from $(H,\psi)$ to $(\Omega,\mu,E)$, is the modelling input and is not formalized.
+The remark on mixed states is not formalized either.
 
 %% ===========================================================================
 \section{Discussion}
 
-Theorem~\ref{thm:main} removes the commensurability assumption from the multi-step bound
-of Margolus and Levitin. For computation it means that the factor two between
-single-step and sustained rates is universal: no choice of spectrum lets a quantum
-system run through a long chain of orthogonal states at equal time steps faster than
+Theorem~\ref{thm:main} proves, for equal steps, the bound that Margolus and Levitin
+established for closed cycles~\cite{ML98} and that Margolus formulated for portions of an
+evolution~\cite{Margolus11,Margolus21}. The factor two between single-step and sustained
+rates is therefore universal: no choice of spectrum lets a quantum system run through a
+long chain of orthogonal states at equal time steps asymptotically faster than
 $2\ev{E}/h$.
 
 The harmonic-analysis core is classical: Vaaler determined the extremal one-sided
 trigonometric approximations of the sawtooth~\cite{Vaaler85}, and they are a standard
-tool in analytic number theory~\cite{Montgomery94,CV10}. We are not aware of an earlier
+tool in analytic number theory~\cite{Montgomery94,Carneiro08}. We are not aware of an earlier
 use of them for quantum speed limits, nor of the finite proof of
 Proposition~\ref{prop:vaaler} given here, but we do not exclude that either exists.
 
-Open questions: unequal time steps; the corresponding variance (Mandelstam--Tamm) bound
-for $N$ steps; mixed states; and bounds that combine the orthogonal-step rate with the
+Open questions: unequal time steps, where numerical evidence~\cite{Margolus11} suggests
+that equal steps are optimal for a given average separation; the corresponding variance
+(Mandelstam--Tamm) bound for $N$ steps; and bounds that combine the orthogonal-step rate with the
 information capacity of a bounded region.
 
 \begin{acknowledgments}
@@ -365,11 +400,19 @@ the content.
 \bibitem{Lloyd00} S. Lloyd, Nature (London) \textbf{406}, 1047 (2000).
 \bibitem{Frank04} M. P. Frank, arXiv:quant-ph/0409056.
 \bibitem{KTP21} F. Khorasani, M. R. Tanhayi, and R. Pirmoradian, arXiv:2103.03124.
-\bibitem{VHS20} A. Vald\'es-Hern\'andez and F. J. Sevilla, J. Phys. A (2020).
-\bibitem{SVHB21} F. J. Sevilla, A. Vald\'es-Hern\'andez, and A. J. Barrios, Quantum Rep.
-  \textbf{3}, 24 (2021), doi:10.3390/quantum3030024.
+\bibitem{Margolus11} N. Margolus, The finite-state character of physical dynamics,
+  arXiv:1109.4994 (2011; v22, 2017); earlier versions titled ``The maximum average rate of
+  state change.''
+\bibitem{Margolus21} N. Margolus, The maximum distinctness of physical systems,
+  arXiv:2111.00297 (2021).
+\bibitem{VHS20} A. Vald\'es-Hern\'andez and F. J. Sevilla, J. Phys. A: Math. Theor.
+  \textbf{54}, 025301 (2020), doi:10.1088/1751-8121/abcd56.
+\bibitem{SVHB21} F. J. Sevilla, A. Vald\'es-Hern\'andez, and A. J. Barrios, Quantum Reports
+  \textbf{3}(3), 24 (2021), doi:10.3390/quantum3030024, arXiv:2104.01802.
 \bibitem{Vaaler85} J. D. Vaaler, Bull. Am. Math. Soc. \textbf{12}, 183 (1985).
-\bibitem{CV10} E. Carneiro and J. D. Vaaler, arXiv:0809.4049.
+\bibitem{Carneiro08} E. Carneiro, Sharp approximations to the Bernoulli periodic functions
+  by trigonometric polynomials, J. Approx. Theory (2008), doi:10.1016/j.jat.2008.03.007,
+  arXiv:0809.4049.
 \bibitem{Montgomery94} H. L. Montgomery, \textit{Ten Lectures on the Interface between
   Analytic Number Theory and Harmonic Analysis} (American Mathematical Society,
   Providence, 1994).

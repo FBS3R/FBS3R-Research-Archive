@@ -45,6 +45,22 @@ theorem sin_mul_cos_le {x : ℝ} (h0 : 0 ≤ x) : sin x * cos x ≤ x := by
   rw [sin_two_mul] at this
   linarith
 
+theorem mul_cos_lt_sin {x : ℝ} (h0 : 0 < x) (hπ : x ≤ π) : x * cos x < sin x := by
+  rcases lt_or_ge x (π / 2) with h | h
+  · have hc : 0 < cos x := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], h⟩
+    have ht := lt_tan h0 h
+    rwa [tan_eq_sin_div_cos, lt_div_iff₀ hc] at ht
+  · rcases hπ.eq_or_lt with rfl | hlt
+    · simp [pi_pos]
+    · have hc : cos x ≤ 0 := cos_nonpos_of_pi_div_two_le_of_le h (by linarith [pi_pos])
+      have hs : 0 < sin x := sin_pos_of_pos_of_lt_pi h0 hlt
+      nlinarith
+
+theorem sin_mul_cos_lt {x : ℝ} (h0 : 0 < x) : sin x * cos x < x := by
+  have := sin_lt (x := 2 * x) (by linarith)
+  rw [sin_two_mul] at this
+  linarith
+
 theorem sin_sq_le_sq {x : ℝ} (h0 : 0 ≤ x) : sin x ^ 2 ≤ x ^ 2 := by
   have h1 := sin_le h0
   have h2 : -x ≤ sin x := by
@@ -115,6 +131,71 @@ theorem secant_cleared {a h : ℝ} (hh : 0 < h) (ha : a < π) (hb : -π < a - h)
         have e3 := mul_le_mul_of_nonneg_left R3 sq
         nlinarith
       nlinarith
+
+/-- Strict cleared secant inequality, for `sin a ≠ 0` and `sin (a - h) ≠ 0`. -/
+theorem secant_cleared_pos {a h : ℝ} (hh : 0 < h) (ha : a < π) (hb : -π < a - h)
+    (hsa0 : sin a ≠ 0) (hsb0 : sin (a - h) ≠ 0) :
+    0 < sin (a - h) * (h * a * sin (a - h) - (a - h) * sin h * sin a) := by
+  have hpi := pi_pos
+  rcases le_or_gt 0 (a - h) with hb0 | hb0
+  · -- `b ≥ 0`
+    set b := a - h with hbdef
+    have hab : a = b + h := by rw [hbdef]; ring
+    have hb1 : 0 < b := hb0.lt_of_ne fun h => hsb0 (by rw [← h, sin_zero])
+    have hsb : 0 < sin b := sin_pos_of_pos_of_lt_pi hb1 (by linarith)
+    have P1 := mul_cos_le_sin hb0 (by linarith : b ≤ π)
+    have P2 := sin_mul_cos_lt hh
+    have P3 := sin_sq_le_sq hh.le
+    have P4 : 0 < b * sin b := mul_pos hb1 hsb
+    have hsa : sin a = sin b * cos h + cos b * sin h := by rw [hab, sin_add]
+    have key : (a - h) * sin h * sin a < h * a * sin b := by
+      rw [hsa, ← hbdef, hab]
+      have e1 := mul_lt_mul_of_pos_left P2 P4
+      have e2 := mul_le_mul_of_nonneg_right P1 (sq_nonneg (sin h))
+      have e3 := mul_le_mul_of_nonneg_left P3 hsb.le
+      nlinarith
+    exact mul_pos hsb (by linarith)
+  · rcases le_or_gt a 0 with ha0 | ha0
+    · -- `a ≤ 0`, `b < 0`: put `p = -a`
+      set p := -a with hp
+      have hp0 : 0 < p := by
+        have : a ≠ 0 := fun h => hsa0 (by rw [h, sin_zero])
+        have := ha0.lt_of_ne this
+        linarith
+      have hpl : p + h < π := by linarith
+      have hb' : a - h = -(p + h) := by rw [hp]; ring
+      have ha' : a = -p := by rw [hp]; ring
+      have hsb : sin (a - h) < 0 := by
+        rw [hb']; rw [sin_neg]; have := sin_pos_of_pos_of_lt_pi (by linarith) hpl; linarith
+      have Q1 := mul_cos_le_sin hp0.le (by linarith : p ≤ π)
+      have Q2 := mul_cos_lt_sin hh (by linarith : h ≤ π)
+      have sp : 0 < sin p := sin_pos_of_pos_of_lt_pi hp0 (by linarith)
+      have sh : 0 ≤ sin h := sin_nonneg_of_nonneg_of_le_pi hh.le (by linarith)
+      have key : h * a * sin (a - h) - (a - h) * sin h * sin a < 0 := by
+        rw [hb', ha', sin_neg, sin_neg, sin_add]
+        have e1 := mul_lt_mul_of_pos_left Q2 (mul_pos hp0 sp)
+        have e2 := mul_le_mul_of_nonneg_left Q1 (mul_nonneg hh.le sh)
+        nlinarith
+      exact mul_pos_of_neg_of_neg hsb key
+    · -- `a > 0`, `b < 0`: put `q = -b`
+      set q := h - a with hq
+      have hq0 : 0 < q := by linarith
+      have hql : q < π := by linarith
+      have hb' : a - h = -q := by rw [hq]; ring
+      have hh' : h = a + q := by rw [hq]; ring
+      have hsb : sin (a - h) < 0 := by
+        rw [hb', sin_neg]; have := sin_pos_of_pos_of_lt_pi hq0 hql; linarith
+      have R1 := sin_mul_cos_lt ha0
+      have R2 := mul_cos_le_sin hq0.le hql.le
+      have R3 := sin_sq_le_sq ha0.le
+      have sq : 0 < sin q := sin_pos_of_pos_of_lt_pi hq0 hql
+      have key : h * a * sin (a - h) - (a - h) * sin h * sin a < 0 := by
+        rw [hb', sin_neg, hh', sin_add]
+        have e1 := mul_lt_mul_of_pos_left R1 (mul_pos hq0 sq)
+        have e2 := mul_le_mul_of_nonneg_right R2 (sq_nonneg (sin a))
+        have e3 := mul_le_mul_of_nonneg_left R3 sq.le
+        nlinarith
+      exact mul_pos_of_neg_of_neg hsb key
 
 /-! ### Dirichlet, Fejér and Lagrange sums -/
 
@@ -363,11 +444,11 @@ noncomputable def cert (N : ℕ) (θ : ℝ) : ℝ :=
 /-- `Γ(a) = -a cot a`. -/
 noncomputable def Γ (a : ℝ) : ℝ := -a * (Real.cos a / Real.sin a)
 
-/-- Secant inequality in the form used for telescoping. -/
-theorem secant {a h : ℝ} (hh : 0 < h) (ha : a < π) (hb : -π < a - h)
+/-- Strict secant inequality in the form used for telescoping. -/
+theorem secant_lt {a h : ℝ} (hh : 0 < h) (ha : a < π) (hb : -π < a - h)
     (hsa : Real.sin a ≠ 0) (hsb : Real.sin (a - h) ≠ 0) :
-    Real.cos a / Real.sin a + (Γ a - Γ (a - h)) / h ≤ a / Real.sin a ^ 2 := by
-  have hc := secant_cleared hh ha hb
+    Real.cos a / Real.sin a + (Γ a - Γ (a - h)) / h < a / Real.sin a ^ 2 := by
+  have hc := secant_cleared_pos hh ha hb hsa hsb
   have hid : Real.cos a * Real.sin (a - h) - Real.cos (a - h) * Real.sin a = -Real.sin h := by
     rw [Real.sin_sub, Real.cos_sub]
     linear_combination (-Real.sin h) * (Real.sin_sq_add_cos_sq a)
@@ -379,12 +460,18 @@ theorem secant {a h : ℝ} (hh : 0 < h) (ha : a < π) (hb : -π < a - h)
     have hh' : h ≠ 0 := hh.ne'
     field_simp
     linear_combination ((a - h) * Real.sin a) * hid
-  have : 0 ≤ a / Real.sin a ^ 2 - (Real.cos a / Real.sin a + (Γ a - Γ (a - h)) / h) := by
+  have : 0 < a / Real.sin a ^ 2 - (Real.cos a / Real.sin a + (Γ a - Γ (a - h)) / h) := by
     by_contra hneg
     push Not at hneg
-    have := mul_neg_of_neg_of_pos hneg hD
+    have := mul_nonpos_of_nonpos_of_nonneg hneg hD.le
     linarith
   linarith
+
+/-- Secant inequality (non-strict form). -/
+theorem secant {a h : ℝ} (hh : 0 < h) (ha : a < π) (hb : -π < a - h)
+    (hsa : Real.sin a ≠ 0) (hsb : Real.sin (a - h) ≠ 0) :
+    Real.cos a / Real.sin a + (Γ a - Γ (a - h)) / h ≤ a / Real.sin a ^ 2 :=
+  (secant_lt hh ha hb hsa hsb).le
 
 theorem cos_N_sub_node {N : ℕ} (hN : N ≠ 0) (θ : ℝ) (k : ℕ) :
     Real.cos (N * (θ - 2 * π * k / N)) = Real.cos (N * θ) := by
@@ -413,9 +500,9 @@ theorem S_formula {N : ℕ} (hN : N ≠ 0) (θ : ℝ) :
   congr 2
   rw [Nat.cast_sub (Nat.one_le_iff_ne_zero.2 hN)]; push_cast; ring
 
-/-- Node case of Vaaler's inequality. -/
-theorem cert_le_node {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 2 * π)
-    (hs : Real.sin (N * θ / 2) = 0) : cert N θ ≤ θ := by
+/-- At the nodes the certificate touches the diagonal. -/
+theorem cert_eq_node {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 2 * π)
+    (hs : Real.sin (N * θ / 2) = 0) : cert N θ = θ := by
   have hpi := pi_pos
   have hNr : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
   have hcosN : Real.cos (N * θ) = 1 := by
@@ -462,9 +549,14 @@ theorem cert_le_node {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : �
   rw [sum_eq_zero hterm, hS0] at hg
   linarith
 
-/-- Off-node case of Vaaler's inequality (convexity telescoping). -/
-theorem cert_le_offnode {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 2 * π)
-    (hs : Real.sin (N * θ / 2) ≠ 0) : cert N θ ≤ θ := by
+/-- Node case of Vaaler's inequality. -/
+theorem cert_le_node {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 2 * π)
+    (hs : Real.sin (N * θ / 2) = 0) : cert N θ ≤ θ :=
+  (cert_eq_node hN h0 h1 hs).le
+
+/-- Off the nodes Vaaler's inequality is strict (convexity telescoping). -/
+theorem cert_lt_offnode {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 2 * π)
+    (hs : Real.sin (N * θ / 2) ≠ 0) : cert N θ < θ := by
   have hpi := pi_pos
   have hNr : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
   have hθpos : 0 < θ := by
@@ -496,14 +588,14 @@ theorem cert_le_offnode {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 
   -- telescoping
   have hh : 0 < π / N := by positivity
   have hstep : ∀ k ∈ range N, Real.cos (a k) / Real.sin (a k) +
-      (Γ (a k) - Γ (a (k + 1))) / (π / N) ≤ a k / Real.sin (a k) ^ 2 := by
+      (Γ (a k) - Γ (a (k + 1))) / (π / N) < a k / Real.sin (a k) ^ 2 := by
     intro k hk
     have hk' : (k : ℝ) + 1 ≤ N := by
       have := mem_range.1 hk; exact_mod_cast this
     have hak : a (k + 1) = a k - π / N := by simp only [ha_def]; push_cast; ring
     rw [hak]
     have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    apply secant hh
+    apply secant_lt hh
     · simp only [ha_def]
       have : 0 ≤ k * π / N := by positivity
       linarith
@@ -513,7 +605,7 @@ theorem cert_le_offnode {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 
       linarith
     · exact hsa k
     · rw [← hak]; exact hsa (k + 1)
-  have htel := sum_le_sum hstep
+  have htel := sum_lt_sum_of_nonempty (nonempty_range_iff.2 hN) hstep
   rw [sum_add_distrib, ← sum_div, sum_range_sub' (fun k => Γ (a k))] at htel
   have hcot := cot_nodes_sum hN hs
   have hcot' : ∑ k ∈ range N, Real.cos (a k) / Real.sin (a k) = N * (c / s) := hcot
@@ -537,13 +629,13 @@ theorem cert_le_offnode {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 
   -- assemble
   have hg := g_formula hN θ
   rw [sum_congr rfl hterm, ← mul_sum, hS] at hg
-  have hsum_def : ∑ k ∈ range N, a k / Real.sin (a k) ^ 2 ≥
+  have hsum_def : ∑ k ∈ range N, a k / Real.sin (a k) ^ 2 >
       N * (c / s) + -π * (Real.cos (θ / 2) / Real.sin (θ / 2)) / (π / N) := htel
   have hdiv : -π * (Real.cos (θ / 2) / Real.sin (θ / 2)) / (π / N) =
       -(N * (Real.cos (θ / 2) / Real.sin (θ / 2))) := by field_simp
   rw [hdiv] at hsum_def
-  have hs2 : 0 ≤ 2 * s ^ 2 / (N : ℝ) ^ 2 := by positivity
-  have key := mul_le_mul_of_nonneg_left hsum_def hs2
+  have hs2 : 0 < 2 * s ^ 2 / (N : ℝ) ^ 2 := by positivity
+  have key := mul_lt_mul_of_pos_left hsum_def hs2
   have hfin : 2 * s ^ 2 / (N : ℝ) ^ 2 * (N * (c / s) + -(N * (Real.cos (θ / 2) /
       Real.sin (θ / 2)))) + 2 / N * (s ^ 2 * (Real.cos (θ / 2) / Real.sin (θ / 2)) - s * c) = 0 := by
     field_simp; ring
@@ -551,6 +643,11 @@ theorem cert_le_offnode {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 
       2 / N * (s ^ 2 * (Real.cos (θ / 2) / Real.sin (θ / 2)) - s * c) := by
     rw [hg]; ring
   linarith
+
+/-- Off-node case of Vaaler's inequality (non-strict form). -/
+theorem cert_le_offnode {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 2 * π)
+    (hs : Real.sin (N * θ / 2) ≠ 0) : cert N θ ≤ θ :=
+  (cert_lt_offnode hN h0 h1 hs).le
 
 /-- **Vaaler's inequality** (finite proof): `cert N θ ≤ θ` on `[0, 2π)`. -/
 theorem cert_le {N : ℕ} (hN : N ≠ 0) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 2 * π) :
