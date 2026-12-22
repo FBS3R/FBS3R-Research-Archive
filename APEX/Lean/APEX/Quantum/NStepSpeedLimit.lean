@@ -18,7 +18,7 @@ Proof structure.
 1. `nstep_of_certificate` (APEX-QI-8): any trigonometric polynomial `f` of degree `< N`
    with `f(x) ≤ x` on `[0, ∞)` gives `τ⟨E⟩ ≥ f̂(0)`.
 2. The certificate is **Vaaler's extremal minorant of the sawtooth** of degree `N - 1`
-   (Vaaler, Bull. AMS 12 (1985) 183–216; see also Carneiro–Vaaler, arXiv:0809.4049,
+   (Vaaler, Bull. AMS 12 (1985) 183–216; see also Carneiro, arXiv:0809.4049,
    Thm 1 with `n = 0`): in the variable `x ∈ [0, 2π)`,
 
      `V_N(x) = π(N-1)/N + Σ_{j=1}^{N-1} ( -2π(N-j)/N² · cos jx - 2 J(j/N)/j · sin jx )`,

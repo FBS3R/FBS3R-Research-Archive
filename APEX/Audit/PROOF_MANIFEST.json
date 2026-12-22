@@ -1,5 +1,5 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "lean": "4.36.0 (611c117b)",
  "mathlib": "fc4f59e5 (v4.36.0)",
  "accepted_axioms": [
@@ -7,9 +7,9 @@
   "Classical.choice",
   "Quot.sound"
  ],
- "axiom_targets": 1724,
- "registered_results": 149,
- "targets_in_registry": 1568,
+ "axiom_targets": 1747,
+ "registered_results": 150,
+ "targets_in_registry": 1591,
  "results": [
   {
    "claim": "APEX-PXP-1",
@@ -2998,7 +2998,7 @@
    "claim": "APEX-QI-8",
    "area": "QI",
    "status": "KERNEL_PROVED",
-   "novelty": "Cyclic N-state bound and its uniform-residue lemma are Margolus-Levitin 1998 (quant-ph/9710043, Appendix A); first machine-checked proof as far as we found. The cut-off corollary and the dual-certificate reduction are elementary. Superseded by APEX-QI-9 for ARBITRARY spectra, N equally spaced mutually orthogonal states force tau<E> >= pi*hbar*(N-1)/N; ML 1998 prove only the cyclic case; dual certificates verified numerically for N <= 12 (APEX/Audit/scripts/ml_nstep_certificates.py). No proof of the general case found in the literature (search 2026-12-21).",
+   "novelty": "Cyclic N-state bound and its uniform-residue lemma are Margolus-Levitin 1998 (quant-ph/9710043, Appendix A); first machine-checked proof as far as we found. The cut-off corollary and the dual-certificate reduction are elementary. Superseded by APEX-QI-9 for ARBITRARY spectra, N equally spaced mutually orthogonal states force tau<E> >= pi*hbar*(N-1)/N; ML 1998 prove only the cyclic case; dual certificates verified numerically for N <= 12 (APEX/Audit/scripts/ml_nstep_certificates.py). Margolus (arXiv:1109.4994, arXiv:2111.00297) states the bound for a portion of an arbitrary evolution, supported by a sketch and LP numerics; no complete proof of the general case found (search 2026-12-22).",
    "lean": [
     "APEX.Quantum.CyclicSpeedLimit.char_sum",
     "APEX.Quantum.CyclicSpeedLimit.dvd_iff_mod",
@@ -3017,7 +3017,7 @@
    "claim": "APEX-QI-9",
    "area": "QI",
    "status": "KERNEL_PROVED",
-   "novelty": "The N-step bound tau<E> >= pi hbar (N-1)/N for ARBITRARY spectra was proved by Margolus-Levitin (1998) only for cyclic evolutions; we found no proof of the general case (search 2026-12-21). It follows by combining our dual-certificate reduction with Vaaler's 1985 extremal minorant of the sawtooth (Bull. AMS 12, 183-216; Carneiro-Vaaler arXiv:0809.4049 Thm 1, n=0). Plausibly new as a physics statement; the harmonic-analysis input is classical.",
+   "novelty": "The N-step bound tau<E> >= pi hbar (N-1)/N for ARBITRARY spectra was proved by Margolus-Levitin (1998) only for cyclic evolutions; Margolus (arXiv:1109.4994, arXiv:2111.00297) states the bound for a portion of an arbitrary evolution, supported by a sketch and LP numerics; we found no complete proof (search 2026-12-22). It follows by combining our dual-certificate reduction with Vaaler's 1985 extremal minorant of the sawtooth (Bull. AMS 12, 183-216; Carneiro arXiv:0809.4049 Thm 1, n=0). The statement is not new; the rigorous proof plausibly is; the harmonic-analysis input is classical.",
    "lean": [
     "APEX.Quantum.NStepSpeedLimit.V_sub_period",
     "APEX.Quantum.NStepSpeedLimit.vaaler_extend",
@@ -3031,7 +3031,7 @@
    "claim": "APEX-QI-10",
    "area": "QI",
    "status": "KERNEL_PROVED",
-   "novelty": "New as a physics theorem as far as we found (search 2026-12-21: Margolus-Levitin 1998 and Margolus 2011 prove only the cyclic case; Frank 2021, Valdes-Hernandez-Sevilla 2020, Khorasani et al. 2021 treat special cases or numerics). The certificate is Vaaler's 1985 sawtooth minorant; the proof here is finite (Fejer/Lagrange/cotangent node sums + convexity of -a cot a), avoiding Beurling's function; we have not seen this finite proof in the literature but it may exist.",
+   "novelty": "The statement is not new: Margolus-Levitin 1998 prove the cyclic case and Margolus (arXiv:1109.4994, arXiv:2111.00297) states the bound for a portion of an arbitrary evolution, supported by a sketch and LP numerics. New as far as we found (search 2026-12-22): a complete proof for arbitrary spectra at equal steps. The certificate is Vaaler's 1985 sawtooth minorant; the proof here is finite (Fejer/Lagrange/cotangent node sums + convexity of -a cot a), avoiding Beurling's function; we have not seen this finite proof in the literature but it may exist.",
    "lean": [
     "APEX.Quantum.VaalerProof.mul_cos_le_sin",
     "APEX.Quantum.VaalerProof.sin_mul_cos_le",
@@ -3062,10 +3062,43 @@
     "APEX.Quantum.VaalerProof.cert_periodic",
     "APEX.Quantum.VaalerProof.cert_le_all",
     "APEX.Quantum.VaalerProof.cert_moment",
-    "APEX.Quantum.VaalerProof.nstep_speed_limit"
+    "APEX.Quantum.VaalerProof.nstep_speed_limit",
+    "APEX.Quantum.VaalerProof.mul_cos_lt_sin",
+    "APEX.Quantum.VaalerProof.sin_mul_cos_lt",
+    "APEX.Quantum.VaalerProof.secant_cleared_pos",
+    "APEX.Quantum.VaalerProof.secant_lt",
+    "APEX.Quantum.VaalerProof.cert_eq_node",
+    "APEX.Quantum.VaalerProof.cert_lt_offnode"
    ],
    "file": "APEX/Lean/APEX/Quantum/VaalerProof.lean",
    "scope": "Pure-state spectral form; p_k = |<E_k|psi>|^2 is the modelling input. Unconditional, all N."
+  },
+  {
+   "claim": "APEX-QI-11",
+   "area": "QI",
+   "status": "KERNEL_PROVED",
+   "novelty": "Statement of the bound: see APEX-QI-10 (not new; Margolus (arXiv:1109.4994, arXiv:2111.00297) states the bound for a portion of an arbitrary evolution, supported by a sketch and LP numerics). The complete proof for general spectral measures and the equality case were not found in the literature (search 2026-12-22), which is not proof of priority.",
+   "lean": [
+    "APEX.Quantum.NStepMeasure.cert_lt_of_two_pi_le",
+    "APEX.Quantum.NStepMeasure.cert_eq_iff",
+    "APEX.Quantum.NStepMeasure.A_zero",
+    "APEX.Quantum.NStepMeasure.A_node",
+    "APEX.Quantum.NStepMeasure.integrable_cos",
+    "APEX.Quantum.NStepMeasure.integrable_sin",
+    "APEX.Quantum.NStepMeasure.integrable_cos_sub",
+    "APEX.Quantum.NStepMeasure.integrable_A_sum",
+    "APEX.Quantum.NStepMeasure.integrable_A",
+    "APEX.Quantum.NStepMeasure.integrable_S",
+    "APEX.Quantum.NStepMeasure.integrable_cert",
+    "APEX.Quantum.NStepMeasure.integral_A",
+    "APEX.Quantum.NStepMeasure.integral_cert",
+    "APEX.Quantum.NStepMeasure.moments_of_orth",
+    "APEX.Quantum.NStepMeasure.nstep_measure",
+    "APEX.Quantum.NStepMeasure.nstep_measure_lintegral",
+    "APEX.Quantum.NStepMeasure.nstep_equality"
+   ],
+   "file": "APEX/Lean/APEX/Quantum/NStepMeasure.lean",
+   "scope": "Covers discrete, infinite and continuous spectra. The identification of mu with the spectral measure of a pure state of a self-adjoint H >= 0 (spectral theorem) is the modelling input and is not formalized."
   }
  ]
 }
